@@ -1,19 +1,47 @@
-import type { Collection, Core, NodeSingular } from 'cytoscape';
+import type { Collection, Core, NodeCollection, NodeSingular } from 'cytoscape';
 
 import { packageNodes } from './graph-boxes.ts';
 import type { Viewport } from '../common/graph-page.type.ts';
 import { FOLDER_NODE_CLASS } from '../common/graph.const.ts';
+import type { PackageDisplay } from '../common/package-display.type.ts';
 import { flooredViewportOf } from '../utils/floored-viewport.util.ts';
 
-/** Hides every package outside `visible` with a bypass `display`, which survives restyling and class changes and keeps positions. */
-export const showOnly = (cy: Core, visible: ReadonlySet<string>): void => {
-  const setDisplay = (node: NodeSingular): void => {
-    const display = visible.has(node.id()) ? 'element' : 'none';
+/** The display bypass last written on each package; a package missing here carries none and shows as `element`. */
+const writtenDisplays = new WeakMap<NodeSingular, PackageDisplay>();
 
-    node.style('display', display);
+/** Writes `display` as a bypass on `nodes` and records it, so `showOnly` knows what each package carries. */
+export const setDisplay = (nodes: NodeCollection, display: PackageDisplay): void => {
+  const record = (node: NodeSingular): void => void writtenDisplays.set(node, display);
+
+  nodes.style('display', display);
+  nodes.forEach(record);
+};
+
+/**
+ * Hides every package outside `visible` with a bypass `display`, which survives restyling and class changes and keeps
+ * positions. Writes only the packages whose display changes, so a package never hidden carries no bypass and an open
+ * with every package shown writes nothing. Write a package's display only through `setDisplay`, or this skips it.
+ */
+export const showOnly = (cy: Core, visible: ReadonlySet<string>): void => {
+  const toHide = cy.collection();
+  const toShow = cy.collection();
+  const sortChanged = (node: NodeSingular): void => {
+    const wanted: PackageDisplay = visible.has(node.id()) ? 'element' : 'none';
+    const written = writtenDisplays.get(node) ?? 'element';
+    const changed = wanted !== written;
+
+    if (!changed) return;
+
+    const writes = wanted === 'none' ? toHide : toShow;
+
+    writes.merge(node);
   };
 
-  cy.batch((): void => void packageNodes(cy).forEach(setDisplay));
+  packageNodes(cy).forEach(sortChanged);
+  cy.batch((): void => {
+    setDisplay(toHide, 'none');
+    setDisplay(toShow, 'element');
+  });
 };
 
 /**

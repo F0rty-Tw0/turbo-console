@@ -1,11 +1,11 @@
 import type { Core, EdgeSingular, NodeSingular } from 'cytoscape';
 
-import { showOnly } from './graph-visibility.ts';
+import { setDisplay, showOnly } from './graph-visibility.ts';
 import type { GhostMarks } from '../common/ghost.type.ts';
 import { GHOST_CLASS } from '../common/graph.const.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
 
-/** Clears every ghost class and display bypass: nodes are shown as `visible` says, links follow their ends. */
+/** Clears every ghost class and link display bypass: packages are shown as `visible` says, links follow their ends. */
 const resetGhosts = (cy: Core, visible: ReadonlySet<string>): void => {
   cy.elements().removeClass(GHOST_CLASS);
   showOnly(cy, visible);
@@ -20,7 +20,8 @@ const applyGhosts = (cy: Core, marks: GhostMarks): void => {
   const nodes = cy.nodes().filter(isGhostNode);
   const pathEdges = cy.edges().filter(isPathEdge);
 
-  nodes.style('display', 'element').addClass(GHOST_CLASS);
+  setDisplay(nodes, 'element');
+  nodes.addClass(GHOST_CLASS);
   pathEdges.addClass(GHOST_CLASS);
   nodes.connectedEdges().not(pathEdges).style('display', 'none');
 };
