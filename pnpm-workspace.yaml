@@ -61,5 +61,8 @@ patchedDependencies:
   # stayed narrower than its two rows); the patch unCleans them first.
   # breadthfirst cached each node's weighted percent but read a cached 0 as missing, so a row of roots re-read every
   # neighborhood on each sort comparison (~80k calls on a 10k-module fallback layout); the patch checks for undefined.
-  # Drop the patch once a cytoscape release fixes all four; a version bump fails install until then.
+  # updateStyle only flagged elements style-dirty, so a child whose visible() was cached kept answering true after its
+  # box was hidden by a class change, until something applied the style; the patch drops the cached derived states of
+  # the restyled elements and their edges, as dirtyStyleCache does.
+  # Drop the patch once a cytoscape release fixes all of them; a version bump fails install until then.
   cytoscape@3.35.0: patches/cytoscape@3.35.0.patch

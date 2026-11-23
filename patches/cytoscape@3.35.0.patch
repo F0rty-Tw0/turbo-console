@@ -1,5 +1,5 @@
 diff --git a/dist/cytoscape.cjs.js b/dist/cytoscape.cjs.js
-index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..e83d419b6d62d32c840e6c328c64cfdf4810e127 100644
+index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..665e9b10459e6217bfc1731fcf1c775bf2b5617d 100644
 --- a/dist/cytoscape.cjs.js
 +++ b/dist/cytoscape.cjs.js
 @@ -12141,6 +12141,10 @@ elesfn$b.boundingBox = function (options) {
@@ -13,7 +13,20 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..e83d419b6d62d32c840e6c328c64cfdf
        this.recalculateRenderedStyle(useCache);
      }
      this.updateCompoundBounds(!useCache);
-@@ -13887,10 +13891,9 @@ var elesfn$4 = {
+@@ -13728,6 +13732,12 @@ var elesfn$4 = {
+     updatedEles.forEach(function (ele) {
+       return ele._private.styleDirty = true;
+     });
++    // patched: a class, data, parent or stylesheet change only flags the elements dirty, so visible() and the other
++    // cached derived states kept their old answer until something applied the style; drop those caches as
++    // dirtyStyleCache does, over the same elements
++    updatedEles.union(updatedEles.connectedEdges()).forEach(function (ele) {
++      ele._private.styleCache = null;
++    });
+     return this; // chaining
+   },
+   // private: clears dirty flag and recalculates style
+@@ -13887,10 +13897,9 @@ var elesfn$4 = {
        if (!hasCompoundNodes) {
          return parentOpacity;
        }
@@ -27,7 +40,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..e83d419b6d62d32c840e6c328c64cfdf
            var opacity = parent.pstyle('opacity').value;
            parentOpacity = opacity * parentOpacity;
          }
-@@ -13924,10 +13927,9 @@ var elesfn$4 = {
+@@ -13924,10 +13933,9 @@ var elesfn$4 = {
  };
  function checkCompound(ele, parentOk) {
    var _p = ele._private;
@@ -41,7 +54,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..e83d419b6d62d32c840e6c328c64cfdf
        if (!parentOk(parent)) {
          return false;
        }
-@@ -16228,7 +16230,19 @@ styfn$8.apply = function (eles) {
+@@ -16228,7 +16236,19 @@ styfn$8.apply = function (eles) {
        continue;
      }
      var cxtStyle = self.getContextStyle(cxtMeta);
@@ -62,7 +75,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..e83d419b6d62d32c840e6c328c64cfdf
      if (ele._private.appliedInitStyle) {
        self.updateTransitions(ele, app.diffProps);
      } else {
-@@ -16969,12 +16983,58 @@ styfn$8.checkParallelEdgesBoundsTrigger = function (ele, name, fromValue, toValu
+@@ -16969,12 +16989,58 @@ styfn$8.checkParallelEdgesBoundsTrigger = function (ele, name, fromValue, toValu
    });
  };
  styfn$8.checkTriggers = function (ele, name, fromValue, toValue) {
@@ -121,7 +134,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..e83d419b6d62d32c840e6c328c64cfdf
  
  var styfn$7 = {};
  
-@@ -20823,7 +20883,7 @@ BreadthFirstLayout.prototype.run = function () {
+@@ -20823,7 +20889,7 @@ BreadthFirstLayout.prototype.run = function () {
    // get the weighted percent for an element based on its connectivity to other levels
    var cachedWeightedPercent = {};
    var getWeightedPercent = function getWeightedPercent(ele) {
@@ -130,7 +143,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..e83d419b6d62d32c840e6c328c64cfdf
        return cachedWeightedPercent[ele.id()];
      }
      var eleDepth = getInfo(ele).depth;
-@@ -25847,8 +25907,10 @@ BRp$7.registerCalculationListeners = function () {
+@@ -25847,8 +25913,10 @@ BRp$7.registerCalculationListeners = function () {
            fn(willDraw, elesToUpdate);
          }
        }
@@ -143,7 +156,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..e83d419b6d62d32c840e6c328c64cfdf
    };
    r.flushRenderedStyleQueue = function () {
 diff --git a/dist/cytoscape.esm.mjs b/dist/cytoscape.esm.mjs
-index 4b7cd162da9d60f25702153f09b6f3876de94e80..41a225457cea7a265ecc77bfbaf70655f1a84857 100644
+index 4b7cd162da9d60f25702153f09b6f3876de94e80..0ec9eae88327bf597f34a4da7bc91b6a1a6da94f 100644
 --- a/dist/cytoscape.esm.mjs
 +++ b/dist/cytoscape.esm.mjs
 @@ -12139,6 +12139,10 @@ elesfn$b.boundingBox = function (options) {
@@ -157,7 +170,20 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..41a225457cea7a265ecc77bfbaf70655
        this.recalculateRenderedStyle(useCache);
      }
      this.updateCompoundBounds(!useCache);
-@@ -13885,10 +13889,9 @@ var elesfn$4 = {
+@@ -13726,6 +13730,12 @@ var elesfn$4 = {
+     updatedEles.forEach(function (ele) {
+       return ele._private.styleDirty = true;
+     });
++    // patched: a class, data, parent or stylesheet change only flags the elements dirty, so visible() and the other
++    // cached derived states kept their old answer until something applied the style; drop those caches as
++    // dirtyStyleCache does, over the same elements
++    updatedEles.union(updatedEles.connectedEdges()).forEach(function (ele) {
++      ele._private.styleCache = null;
++    });
+     return this; // chaining
+   },
+   // private: clears dirty flag and recalculates style
+@@ -13885,10 +13895,9 @@ var elesfn$4 = {
        if (!hasCompoundNodes) {
          return parentOpacity;
        }
@@ -171,7 +197,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..41a225457cea7a265ecc77bfbaf70655
            var opacity = parent.pstyle('opacity').value;
            parentOpacity = opacity * parentOpacity;
          }
-@@ -13922,10 +13925,9 @@ var elesfn$4 = {
+@@ -13922,10 +13931,9 @@ var elesfn$4 = {
  };
  function checkCompound(ele, parentOk) {
    var _p = ele._private;
@@ -185,7 +211,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..41a225457cea7a265ecc77bfbaf70655
        if (!parentOk(parent)) {
          return false;
        }
-@@ -16226,7 +16228,19 @@ styfn$8.apply = function (eles) {
+@@ -16226,7 +16234,19 @@ styfn$8.apply = function (eles) {
        continue;
      }
      var cxtStyle = self.getContextStyle(cxtMeta);
@@ -206,7 +232,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..41a225457cea7a265ecc77bfbaf70655
      if (ele._private.appliedInitStyle) {
        self.updateTransitions(ele, app.diffProps);
      } else {
-@@ -16967,12 +16981,58 @@ styfn$8.checkParallelEdgesBoundsTrigger = function (ele, name, fromValue, toValu
+@@ -16967,12 +16987,58 @@ styfn$8.checkParallelEdgesBoundsTrigger = function (ele, name, fromValue, toValu
    });
  };
  styfn$8.checkTriggers = function (ele, name, fromValue, toValue) {
@@ -265,7 +291,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..41a225457cea7a265ecc77bfbaf70655
  
  var styfn$7 = {};
  
-@@ -20821,7 +20881,7 @@ BreadthFirstLayout.prototype.run = function () {
+@@ -20821,7 +20887,7 @@ BreadthFirstLayout.prototype.run = function () {
    // get the weighted percent for an element based on its connectivity to other levels
    var cachedWeightedPercent = {};
    var getWeightedPercent = function getWeightedPercent(ele) {
@@ -274,7 +300,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..41a225457cea7a265ecc77bfbaf70655
        return cachedWeightedPercent[ele.id()];
      }
      var eleDepth = getInfo(ele).depth;
-@@ -25845,8 +25905,10 @@ BRp$7.registerCalculationListeners = function () {
+@@ -25845,8 +25911,10 @@ BRp$7.registerCalculationListeners = function () {
            fn(willDraw, elesToUpdate);
          }
        }
@@ -287,7 +313,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..41a225457cea7a265ecc77bfbaf70655
    };
    r.flushRenderedStyleQueue = function () {
 diff --git a/dist/cytoscape.umd.js b/dist/cytoscape.umd.js
-index af67ea46e043233d17eacc6979a22157f7b90425..521ae92984c3cf9764297ce658f28c843a2539ad 100644
+index af67ea46e043233d17eacc6979a22157f7b90425..460368f9b853d7e9da2f230e52867300f5a84d64 100644
 --- a/dist/cytoscape.umd.js
 +++ b/dist/cytoscape.umd.js
 @@ -12145,6 +12145,10 @@
@@ -301,7 +327,20 @@ index af67ea46e043233d17eacc6979a22157f7b90425..521ae92984c3cf9764297ce658f28c84
          this.recalculateRenderedStyle(useCache);
        }
        this.updateCompoundBounds(!useCache);
-@@ -13891,10 +13895,9 @@
+@@ -13732,6 +13736,12 @@
+       updatedEles.forEach(function (ele) {
+         return ele._private.styleDirty = true;
+       });
++      // patched: a class, data, parent or stylesheet change only flags the elements dirty, so visible() and the other
++      // cached derived states kept their old answer until something applied the style; drop those caches as
++      // dirtyStyleCache does, over the same elements
++      updatedEles.union(updatedEles.connectedEdges()).forEach(function (ele) {
++        ele._private.styleCache = null;
++      });
+       return this; // chaining
+     },
+     // private: clears dirty flag and recalculates style
+@@ -13891,10 +13901,9 @@
          if (!hasCompoundNodes) {
            return parentOpacity;
          }
@@ -315,7 +354,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..521ae92984c3cf9764297ce658f28c84
              var opacity = parent.pstyle('opacity').value;
              parentOpacity = opacity * parentOpacity;
            }
-@@ -13928,10 +13931,9 @@
+@@ -13928,10 +13937,9 @@
    };
    function checkCompound(ele, parentOk) {
      var _p = ele._private;
@@ -329,7 +368,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..521ae92984c3cf9764297ce658f28c84
          if (!parentOk(parent)) {
            return false;
          }
-@@ -16232,7 +16234,19 @@
+@@ -16232,7 +16240,19 @@
          continue;
        }
        var cxtStyle = self.getContextStyle(cxtMeta);
@@ -350,7 +389,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..521ae92984c3cf9764297ce658f28c84
        if (ele._private.appliedInitStyle) {
          self.updateTransitions(ele, app.diffProps);
        } else {
-@@ -16973,12 +16987,58 @@
+@@ -16973,12 +16993,58 @@
      });
    };
    styfn$8.checkTriggers = function (ele, name, fromValue, toValue) {
@@ -409,7 +448,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..521ae92984c3cf9764297ce658f28c84
  
    var styfn$7 = {};
  
-@@ -20827,7 +20887,7 @@
+@@ -20827,7 +20893,7 @@
      // get the weighted percent for an element based on its connectivity to other levels
      var cachedWeightedPercent = {};
      var getWeightedPercent = function getWeightedPercent(ele) {
@@ -418,7 +457,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..521ae92984c3cf9764297ce658f28c84
          return cachedWeightedPercent[ele.id()];
        }
        var eleDepth = getInfo(ele).depth;
-@@ -25851,8 +25911,10 @@ var printLayoutInfo;
+@@ -25851,8 +25917,10 @@ var printLayoutInfo;
              fn(willDraw, elesToUpdate);
            }
          }
@@ -446,10 +485,22 @@ index 465e702bf70b29a2acbb3af672604290b8fad2fe..24915adc9f4f294b42d4cda35df85bd4
      }
  
 diff --git a/src/collection/style.mjs b/src/collection/style.mjs
-index 1639068d7b96c2247f37be84144fcdf912fbcc5f..70df55114c5c0e4c1dde99fe22d071c544b2aa64 100644
+index 1639068d7b96c2247f37be84144fcdf912fbcc5f..2aaa5bc6b6faebec38aa5822a8f3f10c36bc2f4f 100644
 --- a/src/collection/style.mjs
 +++ b/src/collection/style.mjs
-@@ -294,11 +294,9 @@ let elesfn = ({
+@@ -111,6 +111,11 @@ let elesfn = ({
+ 
+     updatedEles.forEach(ele => ele._private.styleDirty = true);
+ 
++    // patched: a class, data, parent or stylesheet change only flags the elements dirty, so visible() and the other
++    // cached derived states kept their old answer until something applied the style; drop those caches as
++    // dirtyStyleCache does, over the same elements
++    updatedEles.union( updatedEles.connectedEdges() ).forEach( ele => ele._private.styleCache = null );
++
+     return this; // chaining
+   },
+ 
+@@ -294,11 +299,9 @@ let elesfn = ({
  
        if( !hasCompoundNodes ){ return parentOpacity; }
  
@@ -464,7 +515,7 @@ index 1639068d7b96c2247f37be84144fcdf912fbcc5f..70df55114c5c0e4c1dde99fe22d071c5
            let opacity = parent.pstyle( 'opacity' ).value;
  
            parentOpacity = opacity * parentOpacity;
-@@ -338,11 +336,8 @@ let elesfn = ({
+@@ -338,11 +341,8 @@ let elesfn = ({
  
  function checkCompound( ele, parentOk ){
    let _p = ele._private;
