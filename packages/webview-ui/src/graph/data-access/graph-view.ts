@@ -16,6 +16,7 @@ import { applyFocusTarget, applyPaint } from './graph-paint.ts';
 import { placeNodes } from './graph-place.ts';
 import { markRowLess, widgetRectsOf } from './graph-rects.ts';
 import { markPackageRuns } from './graph-run-marks.ts';
+import { warmPackageStyles } from './graph-style-warm.ts';
 import { graphStyleOf } from './graph-style.ts';
 import { createTaskCanvas } from './graph-task-view.ts';
 import { showOnly } from './graph-visibility.ts';
@@ -75,6 +76,20 @@ const paintOn = (cy: Core, folders: FoldersView, next: Paint): void => {
   folders.paint(next);
 };
 
+/**
+ * Labels the packages, then warms their styles in idle time: a draw labels them once, so the warm runs once per drawn
+ * graph and once per relabel, never per filter change.
+ */
+const labelOn = (
+  cy: Core,
+  setLabels: GraphView['setLabels'],
+  labels: ReadonlyMap<string, string>,
+  sizeTexts: ReadonlyMap<string, string>
+): void => {
+  setLabels(labels, sizeTexts);
+  warmPackageStyles(cy);
+};
+
 /** The page's canvas view: Cytoscape, the folder pass over it and the canvas events reported to `handlers`. */
 export const createGraphView = (container: HTMLElement, handlers: GraphViewHandlers, fonts: GraphFonts): GraphView => {
   const cy = cytoscapeOn(container);
@@ -86,7 +101,8 @@ export const createGraphView = (container: HTMLElement, handlers: GraphViewHandl
   const { setGraph, setLabels } = packageWritersOf(cy);
   const view: GraphView = {
     setGraph,
-    setLabels,
+    setLabels: (labels: ReadonlyMap<string, string>, sizeTexts: ReadonlyMap<string, string>): void =>
+      labelOn(cy, setLabels, labels, sizeTexts),
     setPackageRuns: (runs: PackageRuns): void => markRunsOn(cy, folders, runs),
     paint: (next: Paint): void => paintOn(cy, folders, next),
     fit: camera.fit,
