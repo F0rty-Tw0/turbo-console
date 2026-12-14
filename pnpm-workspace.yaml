@@ -4,7 +4,7 @@ packages:
 
 catalogs:
   runtime:
-    cytoscape: '3.35.0'
+    cytoscape: '3.35.1'
     elkjs: '0.12.1'
     jsonc-parser: '^3.3.1'
     yaml: '^2.9.1'
@@ -51,20 +51,17 @@ allowBuilds:
 patchedDependencies:
   # https://github.com/cytoscape/cytoscape.js/issues/3599: visible(), takesUpSpace(), interactive() and
   # effectiveOpacity() built a parents() collection per element read, the largest part of a profiled 632 ms `:visible`
-  # framed set on the stretch S open; the patch walks the same parent refs.
-  # https://github.com/cytoscape/cytoscape.js/issues/3600: the rendered style flush emptied its queue after
-  # recalculating, dropping the nodes a compound bounds update re-queued meanwhile, so their edges stayed dirty and every
-  # endpoint read on the u9 hover recomputed projections (+21 % hover CPU); the patch takes the queue before
-  # recalculating, so they flush next time.
-  # https://github.com/cytoscape/cytoscape.js/issues/3601: boundingBox() recalculated the rendered style before it
-  # dirtied style-dirty elements, so a label changed in the same tick kept its old label bounds (a card's label box
-  # stayed narrower than its two rows); the patch unCleans them first.
-  # breadthfirst cached each node's weighted percent but read a cached 0 as missing, so a row of roots re-read every
-  # neighborhood on each sort comparison (~80k calls on a 10k-module fallback layout); the patch checks for undefined.
-  # An element's first style apply ran checkTriggers once per property, each rebuilding a dirtyStyleCache collection
-  # (~5.2 s of the grouped 10k open); the patch queues them in styfn.apply and runs each effect once per element.
-  # The layered texture cache gave up on any zoom level whose whole-graph layer passed 32767 px or 16 Mpx (the task
-  # graph at Fit), so every pan frame re-walked all elements and drew them one by one; the patch builds that level over
-  # a region about 3 viewports wide around the viewport instead. Graphs whose whole layer fits keep the old path.
-  # Drop the patch once a cytoscape release fixes all six; a version bump fails install until then.
-  cytoscape@3.35.0: patches/cytoscape@3.35.0.patch
+  # framed set on the stretch S open; the patch walks the same parent refs. Fixed upstream on unstable, due in 3.36.0.
+  # https://github.com/cytoscape/cytoscape.js/issues/3622: breadthfirst cached each node's weighted percent but read a
+  # cached 0 as missing, so a row of roots re-read every neighborhood on each sort comparison (~80k calls on a
+  # 10k-module fallback layout); the patch checks for undefined.
+  # https://github.com/cytoscape/cytoscape.js/issues/3623: an element's first style apply ran checkTriggers once per
+  # property, each rebuilding a dirtyStyleCache collection (~5.2 s of the grouped 10k open); the patch queues them in
+  # styfn.apply and runs each effect once per element.
+  # https://github.com/cytoscape/cytoscape.js/issues/3624: the layered texture cache gave up on any zoom level whose
+  # whole-graph layer passed 32767 px or 16 Mpx (the task graph at Fit), so every pan frame re-walked all elements and
+  # drew them one by one; the patch builds that level over a region about 3 viewports wide around the viewport instead.
+  # Graphs whose whole layer fits keep the old path.
+  # 3.35.1 fixed #3600 (rendered style flush queue) and #3601 (boundingBox label bounds), so those hunks are gone.
+  # Drop the patch once a cytoscape release fixes all four; a version bump fails install until then.
+  cytoscape@3.35.1: patches/cytoscape@3.35.1.patch

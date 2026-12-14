@@ -238,8 +238,8 @@ catalogs:
       version: 5.1.0
   runtime:
     cytoscape:
-      specifier: 3.35.0
-      version: 3.35.0
+      specifier: 3.35.1
+      version: 3.35.1
     elkjs:
       specifier: 0.12.1
       version: 0.12.1
@@ -251,7 +251,7 @@ catalogs:
       version: 4.6.7
 
 patchedDependencies:
-  cytoscape@3.35.0: 8210fd7f98448f54a1ac4dee90a628611d5f0f0d0d40f32b7577283636301ce0
+  cytoscape@3.35.1: 2b48fc505a5a061d2184a40f49365926f1f3615d66dc0e156555432a67918aaa
 
 importers:
 
@@ -405,7 +405,7 @@ importers:
     dependencies:
       cytoscape:
         specifier: catalog:runtime
-        version: 3.35.0(patch_hash=8210fd7f98448f54a1ac4dee90a628611d5f0f0d0d40f32b7577283636301ce0)
+        version: 3.35.1(patch_hash=2b48fc505a5a061d2184a40f49365926f1f3615d66dc0e156555432a67918aaa)
       elkjs:
         specifier: catalog:runtime
         version: 0.12.1
@@ -2156,8 +2156,8 @@ packages:
   cubic2quad@1.2.1:
     resolution: {integrity: sha512-wT5Y7mO8abrV16gnssKdmIhIbA9wSkeMzhh27jAguKrV82i24wER0vL5TGhUJ9dbJNDcigoRZ0IAHFEEEI4THQ==}
 
-  cytoscape@3.35.0:
-    resolution: {integrity: sha512-sMvBIXiGMnhkCaWz2R06FwF/27MNlS+Tqvi17foO9UhnUg3XGZccKjxsvEqQFAQYMSSZmN5SxYzUYlQ0DOJJ3g==}
+  cytoscape@3.35.1:
+    resolution: {integrity: sha512-Eq7vF+RzjDVmUrfm/FpgVHHhnHKEjHLhbLlvbLfsUnDYgQHZ3WoQzMUWPz5F5OCDSBmoobMmL5xGqvrPOmzcAg==}
     engines: {node: '>=0.10'}
 
   debug@3.2.7:
@@ -2481,6 +2481,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   global-modules@2.0.0:
     resolution: {integrity: sha512-NGbfmJBp9x8IxyJSd1P+otYK8vonoJactOogrVfFRIAEY1ukil8RSKDz2Yo7wh1oihl51l/r6W4epkeKJHqL8A==}
@@ -5177,7 +5178,7 @@ snapshots:
 
   cubic2quad@1.2.1: {}
 
-  cytoscape@3.35.0(patch_hash=8210fd7f98448f54a1ac4dee90a628611d5f0f0d0d40f32b7577283636301ce0): {}
+  cytoscape@3.35.1(patch_hash=2b48fc505a5a061d2184a40f49365926f1f3615d66dc0e156555432a67918aaa): {}
 
   debug@3.2.7(supports-color@10.2.2):
     dependencies:

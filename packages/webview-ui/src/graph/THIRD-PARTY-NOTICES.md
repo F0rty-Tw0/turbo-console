@@ -10,7 +10,7 @@ The Package Graph page bundles the two libraries below into `main.js`.
 - Source: https://github.com/kieler/elkjs/tree/0.12.1
 - Full license text: `elkjs-LICENSE.md`, beside this file.
 
-## cytoscape 3.35.0
+## cytoscape 3.35.1
 
 - License: MIT.
 - Source: https://github.com/cytoscape/cytoscape.js
