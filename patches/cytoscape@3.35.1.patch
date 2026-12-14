@@ -1,19 +1,8 @@
 diff --git a/dist/cytoscape.cjs.js b/dist/cytoscape.cjs.js
-index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0bc75b17a 100644
+index d2ea4cb486b780b66195dac7dbf4f0beaa7ee69c..d514ad31ecd7a15559d6946bce5791b93b9709b4 100644
 --- a/dist/cytoscape.cjs.js
 +++ b/dist/cytoscape.cjs.js
-@@ -12141,6 +12141,10 @@ elesfn$b.boundingBox = function (options) {
-     this.edges().forEach(isDirty);
-     this.nodes().forEach(isDirty);
-     if (styleEnabled) {
-+      // patched: a data() or class change leaves rstyle.clean true, so recalculateRenderedStyle skipped the element and its label bounds were built from the old label width; unclean the style-dirty ones first
-+      for (var j = 0; j < eles.length; j++) {
-+        if (eles[j]._private.styleDirty) eles[j]._private.rstyle.clean = false;
-+      }
-       this.recalculateRenderedStyle(useCache);
-     }
-     this.updateCompoundBounds(!useCache);
-@@ -13887,10 +13891,9 @@ var elesfn$4 = {
+@@ -13900,10 +13900,9 @@ var elesfn$4 = {
        if (!hasCompoundNodes) {
          return parentOpacity;
        }
@@ -27,7 +16,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
            var opacity = parent.pstyle('opacity').value;
            parentOpacity = opacity * parentOpacity;
          }
-@@ -13924,10 +13927,9 @@ var elesfn$4 = {
+@@ -13937,10 +13936,9 @@ var elesfn$4 = {
  };
  function checkCompound(ele, parentOk) {
    var _p = ele._private;
@@ -41,7 +30,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
        if (!parentOk(parent)) {
          return false;
        }
-@@ -16228,7 +16230,19 @@ styfn$8.apply = function (eles) {
+@@ -16241,7 +16239,19 @@ styfn$8.apply = function (eles) {
        continue;
      }
      var cxtStyle = self.getContextStyle(cxtMeta);
@@ -62,7 +51,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
      if (ele._private.appliedInitStyle) {
        self.updateTransitions(ele, app.diffProps);
      } else {
-@@ -16969,12 +16983,58 @@ styfn$8.checkParallelEdgesBoundsTrigger = function (ele, name, fromValue, toValu
+@@ -16982,12 +16992,58 @@ styfn$8.checkParallelEdgesBoundsTrigger = function (ele, name, fromValue, toValu
    });
  };
  styfn$8.checkTriggers = function (ele, name, fromValue, toValue) {
@@ -121,7 +110,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
  
  var styfn$7 = {};
  
-@@ -20823,7 +20883,7 @@ BreadthFirstLayout.prototype.run = function () {
+@@ -20836,7 +20892,7 @@ BreadthFirstLayout.prototype.run = function () {
    // get the weighted percent for an element based on its connectivity to other levels
    var cachedWeightedPercent = {};
    var getWeightedPercent = function getWeightedPercent(ele) {
@@ -130,19 +119,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
        return cachedWeightedPercent[ele.id()];
      }
      var eleDepth = getInfo(ele).depth;
-@@ -25847,8 +25907,10 @@ BRp$7.registerCalculationListeners = function () {
-           fn(willDraw, elesToUpdate);
-         }
-       }
--      r.recalculateRenderedStyle(elesToUpdate);
-+      // patched: take the queue before recalculating, so a node it dirties (a compound's bounds via position()) stays queued for the next flush
-+      var toUpdate = elesToUpdate;
-       elesToUpdate = cy.collection();
-+      r.recalculateRenderedStyle(toUpdate);
-     }
-   };
-   r.flushRenderedStyleQueue = function () {
-@@ -29442,6 +29504,13 @@ var LayeredTextureCache = function LayeredTextureCache(renderer) {
+@@ -29458,6 +29514,13 @@ var LayeredTextureCache = function LayeredTextureCache(renderer) {
    self.lastInvalidationTime = performanceNow() - 2 * invalidThreshold;
    self.skipping = false;
    self.eleTxrDeqs = cy.collection();
@@ -156,7 +133,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
    self.scheduleElementRefinement = debounce(function () {
      self.refineElementTextures(self.eleTxrDeqs);
      self.eleTxrDeqs.unmerge(self.eleTxrDeqs);
-@@ -29510,17 +29579,44 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
+@@ -29526,17 +29589,44 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
        return null;
      }
    }
@@ -204,7 +181,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
          tmpLayers = layersByLvl[l];
          return true;
        }
-@@ -29616,7 +29712,8 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
+@@ -29632,7 +29722,8 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
        layer = existingLayer;
        continue;
      }
@@ -214,7 +191,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
        // log('make new layer for ele %s', ele.id());
  
        layer = makeLayer({
-@@ -29626,7 +29723,17 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
+@@ -29642,7 +29733,17 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
  
        // if now layer can be built then we can't use layers at this level
        if (!layer) {
@@ -233,7 +210,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
        }
  
        // log('new layer with id %s', layer.id);
-@@ -29655,6 +29762,104 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
+@@ -29671,6 +29772,104 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
    return layers;
  };
  
@@ -338,7 +315,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
  // a layer may want to use an ele cache of a higher level to avoid blurriness
  // so the layer level might not equal the ele level
  LTCp.getEleLevelForLayerLevel = function (lvl, pxRatio) {
-@@ -29789,6 +29994,12 @@ LTCp.invalidateElements = function (eles) {
+@@ -29805,6 +30004,12 @@ LTCp.invalidateElements = function (eles) {
    if (eles.length === 0) {
      return;
    }
@@ -351,7 +328,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
    self.lastInvalidationTime = performanceNow();
  
    // log('update invalidate layer time from eles');
-@@ -29804,6 +30015,11 @@ LTCp.invalidateLayer = function (layer) {
+@@ -29820,6 +30025,11 @@ LTCp.invalidateLayer = function (layer) {
    // log('update invalidate layer time');
  
    this.lastInvalidationTime = performanceNow();
@@ -363,7 +340,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
    if (layer.invalid) {
      return;
    } // save cycles
-@@ -30208,6 +30424,8 @@ CRp$a.drawCachedNodes = function (context, eles, pxRatio, extent) {
+@@ -30224,6 +30434,8 @@ CRp$a.drawCachedNodes = function (context, eles, pxRatio, extent) {
  };
  CRp$a.drawLayeredElements = function (context, eles, pxRatio, extent) {
    var r = this;
@@ -372,7 +349,7 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
    var layers = r.data.lyrTxrCache.getLayers(eles, pxRatio);
    if (layers) {
      for (var i = 0; i < layers.length; i++) {
-@@ -30220,7 +30438,8 @@ CRp$a.drawLayeredElements = function (context, eles, pxRatio, extent) {
+@@ -30236,7 +30448,8 @@ CRp$a.drawLayeredElements = function (context, eles, pxRatio, extent) {
      }
    } else {
      // fall back on plain caching if no layers
@@ -383,21 +360,10 @@ index a2562b845cc8a80a9ae16ac0fabf34331fb3534f..ddea98c100a1a8a31eeab957f0baa5f0
  };
  
 diff --git a/dist/cytoscape.esm.mjs b/dist/cytoscape.esm.mjs
-index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab49998815a05e 100644
+index 16b86c44e184721afdb31c7ee4c2757cd3c4f0a0..e42a6573247549ebaee72c402e55ac25509cede1 100644
 --- a/dist/cytoscape.esm.mjs
 +++ b/dist/cytoscape.esm.mjs
-@@ -12139,6 +12139,10 @@ elesfn$b.boundingBox = function (options) {
-     this.edges().forEach(isDirty);
-     this.nodes().forEach(isDirty);
-     if (styleEnabled) {
-+      // patched: a data() or class change leaves rstyle.clean true, so recalculateRenderedStyle skipped the element and its label bounds were built from the old label width; unclean the style-dirty ones first
-+      for (var j = 0; j < eles.length; j++) {
-+        if (eles[j]._private.styleDirty) eles[j]._private.rstyle.clean = false;
-+      }
-       this.recalculateRenderedStyle(useCache);
-     }
-     this.updateCompoundBounds(!useCache);
-@@ -13885,10 +13889,9 @@ var elesfn$4 = {
+@@ -13898,10 +13898,9 @@ var elesfn$4 = {
        if (!hasCompoundNodes) {
          return parentOpacity;
        }
@@ -411,7 +377,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
            var opacity = parent.pstyle('opacity').value;
            parentOpacity = opacity * parentOpacity;
          }
-@@ -13922,10 +13925,9 @@ var elesfn$4 = {
+@@ -13935,10 +13934,9 @@ var elesfn$4 = {
  };
  function checkCompound(ele, parentOk) {
    var _p = ele._private;
@@ -425,7 +391,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
        if (!parentOk(parent)) {
          return false;
        }
-@@ -16226,7 +16228,19 @@ styfn$8.apply = function (eles) {
+@@ -16239,7 +16237,19 @@ styfn$8.apply = function (eles) {
        continue;
      }
      var cxtStyle = self.getContextStyle(cxtMeta);
@@ -446,7 +412,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
      if (ele._private.appliedInitStyle) {
        self.updateTransitions(ele, app.diffProps);
      } else {
-@@ -16967,12 +16981,58 @@ styfn$8.checkParallelEdgesBoundsTrigger = function (ele, name, fromValue, toValu
+@@ -16980,12 +16990,58 @@ styfn$8.checkParallelEdgesBoundsTrigger = function (ele, name, fromValue, toValu
    });
  };
  styfn$8.checkTriggers = function (ele, name, fromValue, toValue) {
@@ -505,7 +471,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
  
  var styfn$7 = {};
  
-@@ -20821,7 +20881,7 @@ BreadthFirstLayout.prototype.run = function () {
+@@ -20834,7 +20890,7 @@ BreadthFirstLayout.prototype.run = function () {
    // get the weighted percent for an element based on its connectivity to other levels
    var cachedWeightedPercent = {};
    var getWeightedPercent = function getWeightedPercent(ele) {
@@ -514,19 +480,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
        return cachedWeightedPercent[ele.id()];
      }
      var eleDepth = getInfo(ele).depth;
-@@ -25845,8 +25905,10 @@ BRp$7.registerCalculationListeners = function () {
-           fn(willDraw, elesToUpdate);
-         }
-       }
--      r.recalculateRenderedStyle(elesToUpdate);
-+      // patched: take the queue before recalculating, so a node it dirties (a compound's bounds via position()) stays queued for the next flush
-+      var toUpdate = elesToUpdate;
-       elesToUpdate = cy.collection();
-+      r.recalculateRenderedStyle(toUpdate);
-     }
-   };
-   r.flushRenderedStyleQueue = function () {
-@@ -29440,6 +29502,13 @@ var LayeredTextureCache = function LayeredTextureCache(renderer) {
+@@ -29456,6 +29512,13 @@ var LayeredTextureCache = function LayeredTextureCache(renderer) {
    self.lastInvalidationTime = performanceNow() - 2 * invalidThreshold;
    self.skipping = false;
    self.eleTxrDeqs = cy.collection();
@@ -540,7 +494,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
    self.scheduleElementRefinement = debounce(function () {
      self.refineElementTextures(self.eleTxrDeqs);
      self.eleTxrDeqs.unmerge(self.eleTxrDeqs);
-@@ -29508,17 +29577,44 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
+@@ -29524,17 +29587,44 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
        return null;
      }
    }
@@ -588,7 +542,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
          tmpLayers = layersByLvl[l];
          return true;
        }
-@@ -29614,7 +29710,8 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
+@@ -29630,7 +29720,8 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
        layer = existingLayer;
        continue;
      }
@@ -598,7 +552,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
        // log('make new layer for ele %s', ele.id());
  
        layer = makeLayer({
-@@ -29624,7 +29721,17 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
+@@ -29640,7 +29731,17 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
  
        // if now layer can be built then we can't use layers at this level
        if (!layer) {
@@ -617,7 +571,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
        }
  
        // log('new layer with id %s', layer.id);
-@@ -29653,6 +29760,104 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
+@@ -29669,6 +29770,104 @@ LTCp.getLayers = function (eles, pxRatio, lvl) {
    return layers;
  };
  
@@ -722,7 +676,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
  // a layer may want to use an ele cache of a higher level to avoid blurriness
  // so the layer level might not equal the ele level
  LTCp.getEleLevelForLayerLevel = function (lvl, pxRatio) {
-@@ -29787,6 +29992,12 @@ LTCp.invalidateElements = function (eles) {
+@@ -29803,6 +30002,12 @@ LTCp.invalidateElements = function (eles) {
    if (eles.length === 0) {
      return;
    }
@@ -735,7 +689,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
    self.lastInvalidationTime = performanceNow();
  
    // log('update invalidate layer time from eles');
-@@ -29802,6 +30013,11 @@ LTCp.invalidateLayer = function (layer) {
+@@ -29818,6 +30023,11 @@ LTCp.invalidateLayer = function (layer) {
    // log('update invalidate layer time');
  
    this.lastInvalidationTime = performanceNow();
@@ -747,7 +701,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
    if (layer.invalid) {
      return;
    } // save cycles
-@@ -30206,6 +30422,8 @@ CRp$a.drawCachedNodes = function (context, eles, pxRatio, extent) {
+@@ -30222,6 +30432,8 @@ CRp$a.drawCachedNodes = function (context, eles, pxRatio, extent) {
  };
  CRp$a.drawLayeredElements = function (context, eles, pxRatio, extent) {
    var r = this;
@@ -756,7 +710,7 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
    var layers = r.data.lyrTxrCache.getLayers(eles, pxRatio);
    if (layers) {
      for (var i = 0; i < layers.length; i++) {
-@@ -30218,7 +30436,8 @@ CRp$a.drawLayeredElements = function (context, eles, pxRatio, extent) {
+@@ -30234,7 +30446,8 @@ CRp$a.drawLayeredElements = function (context, eles, pxRatio, extent) {
      }
    } else {
      // fall back on plain caching if no layers
@@ -767,21 +721,10 @@ index 4b7cd162da9d60f25702153f09b6f3876de94e80..4e87ebed6961612e0da4413a44ab4999
  };
  
 diff --git a/dist/cytoscape.umd.js b/dist/cytoscape.umd.js
-index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337c2181ad3 100644
+index 3089d2ebe7dbe0509577839b7e02ae1447456265..1576b0038f7d2c4689d145d4865dfe71dafcea97 100644
 --- a/dist/cytoscape.umd.js
 +++ b/dist/cytoscape.umd.js
-@@ -12145,6 +12145,10 @@
-       this.edges().forEach(isDirty);
-       this.nodes().forEach(isDirty);
-       if (styleEnabled) {
-+        // patched: a data() or class change leaves rstyle.clean true, so recalculateRenderedStyle skipped the element and its label bounds were built from the old label width; unclean the style-dirty ones first
-+        for (var j = 0; j < eles.length; j++) {
-+          if (eles[j]._private.styleDirty) eles[j]._private.rstyle.clean = false;
-+        }
-         this.recalculateRenderedStyle(useCache);
-       }
-       this.updateCompoundBounds(!useCache);
-@@ -13891,10 +13895,9 @@
+@@ -13904,10 +13904,9 @@
          if (!hasCompoundNodes) {
            return parentOpacity;
          }
@@ -795,7 +738,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
              var opacity = parent.pstyle('opacity').value;
              parentOpacity = opacity * parentOpacity;
            }
-@@ -13928,10 +13931,9 @@
+@@ -13941,10 +13940,9 @@
    };
    function checkCompound(ele, parentOk) {
      var _p = ele._private;
@@ -809,7 +752,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
          if (!parentOk(parent)) {
            return false;
          }
-@@ -16232,7 +16234,19 @@
+@@ -16245,7 +16243,19 @@
          continue;
        }
        var cxtStyle = self.getContextStyle(cxtMeta);
@@ -830,7 +773,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
        if (ele._private.appliedInitStyle) {
          self.updateTransitions(ele, app.diffProps);
        } else {
-@@ -16973,12 +16987,58 @@
+@@ -16986,12 +16996,58 @@
      });
    };
    styfn$8.checkTriggers = function (ele, name, fromValue, toValue) {
@@ -889,7 +832,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
  
    var styfn$7 = {};
  
-@@ -20827,7 +20887,7 @@
+@@ -20840,7 +20896,7 @@
      // get the weighted percent for an element based on its connectivity to other levels
      var cachedWeightedPercent = {};
      var getWeightedPercent = function getWeightedPercent(ele) {
@@ -898,19 +841,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
          return cachedWeightedPercent[ele.id()];
        }
        var eleDepth = getInfo(ele).depth;
-@@ -25851,8 +25911,10 @@ var printLayoutInfo;
-             fn(willDraw, elesToUpdate);
-           }
-         }
--        r.recalculateRenderedStyle(elesToUpdate);
-+        // patched: take the queue before recalculating, so a node it dirties (a compound's bounds via position()) stays queued for the next flush
-+        var toUpdate = elesToUpdate;
-         elesToUpdate = cy.collection();
-+        r.recalculateRenderedStyle(toUpdate);
-       }
-     };
-     r.flushRenderedStyleQueue = function () {
-@@ -29446,6 +29508,13 @@ var printLayoutInfo;
+@@ -29462,6 +29518,13 @@ var printLayoutInfo;
      self.lastInvalidationTime = performanceNow() - 2 * invalidThreshold;
      self.skipping = false;
      self.eleTxrDeqs = cy.collection();
@@ -924,7 +855,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
      self.scheduleElementRefinement = debounce(function () {
        self.refineElementTextures(self.eleTxrDeqs);
        self.eleTxrDeqs.unmerge(self.eleTxrDeqs);
-@@ -29514,17 +29583,44 @@ var printLayoutInfo;
+@@ -29530,17 +29593,44 @@ var printLayoutInfo;
          return null;
        }
      }
@@ -972,7 +903,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
            tmpLayers = layersByLvl[l];
            return true;
          }
-@@ -29620,7 +29716,8 @@ var printLayoutInfo;
+@@ -29636,7 +29726,8 @@ var printLayoutInfo;
          layer = existingLayer;
          continue;
        }
@@ -982,7 +913,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
          // log('make new layer for ele %s', ele.id());
  
          layer = makeLayer({
-@@ -29630,7 +29727,17 @@ var printLayoutInfo;
+@@ -29646,7 +29737,17 @@ var printLayoutInfo;
  
          // if now layer can be built then we can't use layers at this level
          if (!layer) {
@@ -1001,7 +932,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
          }
  
          // log('new layer with id %s', layer.id);
-@@ -29659,6 +29766,104 @@ var printLayoutInfo;
+@@ -29675,6 +29776,104 @@ var printLayoutInfo;
      return layers;
    };
  
@@ -1106,7 +1037,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
    // a layer may want to use an ele cache of a higher level to avoid blurriness
    // so the layer level might not equal the ele level
    LTCp.getEleLevelForLayerLevel = function (lvl, pxRatio) {
-@@ -29793,6 +29998,12 @@ var printLayoutInfo;
+@@ -29809,6 +30008,12 @@ var printLayoutInfo;
      if (eles.length === 0) {
        return;
      }
@@ -1119,7 +1050,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
      self.lastInvalidationTime = performanceNow();
  
      // log('update invalidate layer time from eles');
-@@ -29808,6 +30019,11 @@ var printLayoutInfo;
+@@ -29824,6 +30029,11 @@ var printLayoutInfo;
      // log('update invalidate layer time');
  
      this.lastInvalidationTime = performanceNow();
@@ -1131,7 +1062,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
      if (layer.invalid) {
        return;
      } // save cycles
-@@ -30212,6 +30428,8 @@ var printLayoutInfo;
+@@ -30228,6 +30438,8 @@ var printLayoutInfo;
    };
    CRp$a.drawLayeredElements = function (context, eles, pxRatio, extent) {
      var r = this;
@@ -1140,7 +1071,7 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
      var layers = r.data.lyrTxrCache.getLayers(eles, pxRatio);
      if (layers) {
        for (var i = 0; i < layers.length; i++) {
-@@ -30224,7 +30442,8 @@ var printLayoutInfo;
+@@ -30240,7 +30452,8 @@ var printLayoutInfo;
        }
      } else {
        // fall back on plain caching if no layers
@@ -1149,21 +1080,6 @@ index af67ea46e043233d17eacc6979a22157f7b90425..43f08797bda62b9d8f0f100433a30337
 +      r.drawCachedElements(context, r.data.lyrTxrCache.drawEles || eles, pxRatio, extent);
      }
    };
- 
-diff --git a/src/collection/dimensions/bounds.mjs b/src/collection/dimensions/bounds.mjs
-index 465e702bf70b29a2acbb3af672604290b8fad2fe..24915adc9f4f294b42d4cda35df85bd4b2bb3898 100644
---- a/src/collection/dimensions/bounds.mjs
-+++ b/src/collection/dimensions/bounds.mjs
-@@ -1012,6 +1012,10 @@ elesfn.boundingBox = function( options ){
-     this.nodes().forEach(isDirty);
- 
-     if(styleEnabled) {
-+      // patched: a data() or class change leaves rstyle.clean true, so recalculateRenderedStyle skipped the element and its label bounds were built from the old label width; unclean the style-dirty ones first
-+      for (let j = 0; j < eles.length; j++) {
-+        if (eles[j]._private.styleDirty) eles[j]._private.rstyle.clean = false;
-+      }
-       this.recalculateRenderedStyle(useCache);
-     }
  
 diff --git a/src/collection/style.mjs b/src/collection/style.mjs
 index 1639068d7b96c2247f37be84144fcdf912fbcc5f..70df55114c5c0e4c1dde99fe22d071c544b2aa64 100644
@@ -1210,24 +1126,6 @@ index d77165e672842d92af17fb8ae1e4311978b1e5ed..94468f7dd37a8e48ba26ebabfa2e3ba6
 +    if( cachedWeightedPercent[ ele.id() ] !== undefined ){
        return cachedWeightedPercent[ ele.id() ];
      }
- 
-diff --git a/src/extensions/renderer/base/coord-ele-math/rendered-style.mjs b/src/extensions/renderer/base/coord-ele-math/rendered-style.mjs
-index 563b687e07e212a17e4728c3ad88dd4ef540251d..cb8d862e6c525d1dd0d6657874a79c8f99d2971f 100644
---- a/src/extensions/renderer/base/coord-ele-math/rendered-style.mjs
-+++ b/src/extensions/renderer/base/coord-ele-math/rendered-style.mjs
-@@ -59,9 +59,12 @@ BRp.registerCalculationListeners = function(){
-         fn( willDraw, elesToUpdate );
-       } }
- 
--      r.recalculateRenderedStyle( elesToUpdate );
-+      // patched: take the queue before recalculating, so a node it dirties (a compound's bounds via position()) stays queued for the next flush
-+      let toUpdate = elesToUpdate;
- 
-       elesToUpdate = cy.collection();
-+
-+      r.recalculateRenderedStyle( toUpdate );
-     }
-   };
  
 diff --git a/src/extensions/renderer/canvas/drawing-elements.mjs b/src/extensions/renderer/canvas/drawing-elements.mjs
 index 9ee4ef8f6235593253177ba6037b1e5a816606da..5c1a9528055a6a6cc8906470de051996393a438f 100644
