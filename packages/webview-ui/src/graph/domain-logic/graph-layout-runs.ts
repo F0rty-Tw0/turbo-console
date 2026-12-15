@@ -1,31 +1,12 @@
-import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
+import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
-import type { Positions } from '../../bridge/common/graph-state.type.ts';
 import type { GraphLayoutsDeps } from '../common/graph-layouts.type.ts';
 import type { LayoutResult } from '../common/layout.type.ts';
 import { clearLinesOf } from '../utils/clear-lines.util.ts';
 import { layoutGraphOf } from '../utils/elk-graph.util.ts';
 import { withoutRoutes } from '../utils/elk-routes.util.ts';
-import { leafEdgesOf } from '../utils/line-crossings.util.ts';
-
-/** The ids of the edges of `graph` with an end whose centre differs between `before` and `after`. */
-const movedEdgeIdsOf = (graph: ElkNode, before: Positions, after: Positions): string[] => {
-  const hasMoved = (id: string): boolean => {
-    const was = before[id];
-    const is = after[id];
-
-    return was?.x !== is?.x || was?.y !== is?.y;
-  };
-  const isMoved = (edge: ElkEdge): boolean => {
-    const ends = edge.sources.concat(edge.targets);
-
-    return ends.some(hasMoved);
-  };
-  const moved = leafEdgesOf(graph).filter(isMoved);
-
-  return moved.map((edge): string => edge.id);
-};
+import { movedEdgeIdsOf } from '../utils/moved-edges.util.ts';
 
 /** An ELK `result` with its boxes slid along x off every straight line through them, less the routes of the edges they moved; a fallback as it is. */
 const clearedOf = (graph: ElkNode, result: LayoutResult): LayoutResult => {
