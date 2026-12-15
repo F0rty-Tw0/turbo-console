@@ -1,6 +1,12 @@
 import { CLEAR_PULL_BACK, CLEAR_SLACK_PX } from '../common/clear-lines.const.ts';
 import type { LeafConstraints } from '../common/clear-lines.type.ts';
 
+/*
+ * The sweep loops read with `?? 0` in place, not through `valueAt`: under vitest an imported function is called
+ * through a module-object getter, and that call in these loops made the U0 pass 7 ms → 50 ms and a 50-package one
+ * 48 ms → 437 ms (2026-12-15).
+ */
+
 /** Σ coefficient × x over the terms of constraint `index`. */
 const valueOf = (constraints: LeafConstraints, xs: Float64Array, index: number): number => {
   const end = constraints.starts[index + 1] ?? 0;

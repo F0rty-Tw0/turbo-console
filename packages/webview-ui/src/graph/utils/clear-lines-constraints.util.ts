@@ -1,3 +1,4 @@
+import { valueAt } from './typed-array.util.ts';
 import { CLEAR_CONSTRAINTS_MAX, CLEAR_MARGIN_PX, CLEAR_ROW_GAP_PX } from '../common/clear-lines.const.ts';
 import type { LeafConstraints, LeafLayout } from '../common/clear-lines.type.ts';
 import { FOLDER_PADDING_PX } from '../common/graph.const.ts';
@@ -18,9 +19,13 @@ type FolderBox = {
   readonly members: number[];
 };
 
-const FOLDER_GAP_PX = 2 * FOLDER_PADDING_PX + CLEAR_ROW_GAP_PX;
+/** Two leaf indices, left then right. */
+type LeafPair = readonly [number, number];
 
-const at = (values: Float64Array | Int32Array, index: number): number => values[index] ?? 0;
+/** Edge s→t, the leaf r it passes and the side of r its line keeps (1 right, −1 left). */
+type LineSlot = readonly [s: number, t: number, r: number, side: number];
+
+const FOLDER_GAP_PX = 2 * FOLDER_PADDING_PX + CLEAR_ROW_GAP_PX;
 
 /** Appends `Σ coefficients[i] × x[leaves[i]] ≥ bound`. */
 const add = (list: ConstraintList, leaves: number[], coefficients: number[], bound: number): void => {
@@ -31,16 +36,16 @@ const add = (list: ConstraintList, leaves: number[], coefficients: number[], bou
 };
 
 /** `x_b − x_a ≥ (w_a + w_b)/2 + gap`. */
-const addOrder = (list: ConstraintList, layout: LeafLayout, pair: number[], gap: number): void => {
-  const [a = 0, b = 0] = pair;
-  const bound = (at(layout.width, a) + at(layout.width, b)) / 2 + gap;
+const addOrder = (list: ConstraintList, layout: LeafLayout, pair: LeafPair, gap: number): void => {
+  const [a, b] = pair;
+  const bound = (valueAt(layout.width, a) + valueAt(layout.width, b)) / 2 + gap;
 
   add(list, [b, a], [1, -1], bound);
 };
 
-const topOf = (layout: LeafLayout, leaf: number): number => at(layout.y, leaf) - at(layout.height, leaf) / 2;
+const topOf = (layout: LeafLayout, leaf: number): number => valueAt(layout.y, leaf) - valueAt(layout.height, leaf) / 2;
 
-const bottomOf = (layout: LeafLayout, leaf: number): number => at(layout.y, leaf) + at(layout.height, leaf) / 2;
+const bottomOf = (layout: LeafLayout, leaf: number): number => valueAt(layout.y, leaf) + valueAt(layout.height, leaf) / 2;
 
 /** One row-order step from `a` to the leaf `b` right of it whose box overlaps a's in y; false once b's y-extent holds a's. */
 const addRowStep = (list: ConstraintList, layout: LeafLayout, a: number, b: number): boolean => {
@@ -64,7 +69,7 @@ const addRowStep = (list: ConstraintList, layout: LeafLayout, a: number, b: numb
 const addRowOrder = (list: ConstraintList, layout: LeafLayout): boolean => {
   const byX = layout.ids.map((_, leaf) => leaf);
 
-  byX.sort((a, b) => at(layout.x, a) - at(layout.x, b) || a - b);
+  byX.sort((a, b) => valueAt(layout.x, a) - valueAt(layout.x, b) || a - b);
 
   for (const [position, a] of byX.entries()) {
     const topA = topOf(layout, a);
@@ -85,14 +90,14 @@ const addRowOrder = (list: ConstraintList, layout: LeafLayout): boolean => {
     if (list.bounds.length > CLEAR_CONSTRAINTS_MAX) return false;
   }
 
-  return list.bounds.length <= CLEAR_CONSTRAINTS_MAX;
+  return true;
 };
 
 const folderBoxOf = (layout: LeafLayout, members: number[]): FolderBox => {
-  const lefts = members.map((leaf) => at(layout.x, leaf) - at(layout.width, leaf) / 2);
-  const rights = members.map((leaf) => at(layout.x, leaf) + at(layout.width, leaf) / 2);
-  const tops = members.map((leaf) => at(layout.y, leaf) - at(layout.height, leaf) / 2);
-  const bottoms = members.map((leaf) => at(layout.y, leaf) + at(layout.height, leaf) / 2);
+  const lefts = members.map((leaf) => valueAt(layout.x, leaf) - valueAt(layout.width, leaf) / 2);
+  const rights = members.map((leaf) => valueAt(layout.x, leaf) + valueAt(layout.width, leaf) / 2);
+  const tops = members.map((leaf) => valueAt(layout.y, leaf) - valueAt(layout.height, leaf) / 2);
+  const bottoms = members.map((leaf) => valueAt(layout.y, leaf) + valueAt(layout.height, leaf) / 2);
   const box: FolderBox = { x0: Math.min(...lefts), x1: Math.max(...rights), y0: Math.min(...tops), y1: Math.max(...bottoms), members };
 
   return box;
@@ -113,29 +118,33 @@ const addFolderOrder = (list: ConstraintList, layout: LeafLayout): boolean => {
       const isNearInY = left.y1 + FOLDER_GAP_PX > right.y0 && right.y1 + FOLDER_GAP_PX > left.y0;
       const isLeftOf = left.x0 + left.x1 <= right.x0 + right.x1;
 
-      const total = list.bounds.length + left.members.length * right.members.length;
-
       if (left === right || !isNearInY || !isLeftOf) continue;
+
+      const total = list.bounds.length + left.members.length * right.members.length;
 
       if (total > CLEAR_CONSTRAINTS_MAX) return false;
 
-      for (const a of left.members) for (const b of right.members) addOrder(list, layout, [a, b], FOLDER_GAP_PX);
+      for (const a of left.members) {
+        for (const b of right.members) {
+          addOrder(list, layout, [a, b], FOLDER_GAP_PX);
+        }
+      }
     }
   }
 
-  return list.bounds.length <= CLEAR_CONSTRAINTS_MAX;
+  return true;
 };
 
 /** Line slots `[s, t, r, side]` of edge s→t past leaf r: at both ends of r's grown box in y, the line stays on `side` of r (1 right, −1 left). */
-const addSlots = (list: ConstraintList, layout: LeafLayout, slot: number[]): void => {
-  const [s = 0, t = 0, r = 0, side = 1] = slot;
-  const ys = at(layout.y, s);
-  const yt = at(layout.y, t);
-  const yr = at(layout.y, r);
-  const reach = at(layout.height, r) / 2 + CLEAR_MARGIN_PX;
+const addSlots = (list: ConstraintList, layout: LeafLayout, slot: LineSlot): void => {
+  const [s, t, r, side] = slot;
+  const ys = valueAt(layout.y, s);
+  const yt = valueAt(layout.y, t);
+  const yr = valueAt(layout.y, r);
+  const reach = valueAt(layout.height, r) / 2 + CLEAR_MARGIN_PX;
   const lo = Math.min(ys, yt);
   const hi = Math.max(ys, yt);
-  const bound = at(layout.width, r) / 2 + CLEAR_MARGIN_PX;
+  const bound = valueAt(layout.width, r) / 2 + CLEAR_MARGIN_PX;
 
   for (const y of [Math.max(lo, yr - reach), Math.min(hi, yr + reach)]) {
     const lambda = (y - ys) / (yt - ys);
@@ -149,18 +158,20 @@ const addLineSlots = (list: ConstraintList, layout: LeafLayout, sides: Int8Array
   const count = layout.ids.length;
 
   for (const [link, s] of layout.sources.entries()) {
-    const t = at(layout.targets, link);
+    const t = valueAt(layout.targets, link);
 
     for (let r = 0; r < count; r++) {
-      const side = sides[link * count + r] ?? 0;
+      const side = valueAt(sides, link * count + r);
 
-      if (side !== 0) addSlots(list, layout, [s, t, r, side]);
+      if (side !== 0) {
+        addSlots(list, layout, [s, t, r, side]);
+      }
     }
 
     if (list.bounds.length > CLEAR_CONSTRAINTS_MAX) return false;
   }
 
-  return list.bounds.length <= CLEAR_CONSTRAINTS_MAX;
+  return true;
 };
 
 const normOf = (list: ConstraintList, index: number): number => {

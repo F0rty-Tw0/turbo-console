@@ -1,9 +1,11 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
 import { constraintsOf } from './clear-lines-constraints.util.ts';
-import { crossingsByLeafOf, crossingsOf, leafLayoutOf } from './line-crossings.util.ts';
+import { leafLayoutOf } from './leaf-layout.util.ts';
+import { crossingsByLeafOf, crossingsOf } from './line-crossings.util.ts';
 import { fanSidesOf, lineSidesOf } from './line-sides.util.ts';
 import { pullBack, sweep } from './projection-sweep.util.ts';
+import { valueAt } from './typed-array.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import {
   CLEAR_BUDGET_MS,
@@ -37,13 +39,12 @@ type Solve = {
   readonly isLate: () => boolean;
 };
 
-/** The x-extent of the leaf boxes. */
 const widthOf = (layout: LeafLayout, xs: Float64Array): number => {
   let left = Infinity;
   let right = -Infinity;
 
   xs.forEach((x, leaf) => {
-    const halfWidth = (layout.width[leaf] ?? 0) / 2;
+    const halfWidth = valueAt(layout.width, leaf) / 2;
 
     left = Math.min(left, x - halfWidth);
     right = Math.max(right, x + halfWidth);
@@ -144,7 +145,7 @@ const retriedOf = (solve: Solve, sides: Int8Array, first: Candidate): Candidate 
   if (first.crossings === 0 || isLate) return first;
 
   const crossings = crossingsByLeafOf(layout, first.xs, CLEAR_MARGIN_PX);
-  const crossed = layout.ids.map((_, leaf) => leaf).filter((leaf) => (crossings[leaf] ?? 0) > 0);
+  const crossed = layout.ids.map((_, leaf) => leaf).filter((leaf) => valueAt(crossings, leaf) > 0);
   const fanned = fanSidesOf(layout, sides, crossed);
 
   if (fanned === sides) return first;
@@ -188,7 +189,7 @@ export const clearLinesOf = (graph: ElkNode, positions: Positions, now: () => nu
   if (best === input) return positions;
 
   const movedOf = (id: string, leaf: number): PositionEntry => {
-    const centre: Position = { x: best.xs[leaf] ?? 0, y: layout.y[leaf] ?? 0 };
+    const centre: Position = { x: valueAt(best.xs, leaf), y: valueAt(layout.y, leaf) };
 
     return [id, centre];
   };
