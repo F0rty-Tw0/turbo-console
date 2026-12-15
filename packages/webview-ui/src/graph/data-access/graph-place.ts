@@ -1,4 +1,4 @@
-import type { Core, NodeSingular } from 'cytoscape';
+import type { Core, NodeCollection, NodeSingular } from 'cytoscape';
 
 import { packageNodes } from './graph-boxes.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
@@ -17,9 +17,26 @@ export const positionOf = (positions: Positions, name: string): Position => {
   return position;
 };
 
-/** Moves the packages to `placed`; a folder box has no position of its own. */
-export const placeNodes = (cy: Core, placed: Positions): void => {
-  const placeNode = (node: NodeSingular): Position => positionOf(placed, node.id());
+const centreEntryOf = (node: NodeSingular): [string, Position] => {
+  const { x, y } = node.position();
+  const centre: Position = { x, y };
 
-  packageNodes(cy).positions(placeNode);
+  return [node.id(), centre];
 };
+
+/** The model centre of each of `nodes`, by id; an own key even for `__proto__`. */
+export const centresOf = (nodes: NodeCollection): Positions => {
+  const entries = nodes.map(centreEntryOf);
+
+  return Object.fromEntries(entries);
+};
+
+/** Moves `nodes` to `positions` in one batch; a node with none goes to the origin. */
+export const moveNodes = (nodes: NodeCollection, positions: Positions): void => {
+  const placeNode = (node: NodeSingular): Position => positionOf(positions, node.id());
+
+  nodes.positions(placeNode);
+};
+
+/** Moves the packages to `placed`; a folder box has no position of its own. */
+export const placeNodes = (cy: Core, placed: Positions): void => moveNodes(packageNodes(cy), placed);

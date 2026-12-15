@@ -2,28 +2,15 @@ import type { Core, EventObject, EventObjectEdge, EventObjectNode, NodeSingular 
 
 import { packageNodes } from './graph-boxes.ts';
 import { containerPainterOf, listenCursor } from './graph-cursor.ts';
-import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
+import { centresOf } from './graph-place.ts';
 import type { GraphDrag, GraphViewHandlers } from '../common/graph-page.type.ts';
 import { FOLDER_LINK_ID_PREFIX, GHOST_CLASS } from '../common/graph.const.ts';
 import { folderOfElementId } from '../utils/folder-id.util.ts';
 import { tapPairOf } from '../utils/tap-pair.util.ts';
 
-const centreEntryOf = (node: NodeSingular): [string, Position] => {
-  const { x, y } = node.position();
-  const centre: Position = { x, y };
-
-  return [node.id(), centre];
-};
-
 const nodeName = (event: EventObjectNode): string => event.target.id();
 
 const isGhost = (event: EventObjectNode | EventObjectEdge): boolean => event.target.hasClass(GHOST_CLASS);
-
-const positionsOf = (cy: Core): Positions => {
-  const entries = packageNodes(cy).map(centreEntryOf);
-
-  return Object.fromEntries(entries);
-};
 
 /** The ids of the edges with an end in `node` or in any node below it: a dropped box moves every package it holds. */
 const touchedEdgeIdsOf = (node: NodeSingular): string[] => {
@@ -33,7 +20,7 @@ const touchedEdgeIdsOf = (node: NodeSingular): string[] => {
 };
 
 const dragOf = (cy: Core, event: EventObjectNode): GraphDrag => {
-  const positions = positionsOf(cy);
+  const positions = centresOf(packageNodes(cy));
   const touched = touchedEdgeIdsOf(event.target);
   const drag: GraphDrag = { positions, touched };
 

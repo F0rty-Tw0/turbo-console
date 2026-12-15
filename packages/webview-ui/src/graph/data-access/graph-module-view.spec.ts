@@ -139,11 +139,7 @@ describe('FEATURE: createModuleCanvas', () => {
       expect(canvas.positions()).toStrictEqual(placed);
     });
 
-    it('WHEN the cards are placed with a.ts painted THEN the elements, their classes and the camera stay', () => {
-      const pan: Position = { x: 5, y: 6 };
-      const camera = { zoom: 2, pan };
-
-      cy.viewport(camera);
+    it('WHEN the cards are placed with a.ts painted THEN the elements and their classes stay', () => {
       canvas.paint(node(A_ID));
 
       const classesOf = (): string[] => cy.elements().map((element) => `${element.id()} ${element.classes().join(' ')}`);
@@ -153,6 +149,18 @@ describe('FEATURE: createModuleCanvas', () => {
       canvas.setPositions({ ...before, [A_ID]: A_MOVED });
 
       expect(classesOf()).toStrictEqual(classesBefore);
+    });
+
+    it('WHEN the cards are placed THEN the camera stays', () => {
+      const pan: Position = { x: 5, y: 6 };
+      const camera = { zoom: 2, pan };
+
+      cy.viewport(camera);
+
+      const before = canvas.positions();
+
+      canvas.setPositions({ ...before, [A_ID]: A_MOVED });
+
       expect({ zoom: cy.zoom(), pan: cy.pan() }).toStrictEqual(camera);
     });
 
