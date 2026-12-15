@@ -18,6 +18,8 @@ const HELP_IDS = ['readme', 'bug', 'docs'];
 
 const TOP_FOLDERS = ['apps', 'packages'];
 
+const VIEW_OPTIONS_COMMAND = 'turboConsole.viewOptions';
+
 const idOf = (item: FixedItem): string => item.id;
 
 const keyOf = (node: TreeNode): string => node.key;
@@ -85,7 +87,7 @@ export const runOptionsRegisteredCase = async (): Promise<void> => {
   });
 };
 
-/** Spec §5.3 case 8: the Show and Hide Cache Prediction title commands are registered by the extension. */
+/** Spec §5.3 case 8: the Show and Hide Cache Prediction commands are registered by the extension. */
 export const predictionRegisteredCase = async (): Promise<void> => {
   await step('8: the Show and Hide Cache Prediction commands are registered', async () => {
     const registered = await vscode.commands.getCommands(true);
@@ -96,7 +98,16 @@ export const predictionRegisteredCase = async (): Promise<void> => {
   });
 };
 
-/** The Show and Hide Affected title commands are registered by the extension. */
+/** The View Options command, the title button of the Packages view, is registered by the extension. */
+export const viewOptionsRegisteredCase = async (): Promise<void> => {
+  await step('8: the View Options command of the Packages title bar is registered', async () => {
+    const registered = await vscode.commands.getCommands(true);
+
+    assert.ok(registered.includes(VIEW_OPTIONS_COMMAND), `${VIEW_OPTIONS_COMMAND} is not registered`);
+  });
+};
+
+/** The Show and Hide Affected commands are registered by the extension. */
 export const affectedRegisteredCase = async (): Promise<void> => {
   await step('8: the Show and Hide Affected commands are registered', async () => {
     const registered = await vscode.commands.getCommands(true);
