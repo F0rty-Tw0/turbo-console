@@ -49,3 +49,6 @@ export const CLEAR_LEVEL_PX = 1;
  * 100 clear the repo drag cases; more add time without clearing more.
  */
 export const CLEAR_RETRY_SWEEPS_MAX = 100;
+
+/** Two boxes or frames clash when they overlap by more than this many px in both x and y. */
+export const CLASH_SLACK_PX = 1;
