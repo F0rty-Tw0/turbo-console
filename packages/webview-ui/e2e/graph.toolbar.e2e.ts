@@ -62,7 +62,7 @@ test.describe('FEATURE: graph toolbar', () => {
   );
 
   test(
-    'GIVEN the details graph, Tidy lines shows in package mode only and comes back with it',
+    'GIVEN the details graph, Tidy lines is hidden in task mode and comes back with package mode',
     { annotation: AC1 },
     async ({ graphHost, graphPage, graphTask, graphToolbar }): Promise<void> => {
       await test.step('WHEN the page is opened', async (): Promise<void> => graphPage.open());

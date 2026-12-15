@@ -112,7 +112,7 @@ describe('FEATURE: buildToolbar', () => {
       });
     });
 
-    it('WHEN the Tidy lines button is read THEN it carries the tidy-button class CSS hides outside package mode', () => {
+    it('WHEN the Tidy lines button is read THEN it carries the tidy-button class CSS hides in task mode only', () => {
       const isTidy = elements.tidy.classList.contains('tidy-button');
 
       expect(isTidy).toBe(true);

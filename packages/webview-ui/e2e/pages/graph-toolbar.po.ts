@@ -71,7 +71,7 @@ export class GraphToolbar {
     await expect(details).toBeVisible({ visible: isShown });
   }
 
-  /** Tidy lines shows, or is hidden (it acts on the package layout only, so task and modules modes hide it). */
+  /** Tidy lines shows, or is hidden (it acts on the package and modules layouts, so only task mode hides it). */
   public async expectTidyShown(isShown: boolean): Promise<void> {
     const tidy = this.page.getByRole('button', { name: TIDY_LABEL, exact: true, includeHidden: true });
 

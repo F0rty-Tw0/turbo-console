@@ -233,7 +233,7 @@ p {
 
 /*
  * Task mode replaces the package Controls and Details panels with its own and drops the package widgets, which would sit
- * at stale spots, and Tidy lines, which acts on the package layout only.
+ * at stale spots, and Tidy lines, which acts on the package and modules layouts only.
  */
 .task-mode #graph-controls,
 .task-mode #graph-details,
@@ -248,13 +248,12 @@ p {
  * go. Modules mode has its own Controls and Details asides, which the toolbar's Panels group toggles, and its own sash
  * rules below, so the Panels group stays. It has no legend either, so the Legend button goes, and a Legend left open (a
  * host showModules does not close it) is hidden. The location bar goes too: its trail and crumbs belong to the package
- * graph, and the modules bar names the package. Tidy lines acts on the package layout only, so it goes as well.
+ * graph, and the modules bar names the package. Tidy lines stays: it acts on the modules layout here.
  */
 .modules-mode #graph-controls,
 .modules-mode #graph-details,
 .modules-mode .widget-row,
 .modules-mode .widget-toolbar-package,
-.modules-mode .tidy-button,
 .modules-mode .legend-button,
 .modules-mode .graph-legend,
 .modules-mode .graph-location {

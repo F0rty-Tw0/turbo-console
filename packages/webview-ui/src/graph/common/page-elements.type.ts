@@ -32,7 +32,7 @@ type PageParts = {
   readonly filtersOn: HTMLElement;
   readonly fit: HTMLButtonElement;
   readonly relayout: HTMLButtonElement;
-  /** Tidy lines: the clear-lines pass on the package layout on screen; CSS hides it in task and modules mode. */
+  /** Tidy lines: the clear-lines pass on the package or modules layout on screen; CSS hides it in task mode only. */
   readonly tidy: HTMLButtonElement;
   /** Enabled exactly when `fit` is: both need a visible package. */
   readonly exportImage: HTMLButtonElement;
