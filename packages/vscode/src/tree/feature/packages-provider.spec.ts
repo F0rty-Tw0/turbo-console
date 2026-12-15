@@ -73,7 +73,10 @@ vi.mock('vscode', () => {
 
     return uri;
   };
-  const uriModule = { file: fileUri };
+
+  type UriParts = { readonly scheme: string; readonly path: string };
+  const fromParts = ({ path }: UriParts): FileUri => fileUri(path);
+  const uriModule = { file: fileUri, from: fromParts };
   const module = {
     TreeItem,
     EventEmitter,

@@ -104,64 +104,60 @@
         "icon": "$(refresh)"
       },
       {
+        "command": "turboConsole.viewOptions",
+        "title": "View Options…",
+        "category": "Turbo Console",
+        "icon": "$(settings)"
+      },
+      {
         "command": "turboConsole.showFolders",
         "title": "Show as Folders",
-        "category": "Turbo Console",
-        "icon": "$(list-tree)"
+        "category": "Turbo Console"
       },
       {
         "command": "turboConsole.showList",
         "title": "Show as List",
-        "category": "Turbo Console",
-        "icon": "$(list-flat)"
+        "category": "Turbo Console"
       },
       {
         "command": "turboConsole.showScope",
         "title": "Show Package Scopes",
-        "category": "Turbo Console",
-        "icon": "$(eye)"
+        "category": "Turbo Console"
       },
       {
         "command": "turboConsole.hideScope",
         "title": "Hide Package Scopes",
-        "category": "Turbo Console",
-        "icon": "$(eye-closed)"
+        "category": "Turbo Console"
       },
       {
         "command": "turboConsole.showScripts",
         "title": "Show Scripts",
-        "category": "Turbo Console",
-        "icon": "$(list-filter)"
+        "category": "Turbo Console"
       },
       {
         "command": "turboConsole.hideScripts",
         "title": "Hide Scripts",
-        "category": "Turbo Console",
-        "icon": "$(filter-filled)"
+        "category": "Turbo Console"
       },
       {
         "command": "turboConsole.showPrediction",
         "title": "Show Cache Prediction",
-        "category": "Turbo Console",
-        "icon": "$(history)"
+        "category": "Turbo Console"
       },
       {
         "command": "turboConsole.hidePrediction",
         "title": "Hide Cache Prediction",
-        "category": "Turbo Console",
-        "icon": "$(circle-slash)"
+        "category": "Turbo Console"
       },
       {
         "command": "turboConsole.showAffected",
         "title": "Show Affected",
-        "category": "Turbo Console",
-        "icon": "$(git-compare)"
+        "category": "Turbo Console"
       },
       {
         "command": "turboConsole.hideAffected",
         "title": "Hide Affected",
-        "category": "Turbo Console",
-        "icon": "$(circle-slash)"
+        "category": "Turbo Console"
       },
       {
         "command": "turboConsole.showOutput",
@@ -289,36 +285,6 @@
     "menus": {
       "view/title": [
         {
-          "command": "turboConsole.showScope",
-          "when": "view == turboConsole.tree && !turboConsole.scopeShown",
-          "group": "navigation@0"
-        },
-        {
-          "command": "turboConsole.hideScope",
-          "when": "view == turboConsole.tree && turboConsole.scopeShown",
-          "group": "navigation@0"
-        },
-        {
-          "command": "turboConsole.showScripts",
-          "when": "view == turboConsole.tree && turboConsole.hasScripts && !turboConsole.scriptsShown",
-          "group": "navigation@1"
-        },
-        {
-          "command": "turboConsole.hideScripts",
-          "when": "view == turboConsole.tree && turboConsole.hasScripts && turboConsole.scriptsShown",
-          "group": "navigation@1"
-        },
-        {
-          "command": "turboConsole.showFolders",
-          "when": "view == turboConsole.tree && config.turboConsole.treeMode == list",
-          "group": "navigation@2"
-        },
-        {
-          "command": "turboConsole.showList",
-          "when": "view == turboConsole.tree && config.turboConsole.treeMode != list",
-          "group": "navigation@2"
-        },
-        {
           "command": "turboConsole.refresh",
           "when": "view == turboConsole.tree",
           "group": "navigation@3"
@@ -334,24 +300,9 @@
           "group": "navigation@5"
         },
         {
-          "command": "turboConsole.showPrediction",
-          "when": "view == turboConsole.tree && !turboConsole.predictionShown",
+          "command": "turboConsole.viewOptions",
+          "when": "view == turboConsole.tree",
           "group": "navigation@6"
-        },
-        {
-          "command": "turboConsole.hidePrediction",
-          "when": "view == turboConsole.tree && turboConsole.predictionShown",
-          "group": "navigation@6"
-        },
-        {
-          "command": "turboConsole.showAffected",
-          "when": "view == turboConsole.tree && !turboConsole.affectedShown",
-          "group": "navigation@7"
-        },
-        {
-          "command": "turboConsole.hideAffected",
-          "when": "view == turboConsole.tree && turboConsole.affectedShown",
-          "group": "navigation@7"
         }
       ],
       "view/item/context": [
@@ -475,6 +426,10 @@
         },
         {
           "command": "turboConsole.showPackageModules",
+          "when": "turboConsole.active"
+        },
+        {
+          "command": "turboConsole.viewOptions",
           "when": "turboConsole.active"
         },
         {

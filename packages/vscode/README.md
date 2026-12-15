@@ -9,7 +9,7 @@ Unofficial. Not affiliated with or endorsed by Vercel or the Turborepo team.
 ## What it does
 
 - **Packages view:** every package with its tasks, shown as folders or as a flat list (`turboConsole.treeMode`). Folder and package rows follow your file icon theme when it has folder icons (Material Icon Theme, vscode-icons, Minimal). With theme icons, an idle tool row also takes the theme's icon for the tool's config file (such as `vitest.config.ts`) when the theme names that file. `turboConsole.icons` forces it: `theme` always uses the file icon theme, `builtin` always uses Turbo Console's own icons.
-- **Run and Stop:** run a task from its row. The row shows how it ended, plus the cache status and duration once turbo's run summary is found.
+- **Run and Stop:** run a task from its row. While it runs, the row's text takes the color of its running icon and ends in a dot. The row then shows how it ended, plus the cache status and duration once turbo's run summary is found.
 - **Run Without Turbo:** a task row's context menu runs the task's `package.json` script through your package manager in a terminal, with no dependencies, cache, env filtering or run summary. You can type into it, and its output shows as it is written.
 - **Run with Options…:** a task row's menu opens a checklist for one run: without cache, only this task, keep going after a failure, a concurrency, extra arguments after `--` (passed to every task of that name in the run). A script row asks for extra arguments. Arguments use letters, digits and `@ / . _ : = + -`, no spaces or quotes. Script arguments are untested with bun, yarn berry and npm under Windows PowerShell. A concurrency below the number of persistent tasks is turbo's own error.
 - **Palette:** Run Task… picks a task and then a package. Run Turbo Task… (also the play button on an open `package.json`) runs one of that package's tasks.
@@ -18,6 +18,7 @@ Unofficial. Not affiliated with or endorsed by Vercel or the Turborepo team.
 - **Package Details page:** Open Package Details shows a package's Turbo tasks and Scripts as cards with their cache status and run state.
 - **Package and Task Graph:** Show Package Graph and Show Task Graph… draw the dependency graphs, with run state and a live clock on task cards.
 - **Package Modules:** Show Package Modules opens one package in the graph and draws the imports between its own folders and files. Run it from the palette, a Packages row's menu, the graph's package details, a package card's "…" menu in the graph, or the Package Details page. Folders expand in place, arrows count the imports they merge, and each other workspace package it imports is one node. npm imports are counted, not drawn.
+- **View Options…:** one button in the Packages title bar opens a list of everything you can show or hide there: folders or a flat list, scripts, package scopes, cache prediction and affected packages.
 - **Show Cache Prediction and Show Affected:** the first marks which tasks turbo would replay from cache, the second marks the packages your changes touch.
 - **Help and Feedback view:** links to the project page on GitHub, the bug tracker and the Turborepo docs.
 

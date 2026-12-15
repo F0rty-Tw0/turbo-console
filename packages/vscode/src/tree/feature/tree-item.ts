@@ -4,6 +4,7 @@ import * as vscode from 'vscode';
 
 import { tooltipMarkdownOf } from '../../shared/utils/tooltip.util.ts';
 import { THEME_ICON_SCHEME } from '../common/icon-theme.const.ts';
+import { RUNNING_ROW_SCHEME } from '../common/running-row.const.ts';
 import type { IconsState, RowCommand, TreeRow } from '../common/tree-row.type.ts';
 import { themeFileNameOf } from '../utils/theme-file-name.util.ts';
 
@@ -59,6 +60,14 @@ const applyIcon = (item: vscode.TreeItem, row: TreeRow, icons: IconsState): void
   item.iconPath = new vscode.ThemeIcon(row.icon.id, color);
 };
 
+/** Only task rows have a `running` token; the uri makes `registerRunningDecoration` highlight the row in its icon's color. */
+const applyHighlight = (item: vscode.TreeItem, row: TreeRow): void => {
+  const isRunning = row.contextValue.split('.').includes('running');
+
+  if (isRunning && row.icon.color !== null)
+    item.resourceUri = vscode.Uri.from({ scheme: RUNNING_ROW_SCHEME, path: `/${row.icon.color}` });
+};
+
 /**
  * A row as VS Code's item. Without tooltip lines the tooltip stays unset, so VS Code shows the label on hover (an empty
  * string would show nothing, and a cut-off message label could not be read); otherwise one cleaned line per line.
@@ -72,6 +81,7 @@ export const toTreeItem = (row: TreeRow, icons: IconsState): vscode.TreeItem => 
   item.contextValue = row.contextValue;
 
   applyIcon(item, row, icons);
+  applyHighlight(item, row);
 
   if (row.tooltip.length > 0) item.tooltip = tooltip;
 

@@ -41,7 +41,9 @@ import { registerOpenSpec } from './tree/feature/open-spec.ts';
 import { registerPackageActions } from './tree/feature/package-actions.ts';
 import { PackagesTreeProvider } from './tree/feature/packages-provider.ts';
 import { currentIcons, currentTreeMode, registerTree } from './tree/feature/register-tree.ts';
+import { registerRunningDecoration } from './tree/feature/running-decoration.ts';
 import { contextOf, treeDepsOf } from './tree/feature/tree-deps.ts';
+import { registerViewOptions } from './tree/feature/view-options.ts';
 import type { RootWatchers } from './watch/common/watch.type.ts';
 import { watchRoot } from './watch/data-access/root-watchers.ts';
 import { registerWatchers } from './watch/feature/register-watchers.ts';
@@ -169,7 +171,9 @@ export const activate = async (context: vscode.ExtensionContext): Promise<TurboC
       registerDetails(panels, vscode.commands.registerCommand, manifestFile),
       graph.register(),
       registerRunCommands(session, runSession, { tree, scripts: toggles.scripts }, output),
-      registerPanel(session.store, commands, help)
+      registerPanel(session.store, commands, help),
+      registerViewOptions(session.store, toggles, currentTreeMode),
+      registerRunningDecoration()
     );
 
     const rootsFound = registerRoots(context, session, rootsChangedOf(tree, watchers, [panels, graph]), output.error);

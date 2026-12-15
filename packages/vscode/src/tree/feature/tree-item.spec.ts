@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 
 import { toTreeItem } from './tree-item.ts';
+import { CONTINUOUS_RUNNING_ICON, PASSED_ICON, RUNNING_ICON } from '../common/icon.const.ts';
 import type { IconSpec, IconsState, RowKind, TreeRow } from '../common/tree-row.type.ts';
 import { ICONS_STATE_STUB } from '../test/stubs/icons-state.stub.ts';
 import { TREE_ROW_STUB } from '../test/stubs/tree-row.stub.ts';
@@ -98,6 +99,13 @@ const BUILTIN_NAMES_STATE: IconsState = { mode: 'builtin', fileNames: NAMES };
 
 const VITEST_ICON: IconSpec = { id: 'turbo-console-vitest', color: null };
 
+const RUNNING_ROWS: [string, IconSpec, string][] = [
+  ['turboTask.running', RUNNING_ICON, '/charts.yellow'],
+  ['turboTask.running', CONTINUOUS_RUNNING_ICON, '/charts.green'],
+  ['turboTask.running.atomFile', RUNNING_ICON, '/charts.yellow'],
+  ['turboScript.running', RUNNING_ICON, '/charts.yellow']
+];
+
 const BARE_TOOL_ROW: TreeRow = { ...TREE_ROW_STUB, kind: 'task', icon: VITEST_ICON };
 
 const toolRowOf = (themeFiles: string[]): TreeRow => {
@@ -161,6 +169,25 @@ describe('FEATURE: tree item', () => {
       const { tooltip } = toTreeItem(tooltipRow, THEME_NAMES_STATE);
 
       expect(tooltip).toMatchObject({ value: TOOLTIP_MARKDOWN });
+    });
+  });
+
+  describe.each(RUNNING_ROWS)('GIVEN a %s row with the icon %o', (contextValue, icon, path) => {
+    const row: TreeRow = { ...TREE_ROW_STUB, kind: 'task', contextValue, icon };
+
+    it('WHEN built THEN its uri asks for the highlight in the color of that icon, and the icon stays', () => {
+      const item = toTreeItem(row, THEME_NAMES_STATE);
+
+      expect(item.resourceUri).toMatchObject({ scheme: 'turbo-console-running', path });
+      expect(idOf(item.iconPath)).toBe(icon.id);
+    });
+  });
+
+  describe.each(['turboTask', 'turboTask.cached', 'turboScript'])('GIVEN a %s row whose run has passed', (contextValue) => {
+    it('WHEN built THEN it has no uri, so no highlight', () => {
+      const row: TreeRow = { ...TREE_ROW_STUB, kind: 'task', contextValue, icon: PASSED_ICON };
+
+      expect(toTreeItem(row, ICONS_STATE_STUB).resourceUri).toBeUndefined();
     });
   });
 
