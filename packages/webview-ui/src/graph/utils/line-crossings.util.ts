@@ -161,11 +161,11 @@ const crosses = (line: Line, boxes: Boxes, leaf: number): boolean => {
   return Math.max(0, enterX, enterY) <= Math.min(1, leaveX, leaveY);
 };
 
-/** How many (edge, leaf) pairs have the edge's straight centre-to-centre line through the leaf's box grown by `margin`, with the leaf x's `xs`. */
-export const crossingsOf = (layout: LeafLayout, xs: Float64Array, margin: number): number => {
+/** How many lines cross each leaf's box grown by `margin`, with the leaf x's `xs`, by leaf index; an edge's own ends never count. */
+export const crossingsByLeafOf = (layout: LeafLayout, xs: Float64Array, margin: number): Int32Array => {
   const boxes = boxesOf(layout, xs, margin);
   const count = xs.length;
-  let crossings = 0;
+  const crossings = new Int32Array(count);
 
   for (let link = 0; link < layout.sources.length; link++) {
     const line = lineOf(layout, xs, link);
@@ -177,9 +177,16 @@ export const crossingsOf = (layout: LeafLayout, xs: Float64Array, margin: number
 
       const isCrossed = crosses(line, boxes, leaf);
 
-      if (isCrossed) crossings++;
+      if (isCrossed) crossings[leaf] = (crossings[leaf] ?? 0) + 1;
     }
   }
 
   return crossings;
+};
+
+/** How many (edge, leaf) pairs have the edge's straight centre-to-centre line through the leaf's box grown by `margin`, with the leaf x's `xs`. */
+export const crossingsOf = (layout: LeafLayout, xs: Float64Array, margin: number): number => {
+  const crossings = crossingsByLeafOf(layout, xs, margin);
+
+  return crossings.reduce((sum, count) => sum + count, 0);
 };

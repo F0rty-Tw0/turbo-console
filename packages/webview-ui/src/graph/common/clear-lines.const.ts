@@ -37,3 +37,9 @@ export const CLEAR_SLACK_PX = 0.01;
 
 /** An edge whose ends differ in y by less than this many px is level and gets no line slots. */
 export const CLEAR_LEVEL_PX = 1;
+
+/**
+ * The most projection sweeps the second solve runs, with each fan of lines split around a crossed box on one side of it.
+ * U0 runs it on every layout without gain; 2,000 sweeps doubled its pass time and cleared no more repo drags than 100.
+ */
+export const CLEAR_RETRY_SWEEPS_MAX = 100;

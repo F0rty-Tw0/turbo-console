@@ -160,7 +160,7 @@ const pastCapOf = (leafCount: number, edgeCount: number): Cleared => {
   return cleared;
 };
 
-/** A top leaf linked to each of `count` bottom leaves, a middle row in the way: the lines cannot all clear by 12 px. */
+/** A top leaf linked to each of `count` bottom leaves, a middle row in the way, each line through a middle box. */
 const fanOf = (count: number): Cleared => {
   const indices = Array.from({ length: count }, (_, index): number => index);
   const edgeOf = (index: number): ElkEdge => {
@@ -283,13 +283,22 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
     });
   });
 
-  describe('GIVEN a fan of 4 lines through a middle row that no state clears by 12 px more than the input does', () => {
-    it('WHEN cleared THEN the input wins the tie and comes back', () => {
+  describe('GIVEN a fan of 4 lines from one top leaf split around the boxes of a middle row, no room between the lines', () => {
+    it('WHEN cleared THEN the middle boxes leave the fan and no line crosses a box', () => {
       const { graph, input } = fanOf(4);
 
       const result = clearLinesOf(graph, input);
 
-      expect(result).toStrictEqual(input);
+      expect(straightCrossingsOf(graph, result, 2)).toBe(0);
+    });
+
+    it('WHEN cleared THEN the width stays within the cap', () => {
+      const { graph, input } = fanOf(4);
+      const width = leafWidthOf(graph, input);
+
+      const result = clearLinesOf(graph, input);
+
+      expect(leafWidthOf(graph, result)).toBeLessThanOrEqual(widthCapOf(width));
     });
   });
 

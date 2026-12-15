@@ -1,4 +1,4 @@
-import { CLEAR_CONSTRAINTS_MAX, CLEAR_LEVEL_PX, CLEAR_MARGIN_PX, CLEAR_ROW_GAP_PX } from '../common/clear-lines.const.ts';
+import { CLEAR_CONSTRAINTS_MAX, CLEAR_MARGIN_PX, CLEAR_ROW_GAP_PX } from '../common/clear-lines.const.ts';
 import type { LeafConstraints, LeafLayout } from '../common/clear-lines.type.ts';
 import { FOLDER_PADDING_PX } from '../common/graph.const.ts';
 
@@ -126,21 +126,16 @@ const addFolderOrder = (list: ConstraintList, layout: LeafLayout): boolean => {
   return list.bounds.length <= CLEAR_CONSTRAINTS_MAX;
 };
 
-/** Line slots of edge s→t past leaf `r`: at both ends of r's grown box in y, the line stays on the side of r ELK put it. */
-const addSlots = (list: ConstraintList, layout: LeafLayout, link: number[], r: number): void => {
-  const [s = 0, t = 0] = link;
+/** Line slots `[s, t, r, side]` of edge s→t past leaf r: at both ends of r's grown box in y, the line stays on `side` of r (1 right, −1 left). */
+const addSlots = (list: ConstraintList, layout: LeafLayout, slot: number[]): void => {
+  const [s = 0, t = 0, r = 0, side = 1] = slot;
   const ys = at(layout.y, s);
   const yt = at(layout.y, t);
   const yr = at(layout.y, r);
   const reach = at(layout.height, r) / 2 + CLEAR_MARGIN_PX;
   const lo = Math.min(ys, yt);
   const hi = Math.max(ys, yt);
-  const lineX = at(layout.x, s) + ((at(layout.x, t) - at(layout.x, s)) * (yr - ys)) / (yt - ys);
-  const side = lineX >= at(layout.x, r) ? 1 : -1;
   const bound = at(layout.width, r) / 2 + CLEAR_MARGIN_PX;
-  const isApart = yr + reach < lo || yr - reach > hi;
-
-  if (isApart) return;
 
   for (const y of [Math.max(lo, yr - reach), Math.min(hi, yr + reach)]) {
     const lambda = (y - ys) / (yt - ys);
@@ -149,19 +144,17 @@ const addSlots = (list: ConstraintList, layout: LeafLayout, link: number[], r: n
   }
 };
 
-const addLineSlots = (list: ConstraintList, layout: LeafLayout): boolean => {
+/** The slots of every (edge, leaf) pair with a side in `sides` (see `lineSidesOf`). */
+const addLineSlots = (list: ConstraintList, layout: LeafLayout, sides: Int8Array): boolean => {
   const count = layout.ids.length;
 
   for (const [link, s] of layout.sources.entries()) {
     const t = at(layout.targets, link);
-    const rise = Math.abs(at(layout.y, t) - at(layout.y, s));
-
-    if (rise < CLEAR_LEVEL_PX) continue;
 
     for (let r = 0; r < count; r++) {
-      const isEnd = r === s || r === t;
+      const side = sides[link * count + r] ?? 0;
 
-      if (!isEnd) addSlots(list, layout, [s, t], r);
+      if (side !== 0) addSlots(list, layout, [s, t, r, side]);
     }
 
     if (list.bounds.length > CLEAR_CONSTRAINTS_MAX) return false;
@@ -178,10 +171,10 @@ const normOf = (list: ConstraintList, index: number): number => {
 };
 
 /**
- * The row-order, folder-order and line-slot constraints on the leaf x's, in that build order; a flat input has no folder
- * step. None when they would pass `CLEAR_CONSTRAINTS_MAX`: the build stops there.
+ * The row-order, folder-order and line-slot constraints on the leaf x's, in that build order, each line on its side of
+ * `sides`; a flat input has no folder step. None when they would pass `CLEAR_CONSTRAINTS_MAX`: the build stops there.
  */
-export const constraintsOf = (layout: LeafLayout): LeafConstraints | undefined => {
+export const constraintsOf = (layout: LeafLayout, sides: Int8Array): LeafConstraints | undefined => {
   const list: ConstraintList = { starts: [], leaves: [], coefficients: [], bounds: [] };
   const hasRows = addRowOrder(list, layout);
 
@@ -191,7 +184,7 @@ export const constraintsOf = (layout: LeafLayout): LeafConstraints | undefined =
 
   if (!hasFolders) return undefined;
 
-  const hasSlots = addLineSlots(list, layout);
+  const hasSlots = addLineSlots(list, layout, sides);
 
   if (!hasSlots) return undefined;
 

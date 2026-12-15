@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { constraintsOf } from './clear-lines-spacing.util.ts';
 import { leafLayoutOf } from './line-crossings.util.ts';
+import { lineSidesOf } from './line-sides.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 
 type Placed = {
@@ -69,7 +70,7 @@ describe('FEATURE: clear-lines constraints', () => {
       const { graph, positions } = longRowOf(2000);
       const layout = leafLayoutOf(graph, positions);
 
-      const constraints = constraintsOf(layout);
+      const constraints = constraintsOf(layout, lineSidesOf(layout));
 
       expect(constraints?.bounds.length).toBe(1999);
     });
@@ -80,7 +81,7 @@ describe('FEATURE: clear-lines constraints', () => {
       const { graph, positions } = twoTallFoldersOf(150);
       const layout = leafLayoutOf(graph, positions);
 
-      const constraints = constraintsOf(layout);
+      const constraints = constraintsOf(layout, lineSidesOf(layout));
 
       expect(constraints).toBeUndefined();
     });
@@ -91,7 +92,7 @@ describe('FEATURE: clear-lines constraints', () => {
       const { graph, positions } = twoTallFoldersOf(3);
       const layout = leafLayoutOf(graph, positions);
 
-      const constraints = constraintsOf(layout);
+      const constraints = constraintsOf(layout, lineSidesOf(layout));
 
       expect(constraints?.bounds.length).toBe(3 + 9 + 2 * 4);
     });
