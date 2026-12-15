@@ -1,9 +1,9 @@
-import type { Core, ElementDefinition, NodeSingular } from 'cytoscape';
+import type { Core, ElementDefinition, NodeCollection, NodeSingular } from 'cytoscape';
 
 import { moduleLinkDefinitionOf } from './graph-module-links.ts';
 import { paintModules } from './graph-module-paint.ts';
 import { positionOf } from './graph-place.ts';
-import type { Position } from '../../bridge/common/graph-state.type.ts';
+import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { ModuleSelection } from '../../bridge/common/graph-view-state.type.ts';
 import { MODULE_BOX_CLASS, MODULE_DIR_CLASS, MODULE_FILE_CLASS, MODULE_STUB_CLASS } from '../common/graph-module.const.ts';
 import { TASK_FOLDER_CLASS } from '../common/graph-task.const.ts';
@@ -77,6 +77,28 @@ const renderedCentreOf = (cy: Core, id: string): Position | null => {
   return centre;
 };
 
+/** The cards: every node but the boxes, whose frames follow the cards inside them. */
+const cardNodes = (cy: Core): NodeCollection => cy.nodes().not(`.${MODULE_BOX_CLASS}`);
+
+const centreEntryOf = (node: NodeSingular): [string, Position] => {
+  const { x, y } = node.position();
+  const centre: Position = { x, y };
+
+  return [node.id(), centre];
+};
+
+const centresOf = (cy: Core): Positions => {
+  const entries = cardNodes(cy).map(centreEntryOf);
+
+  return Object.fromEntries(entries);
+};
+
+const moveCards = (cy: Core, positions: Positions): void => {
+  const placeNode = (node: NodeSingular): Position => positionOf(positions, node.id());
+
+  cardNodes(cy).positions(placeNode);
+};
+
 /** Replaces every element with the scene: its boxes as compounds, its leaves at their laid-out centres, its links. */
 const drawModules = (cy: Core, drawing: ModuleDrawing): void => {
   const elements = elementsOf(drawing);
@@ -141,7 +163,9 @@ export const createModuleCanvas = (cy: Core): ModuleCanvas => {
   const selected = (): ModuleSelection | null => chosen;
   const kindOf = (id: string): ModuleElementKind | null => kindOfNode(cy.getElementById(id));
   const renderedCentre = (id: string): Position | null => renderedCentreOf(cy, id);
-  const canvas: ModuleCanvas = { show, clear, paint, selected, kindOf, renderedCentre };
+  const positions = (): Positions => centresOf(cy);
+  const setPositions = (placed: Positions): void => moveCards(cy, placed);
+  const canvas: ModuleCanvas = { show, clear, paint, selected, kindOf, renderedCentre, positions, setPositions };
 
   return canvas;
 };

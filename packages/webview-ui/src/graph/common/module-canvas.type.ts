@@ -33,6 +33,10 @@ export type ModuleCanvas = {
   readonly kindOf: (id: string) => ModuleElementKind | null;
   /** The element's centre in container px; `null` when not drawn. */
   readonly renderedCentre: (id: string) => Position | null;
+  /** Every card's centre in model px, a dragged card's where it was dropped; boxes are left out. */
+  readonly positions: () => Positions;
+  /** Moves every card to `positions` in one batch; nothing is added or removed, and the paint and camera stay. */
+  readonly setPositions: (positions: Positions) => void;
 };
 
 /** What the canvas events reach in modules mode. */

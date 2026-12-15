@@ -3,7 +3,7 @@ import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { createModuleCanvas } from './graph-module-view.ts';
-import type { Positions } from '../../bridge/common/graph-state.type.ts';
+import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { MODULE_LAZY_CLASS, MODULE_TYPE_CLASS } from '../common/graph-module.const.ts';
 import type { ModuleCanvas, ModuleDrawing } from '../common/module-canvas.type.ts';
 import type { ModuleScene, ModuleShown } from '../common/module-scene.type.ts';
@@ -37,6 +37,8 @@ const ROOT_ONLY_NO_TESTS: ModuleScene = moduleSceneOf(TREE, MODULES_FOUND_STUB, 
 const AT_ORIGIN: Positions = {};
 
 const A_ID = 'file:src/a.ts';
+
+const A_MOVED: Position = { x: 70, y: -20 };
 
 const LIB_ID = 'dir:src/lib';
 
@@ -113,6 +115,45 @@ describe('FEATURE: createModuleCanvas', () => {
       canvas.clear();
 
       expect(cy.elements()).toHaveLength(0);
+    });
+
+    it('WHEN the positions are read THEN every card is listed and no box', () => {
+      const ids = Object.keys(canvas.positions());
+      const cardIds = SCENE.leaves.map((leaf) => leaf.id);
+
+      expect(ids.sort()).toStrictEqual(cardIds.sort());
+    });
+
+    it('WHEN a.ts is dragged THEN it reads back at its new centre', () => {
+      cy.$id(A_ID).position({ x: 30, y: 40 });
+
+      expect(canvas.positions()).toHaveProperty([A_ID], { x: 30, y: 40 });
+    });
+
+    it('WHEN the cards are placed THEN a.ts stands at its new centre, the rest where they were', () => {
+      const before = canvas.positions();
+      const placed: Positions = { ...before, [A_ID]: A_MOVED };
+
+      canvas.setPositions(placed);
+
+      expect(canvas.positions()).toStrictEqual(placed);
+    });
+
+    it('WHEN the cards are placed with a.ts painted THEN the elements, their classes and the camera stay', () => {
+      const pan: Position = { x: 5, y: 6 };
+      const camera = { zoom: 2, pan };
+
+      cy.viewport(camera);
+      canvas.paint(node(A_ID));
+
+      const classesOf = (): string[] => cy.elements().map((element) => `${element.id()} ${element.classes().join(' ')}`);
+      const classesBefore = classesOf();
+      const before = canvas.positions();
+
+      canvas.setPositions({ ...before, [A_ID]: A_MOVED });
+
+      expect(classesOf()).toStrictEqual(classesBefore);
+      expect({ zoom: cy.zoom(), pan: cy.pan() }).toStrictEqual(camera);
     });
 
     it('WHEN a.ts is painted THEN it is selected, its neighbours lit and an unrelated card dimmed', () => {
