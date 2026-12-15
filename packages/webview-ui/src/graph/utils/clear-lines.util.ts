@@ -1,12 +1,12 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
 import { constraintsOf } from './clear-lines-constraints.util.ts';
-import { leafLayoutOf } from './leaf-layout.util.ts';
+import { leafLayoutOf, movedPositionsOf, widthCapOf, widthOf } from './leaf-layout.util.ts';
 import { crossingsByLeafOf, crossingsOf } from './line-crossings.util.ts';
 import { fanSidesOf, lineSidesOf } from './line-sides.util.ts';
 import { pullBack, sweep } from './projection-sweep.util.ts';
 import { valueAt } from './typed-array.util.ts';
-import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
+import type { Positions } from '../../bridge/common/graph-state.type.ts';
 import {
   CLEAR_BUDGET_MS,
   CLEAR_CHECK_EVERY,
@@ -15,9 +15,7 @@ import {
   CLEAR_RETRY_SWEEPS_MAX,
   CLEAR_SLACK_PX,
   CLEAR_STALE_CHECKS_MAX,
-  CLEAR_SWEEPS_MAX,
-  CLEAR_WIDTH_FACTOR,
-  CLEAR_WIDTH_FLOOR_PX
+  CLEAR_SWEEPS_MAX
 } from '../common/clear-lines.const.ts';
 import type { LeafConstraints, LeafLayout } from '../common/clear-lines.type.ts';
 
@@ -30,27 +28,11 @@ type Candidate = {
   readonly width: number;
 };
 
-type PositionEntry = [string, Position];
-
 /** What both solves share: the leaves, the input state and whether the pass's time budget is spent. */
 type Solve = {
   readonly layout: LeafLayout;
   readonly input: Candidate;
   readonly isLate: () => boolean;
-};
-
-const widthOf = (layout: LeafLayout, xs: Float64Array): number => {
-  let left = Infinity;
-  let right = -Infinity;
-
-  xs.forEach((x, leaf) => {
-    const halfWidth = valueAt(layout.width, leaf) / 2;
-
-    left = Math.min(left, x - halfWidth);
-    right = Math.max(right, x + halfWidth);
-  });
-
-  return right - left;
 };
 
 /** Lines through the boxes themselves; not counted (∞) past `crossingsMax` crossings, where the state cannot be kept anyway. */
@@ -84,15 +66,13 @@ const betterOf = (best: Candidate, candidate: Candidate, input: Candidate, width
   return isFewer || isFewerTouches || isNarrowerTie ? candidate : best;
 };
 
-const widthCapOf = (input: Candidate): number => Math.max(CLEAR_WIDTH_FACTOR * input.width, input.width + CLEAR_WIDTH_FLOOR_PX);
-
 /**
  * Sweeps with pull-back toward ELK's x; every `CLEAR_CHECK_EVERY` sweeps, and once settled or at the last, keeps the best
  * state. Stops once settled, at no crossing, after `CLEAR_STALE_CHECKS_MAX` checks in a row that keep the best, or late.
  */
 const bestOf = (solve: Solve, constraints: LeafConstraints, sweepsMax: number): Candidate => {
   const { layout, input } = solve;
-  const widthCap = widthCapOf(input);
+  const widthCap = widthCapOf(input.width);
   const xs = layout.x.slice();
   let best = input;
   let staleChecks = 0;
@@ -152,7 +132,7 @@ const retriedOf = (solve: Solve, sides: Int8Array, first: Candidate): Candidate 
 
   const second = solvedOf(solve, fanned, CLEAR_RETRY_SWEEPS_MAX) ?? first;
 
-  return betterOf(first, second, input, widthCapOf(input));
+  return betterOf(first, second, input, widthCapOf(input.width));
 };
 
 /**
@@ -188,13 +168,5 @@ export const clearLinesOf = (graph: ElkNode, positions: Positions, now: () => nu
 
   if (best === input) return positions;
 
-  const movedOf = (id: string, leaf: number): PositionEntry => {
-    const centre: Position = { x: valueAt(best.xs, leaf), y: valueAt(layout.y, leaf) };
-
-    return [id, centre];
-  };
-  const moved = Object.fromEntries(layout.ids.map(movedOf));
-  const cleared: Positions = { ...positions, ...moved };
-
-  return cleared;
+  return movedPositionsOf(positions, layout, best.xs);
 };

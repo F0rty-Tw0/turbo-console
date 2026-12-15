@@ -1,7 +1,9 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 
 import { isElkLeaf } from './elk-flat-graph.util.ts';
+import { valueAt } from './typed-array.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
+import { CLEAR_WIDTH_FACTOR, CLEAR_WIDTH_FLOOR_PX } from '../common/clear-lines.const.ts';
 import type { LeafLayout } from '../common/clear-lines.type.ts';
 import { WRAPPER_ID_PREFIX } from '../common/graph.const.ts';
 
@@ -12,6 +14,8 @@ type PlacedLeaf = {
 };
 
 type Link = [number, number];
+
+type PositionEntry = [string, Position];
 
 const NO_FOLDER = -1;
 
@@ -87,4 +91,36 @@ export const leafLayoutOf = (graph: ElkNode, positions: Positions): LeafLayout =
   const layout: LeafLayout = { ids, x, y, width, height, folder, folderIds, sources, targets };
 
   return layout;
+};
+
+/** How wide the leaf boxes spread with the leaf x's `xs`, in px. */
+export const widthOf = (layout: LeafLayout, xs: Float64Array): number => {
+  let left = Infinity;
+  let right = -Infinity;
+
+  xs.forEach((x, leaf) => {
+    const halfWidth = valueAt(layout.width, leaf) / 2;
+
+    left = Math.min(left, x - halfWidth);
+    right = Math.max(right, x + halfWidth);
+  });
+
+  return right - left;
+};
+
+/** The widest a clear-lines pass may spread an input `width` px wide. */
+export const widthCapOf = (width: number): number => Math.max(CLEAR_WIDTH_FACTOR * width, width + CLEAR_WIDTH_FLOOR_PX);
+
+/** `positions` with every leaf of `layout` at its x of `xs`, its y kept. */
+export const movedPositionsOf = (positions: Positions, layout: LeafLayout, xs: Float64Array): Positions => {
+  const movedOf = (id: string, leaf: number): PositionEntry => {
+    const centre: Position = { x: valueAt(xs, leaf), y: valueAt(layout.y, leaf) };
+
+    return [id, centre];
+  };
+  const entries = layout.ids.map(movedOf);
+  const moved = Object.fromEntries(entries);
+  const placed: Positions = { ...positions, ...moved };
+
+  return placed;
 };
