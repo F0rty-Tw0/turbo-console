@@ -42,7 +42,7 @@ const configurationTargetOf = (level: SettingLevel): vscode.ConfigurationTarget 
   }
 };
 
-/** The view-title toggle writes the level that sets the mode now; the settings listener then switches the tree. */
+/** Show as Folders and Show as List write the level that sets the mode now; the settings listener then switches the tree. */
 const writeTreeMode = async (mode: TreeMode): Promise<void> => {
   const settings = vscode.workspace.getConfiguration(SECTION);
   const inspected = settings.inspect('treeMode');
@@ -106,8 +106,8 @@ const followScope = (scope: ScriptsToggleApi, tree: PackagesTreeApi): vscode.Dis
 
 /**
  * The Packages view (spec §4.3, §4.7): the tree view with native Collapse All, store changes into tree refreshes,
- * visibility into the roots' `show`, the title commands and the settings listener. Starts no load itself. Returns the view, for
- * `TreeVisibility`.
+ * visibility into the roots' `show`, the Show and Hide commands and the settings listener. Starts no load itself. Returns the
+ * view, for `TreeVisibility`.
  */
 export const registerTree = (context: TreeContext, session: Session, tree: PackagesTreeApi, output: Output): VisibleView => {
   const following = followScope(context.scope, tree);
