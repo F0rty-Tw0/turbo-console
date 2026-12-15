@@ -25,6 +25,8 @@ const LEAF_HEIGHT = 40;
 
 const FOLDER_PADDING = 32;
 
+const idsOf = (prefix: string, count: number): string[] => Array.from({ length: count }, (_, index): string => `${prefix}${index}`);
+
 const leafOf = (id: string): ElkNode => {
   const leaf: ElkNode = { id, width: LEAF_WIDTH, height: LEAF_HEIGHT };
 
@@ -189,6 +191,34 @@ const fanOf = (count: number): Cleared => {
   return cleared;
 };
 
+/** A top leaf linked to each of `count` leaves stacked below it, all 450 px wide in one column: clearing every line needs more than twice the width. */
+const wideColumnOf = (count: number): Cleared => {
+  const belowIds = idsOf('b', count);
+  const ids = ['t', ...belowIds];
+  const wideOf = (id: string): ElkNode => {
+    const leaf: ElkNode = { id, width: 450, height: LEAF_HEIGHT };
+
+    return leaf;
+  };
+  const placeOf = (id: string, index: number): [string, Position] => {
+    const centre: Position = { x: 50, y: 20 + 80 * index };
+
+    return [id, centre];
+  };
+  const edgeOf = (id: string): ElkEdge => {
+    const edge: ElkEdge = { id: `t->${id}`, sources: ['t'], targets: [id] };
+
+    return edge;
+  };
+  const children = ids.map(wideOf);
+  const edges = belowIds.map(edgeOf);
+  const graph: ElkNode = { id: 'root', children, edges };
+  const input: Positions = Object.fromEntries(ids.map(placeOf));
+  const cleared: Cleared = { graph, input, result: input };
+
+  return cleared;
+};
+
 const clearedRealOf = async (input: ElkNode): Promise<Cleared> => {
   const elk = new elkConstructor();
   const graph = await elk.layout(input);
@@ -239,6 +269,17 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
       const result = clearLinesOf(ROW_MATE_GRAPH, ROW_MATE_POSITIONS);
 
       expect(xOf(result, 'b') - xOf(result, 'd')).toBeGreaterThan(LEAF_WIDTH);
+    });
+  });
+
+  describe('GIVEN a column of 450 px leaves whose lines only clear past the width cap', () => {
+    it('WHEN cleared THEN the width stays within the cap', () => {
+      const { graph, input } = wideColumnOf(4);
+      const width = leafWidthOf(graph, input);
+
+      const result = clearLinesOf(graph, input);
+
+      expect(leafWidthOf(graph, result)).toBeLessThanOrEqual(widthCapOf(width));
     });
   });
 
