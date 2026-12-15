@@ -15,6 +15,7 @@ export type ToolbarElements = Pick<
   | 'details'
   | 'fit'
   | 'relayout'
+  | 'tidy'
   | 'exportImage'
   | 'status'
   | 'filtersOn'

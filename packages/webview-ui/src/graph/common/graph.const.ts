@@ -60,6 +60,10 @@ export const RELAYOUT_LABEL = 'Re-layout';
 
 export const RELAYOUT_TITLE = 'Lay the graph out again';
 
+export const TIDY_LABEL = 'Tidy lines';
+
+export const TIDY_TITLE = 'Tidy lines: move boxes off links';
+
 export const EXPORT_LABEL = 'Export image';
 
 export const EXPORT_TITLE = 'Save the graph as a PNG image';

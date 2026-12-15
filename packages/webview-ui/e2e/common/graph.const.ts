@@ -2,6 +2,7 @@ import { join } from 'node:path';
 
 import type { WorkerStub } from './graph.type.ts';
 import { HELD_WORKER } from './held-worker.const.ts';
+import type { ViewportSize } from './playwright.type.ts';
 import { COUNTERS } from './worker-counters.const.ts';
 import { PACKAGES_MODE_LABEL, TASKS_MODE_LABEL } from '../../src/graph/common/graph-task.const.ts';
 import {
@@ -218,3 +219,9 @@ export const TOGGLE_SAMPLES = 10;
  * 5 s poll default.
  */
 export const LAYOUT_SETTLE_MS = 3 * FALLBACK_TIMEOUT_MS;
+
+/**
+ * A page wide enough for the grouped U0 layout (about 1,600 px once the clear-lines pass has spread its boxes) to fit
+ * at nearly zoom 1 between the open Controls and Details panels, so folder titles render and a short line keeps its ink.
+ */
+export const U0_GROUPED_VIEWPORT: ViewportSize = { width: 2200, height: 1000 };

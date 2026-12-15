@@ -27,6 +27,8 @@ import {
   PANELS_LABEL,
   RELAYOUT_LABEL,
   RELAYOUT_TITLE,
+  TIDY_LABEL,
+  TIDY_TITLE,
   VIEW_LABEL
 } from '../common/graph.const.ts';
 
@@ -109,8 +111,8 @@ const statusLine = (): HTMLElement => {
 
 /**
  * The toolbar in its pre-state, every button disabled: the Mode group (Packages, Tasks), the hidden Show modules group
- * a single-package root shows, the Panels group (Controls, Details), the View group (Fit, Re-layout, Export image,
- * Legend), the hidden status line, then the closed Legend popover. DOM order is the Tab order.
+ * a single-package root shows, the Panels group (Controls, Details), the View group (Fit, Re-layout, Tidy lines, Export
+ * image, Legend), the hidden status line, then the closed Legend popover. DOM order is the Tab order.
  */
 export const buildToolbar = (): ToolbarElements => {
   const packagesMode = pressToggle('type-hierarchy', PACKAGES_MODE_LABEL, PACKAGES_MODE_TITLE, true);
@@ -120,6 +122,7 @@ export const buildToolbar = (): ToolbarElements => {
   const details = panelToggle('layout-sidebar-right', DETAILS_LABEL, DETAILS_TITLE, DETAILS_ID);
   const fit = viewAction('screen-full', FIT_LABEL, FIT_TITLE);
   const relayout = viewAction('refresh', RELAYOUT_LABEL, RELAYOUT_TITLE);
+  const tidy = viewAction('arrow-both', TIDY_LABEL, TIDY_TITLE);
   const exportImage = viewAction('desktop-download', EXPORT_LABEL, EXPORT_TITLE);
   const status = statusLine();
   const legend = buildLegend();
@@ -129,9 +132,10 @@ export const buildToolbar = (): ToolbarElements => {
   const rootModulesGroup = toolbarGroup(SHOW_MODULES_LABEL, rootModules);
   const panels = toolbarGroup(PANELS_LABEL, controls, details);
   const panelsEnd = separator();
-  const view = toolbarGroup(VIEW_LABEL, fit, relayout, exportImage, legend.legend);
+  const view = toolbarGroup(VIEW_LABEL, fit, relayout, tidy, exportImage, legend.legend);
   const toolbar = textElement('header', 'graph-toolbar', '');
 
+  tidy.classList.add('tidy-button');
   controls.append(filtersOn);
   rootModulesGroup.hidden = true;
   toolbar.append(modeGroup, modeEnd, rootModulesGroup, panels, panelsEnd, view, status, legend.legendPanel);
@@ -148,6 +152,7 @@ export const buildToolbar = (): ToolbarElements => {
     details,
     fit,
     relayout,
+    tidy,
     exportImage,
     status,
     filtersOn,

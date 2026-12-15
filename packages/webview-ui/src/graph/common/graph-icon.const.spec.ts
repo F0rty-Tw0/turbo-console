@@ -10,10 +10,10 @@ const CODICON_CSS_PATH = join(import.meta.dirname, '../../../node_modules/@vscod
 
 describe('FEATURE: graph icon ids', () => {
   describe('GIVEN the icon id list', () => {
-    it('WHEN it is counted THEN it holds 37 ids: the 18 spec ids, the export download, the Tasks mode and the five run state icons, the folder glyph, the Packages mode and Clear selection icons, the six action icons, the file-code icon of the imports block, the history icon of the cached chip, and the list-tree icon of Show modules', () => {
+    it('WHEN it is counted THEN it holds 38 ids: the 18 spec ids, the export download, the Tasks mode and the five run state icons, the folder glyph, the Packages mode and Clear selection icons, the six action icons, the file-code icon of the imports block, the history icon of the cached chip, the list-tree icon of Show modules, and the arrow-both icon of Tidy lines', () => {
       const count = GRAPH_ICON_IDS.length;
 
-      expect(count).toBe(37);
+      expect(count).toBe(38);
     });
 
     it('WHEN eye-closed is looked up THEN it is in the list', () => {

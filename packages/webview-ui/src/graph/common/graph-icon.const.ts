@@ -38,7 +38,8 @@ export const GRAPH_ICON_IDS = [
   'play',
   'debug-rerun',
   'history',
-  'list-tree'
+  'list-tree',
+  'arrow-both'
 ] as const;
 
 /** The one icon per action that menus, Details buttons and Controls toggles draw (spec D10). */

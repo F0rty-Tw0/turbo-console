@@ -30,6 +30,9 @@ export type U0Canvas = {
 /** The three captured task views. */
 export type U0TaskView = 'allTasks' | 'formatOnly' | 'lintTypecheckUnit';
 
+/** The two captured package views, flat and grouped by folder. */
+export type U0PackageView = 'pkgFlat' | 'pkgGrouped';
+
 /** The eight captured views: the package graph and each task view, flat and grouped by folder. */
 export type U0View =
   | 'pkgFlat'

@@ -10,7 +10,7 @@ const MODE: ToolbarGroup = { name: 'Mode', buttons: ['Packages', 'Tasks'] };
 
 const PANELS: ToolbarGroup = { name: 'Panels', buttons: ['Controls', 'Details'] };
 
-const VIEW: ToolbarGroup = { name: 'View', buttons: ['Fit', 'Re-layout', 'Export image', 'Legend'] };
+const VIEW: ToolbarGroup = { name: 'View', buttons: ['Fit', 'Re-layout', 'Tidy lines', 'Export image', 'Legend'] };
 
 const GROUPS: ToolbarGroup[] = [MODE, PANELS, VIEW];
 
@@ -48,6 +48,9 @@ test.describe('FEATURE: graph toolbar', () => {
       await test.step('AND Re-layout draws a refresh icon', async (): Promise<void> =>
         graphToolbar.expectIcon('Re-layout', 'refresh'));
 
+      await test.step('AND Tidy lines draws an arrow-both icon', async (): Promise<void> =>
+        graphToolbar.expectIcon('Tidy lines', 'arrow-both'));
+
       await test.step('AND Export image draws a desktop-download icon', async (): Promise<void> =>
         graphToolbar.expectIcon('Export image', 'desktop-download'));
 
@@ -55,6 +58,26 @@ test.describe('FEATURE: graph toolbar', () => {
 
       await test.step('AND Clear selection draws a clear-all icon', async (): Promise<void> =>
         graphDetailsBar.expectClearIcon('clear-all'));
+    }
+  );
+
+  test(
+    'GIVEN the details graph, Tidy lines shows in package mode only and comes back with it',
+    { annotation: AC1 },
+    async ({ graphHost, graphPage, graphTask, graphToolbar }): Promise<void> => {
+      await test.step('WHEN the page is opened', async (): Promise<void> => graphPage.open());
+
+      await test.step('AND the details graph is sent', async (): Promise<void> => graphHost.sendState(DETAILS_STUB));
+
+      await test.step('THEN Tidy lines shows', async (): Promise<void> => graphToolbar.expectTidyShown(true));
+
+      await test.step('WHEN Tasks is pressed', async (): Promise<void> => graphTask.enter());
+
+      await test.step('THEN Tidy lines is hidden', async (): Promise<void> => graphToolbar.expectTidyShown(false));
+
+      await test.step('WHEN Packages is pressed', async (): Promise<void> => graphTask.leave());
+
+      await test.step('THEN Tidy lines shows again', async (): Promise<void> => graphToolbar.expectTidyShown(true));
     }
   );
 

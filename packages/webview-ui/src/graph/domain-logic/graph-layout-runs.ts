@@ -1,7 +1,24 @@
+import type { ElkNode } from 'elkjs/lib/elk-api.js';
+
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { GraphLayoutsDeps } from '../common/graph-layouts.type.ts';
 import type { LayoutResult } from '../common/layout.type.ts';
+import { clearLinesOf } from '../utils/clear-lines.util.ts';
 import { layoutGraphOf } from '../utils/elk-graph.util.ts';
+import { withoutRoutes } from '../utils/elk-routes.util.ts';
+import { movedEdgeIdsOf } from '../utils/moved-edges.util.ts';
+
+/** An ELK `result` with its boxes slid along x off every straight line through them, less the routes of the edges they moved; a fallback as it is. */
+const clearedOf = (graph: ElkNode, result: LayoutResult, now: () => number): LayoutResult => {
+  if (result.engine !== 'elk') return result;
+
+  const positions = clearLinesOf(graph, result.positions, now);
+  const movedIds = movedEdgeIdsOf(graph, result.positions, positions);
+  const routes = withoutRoutes(result.routes, movedIds);
+  const cleared: LayoutResult = { ...result, positions, routes };
+
+  return cleared;
+};
 
 /**
  * The layout runs of the drawn hash and the mode of the latest one in flight. A run carries a ticket, so a run dropped
@@ -26,7 +43,10 @@ export class GraphLayoutRuns {
     this.running = null;
   }
 
-  /** Lays the drawn graph out in `mode`, `isForced` as the runner takes it; `null` when nothing is drawn or a newer run dropped this one. */
+  /**
+   * Lays the drawn graph out in `mode`, `isForced` as the runner takes it, and clears an ELK layout's straight lines of
+   * boxes; `null` when nothing is drawn or a newer run dropped this one.
+   */
   public async run(mode: LayoutGrouping, isForced = false): Promise<LayoutResult | null> {
     const drawn = this.deps.drawn();
 
@@ -44,6 +64,8 @@ export class GraphLayoutRuns {
 
     if (ticket === this.ticket) this.running = null;
 
-    return result;
+    if (result === null) return null;
+
+    return clearedOf(graph, result, this.deps.now);
   }
 }
