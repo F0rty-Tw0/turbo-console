@@ -20,12 +20,12 @@ describe('FEATURE: graph hash', () => {
   });
 
   describe.each([
-    [[], [], '1680411b'],
-    [[graphPackageOf('a', 'packages/a'), graphPackageOf('b', 'packages/b')], [{ source: 'a', target: 'b' }], '36bdd734'],
-    [[graphPackageOf('é', '')], [], 'b38d7f57'],
-    [[graphPackageOf('p3', 'packages/p3', ['t'])], [], 'bbb4f037'],
-    [[graphPackageOf('a', 'x'), graphPackageOf('b', 'y', ['t'])], [], '33b494ed'],
-    [[graphPackageOf('__proto__', '', ['constructor'])], [], '7169b5ab']
+    [[], [], 'b5eebc52'],
+    [[graphPackageOf('a', 'packages/a'), graphPackageOf('b', 'packages/b')], [{ source: 'a', target: 'b' }], '66e92b95'],
+    [[graphPackageOf('é', '')], [], 'a4fa8f46'],
+    [[graphPackageOf('p3', 'packages/p3', ['t'])], [], 'fb87035e'],
+    [[graphPackageOf('a', 'x'), graphPackageOf('b', 'y', ['t'])], [], 'bbbc874c'],
+    [[graphPackageOf('__proto__', '', ['constructor'])], [], '5c0a8f9a']
   ])('GIVEN packages %j and edges %j', (packages, edges, expected) => {
     it(`WHEN hashed THEN it is ${expected} (FNV-1a over UTF-8)`, () => {
       expect(graphHashOf(packages, edges)).toBe(expected);
