@@ -1,7 +1,7 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
-import { constraintsOf } from './clear-lines-spacing.util.ts';
+import { constraintsOf } from './clear-lines-constraints.util.ts';
 import { leafLayoutOf } from './line-crossings.util.ts';
 import { lineSidesOf } from './line-sides.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';

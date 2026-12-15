@@ -1,6 +1,6 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { constraintsOf } from './clear-lines-spacing.util.ts';
+import { constraintsOf } from './clear-lines-constraints.util.ts';
 import { crossingsByLeafOf, crossingsOf, leafLayoutOf } from './line-crossings.util.ts';
 import { fanSidesOf, lineSidesOf } from './line-sides.util.ts';
 import { pullBack, sweep } from './projection-sweep.util.ts';
