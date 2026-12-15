@@ -100,36 +100,26 @@ describe('FEATURE: tree menus by context value (spec 1c-a §4.12)', () => {
     });
   });
 
-  describe.each([
-    [false, false, 'turboConsole.showScope navigation@0', 'turboConsole.showScripts navigation@1'],
-    [true, false, 'turboConsole.hideScope navigation@0', 'turboConsole.showScripts navigation@1'],
-    [false, true, 'turboConsole.showScope navigation@0', 'turboConsole.hideScripts navigation@1'],
-    [true, true, 'turboConsole.hideScope navigation@0', 'turboConsole.hideScripts navigation@1']
-  ])('GIVEN scopes shown is %s and scripts shown is %s', (scopeShown, scriptsShown, scopeToggle, scriptsToggle) => {
-    it('WHEN the view title is read THEN only the matching toggles are there', () => {
+  describe.each([[false], [true]])('GIVEN a workspace with scripts and every toggle set to %s', (isShown) => {
+    it('WHEN the view title is read THEN it holds Refresh, the two graphs and View Options, and nothing for the overflow menu', () => {
       const keys = {
         view: TREE_VIEW,
         'turboConsole.hasScripts': true,
-        'turboConsole.scopeShown': scopeShown,
-        'turboConsole.scriptsShown': scriptsShown,
-        'turboConsole.predictionShown': false,
-        'turboConsole.affectedShown': false,
+        'turboConsole.scopeShown': isShown,
+        'turboConsole.scriptsShown': isShown,
+        'turboConsole.predictionShown': isShown,
+        'turboConsole.affectedShown': isShown,
         'config.turboConsole.treeMode': 'list'
       };
 
       const items = shownIn(MENUS['view/title'], keys);
-      const expected = [
-        scopeToggle,
-        scriptsToggle,
-        'turboConsole.showPrediction navigation@6',
-        'turboConsole.showAffected navigation@7',
-        'turboConsole.refresh navigation@3',
-        'turboConsole.showFolders navigation@2',
-        'turboConsole.openPackageGraph navigation@4',
-        'turboConsole.showAllTaskGraphs navigation@5'
-      ];
 
-      expect(items).toStrictEqual(expected.toSorted());
+      expect(items).toStrictEqual([
+        'turboConsole.openPackageGraph navigation@4',
+        'turboConsole.refresh navigation@3',
+        'turboConsole.showAllTaskGraphs navigation@5',
+        'turboConsole.viewOptions navigation@6'
+      ]);
     });
   });
 
@@ -146,18 +136,6 @@ describe('FEATURE: tree menus by context value (spec 1c-a §4.12)', () => {
   });
 
   describe.each([
-    [false, 'turboConsole.showPrediction navigation@6'],
-    [true, 'turboConsole.hidePrediction navigation@6']
-  ])('GIVEN prediction shown is %s', (predictionShown, placement) => {
-    it(`WHEN the view title is read THEN only ${placement} is there of the pair`, () => {
-      const keys = { view: TREE_VIEW, 'turboConsole.predictionShown': predictionShown };
-      const title = shownIn(MENUS['view/title'], keys).filter((entry) => entry.includes('Prediction'));
-
-      expect(title).toStrictEqual([placement]);
-    });
-  });
-
-  describe.each([
     [false, 'turboConsole.showPrediction'],
     [true, 'turboConsole.hidePrediction']
   ])('GIVEN prediction shown is %s', (predictionShown, command) => {
@@ -166,18 +144,6 @@ describe('FEATURE: tree menus by context value (spec 1c-a §4.12)', () => {
       const shown = MENUS.commandPalette.filter((entry) => entry.command.endsWith('Prediction') && whenMatches(entry.when, keys));
 
       expect(shown.map((entry) => entry.command)).toStrictEqual([command]);
-    });
-  });
-
-  describe.each([
-    [false, 'turboConsole.showAffected navigation@7'],
-    [true, 'turboConsole.hideAffected navigation@7']
-  ])('GIVEN affected shown is %s', (affectedShown, placement) => {
-    it(`WHEN the view title is read THEN only ${placement} is there of the pair`, () => {
-      const keys = { view: TREE_VIEW, 'turboConsole.affectedShown': affectedShown };
-      const title = shownIn(MENUS['view/title'], keys).filter((entry) => AFFECTED_TOGGLE.test(entry));
-
-      expect(title).toStrictEqual([placement]);
     });
   });
 
@@ -194,18 +160,14 @@ describe('FEATURE: tree menus by context value (spec 1c-a §4.12)', () => {
   });
 
   describe.each([[false], [true]])('GIVEN the workspace has no scripts and scripts shown is %s', (scriptsShown) => {
-    it('WHEN the view title and the palette are read THEN neither Scripts command is there', () => {
+    it('WHEN the command palette is read THEN neither Scripts command is there', () => {
       const keys = {
-        view: TREE_VIEW,
         'turboConsole.active': true,
         'turboConsole.hasScripts': false,
-        'turboConsole.scriptsShown': scriptsShown,
-        'config.turboConsole.treeMode': 'list'
+        'turboConsole.scriptsShown': scriptsShown
       };
-      const title = shownIn(MENUS['view/title'], keys).filter((placement) => placement.includes('Scripts'));
       const palette = paletteScriptsOf(keys);
 
-      expect(title).toStrictEqual([]);
       expect(palette).toStrictEqual([]);
     });
   });

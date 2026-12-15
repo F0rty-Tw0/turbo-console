@@ -62,8 +62,8 @@ const onSettings = (event: vscode.ConfigurationChangeEvent, tree: PackagesTreeAp
 };
 
 /**
- * A toggle's two view-title commands (spec §4.8, 1c-b). The toggle already restored the stored choice and sent its context
- * key when it was built, before the view is visible, so the title icon never shows the wrong state; the commands only write
+ * A toggle's Show and Hide commands (spec §4.8, 1c-b). The toggle already restored the stored choice and sent its context
+ * key when it was built, before the view is visible, so the palette never offers the wrong one; the commands only write
  * through it. A rejected write reaches the caller; the toggle has logged it.
  */
 const registerToggle = (toggle: ScriptsToggleApi, showId: string, hideId: string): vscode.Disposable => {

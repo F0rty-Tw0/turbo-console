@@ -6,7 +6,7 @@ export type ToggleStore = {
 
 /**
  * What a toggle needs from the editor: the `workspaceState` it stores the choice in, `setKey` mirroring it to the context
- * key it is given (the one the title-bar commands read), and `log` taking a finished line (`logTextOf`).
+ * key it is given (the one the palette's Show/Hide commands read), and `log` taking a finished line (`logTextOf`).
  */
 export type ScriptsTogglePorts = {
   readonly store: ToggleStore;

@@ -7,6 +7,7 @@ This build is published as `turbo-console-dev.turbo-console`. A later Marketplac
 - Packages view: every package with its tasks, shown as folders or as a flat list, with icons from your file icon theme.
 - Show Scripts and Hide Scripts: list a package's `package.json` scripts next to its turbo tasks, or hide them.
 - Show Package Scopes and Hide Package Scopes: show the `@scope/` prefix on package names, or hide it.
+- View Options…: one button in the Packages title bar to show or hide scripts, package scopes, cache prediction and affected packages, and to switch between folders and a flat list.
 - Run and Stop a task from its row. The row shows how the run ended, its cache status and its duration.
 - Run Task Without Cache: run one task with turbo's cache skipped.
 - Run Without Turbo: run a task's `package.json` script through your package manager in a terminal, so you can type into it.
