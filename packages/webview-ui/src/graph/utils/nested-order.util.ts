@@ -35,7 +35,9 @@ const paddedOf = (reach: Reach): Reach => {
 const titleReachOf = (cards: Reach[], titleWidth: number, layout: LeafLayout): Reach => {
   const leftOf = (reach: Reach): number => valueAt(layout.x, reach.leaf) - reach.px;
   const leftmostOf = (best: Reach, reach: Reach): Reach => {
-    const isFurther = leftOf(reach) < leftOf(best);
+    const left = leftOf(reach);
+    const bestLeft = leftOf(best);
+    const isFurther = left < bestLeft;
 
     return isFurther ? reach : best;
   };

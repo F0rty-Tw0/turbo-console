@@ -114,21 +114,34 @@ describe('FEATURE: GraphModuleLayout Tidy lines', () => {
       await runs.settle(0, CROSSED_RESULT);
     });
 
-    it('WHEN the reader tidies a line through ui THEN the cards are placed once, ui off the line along x', () => {
-      layout.tidy();
+    describe('WHEN the reader tidies a line through ui', () => {
+      beforeEach(() => {
+        layout.tidy();
+      });
 
-      const placed = canvas.setPositions.mock.lastCall?.[0];
+      it('THEN the cards are placed once', () => {
+        expect(canvas.setPositions).toHaveBeenCalledOnce();
+      });
 
-      expect(canvas.setPositions).toHaveBeenCalledOnce();
-      expect(placed).toHaveProperty([UI_ID, 'y'], 100);
-      expect(placed).not.toHaveProperty([UI_ID, 'x'], 0);
-    });
+      it('THEN ui is placed off the line', () => {
+        const placed = canvas.setPositions.mock.lastCall?.[0];
 
-    it('WHEN the reader tidies THEN the camera stays and nothing is laid out again', () => {
-      layout.tidy();
+        expect(placed).not.toHaveProperty([UI_ID, 'x'], 0);
+      });
 
-      expect([view.setViewport.mock.calls, view.fit.mock.calls, view.open.mock.calls]).toStrictEqual([[], [], []]);
-      expect(runs.count()).toBe(1);
+      it('THEN ui keeps its y', () => {
+        const placed = canvas.setPositions.mock.lastCall?.[0];
+
+        expect(placed).toHaveProperty([UI_ID, 'y'], 100);
+      });
+
+      it('THEN the camera stays', () => {
+        expect([view.setViewport.mock.calls, view.fit.mock.calls, view.open.mock.calls]).toStrictEqual([[], [], []]);
+      });
+
+      it('THEN nothing is laid out again', () => {
+        expect(runs.count()).toBe(1);
+      });
     });
 
     it('WHEN the reader dragged ui off the line and tidies THEN no card moves', () => {

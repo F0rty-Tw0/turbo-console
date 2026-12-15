@@ -11,6 +11,11 @@ import { droppedOf, laidSceneOf, linesNearCardsOf, newClashesOf } from '../test/
 import { seededRandomOf } from '../test/utils/seeded-random.spec.util.ts';
 import { leafWidthOf } from '../test/utils/straight-lines.spec.util.ts';
 
+type ClearedDrop = {
+  readonly dropped: NestedPlacement;
+  readonly cleared: Positions;
+};
+
 const SCENES: NestedSceneName[] = ['coreFolders', 'vscodeFeature'];
 
 const DROPS = 100;
@@ -30,6 +35,23 @@ const clearedOf = (placement: NestedPlacement, now: () => number): Positions => 
 
   return clearNestedLinesOf(graph, titleWidths, positions, now);
 };
+
+/** `placement` with one card dropped onto another and cleared, `DROPS` seeded times, each drop from the undropped positions. */
+const clearedDropsOf = (placement: NestedPlacement): ClearedDrop[] => {
+  const random = seededRandomOf(DROP_SEED);
+  const dropOf = (): ClearedDrop => {
+    const positions = droppedOf(placement.positions, random);
+    const dropped: NestedPlacement = { ...placement, positions };
+    const cleared = clearedOf(dropped, frozenNow);
+    const drop: ClearedDrop = { dropped, cleared };
+
+    return drop;
+  };
+
+  return Array.from({ length: DROPS }, dropOf);
+};
+
+const sumOf = (counts: number[]): number => counts.reduce((sum, count) => sum + count, 0);
 
 describe('FEATURE: folder-safe clear-lines pass over real elkjs module layouts', { timeout: REAL_ELK_TIMEOUT_MS }, () => {
   let placements: Record<NestedSceneName, NestedPlacement>;
@@ -73,20 +95,25 @@ describe('FEATURE: folder-safe clear-lines pass over real elkjs module layouts',
       expect(leafWidthOf(placement.graph, cleared)).toBeLessThanOrEqual(widthCap);
     });
 
-    it('WHEN one card is dropped onto another, 100 seeded times, THEN no drop gains a clash', () => {
-      const placement = placements[name];
-      const random = seededRandomOf(DROP_SEED);
-      const gainedOf = (): string[] => {
-        const positions = droppedOf(placement.positions, random);
-        const dropped: NestedPlacement = { ...placement, positions };
-        const cleared = clearedOf(dropped, frozenNow);
+    describe('WHEN one card is dropped onto another, 100 seeded times, and each drop cleared', () => {
+      let drops: ClearedDrop[];
 
-        return newClashesOf(dropped, cleared);
-      };
+      beforeAll(() => {
+        drops = clearedDropsOf(placements[name]);
+      }, REAL_ELK_HOOK_TIMEOUT_MS);
 
-      const gained = Array.from({ length: DROPS }, gainedOf).flat();
+      it('THEN no drop gains a clash', () => {
+        const gained = drops.flatMap(({ dropped, cleared }) => newClashesOf(dropped, cleared));
 
-      expect(gained).toStrictEqual([]);
+        expect(gained).toStrictEqual([]);
+      });
+
+      it('THEN at most half as many lines run through cards, over all drops', () => {
+        const before = sumOf(drops.map(({ dropped }) => linesNearCardsOf(dropped, dropped.positions, 0)));
+        const after = sumOf(drops.map(({ dropped, cleared }) => linesNearCardsOf(dropped, cleared, 0)));
+
+        expect(after).toBeLessThanOrEqual(before / 2);
+      });
     });
   });
 
@@ -99,11 +126,18 @@ describe('FEATURE: folder-safe clear-lines pass over real elkjs module layouts',
       expect(newClashesOf(placements.coreFolders, cleared)).not.toStrictEqual([]);
     });
 
-    it('WHEN the folder-safe pass clears it THEN cards move and none clash that did not', () => {
-      const cleared = clearedOf(placements.coreFolders, frozenNow);
+    describe('WHEN the folder-safe pass clears it', () => {
+      it('THEN cards move', () => {
+        const cleared = clearedOf(placements.coreFolders, frozenNow);
 
-      expect(cleared).not.toBe(placements.coreFolders.positions);
-      expect(newClashesOf(placements.coreFolders, cleared)).toStrictEqual([]);
+        expect(cleared).not.toBe(placements.coreFolders.positions);
+      });
+
+      it('THEN no cards or frames clash that did not', () => {
+        const cleared = clearedOf(placements.coreFolders, frozenNow);
+
+        expect(newClashesOf(placements.coreFolders, cleared)).toStrictEqual([]);
+      });
     });
   });
 

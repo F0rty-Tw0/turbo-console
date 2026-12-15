@@ -131,7 +131,8 @@ const bestOf = (solve: Solve): Candidate => {
   for (let round = 1; round <= CLEAR_SWEEPS_MAX; round++) {
     const worstOrder = sweep(order, xs);
     const worstSlot = sweep(slots, xs);
-    const isSettled = Math.max(worstOrder, worstSlot) <= CLEAR_SLACK_PX;
+    const worst = Math.max(worstOrder, worstSlot);
+    const isSettled = worst <= CLEAR_SLACK_PX;
     const isCheck = isSettled || round % CLEAR_CHECK_EVERY === 0;
 
     if (isCheck) {
@@ -146,7 +147,8 @@ const bestOf = (solve: Solve): Candidate => {
       }
 
       const isStale = staleChecks >= CLEAR_STALE_CHECKS_MAX;
-      const isLate = solve.elapsed() > CLEAR_NESTED_BUDGET_MS;
+      const elapsedMs = solve.elapsed();
+      const isLate = elapsedMs > CLEAR_NESTED_BUDGET_MS;
       const isDone = isSettled || best.crossings === 0 || isStale || isLate;
 
       if (isDone) break;

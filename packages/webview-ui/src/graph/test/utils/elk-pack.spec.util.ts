@@ -19,7 +19,7 @@ export const leafNodeOf = (id: string): ElkNode => {
   return leaf;
 };
 
-/** A compound holding `children`. */
+/** A compound holding `children`: a folder, a wrapper or a plain root, by its id. */
 export const compoundNodeOf = (id: string, children: ElkNode[]): ElkNode => {
   const compound: ElkNode = { id, children };
 

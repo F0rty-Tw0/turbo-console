@@ -16,7 +16,9 @@ const nodesUnder = (
 
     if (leaf === undefined) return [];
 
-    return [{ kind: 'card', leaf }];
+    const card: NestedNode = { kind: 'card', leaf };
+
+    return [card];
   };
   const nodesOf = (child: ElkNode): NestedNode[] => {
     const isLeaf = isElkLeaf(child);
@@ -31,8 +33,9 @@ const nodesUnder = (
     if (children.length === 0) return [];
 
     const titleWidth = titleWidths.get(child.id) ?? 0;
+    const folder: NestedNode = { kind: 'folder', id: child.id, titleWidth, children };
 
-    return [{ kind: 'folder', id: child.id, titleWidth, children }];
+    return [folder];
   };
   const children = parent.children ?? [];
 

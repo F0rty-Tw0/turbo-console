@@ -60,18 +60,32 @@ describe('FEATURE: layoutRoutingOf', () => {
   });
 
   describe('GIVEN package mode', () => {
-    it('WHEN the reader tidies THEN the package layouts tidy once, guarded', () => {
-      routingIn(PACKAGES).tidy();
+    describe('WHEN the reader tidies', () => {
+      beforeEach(() => {
+        routingIn(PACKAGES).tidy();
+      });
 
-      expect(calls).toStrictEqual(['packages tidy']);
-      expect(guard).toHaveBeenCalledOnce();
+      it('THEN the package layouts tidy once', () => {
+        expect(calls).toStrictEqual(['packages tidy']);
+      });
+
+      it('THEN the step is guarded', () => {
+        expect(guard).toHaveBeenCalledOnce();
+      });
     });
 
-    it('WHEN the reader re-lays out THEN the package layouts re-lay out once, guarded', () => {
-      routingIn(PACKAGES).relayout();
+    describe('WHEN the reader re-lays out', () => {
+      beforeEach(() => {
+        routingIn(PACKAGES).relayout();
+      });
 
-      expect(calls).toStrictEqual(['packages relayout']);
-      expect(guard).toHaveBeenCalledOnce();
+      it('THEN the package layouts re-lay out once', () => {
+        expect(calls).toStrictEqual(['packages relayout']);
+      });
+
+      it('THEN the step is guarded', () => {
+        expect(guard).toHaveBeenCalledOnce();
+      });
     });
   });
 
