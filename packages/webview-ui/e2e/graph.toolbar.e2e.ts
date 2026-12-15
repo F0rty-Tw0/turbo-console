@@ -62,6 +62,26 @@ test.describe('FEATURE: graph toolbar', () => {
   );
 
   test(
+    'GIVEN the details graph, Tidy lines shows in package mode only and comes back with it',
+    { annotation: AC1 },
+    async ({ graphHost, graphPage, graphTask, graphToolbar }): Promise<void> => {
+      await test.step('WHEN the page is opened', async (): Promise<void> => graphPage.open());
+
+      await test.step('AND the details graph is sent', async (): Promise<void> => graphHost.sendState(DETAILS_STUB));
+
+      await test.step('THEN Tidy lines shows', async (): Promise<void> => graphToolbar.expectTidyShown(true));
+
+      await test.step('WHEN Tasks is pressed', async (): Promise<void> => graphTask.enter());
+
+      await test.step('THEN Tidy lines is hidden', async (): Promise<void> => graphToolbar.expectTidyShown(false));
+
+      await test.step('WHEN Packages is pressed', async (): Promise<void> => graphTask.leave());
+
+      await test.step('THEN Tidy lines shows again', async (): Promise<void> => graphToolbar.expectTidyShown(true));
+    }
+  );
+
+  test(
     'GIVEN the details graph, the Codicon stylesheet and font load under the graph CSP',
     { annotation: AC7 },
     async ({ graphHost, graphPage, graphToolbar }): Promise<void> => {

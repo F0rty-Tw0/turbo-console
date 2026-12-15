@@ -11,7 +11,15 @@ type PanelToggle = 'Controls' | 'Details';
 const TOGGLE_NAMES: Readonly<Record<PanelToggle, RegExp>> = { Controls: /^Controls/, Details: /^Details/ };
 
 /** The package graph's own parts, which modules mode hides (spec AC 1, AC 14). */
-const PACKAGE_PARTS = ['#graph-controls', '#graph-details', '.legend-button', '.graph-legend', '.widget-row', '.graph-location'];
+const PACKAGE_PARTS = [
+  '#graph-controls',
+  '#graph-details',
+  '.legend-button',
+  '.graph-legend',
+  '.widget-row',
+  '.graph-location',
+  '.tidy-button'
+];
 
 /**
  * The toolbar's Panels toggles and the two module asides: Controls with its Focus section (the target line and Clear focus)
@@ -83,7 +91,7 @@ export class GraphModulePanels {
     await expect(this.depth).toHaveValue(String(depth));
   }
 
-  /** No package Controls, package Details, legend, widget row or location shows. */
+  /** No package Controls, package Details, legend, widget row, location or Tidy lines shows. */
   public async expectPackagePartsHidden(): Promise<void> {
     for (const selector of PACKAGE_PARTS) {
       const shown = this.page.locator(selector).filter({ visible: true });
