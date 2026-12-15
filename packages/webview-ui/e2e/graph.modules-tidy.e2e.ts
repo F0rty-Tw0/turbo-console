@@ -1,4 +1,12 @@
-import { BACK_LABEL } from './common/graph-modules.const.ts';
+import {
+  BACK_LABEL,
+  DENSE_CARD_IDS,
+  DENSE_D9_IDS,
+  DENSE_GRAPH_ID,
+  DENSE_GRAPH_OPEN_IDS,
+  DENSE_SRC_ID,
+  DENSE_SRC_OPEN_IDS
+} from './common/graph-modules.const.ts';
 import { test } from './graph-modules.fixture.ts';
 import { MODULES_DENSE_STUB } from './test/stubs/graph-modules.stub.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
@@ -6,30 +14,10 @@ import { FIT_LABEL, TIDY_LABEL } from '../src/graph/common/graph.const.ts';
 
 const TIDY = { description: '2026-12-15-modules-tidy-lines', type: 'requirement' };
 
-const SRC_ID = 'dir:src';
-
-const GRAPH_ID = 'dir:src/graph';
-
 /** The file card the tests select before the press. */
 const PICKED_ID = 'file:index.ts';
 
 const PACKAGE_IDS = ['app', 'lib', 'ui'];
-
-const LAYERS = ['common', 'data-access', 'domain-logic', 'feature', 'test', 'ui', 'utils'];
-
-const LAYER_IDS = LAYERS.map((name): string => `${GRAPH_ID}/${name}`);
-
-const SRC_CARD_IDS = ['file:src/main.ts', 'dir:src/bridge', 'dir:src/details', 'dir:src/shared', 'dir:src/styles'];
-
-/** The first view: only the root is open. */
-const ROOT_OPEN_IDS = ['dir:', SRC_ID, PICKED_ID, 'pkg:lib'];
-
-const SRC_OPEN_IDS = ['dir:', SRC_ID, PICKED_ID, ...SRC_CARD_IDS, GRAPH_ID, 'pkg:lib'];
-
-/** The cards drawn with `src` and `src/graph` open; those two and the root are boxes round them. */
-const CARD_IDS = [PICKED_ID, ...SRC_CARD_IDS, 'file:src/graph/graph.ts', ...LAYER_IDS, 'pkg:lib'];
-
-const GRAPH_OPEN_IDS = ['dir:', SRC_ID, GRAPH_ID, ...CARD_IDS];
 
 test.describe('FEATURE: Tidy lines in package modules', () => {
   test(
@@ -58,24 +46,22 @@ test.describe('FEATURE: Tidy lines in package modules', () => {
         await graphList.pick('app');
         await graphModules.pressShowModules();
         await graphModulesHost.answerModules(MODULES_DENSE_STUB);
-        await graphModules.expectIds(ROOT_OPEN_IDS);
+        await graphModules.expectIds(DENSE_D9_IDS);
       });
 
       await test.step('AND the src and src/graph cards are tapped open', async (): Promise<void> => {
-        await graphCanvas.tapNode(SRC_ID);
-        await graphModules.expectIds(SRC_OPEN_IDS);
-        await graphCanvas.tapNode(GRAPH_ID);
-        await graphModules.expectIds(GRAPH_OPEN_IDS);
+        await graphCanvas.tapNode(DENSE_SRC_ID);
+        await graphModules.expectIds(DENSE_SRC_OPEN_IDS);
+        await graphCanvas.tapNode(DENSE_GRAPH_ID);
+        await graphModules.expectIds(DENSE_GRAPH_OPEN_IDS);
       });
 
       await test.step('AND the view is fitted and index.ts selected', async (): Promise<void> => {
         await graphPage.pressButton(FIT_LABEL);
         await graphCanvas.tapNode(PICKED_ID);
         await graphModules.expectState(PICKED_ID, 'selected');
-        await graphModulesTidy.rememberCards(CARD_IDS);
+        await graphModulesTidy.rememberCards(DENSE_CARD_IDS);
       });
-
-      const camera = await graphModules.camera();
 
       await test.step('THEN Tidy lines shows', async (): Promise<void> => graphToolbar.expectTidyShown(true));
 
@@ -83,9 +69,10 @@ test.describe('FEATURE: Tidy lines in package modules', () => {
 
       await test.step('THEN a card moves', async (): Promise<void> => graphModulesTidy.expectCardMoved());
 
-      await test.step('AND no two cards overlap', async (): Promise<void> => graphModulesTidy.expectCardsApart());
+      await test.step('AND no cards or folder frames overlap', async (): Promise<void> =>
+        graphModulesTidy.expectCardsAndFramesApart());
 
-      await test.step('AND the camera stays', async (): Promise<void> => graphModules.expectCamera(camera));
+      await test.step('AND the camera stays', async (): Promise<void> => graphModulesTidy.expectCameraStays());
 
       await test.step('AND index.ts stays selected', async (): Promise<void> => graphModules.expectState(PICKED_ID, 'selected'));
 

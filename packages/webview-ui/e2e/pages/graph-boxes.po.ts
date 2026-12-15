@@ -3,7 +3,7 @@ import { expect } from '@playwright/test';
 
 import { GraphCanvas } from './graph-canvas.po.ts';
 import { GraphProbePage } from './graph-probe.po.ts';
-import type { Position, Positions } from '../../src/bridge/common/graph-state.type.ts';
+import type { Positions } from '../../src/bridge/common/graph-state.type.ts';
 import type { ProbeFolder, ProbeNode, ProbeState } from '../../src/graph/common/graph-probe.type.ts';
 import { GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
 import type { ElementRect, ViewportPoint } from '../common/playwright.type.ts';
@@ -11,6 +11,7 @@ import { readRect } from '../test/utils/element-rect.spec.util.ts';
 import { boxRectOf, findFolder, holdsCentre, membershipFaultsOf, overlapFaultsOf } from '../test/utils/graph-folders.spec.util.ts';
 import { freeGrabbableSpotOn } from '../test/utils/graph-grab.spec.util.ts';
 import { sortedNames } from '../test/utils/graph-package.spec.util.ts';
+import { centresOf } from '../test/utils/graph-positions.spec.util.ts';
 
 const ZOOM_IN_NOTCH = -100;
 
@@ -21,12 +22,6 @@ const keyOf = (folder: ProbeFolder): string => folder.folder;
 const widthOf = (folder: ProbeFolder): number => folder.renderedWidth;
 
 const stateOf = (folder: ProbeFolder): ProbeState => folder.state;
-
-const centreEntry = (node: ProbeNode): [string, Position] => {
-  const centre: Position = { x: node.x, y: node.y };
-
-  return [node.id, centre];
-};
 
 const opacityEntry = (node: ProbeNode): [string, number] => [node.id, node.effectiveOpacity];
 
@@ -51,7 +46,7 @@ export class GraphBoxesPage {
   public async modelPositions(): Promise<Positions> {
     const nodes = await this.probe.nodes();
 
-    return Object.fromEntries(nodes.map(centreEntry));
+    return centresOf(nodes);
   }
 
   public async packageOpacities(): Promise<[string, number][]> {
