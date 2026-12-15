@@ -1,4 +1,5 @@
 import type { PlainEdgeState } from './common/graph-folder-links.type.ts';
+import { U0_GROUPED_VIEWPORT } from './common/graph.const.ts';
 import { test as base } from './graph.fixture.ts';
 import { GraphPlainEdges } from './pages/graph-plain-edges.po.ts';
 import { THEME_DARK_STUB } from './test/stubs/graph-theme.stub.ts';
@@ -39,6 +40,7 @@ const STATES: PlainEdgeState[] = [
 test.describe('FEATURE: every edge draws as a plain bezier over the folder boxes and under the cards', () => {
   for (const { name, collapsed, shown } of STATES)
     test(`GIVEN the U0 workspace grouped in the dark theme with ${name} THEN every package edge and folder link is a bezier at card depth, and a line inside the libs box shows over its fill`, async ({
+      graphCanvas,
       graphFolders,
       graphHost,
       graphLook,
@@ -47,7 +49,7 @@ test.describe('FEATURE: every edge draws as a plain bezier over the folder boxes
       graphProbe
     }): Promise<void> => {
       await test.step('WHEN the page is opened grouped in the dark theme and the U0 state is sent', async (): Promise<void> => {
-        await graphPage.open({ savedState: GROUPED_SAVED });
+        await graphPage.open({ savedState: GROUPED_SAVED, viewport: U0_GROUPED_VIEWPORT });
         await graphLook.applyTheme(THEME_DARK_STUB);
         await graphHost.sendState(U0);
       });
@@ -61,7 +63,12 @@ test.describe('FEATURE: every edge draws as a plain bezier over the folder boxes
       await test.step('THEN every drawn package edge and folder link is a bezier at card depth', async (): Promise<void> =>
         graphPlainEdges.expectEveryLinePlain(shown));
 
-      await test.step('AND the data-queue to data-cache line shows over the libs box fill', async (): Promise<void> =>
+      await test.step('WHEN Fit frames the graph', async (): Promise<void> => {
+        await graphPage.pressButton(FIT_LABEL);
+        await graphCanvas.expectAllNodesInView();
+      });
+
+      await test.step('THEN the data-queue to data-cache line shows over the libs box fill', async (): Promise<void> =>
         graphPlainEdges.expectInkOnEdge(INNER, BOX_FILL, EDGE_INK, name));
     });
 

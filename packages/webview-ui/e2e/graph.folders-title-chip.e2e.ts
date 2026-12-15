@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 
+import { U0_GROUPED_VIEWPORT } from './common/graph.const.ts';
 import { test as base } from './graph-routes.fixture.ts';
 import { GraphTitleChip } from './pages/graph-title-chip.po.ts';
 import { THEME_DARK_STUB, THEME_HC_STUB, THEME_LIGHT_STUB } from './test/stubs/graph-theme.stub.ts';
@@ -38,7 +39,7 @@ test.describe('FEATURE: the folder title chip', () => {
       { annotation: CHIP },
       async ({ graphCanvas, graphHost, graphLook, graphPage, graphProbe, graphTitleChip }): Promise<void> => {
         await test.step('GIVEN the U0 workspace grouped in the theme, laid out and framed', async (): Promise<void> => {
-          await graphPage.open({ savedState: GROUPED_SAVED });
+          await graphPage.open({ savedState: GROUPED_SAVED, viewport: U0_GROUPED_VIEWPORT });
           await graphLook.applyTheme(theme);
           await graphHost.sendState(U0_STATE_STUB);
           await graphProbe.expectLayoutEngine('elk');
