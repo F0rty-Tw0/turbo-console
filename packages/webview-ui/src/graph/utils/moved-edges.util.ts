@@ -1,6 +1,6 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { leafEdgesOf } from './line-crossings.util.ts';
+import { leafEdgesOf } from './leaf-layout.util.ts';
 import type { Positions } from '../../bridge/common/graph-state.type.ts';
 
 /** The ids of the edges of `graph` with an end whose centre differs between `before` and `after`. */
