@@ -142,13 +142,13 @@ export const cacheCase = async (scene: GraphScene): Promise<void> => {
     const state = requireState(scene);
     const positioned = positionedNamesOf(state);
 
-    const edgeIds = state.edges.map(edgeIdOf);
-    // no fixture route has more than ROUTE_BENDS_MAX bends, so every edge comes back routed
+    const edgeIds = new Set(state.edges.map(edgeIdOf));
+    // the clear-lines pass drops the route of every edge with a moved end, so only some edges (maybe none) come back routed
     const routed = Object.keys(state.folderRoutes ?? {});
 
     assert.equal(state.hash, firstHash);
     assert.deepEqual(sorted(positioned), sorted(state.packages.map((pkg): string => pkg.name)));
-    assert.deepEqual(sorted(routed), sorted(edgeIds));
+    assert.ok(routed.every((id): boolean => edgeIds.has(id)));
     assert.equal(state.routes, null);
   });
 };
