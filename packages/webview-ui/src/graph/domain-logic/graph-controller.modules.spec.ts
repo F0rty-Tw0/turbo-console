@@ -4,6 +4,7 @@ import { createGraphController } from './graph-controller.ts';
 import { GraphModuleMode } from './graph-module-mode.ts';
 import type { GraphModuleSitesMessage, ModuleEnd } from '../../bridge/common/graph-module-sites.type.ts';
 import type { GraphPackageModulesMessage } from '../../bridge/common/graph-modules.type.ts';
+import type { GraphReady, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState, ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import { MODULES_DROPPED_WARNING, MODULES_MODE_CLASS, SHOW_MODULES_LABEL } from '../common/graph-module.const.ts';
 import type { GraphController } from '../common/graph-page.type.ts';
@@ -12,7 +13,14 @@ import type { RectPx, WidgetRects, WidgetViews } from '../common/widget.type.ts'
 import type { PackageSideDepsMock } from '../test/common/graph-package-side.type.ts';
 import { packageSideDepsMock } from '../test/mocks/graph-package-side.mock.ts';
 import { MODULE_SITES_FOUND_STUB } from '../test/stubs/graph-host-message.stub.ts';
-import { FLAT_POSITIONS_STUB, STATE_STUB } from '../test/stubs/graph-layouts.stub.ts';
+import {
+  CROSSED_POSITIONS_STUB,
+  CROSSED_ROUTES_STUB,
+  CROSSED_STATE_STUB,
+  FLAT_POSITIONS_STUB,
+  SAVED_FLAT_STUB,
+  STATE_STUB
+} from '../test/stubs/graph-layouts.stub.ts';
 import { MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
 import { withClassIn } from '../test/utils/class-elements.spec.util.ts';
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
@@ -50,6 +58,21 @@ const B_SITES: GraphModuleSitesMessage = { ...WEB_SITES, from: FROM_B };
 const WEB_RECT: RectPx = { x1: 0, y1: 0, x2: 100, y2: 32 };
 
 const WEB_RECTS: WidgetRects = { boxes: new Map(), collapsed: new Map(), selected: WEB_RECT, zoom: 1 };
+
+/** The crossed package layout cached as ELK laid it out, so Tidy lines has a box to move. */
+const CROSSED_CACHED: GraphReady = { ...CROSSED_STATE_STUB, positions: CROSSED_POSITIONS_STUB, routes: CROSSED_ROUTES_STUB };
+
+/** The package `a` of the crossed graph, holding web's modules. */
+const A_FOUND: GraphPackageModulesMessage = { ...WEB_FOUND, packageName: 'a' };
+
+const COLUMN_TOP: Position = { x: 0, y: 0 };
+
+const COLUMN_MIDDLE: Position = { x: 0, y: 100 };
+
+const COLUMN_BOTTOM: Position = { x: 0, y: 200 };
+
+/** The first view's three cards in one column, so the index.ts → src line runs through the `@s/x` stub. */
+const CROSSED_CARDS: Positions = { 'file:index.ts': COLUMN_TOP, 'pkg:@s/x': COLUMN_MIDDLE, 'dir:src': COLUMN_BOTTOM };
 
 const SHIFT_F10 = Object.assign(new Event('keydown'), { key: 'F10', shiftKey: true });
 
@@ -236,6 +259,53 @@ describe('FEATURE: createGraphController modules messages', () => {
       item?.click();
 
       expect(mock.deps.bridge.post).toHaveBeenLastCalledWith({ type: 'scanModules', packageName: 'web' });
+    });
+  });
+
+  describe('GIVEN a cached package layout with a line through a box', () => {
+    let controller: GraphController;
+
+    const positionsPostCount = (): number => {
+      const calls = vi.mocked(mock.deps.bridge.post).mock.calls;
+
+      return calls.filter(([message]) => message.type === 'positions').length;
+    };
+
+    beforeEach(() => {
+      vi.mocked(mock.deps.bridge.savedState).mockReturnValue(SAVED_FLAT_STUB);
+      controller = createGraphController(mock.deps);
+      controller.receive({ type: 'state', state: CROSSED_CACHED });
+    });
+
+    it('WHEN Tidy lines is clicked in package mode THEN the package layout is placed and posted once', () => {
+      const before = positionsPostCount();
+
+      mock.view.setPositions.mockClear();
+      mock.page.tidy.click();
+
+      expect([positionsPostCount() - before, mock.view.setPositions.mock.calls.length]).toStrictEqual([1, 1]);
+    });
+
+    describe('WHEN Tidy lines is clicked with the modules of a Shown', () => {
+      let before: number;
+
+      beforeEach(async () => {
+        controller.receive({ type: 'showModules', name: 'a' });
+        controller.receive(A_FOUND);
+        await mock.runs.settle(mock.runs.count() - 1, resultOf('modules', CROSSED_CARDS));
+        vi.mocked(mock.view.modules.positions).mockReturnValue(CROSSED_CARDS);
+        before = positionsPostCount();
+        mock.view.setPositions.mockClear();
+        mock.page.tidy.click();
+      });
+
+      it('THEN the module cards are placed once', () => {
+        expect(mock.view.modules.setPositions).toHaveBeenCalledOnce();
+      });
+
+      it('THEN the package layout is neither placed nor posted', () => {
+        expect([positionsPostCount() - before, mock.view.setPositions.mock.calls.length]).toStrictEqual([0, 0]);
+      });
     });
   });
 

@@ -84,7 +84,6 @@ export class GraphPackageSide {
       onPlaced,
       onGroupingOff: (): void => this.filtering.groupingOff()
     });
-    deps.page.tidy.addEventListener('click', (): void => void this.guard((): void => this.layouts.tidy()));
   }
 
   public show(state: GraphState, at: number): void {

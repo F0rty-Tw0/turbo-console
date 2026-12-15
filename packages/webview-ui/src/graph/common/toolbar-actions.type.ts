@@ -16,13 +16,17 @@ export type ExportActions = {
   readonly showNotice: TaskPanel['notice'];
 };
 
-/** What `wireToolbar` hangs the toolbar, Retry and Reload clicks on; `relayout` is the controller's guarded Re-layout. */
+/** What `wireToolbar` hangs the toolbar, Retry and Reload clicks on; `relayout` and `tidy` act by mode (`layoutRoutingOf`). */
 export type ToolbarWiring = {
-  readonly page: Pick<PageElements, 'fit' | 'relayout' | 'exportImage' | 'retry' | 'reload' | 'taskScreen'>;
+  readonly page: Pick<PageElements, 'fit' | 'relayout' | 'tidy' | 'exportImage' | 'retry' | 'reload' | 'taskScreen'>;
   readonly view: Pick<GraphView, 'fit' | 'exportPng'>;
   readonly bridge: Pick<Bridge, 'post'>;
   readonly background: () => string;
   readonly relayout: () => void;
+  readonly tidy: () => void;
   /** Task mode's notice line, which also shows in package mode for `PACKAGE_NOTICE_MS`. */
   readonly showNotice: TaskPanel['notice'];
 };
+
+/** Re-layout and Tidy lines, each on the graph of the mode on screen. */
+export type LayoutRouting = Pick<ToolbarWiring, 'relayout' | 'tidy'>;

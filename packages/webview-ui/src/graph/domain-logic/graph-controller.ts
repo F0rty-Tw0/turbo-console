@@ -1,6 +1,7 @@
 import { GraphCardClock } from './graph-card-clock.ts';
 import { probeFactsOf } from './graph-controller-facts.ts';
 import { GraphFrames } from './graph-frames.ts';
+import { layoutRoutingOf } from './graph-layout-routing.ts';
 import { graphLocationOf } from './graph-location.ts';
 import { reportDropped } from './graph-module-wire-parts.ts';
 import { messageSuspenderOf, modeGroupHiderOf, moduleModeOf, resumeModules } from './graph-module-wiring.ts';
@@ -90,10 +91,10 @@ class GraphPageController {
     this.routing = new GraphStateRouting({ tasks: this.tasks, modules: this.modules, packages: this.packages, hideModes, now });
     this.reveal = packageRevealOf(this.tasks, this.packages, this.view);
     this.location = graphLocationOf({ page, widgetViews, modes, packages: this.packages, tasks: this.tasks, reveal: this.reveal });
-    const relayout = (): void => this.relayout();
+    const { relayout, tidy } = layoutRoutingOf({ packages: this.packages, tasks: this.tasks, modules: this.modules });
     const showNotice = (text: string | null): void => this.tasks.notice(text);
 
-    wireToolbar({ page, view: this.view, bridge, background: deps.background, relayout, showNotice });
+    wireToolbar({ page, view: this.view, bridge, background: deps.background, relayout, tidy, showNotice });
     wirePanelSashes({ root: page.root, body: page.body, sashes: page.sashes, overlay: deps.overlay, store: modes });
     resumeModules(this.modules, modes);
   }
@@ -151,16 +152,6 @@ class GraphPageController {
     this.packages.runs(message.runs);
     applyRunMarks(this.view.tasks, message);
     this.clock.runs(message.elapsed, at);
-  }
-
-  /** Re-layout and Retry act on the graph of the mode on screen; the package side never lays out under the modules canvas. */
-  private relayout(): void {
-    const isModuleMode = this.modules.isActive();
-    const isTaskMode = this.tasks.isActive();
-
-    if (isModuleMode) this.modules.relayout();
-    else if (isTaskMode) void this.tasks.layout.relayout();
-    else void this.packages.guard(async (): Promise<void> => this.packages.layouts.relayout());
   }
 }
 
