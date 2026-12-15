@@ -1,5 +1,6 @@
 import { NODE_SIZE_STUB } from './node-size.stub.ts';
 import type { ModuleCounts, ModulesFound } from '../../../bridge/common/graph-modules.type.ts';
+import type { Position, Positions } from '../../../bridge/common/graph-state.type.ts';
 import type { ModuleMeasures, ModuleShown } from '../../common/module-scene.type.ts';
 import type { NodeSize } from '../../common/node-size.type.ts';
 
@@ -28,6 +29,28 @@ export const MODULES_FOUND_STUB: ModulesFound = {
   skipped: 0,
   limit: null,
   dropped: 0
+};
+
+const INDEX_TOP: Position = { x: 0, y: 0 };
+
+const UI_UNDER_INDEX: Position = { x: 0, y: 100 };
+
+const A_UNDER_UI: Position = { x: 0, y: 200 };
+
+const LIB_RIGHT: Position = { x: 400, y: 300 };
+
+const STUB_RIGHT: Position = { x: 400, y: 500 };
+
+/**
+ * The cards of `MODULES_FOUND_STUB` with src expanded and tests hidden: index.ts, ui and a.ts in one column, so the
+ * index.ts → a.ts line runs through ui; lib and `@s/x` stand clear to the right.
+ */
+export const MODULES_CROSSED_POSITIONS_STUB: Positions = {
+  'file:index.ts': INDEX_TOP,
+  'dir:src/ui': UI_UNDER_INDEX,
+  'file:src/a.ts': A_UNDER_UI,
+  'dir:src/lib': LIB_RIGHT,
+  'pkg:@s/x': STUB_RIGHT
 };
 
 export const ALL_SHOWN_STUB: ModuleShown = { types: true, tests: true, lazies: true };

@@ -119,7 +119,7 @@ export type ModuleModeHooks = {
 
 /**
  * Modules mode as the page controller holds it: what the state routing asks of it, the host's messages and the leave,
- * Re-layout and Retry (`relayout`), and the canvas events (`input`).
+ * Re-layout and Retry (`relayout`), Tidy lines (`tidy`), and the canvas events (`input`).
  */
 export type PageModuleMode = {
   readonly isActive: () => boolean;
@@ -132,6 +132,8 @@ export type PageModuleMode = {
   readonly suspend: () => void;
   /** Draws the saved view again with the camera kept; Shown, or Failed over a kept graph, only. */
   readonly relayout: () => void;
+  /** Tidy lines: the clear-lines pass on the cards as they stand; nothing while none is drawn or a layout is in flight. */
+  readonly tidy: () => void;
   readonly input: HandledModules;
 };
 
@@ -145,6 +147,8 @@ export type ModuleLayoutDeps = {
   readonly showGraph: LayoutScreen['showGraph'];
   /** A draw that threw while still the one asked for last; the canvas is already empty. */
   readonly onFailure: (error: unknown) => void;
+  /** The clock, in ms, of the clear-lines pass's time budget. */
+  readonly now: () => number;
 };
 
 /** The module layout as the screen drives it (`GraphModuleLayout`). */
