@@ -1,24 +1,23 @@
+import { valueAt } from './typed-array.util.ts';
 import { CLEAR_LEVEL_PX, CLEAR_MARGIN_PX } from '../common/clear-lines.const.ts';
 import type { LeafLayout } from '../common/clear-lines.type.ts';
 
-const at = (values: Float64Array | Int32Array, index: number): number => values[index] ?? 0;
-
 /** The x where edge `link`'s straight line meets the height of leaf `r`'s centre, with the input x's. */
 const lineXOf = (layout: LeafLayout, link: number, r: number): number => {
-  const s = at(layout.sources, link);
-  const t = at(layout.targets, link);
-  const ys = at(layout.y, s);
-  const run = ((at(layout.x, t) - at(layout.x, s)) * (at(layout.y, r) - ys)) / (at(layout.y, t) - ys);
+  const s = valueAt(layout.sources, link);
+  const t = valueAt(layout.targets, link);
+  const ys = valueAt(layout.y, s);
+  const run = ((valueAt(layout.x, t) - valueAt(layout.x, s)) * (valueAt(layout.y, r) - ys)) / (valueAt(layout.y, t) - ys);
 
-  return at(layout.x, s) + run;
+  return valueAt(layout.x, s) + run;
 };
 
 /** Whether edge `link`'s line gets slots past leaf `r`: r is not an end, the line is not level and it spans r's grown box in y. */
 const hasSlot = (layout: LeafLayout, link: number, r: number): boolean => {
-  const s = at(layout.sources, link);
-  const t = at(layout.targets, link);
-  const [ys, yt, yr] = [at(layout.y, s), at(layout.y, t), at(layout.y, r)];
-  const reach = at(layout.height, r) / 2 + CLEAR_MARGIN_PX;
+  const s = valueAt(layout.sources, link);
+  const t = valueAt(layout.targets, link);
+  const [ys, yt, yr] = [valueAt(layout.y, s), valueAt(layout.y, t), valueAt(layout.y, r)];
+  const reach = valueAt(layout.height, r) / 2 + CLEAR_MARGIN_PX;
   const isEnd = r === s || r === t;
   const isLevel = Math.abs(yt - ys) < CLEAR_LEVEL_PX;
   const isApart = yr + reach < Math.min(ys, yt) || yr - reach > Math.max(ys, yt);
@@ -42,7 +41,7 @@ export const lineSidesOf = (layout: LeafLayout): Int8Array => {
 
       const lineX = lineXOf(layout, link, r);
 
-      sides[link * count + r] = lineX >= at(layout.x, r) ? 1 : -1;
+      sides[link * count + r] = lineX >= valueAt(layout.x, r) ? 1 : -1;
     }
   }
 
@@ -52,7 +51,9 @@ export const lineSidesOf = (layout: LeafLayout): Int8Array => {
 const rootOf = (parents: Int32Array, leaf: number): number => {
   let root = leaf;
 
-  while (parents[root] !== root) root = parents[root] ?? root;
+  while (parents[root] !== root) {
+    root = parents[root] ?? root;
+  }
 
   return root;
 };
@@ -61,15 +62,21 @@ const rootOf = (parents: Int32Array, leaf: number): number => {
 const fansOf = (layout: LeafLayout, sides: Int8Array, r: number, parents: Int32Array): number[][] => {
   const count = layout.ids.length;
   const links = Array.from(layout.sources.keys()).filter((link) => sides[link * count + r] !== 0);
-  const ends = links.flatMap((link) => [at(layout.sources, link), at(layout.targets, link)]);
+  const ends = links.flatMap((link) => [valueAt(layout.sources, link), valueAt(layout.targets, link)]);
   const fans = new Map<number, number[]>();
 
-  for (const end of ends) parents[end] = end;
-
-  for (const link of links) parents[rootOf(parents, at(layout.sources, link))] = rootOf(parents, at(layout.targets, link));
+  for (const end of ends) {
+    parents[end] = end;
+  }
 
   for (const link of links) {
-    const root = rootOf(parents, at(layout.sources, link));
+    const sourceRoot = rootOf(parents, valueAt(layout.sources, link));
+
+    parents[sourceRoot] = rootOf(parents, valueAt(layout.targets, link));
+  }
+
+  for (const link of links) {
+    const root = rootOf(parents, valueAt(layout.sources, link));
     const fan = fans.get(root) ?? [];
 
     fan.push(link);
@@ -82,9 +89,9 @@ const fansOf = (layout: LeafLayout, sides: Int8Array, r: number, parents: Int32A
 /** The one side of leaf `r` all lines of `fan` keep: the side that needs the shorter x move of r to clear them all. */
 const fanSideOf = (layout: LeafLayout, fan: number[], r: number): number => {
   const xs = fan.map((link) => lineXOf(layout, link, r));
-  const reach = at(layout.width, r) / 2 + CLEAR_MARGIN_PX;
-  const rightMove = Math.max(...xs) - (at(layout.x, r) - reach);
-  const leftMove = at(layout.x, r) + reach - Math.min(...xs);
+  const reach = valueAt(layout.width, r) / 2 + CLEAR_MARGIN_PX;
+  const rightMove = Math.max(...xs) - (valueAt(layout.x, r) - reach);
+  const leftMove = valueAt(layout.x, r) + reach - Math.min(...xs);
 
   return rightMove < leftMove ? -1 : 1;
 };
@@ -109,7 +116,9 @@ export const fanSidesOf = (layout: LeafLayout, sides: Int8Array, leaves: number[
 
       isSplit = true;
 
-      for (const link of fan) fanned[link * count + r] = side;
+      for (const link of fan) {
+        fanned[link * count + r] = side;
+      }
     }
   }
 
