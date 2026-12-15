@@ -39,6 +39,12 @@ const MONOREPO_PACKAGES = 100;
 /** A monorepo the pass finishes well inside its budget, so the budget alone cannot keep it fast. */
 const MIDSIZE_PACKAGES = 50;
 
+/**
+ * The pass reads its clock about once per sweep, so this caps the sweeps on a clock that never moves: 327 seen with the
+ * stale exit, 2,102 without it (2026-12-15).
+ */
+const CLOCK_CALLS_MAX = 1000;
+
 /** A clock reading far past any pass budget. */
 const LATE_MS = 1e12;
 
@@ -147,10 +153,13 @@ describe('FEATURE: clear-lines pass over real elkjs package layouts', { timeout:
   });
 
   describe('GIVEN a synthetic 50-package monorepo in folders and a budget clock that never moves', () => {
-    it('WHEN it is cleared 5 times THEN the fastest pass still takes under 100 ms, as the solve stops gaining', () => {
-      const fastestMs = fastestPassMsOf(midsize, frozenNow);
+    it('WHEN it is cleared THEN the pass reads the clock under 1,000 times, as the solve stops gaining', () => {
+      const centres = nestedCentresOf(midsize);
+      const now = vi.fn<() => number>(() => 0);
 
-      expect(fastestMs).toBeLessThan(PASS_MS_MAX);
+      clearLinesOf(midsize, centres, now);
+
+      expect(now.mock.calls.length).toBeLessThan(CLOCK_CALLS_MAX);
     });
   });
 });
