@@ -55,7 +55,7 @@ export const tidyLayout = (deps: GraphLayoutsDeps, snapshots: DragSnapshots, mod
   if (drawn === null || before === undefined) return;
 
   const graph = layoutGraphOf(drawn, mode, deps.sizeOf);
-  const positions = clearLinesOf(graph, before);
+  const positions = clearLinesOf(graph, before, deps.now);
 
   if (positions === before) return;
 

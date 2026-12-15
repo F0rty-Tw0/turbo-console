@@ -9,10 +9,10 @@ import { withoutRoutes } from '../utils/elk-routes.util.ts';
 import { movedEdgeIdsOf } from '../utils/moved-edges.util.ts';
 
 /** An ELK `result` with its boxes slid along x off every straight line through them, less the routes of the edges they moved; a fallback as it is. */
-const clearedOf = (graph: ElkNode, result: LayoutResult): LayoutResult => {
+const clearedOf = (graph: ElkNode, result: LayoutResult, now: () => number): LayoutResult => {
   if (result.engine !== 'elk') return result;
 
-  const positions = clearLinesOf(graph, result.positions);
+  const positions = clearLinesOf(graph, result.positions, now);
   const movedIds = movedEdgeIdsOf(graph, result.positions, positions);
   const routes = withoutRoutes(result.routes, movedIds);
   const cleared: LayoutResult = { ...result, positions, routes };
@@ -66,6 +66,6 @@ export class GraphLayoutRuns {
 
     if (result === null) return null;
 
-    return clearedOf(graph, result);
+    return clearedOf(graph, result, this.deps.now);
   }
 }

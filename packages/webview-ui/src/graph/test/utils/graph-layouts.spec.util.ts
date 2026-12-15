@@ -1,6 +1,7 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import { vi } from 'vitest';
 
+import { frozenNow } from './frozen-clock.spec.util.ts';
 import type { Bridge } from '../../../bridge/common/bridge.type.ts';
 import type { WebviewMessage } from '../../../bridge/common/details-message.type.ts';
 import type { GraphWebviewMessage } from '../../../bridge/common/graph-message.type.ts';
@@ -39,6 +40,7 @@ export const layoutsRigOf = (): LayoutsRig => {
     runner: runs.runner,
     sizeOf,
     drawn: (): DrawnGraph | null => drawn,
+    now: frozenNow,
     onDrawn,
     onPlaced,
     onGroupingOff

@@ -7,7 +7,7 @@ export const CLEAR_ROW_GAP_PX = 20;
 /** The share of its distance back to ELK's x every leaf moves after each sweep. */
 export const CLEAR_PULL_BACK = 0.02;
 
-/** The most projection sweeps one pass runs. */
+/** The most projection sweeps the first solve runs. */
 export const CLEAR_SWEEPS_MAX = 2000;
 
 /**
@@ -15,6 +15,12 @@ export const CLEAR_SWEEPS_MAX = 2000;
  * sweep's pull-back: after it every pulled slot sits inside the margin again, so no state would ever beat the input.
  */
 export const CLEAR_CHECK_EVERY = 25;
+
+/** A solve stops after this many crossing counts in a row that keep the best state: a dense graph never settles. */
+export const CLEAR_STALE_CHECKS_MAX = 8;
+
+/** The wall-clock time one pass may take, both solves included, in ms; past it the pass keeps the best state so far. */
+export const CLEAR_BUDGET_MS = 50;
 
 /** A kept state is at most max(this × the input's width, the input's width + `CLEAR_WIDTH_FLOOR_PX`) wide. */
 export const CLEAR_WIDTH_FACTOR = 2;
@@ -26,9 +32,9 @@ export const CLEAR_WIDTH_FLOOR_PX = 400;
 export const CLEAR_PAIR_CAP = 200_000;
 
 /**
- * Above this many constraints the pass returns its input, and the build stops there. One sweep costs about 3 terms per
- * constraint, 2,000 sweeps run at most, so 20,000 caps the sweeps near 120 M term updates (estimated 0.2–0.5 s); U0
- * builds 449 (flat) and 541 (grouped), the repo graphs 14 and 21, and a 2,000-leaf row 1,999. Leaves × edges does not bound it: two folders of 150 side by side need 22,500.
+ * Above this many constraints the pass returns its input, and the build stops there. A build near the cap takes about
+ * 7 ms and one sweep about 0.8 ms, so both solves still reach crossing checks inside `CLEAR_BUDGET_MS`. Leaves × edges
+ * does not bound the count: two folders of 150 side by side need 22,500.
  */
 export const CLEAR_CONSTRAINTS_MAX = 20_000;
 
@@ -40,6 +46,6 @@ export const CLEAR_LEVEL_PX = 1;
 
 /**
  * The most projection sweeps the second solve runs, with each fan of lines split around a crossed box on one side of it.
- * U0 runs it on every layout without gain; 2,000 sweeps doubled its pass time and cleared no more repo drags than 100.
+ * 100 clear the repo drag cases; more add time without clearing more.
  */
 export const CLEAR_RETRY_SWEEPS_MAX = 100;

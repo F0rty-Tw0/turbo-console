@@ -10,6 +10,7 @@ import type { Position, Positions } from '../../bridge/common/graph-state.type.t
 import type { LeafLayout } from '../common/clear-lines.type.ts';
 import type { Rect } from '../test/common/layout-quality.type.ts';
 import { REAL_ELK_HOOK_TIMEOUT_MS, REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
+import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { leafWidthOf, repoInputOf, straightCrossingsOf } from '../test/utils/straight-lines.spec.util.ts';
 import { u0InputOf } from '../test/utils/u0-layout.spec.util.ts';
 
@@ -223,7 +224,7 @@ const clearedRealOf = async (input: ElkNode): Promise<Cleared> => {
   const elk = new elkConstructor();
   const graph = await elk.layout(input);
   const positions = nestedCentresOf(graph);
-  const result = clearLinesOf(graph, positions);
+  const result = clearLinesOf(graph, positions, frozenNow);
   const cleared: Cleared = { graph, input: positions, result };
 
   return cleared;
@@ -239,26 +240,26 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
   describe('GIVEN three leaves in a column a, b, c and an edge a→c', () => {
     describe('WHEN cleared', () => {
       it('THEN the line crosses no box', () => {
-        const result = clearLinesOf(COLUMN_GRAPH, COLUMN_POSITIONS);
+        const result = clearLinesOf(COLUMN_GRAPH, COLUMN_POSITIONS, frozenNow);
 
         expect(straightCrossingsOf(COLUMN_GRAPH, result, 2)).toBe(0);
       });
 
       it('THEN every y equals the input', () => {
-        const result = clearLinesOf(COLUMN_GRAPH, COLUMN_POSITIONS);
+        const result = clearLinesOf(COLUMN_GRAPH, COLUMN_POSITIONS, frozenNow);
 
         expect(ysOf(result)).toStrictEqual(ysOf(COLUMN_POSITIONS));
       });
 
       it('THEN b moved', () => {
-        const result = clearLinesOf(COLUMN_GRAPH, COLUMN_POSITIONS);
+        const result = clearLinesOf(COLUMN_GRAPH, COLUMN_POSITIONS, frozenNow);
 
         expect(result['b']?.x).not.toBe(50);
       });
     });
 
     it('WHEN b already sits clear of the line THEN the input comes back', () => {
-      const result = clearLinesOf(COLUMN_GRAPH, CLEAR_POSITIONS);
+      const result = clearLinesOf(COLUMN_GRAPH, CLEAR_POSITIONS, frozenNow);
 
       expect(result).toStrictEqual(CLEAR_POSITIONS);
     });
@@ -266,7 +267,7 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
 
   describe('GIVEN the crossed column with d a row gap left of b, the line right of b', () => {
     it('WHEN cleared THEN d stays left of b, the two boxes apart', () => {
-      const result = clearLinesOf(ROW_MATE_GRAPH, ROW_MATE_POSITIONS);
+      const result = clearLinesOf(ROW_MATE_GRAPH, ROW_MATE_POSITIONS, frozenNow);
 
       expect(xOf(result, 'b') - xOf(result, 'd')).toBeGreaterThan(LEAF_WIDTH);
     });
@@ -277,7 +278,7 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
       const { graph, input } = wideColumnOf(4);
       const width = leafWidthOf(graph, input);
 
-      const result = clearLinesOf(graph, input);
+      const result = clearLinesOf(graph, input, frozenNow);
 
       expect(leafWidthOf(graph, result)).toBeLessThanOrEqual(widthCapOf(width));
     });
@@ -287,7 +288,7 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
     it('WHEN cleared THEN the middle boxes leave the fan and no line crosses a box', () => {
       const { graph, input } = fanOf(4);
 
-      const result = clearLinesOf(graph, input);
+      const result = clearLinesOf(graph, input, frozenNow);
 
       expect(straightCrossingsOf(graph, result, 2)).toBe(0);
     });
@@ -296,7 +297,7 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
       const { graph, input } = fanOf(4);
       const width = leafWidthOf(graph, input);
 
-      const result = clearLinesOf(graph, input);
+      const result = clearLinesOf(graph, input, frozenNow);
 
       expect(leafWidthOf(graph, result)).toBeLessThanOrEqual(widthCapOf(width));
     });
@@ -304,7 +305,7 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
 
   describe('GIVEN a, b, c side by side in a row and an edge a→c', () => {
     it('WHEN cleared THEN the input comes back', () => {
-      const result = clearLinesOf(COLUMN_GRAPH, ROW_POSITIONS);
+      const result = clearLinesOf(COLUMN_GRAPH, ROW_POSITIONS, frozenNow);
 
       expect(result).toStrictEqual(ROW_POSITIONS);
     });
@@ -312,7 +313,7 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
 
   describe('GIVEN two folders side by side, the right one a single leaf in no row of the left one', () => {
     it('WHEN cleared THEN the two folder frames do not overlap', () => {
-      const result = clearLinesOf(FOLDERS_GRAPH, OFF_ROW_FOLDERS_POSITIONS);
+      const result = clearLinesOf(FOLDERS_GRAPH, OFF_ROW_FOLDERS_POSITIONS, frozenNow);
       const left = frameOf(COLUMN_IDS, result);
       const right = frameOf(['g'], result);
 
@@ -322,7 +323,7 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
 
   describe('GIVEN two folders side by side, the right one a single leaf beside the crossed leaf', () => {
     it('WHEN cleared THEN the two folder frames do not overlap', () => {
-      const result = clearLinesOf(FOLDERS_GRAPH, FOLDERS_POSITIONS);
+      const result = clearLinesOf(FOLDERS_GRAPH, FOLDERS_POSITIONS, frozenNow);
       const left = frameOf(COLUMN_IDS, result);
       const right = frameOf(['g'], result);
 
@@ -330,7 +331,7 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
     });
 
     it('WHEN cleared THEN the line crosses no box', () => {
-      const result = clearLinesOf(FOLDERS_GRAPH, FOLDERS_POSITIONS);
+      const result = clearLinesOf(FOLDERS_GRAPH, FOLDERS_POSITIONS, frozenNow);
 
       expect(straightCrossingsOf(FOLDERS_GRAPH, result, 2)).toBe(0);
     });
@@ -338,7 +339,7 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
     it('WHEN cleared THEN the width stays within the cap', () => {
       const width = leafWidthOf(FOLDERS_GRAPH, FOLDERS_POSITIONS);
 
-      const result = clearLinesOf(FOLDERS_GRAPH, FOLDERS_POSITIONS);
+      const result = clearLinesOf(FOLDERS_GRAPH, FOLDERS_POSITIONS, frozenNow);
 
       expect(leafWidthOf(FOLDERS_GRAPH, result)).toBeLessThanOrEqual(widthCapOf(width));
     });
@@ -348,7 +349,7 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
     it('WHEN cleared THEN the input comes back', () => {
       const { graph, input } = pastCapOf(1497, 1399);
 
-      const result = clearLinesOf(graph, input);
+      const result = clearLinesOf(graph, input, frozenNow);
 
       expect(result).toStrictEqual(input);
     });

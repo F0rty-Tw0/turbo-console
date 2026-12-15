@@ -54,6 +54,8 @@ export type GraphLayoutsDeps = {
   readonly runner: LayoutRunner;
   readonly sizeOf: NodeSizer;
   readonly drawn: () => DrawnGraph | null;
+  /** The clock, in ms, of the clear-lines pass's time budget. */
+  readonly now: () => number;
   /** After the first draw of a hash: the controller restores filters, inspection and camera. */
   readonly onDrawn: (saved: GraphViewState | null) => void;
   /** After every placement on screen: cache, layout result, switch, Re-layout; a first draw calls it after `onDrawn`. */

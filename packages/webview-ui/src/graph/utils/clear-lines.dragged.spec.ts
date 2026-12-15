@@ -7,6 +7,7 @@ import { nestedCentresOf } from './elk-centres.util.ts';
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { REAL_ELK_HOOK_TIMEOUT_MS, REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
+import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { repoInputOf, straightCrossingsOf } from '../test/utils/straight-lines.spec.util.ts';
 
 /** A repo package layout as Tidy lines meets it: the ELK input graph, the laid-out graph and the cleared positions. */
@@ -23,7 +24,7 @@ const at = (positions: Positions, id: string): Position => positions[id] ?? { x:
 const repoLayoutOf = async (mode: LayoutGrouping): Promise<RepoLayout> => {
   const input = repoInputOf(mode);
   const graph = await new elkConstructor().layout(input);
-  const cleared = clearLinesOf(graph, nestedCentresOf(graph));
+  const cleared = clearLinesOf(graph, nestedCentresOf(graph), frozenNow);
   const layout: RepoLayout = { input, graph, cleared };
 
   return layout;
@@ -51,7 +52,7 @@ const coreMovedOf = (positions: Positions, dx: number): Positions => {
 };
 
 /** The Tidy lines pass: the clear-lines pass over the ELK input graph and the on-screen positions. */
-const tidiedOf = (layout: RepoLayout, dragged: Positions): Positions => clearLinesOf(layout.input, dragged);
+const tidiedOf = (layout: RepoLayout, dragged: Positions): Positions => clearLinesOf(layout.input, dragged, frozenNow);
 
 describe('FEATURE: clear-lines pass over a dragged repo package layout (Tidy lines)', { timeout: REAL_ELK_TIMEOUT_MS }, () => {
   let repo: Record<LayoutGrouping, RepoLayout>;

@@ -1,6 +1,6 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import elkConstructor from 'elkjs/lib/elk.bundled.js';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { clearLinesOf } from './clear-lines.util.ts';
 import { nestedCentresOf } from './elk-centres.util.ts';
@@ -8,6 +8,8 @@ import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { Positions } from '../../bridge/common/graph-state.type.ts';
 import { REAL_ELK_HOOK_TIMEOUT_MS, REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
 import { U0_BASELINE } from '../test/common/straight-lines.const.ts';
+import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
+import { monorepoInputOf } from '../test/utils/monorepo-graph.spec.util.ts';
 import { leafWidthOf, repoInputOf, straightCrossingsOf } from '../test/utils/straight-lines.spec.util.ts';
 import { u0InputOf } from '../test/utils/u0-layout.spec.util.ts';
 
@@ -36,6 +38,17 @@ const TIMING_RUNS = 5;
  */
 const PASS_MS_MAX = 100;
 
+/** About the size where the pass froze the page for a second before it had a time budget. */
+const MONOREPO_PACKAGES = 100;
+
+/** A monorepo the pass finishes well inside its budget, so the budget alone cannot keep it fast. */
+const MIDSIZE_PACKAGES = 50;
+
+/** A clock reading far past any pass budget. */
+const LATE_MS = 1e12;
+
+const realNow = (): number => performance.now();
+
 const layOut = async (input: ElkNode): Promise<ElkNode> => {
   const elk = new elkConstructor();
 
@@ -45,19 +58,20 @@ const layOut = async (input: ElkNode): Promise<ElkNode> => {
 const clearedOf = (graph: ElkNode): Positions => {
   const centres = nestedCentresOf(graph);
 
-  return clearLinesOf(graph, centres);
+  return clearLinesOf(graph, centres, frozenNow);
 };
 
 /**
  * The fastest of `TIMING_RUNS` clear-lines passes over `graph`, in ms, after one untimed warm-up run. The fastest run
- * shuts out noise from spec files running in parallel (the median failed 1 run in 5 next to the real-ELK specs).
+ * shuts out noise from spec files running in parallel (the median failed 1 run in 5 next to the real-ELK specs). The
+ * pass's own budget runs on `now`.
  */
-const fastestPassMsOf = (graph: ElkNode): number => {
+const fastestPassMsOf = (graph: ElkNode, now: () => number): number => {
   const centres = nestedCentresOf(graph);
   const timeOf = (): number => {
     const start = performance.now();
 
-    clearLinesOf(graph, centres);
+    clearLinesOf(graph, centres, now);
 
     return performance.now() - start;
   };
@@ -71,10 +85,17 @@ const fastestPassMsOf = (graph: ElkNode): number => {
 describe('FEATURE: clear-lines pass over real elkjs package layouts', { timeout: REAL_ELK_TIMEOUT_MS }, () => {
   let repo: Record<LayoutGrouping, ElkNode>;
   let u0: Record<PackageView, ElkNode>;
+  let monorepo: Record<LayoutGrouping, ElkNode>;
+  let midsize: ElkNode;
 
   beforeAll(async () => {
     repo = { flat: await layOut(repoInputOf('flat')), folders: await layOut(repoInputOf('folders')) };
     u0 = { pkgFlat: await layOut(u0InputOf('pkgFlat')), pkgGrouped: await layOut(u0InputOf('pkgGrouped')) };
+    monorepo = {
+      flat: await layOut(monorepoInputOf(MONOREPO_PACKAGES, 'flat')),
+      folders: await layOut(monorepoInputOf(MONOREPO_PACKAGES, 'folders'))
+    };
+    midsize = await layOut(monorepoInputOf(MIDSIZE_PACKAGES, 'folders'));
   }, REAL_ELK_HOOK_TIMEOUT_MS);
 
   describe('GIVEN the repo fixture laid out by its production builder', () => {
@@ -82,6 +103,16 @@ describe('FEATURE: clear-lines pass over real elkjs package layouts', { timeout:
       const graph = repo[mode];
 
       expect(straightCrossingsOf(graph, clearedOf(graph), 2)).toBe(0);
+    });
+
+    it('WHEN the flat view is cleared on a clock already past the pass budget THEN its positions come back as they are', () => {
+      const graph = repo.flat;
+      const centres = nestedCentresOf(graph);
+      const now = vi.fn<() => number>().mockReturnValueOnce(0).mockReturnValue(LATE_MS);
+
+      const cleared = clearLinesOf(graph, centres, now);
+
+      expect(cleared).toBe(centres);
     });
   });
 
@@ -100,7 +131,25 @@ describe('FEATURE: clear-lines pass over real elkjs package layouts', { timeout:
     });
 
     it.each(U0_VIEWS)('WHEN %s is cleared 5 times THEN the fastest pass takes under 100 ms', (view) => {
-      expect(fastestPassMsOf(u0[view])).toBeLessThan(PASS_MS_MAX);
+      const fastestMs = fastestPassMsOf(u0[view], realNow);
+
+      expect(fastestMs).toBeLessThan(PASS_MS_MAX);
+    });
+  });
+
+  describe('GIVEN a synthetic 100-package monorepo laid out by the production builder', () => {
+    it.each(REPO_MODES)('WHEN the %s view is cleared 5 times THEN the fastest pass takes under 100 ms', (mode) => {
+      const fastestMs = fastestPassMsOf(monorepo[mode], realNow);
+
+      expect(fastestMs).toBeLessThan(PASS_MS_MAX);
+    });
+  });
+
+  describe('GIVEN a synthetic 50-package monorepo in folders and a budget clock that never moves', () => {
+    it('WHEN it is cleared 5 times THEN the fastest pass still takes under 100 ms, as the solve stops gaining', () => {
+      const fastestMs = fastestPassMsOf(midsize, frozenNow);
+
+      expect(fastestMs).toBeLessThan(PASS_MS_MAX);
     });
   });
 });
