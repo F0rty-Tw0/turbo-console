@@ -52,3 +52,21 @@ export const CLEAR_RETRY_SWEEPS_MAX = 100;
 
 /** Two boxes or frames clash when they overlap by more than this many px in both x and y. */
 export const CLASH_SLACK_PX = 1;
+
+/** The wall-clock time the folder-safe pass may sweep, in ms; read only at a check, so one check always runs. */
+export const CLEAR_NESTED_BUDGET_MS = 200;
+
+/** A state whose repair is still going this many ms into the folder-safe pass is dropped. */
+export const CLEAR_NESTED_REPAIR_MS = 400;
+
+/** Above this many order rows the folder-safe pass returns its input, and the build stops there. */
+export const CLEAR_NESTED_ROWS_MAX = 150_000;
+
+/** The most sweeps over the order rows alone that repair one state. */
+export const CLEAR_NESTED_REPAIR_SWEEPS_MAX = 400;
+
+/** A state counts as repaired once no order row was short by more than this many px in a sweep. */
+export const CLEAR_NESTED_REPAIR_SLACK_PX = 0.5;
+
+/** The shares of its move from the input each repaired state is tried at. */
+export const CLEAR_NESTED_SHARES = [1, 0.75, 0.5, 0.25];
