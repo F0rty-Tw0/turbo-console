@@ -72,6 +72,16 @@ export const boardsState = (): GraphReady => {
   return state;
 };
 
+/** `boardsState()` less `docs → @acme/utils`: a tree whose fresh layout no straight line crosses, so the clear-lines pass moves no box and every edge keeps its ELK route. */
+export const boardsTreeState = (): GraphReady => {
+  const base = boardsState();
+  const isTreeEdge = (edge: GraphEdge): boolean => edge.source !== 'docs' || edge.target !== '@acme/utils';
+  const edges = base.edges.filter(isTreeEdge);
+  const state: GraphReady = { ...base, edges };
+
+  return state;
+};
+
 /** `boardsState()` with the flat layout cached and each package's tags set, the filters' fixture. */
 export const taggedBoardsState = (): GraphReady => {
   const base = boardsState();
