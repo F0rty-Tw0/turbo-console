@@ -10,7 +10,7 @@ const MODE: ToolbarGroup = { name: 'Mode', buttons: ['Packages', 'Tasks'] };
 
 const PANELS: ToolbarGroup = { name: 'Panels', buttons: ['Controls', 'Details'] };
 
-const VIEW: ToolbarGroup = { name: 'View', buttons: ['Fit', 'Re-layout', 'Export image', 'Legend'] };
+const VIEW: ToolbarGroup = { name: 'View', buttons: ['Fit', 'Re-layout', 'Tidy lines', 'Export image', 'Legend'] };
 
 const GROUPS: ToolbarGroup[] = [MODE, PANELS, VIEW];
 
@@ -47,6 +47,9 @@ test.describe('FEATURE: graph toolbar', () => {
 
       await test.step('AND Re-layout draws a refresh icon', async (): Promise<void> =>
         graphToolbar.expectIcon('Re-layout', 'refresh'));
+
+      await test.step('AND Tidy lines draws an arrow-both icon', async (): Promise<void> =>
+        graphToolbar.expectIcon('Tidy lines', 'arrow-both'));
 
       await test.step('AND Export image draws a desktop-download icon', async (): Promise<void> =>
         graphToolbar.expectIcon('Export image', 'desktop-download'));

@@ -1,17 +1,17 @@
-import { keepDrag } from './graph-layout-actions.ts';
+import { keepDrag, noticeOf, showNotice, tidyLayout } from './graph-layout-actions.ts';
 import { GraphLayoutRuns } from './graph-layout-runs.ts';
 import { GraphLayoutSnapshots } from './graph-layout-snapshots.ts';
 import { postLayout } from './layout-post.ts';
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { GraphReady, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
-import type { GraphLayoutsDeps, LayoutNotice } from '../common/graph-layouts.type.ts';
+import type { GraphLayoutsDeps } from '../common/graph-layouts.type.ts';
 import type { DrawnGraph, GraphDrag } from '../common/graph-page.type.ts';
 import type { LayoutEngine } from '../common/graph-probe.type.ts';
 import type { LayoutResult } from '../common/layout.type.ts';
 import { modeGroupsOf } from '../utils/folder-group.util.ts';
 import { freshViewStateOf } from '../utils/fresh-view-state.util.ts';
-import { arrivalOf, fallbackNoticeOf, groupingOf, progressNoticeOf, switchPlanOf } from '../utils/layout-plan.util.ts';
+import { arrivalOf, groupingOf, progressNoticeOf, switchPlanOf } from '../utils/layout-plan.util.ts';
 
 /**
  * The flat and the grouped layout of the drawn hash: a snapshot and an engine per mode, the checkbox's mode and the
@@ -79,7 +79,9 @@ export class GraphLayouts {
     this.checked = next;
 
     if (plan === 'keep') {
-      this.showNotice(this.noticeOf(next));
+      const notice = noticeOf(this.snapshots, next);
+
+      showNotice(this.deps, notice);
 
       return;
     }
@@ -90,7 +92,7 @@ export class GraphLayouts {
       return;
     }
 
-    this.showNotice(progressNoticeOf(next));
+    showNotice(this.deps, progressNoticeOf(next));
 
     const isRunning = this.runs.isRunning(next);
 
@@ -121,6 +123,15 @@ export class GraphLayouts {
   /** Keeps a drag in the snapshot on screen, its touched edges straight, and posts it for that mode's cache unless its layout fell back. */
   public dragged(drag: GraphDrag): void {
     keepDrag(this.deps, this.snapshots, this.onScreen, drag);
+  }
+
+  /** Tidy lines: the clear-lines pass on the layout on screen, kept as a drag; nothing before a draw or while that mode lays out. */
+  public tidy(): void {
+    const isRunning = this.runs.isRunning(this.onScreen);
+
+    if (!this.hasDrawn || isRunning) return;
+
+    tidyLayout(this.deps, this.snapshots, this.onScreen);
   }
 
   public reset(): void {
@@ -180,7 +191,7 @@ export class GraphLayouts {
 
     view.setPositions(positions);
     view.relinkFolders();
-    this.deps.screen.showNotice(this.noticeOf(mode));
+    this.deps.screen.showNotice(noticeOf(this.snapshots, mode));
     this.onScreen = mode;
     this.deps.onPlaced(mode);
     view.fit();
@@ -201,17 +212,5 @@ export class GraphLayouts {
     this.hasDrawn = true;
     this.deps.onDrawn(this.saved);
     this.deps.onPlaced(mode);
-  }
-
-  /** The notice line shows or hides and moves the canvas; Cytoscape keeps its old offset for a debounce unless told. */
-  private showNotice(notice: LayoutNotice): void {
-    this.deps.screen.showNotice(notice);
-    this.deps.view.resize();
-  }
-
-  private noticeOf(mode: LayoutGrouping): LayoutNotice {
-    const fallbackCause = this.snapshots.fallbackCauseOf(mode);
-
-    return fallbackNoticeOf(fallbackCause);
   }
 }

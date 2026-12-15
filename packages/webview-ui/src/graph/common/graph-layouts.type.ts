@@ -36,11 +36,13 @@ export type LayoutScreen = {
   readonly showNotice: (notice: LayoutNotice) => void;
 };
 
-/** What keeping a drag reads and writes of the layout snapshots (`GraphLayoutSnapshots`). */
+/** What keeping a drag, Tidy lines and the notice line read and write of the layout snapshots (`GraphLayoutSnapshots`). */
 export type DragSnapshots = {
   readonly drag: (mode: LayoutGrouping, positions: Positions, touched: string[]) => void;
+  readonly positionsOf: (mode: LayoutGrouping) => Positions | undefined;
   readonly routesOf: (mode: LayoutGrouping) => Routes;
   readonly engineOf: (mode: LayoutGrouping) => LayoutEngine | null;
+  readonly fallbackCauseOf: (mode: LayoutGrouping) => FallbackCause | null;
 };
 
 export type LayoutView = Pick<GraphView, 'setGraph' | 'setGrouping' | 'setPositions' | 'relinkFolders' | 'fit' | 'resize'>;

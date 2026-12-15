@@ -21,6 +21,7 @@ const NO_SELECTION_STOPS: FocusStep[] = tabStopsOf([
   'Details',
   'Fit',
   'Re-layout',
+  'Tidy lines',
   'Export image',
   'Legend',
   'Search packages',
@@ -34,6 +35,7 @@ const NO_SELECTION_STOPS: FocusStep[] = tabStopsOf([
 
 const SELECTION_STOPS: FocusStep[] = tabStopsOf([
   'Re-layout',
+  'Tidy lines',
   'Export image',
   'Legend',
   'Search packages',
@@ -59,7 +61,15 @@ const SELECTION_STOPS: FocusStep[] = tabStopsOf([
   'Explain ui → core'
 ]);
 
-const COLLAPSED_STOPS: FocusStep[] = tabStopsOf(['Details', 'Fit', 'Re-layout', 'Export image', 'Legend', 'Package graph']);
+const COLLAPSED_STOPS: FocusStep[] = tabStopsOf([
+  'Details',
+  'Fit',
+  'Re-layout',
+  'Tidy lines',
+  'Export image',
+  'Legend',
+  'Package graph'
+]);
 
 const LINK_STOPS: FocusStep[] = tabStopsOf([
   'Resize Details',
@@ -156,7 +166,7 @@ test.describe('FEATURE: graph keyboard', () => {
   );
 
   test(
-    'GIVEN no selection, Tab walks Packages, Tasks, Controls, Details, Fit, Re-layout, Export image, Legend, the search, depth, Group by folder, Show package scopes, the package list (Show all is hidden while nothing is filtered), the Controls sash, then the graph container',
+    'GIVEN no selection, Tab walks Packages, Tasks, Controls, Details, Fit, Re-layout, Tidy lines, Export image, Legend, the search, depth, Group by folder, Show package scopes, the package list (Show all is hidden while nothing is filtered), the Controls sash, then the graph container',
     { annotation: AC7 },
     async ({ graphHost, graphKeys, graphPage, graphProbe }): Promise<void> => {
       await test.step('WHEN the page is opened', async (): Promise<void> => graphPage.open());
@@ -221,7 +231,7 @@ test.describe('FEATURE: graph keyboard', () => {
   );
 
   test(
-    'GIVEN a collapsed panel and Controls focused, Tab skips the panel: Details, Fit, Re-layout, Export image, Legend, then the graph container',
+    'GIVEN a collapsed panel and Controls focused, Tab skips the panel: Details, Fit, Re-layout, Tidy lines, Export image, Legend, then the graph container',
     { annotation: AC1 },
     async ({ graphControls, graphHost, graphKeys, graphPage }): Promise<void> => {
       await test.step('WHEN the page is opened', async (): Promise<void> => graphPage.open());

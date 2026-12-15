@@ -93,7 +93,7 @@ const restoreBodyFocus = (page: PageElements): void => {
   if (wasHidingFocus && isFocusLost && isPageFocused) page.container.focus();
 };
 
-/** Toolbar, location bar and body shown with the mode buttons, Controls, Details, Fit, Re-layout, Export image and Legend enabled; the notice only for a fallback layout, by its cause. Focus the body held when it hid returns to the container. */
+/** Toolbar, location bar and body shown with the mode buttons, Controls, Details, Fit, Re-layout, Tidy lines, Export image and Legend enabled; the notice only for a fallback layout, by its cause. Focus the body held when it hid returns to the container. */
 const showGraphView = (page: PageElements, fallbackCause: FallbackCause | null): void => {
   const notice = fallbackNoticeOf(fallbackCause);
 
@@ -108,6 +108,7 @@ const showGraphView = (page: PageElements, fallbackCause: FallbackCause | null):
   page.details.disabled = false;
   setFitAndExportDisabled(page, false);
   page.relayout.disabled = false;
+  page.tidy.disabled = false;
   page.legend.disabled = false;
   restoreBodyFocus(page);
 };

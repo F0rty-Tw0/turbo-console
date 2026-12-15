@@ -18,6 +18,8 @@ import {
   FIT_TITLE,
   RELAYOUT_LABEL,
   RELAYOUT_TITLE,
+  TIDY_LABEL,
+  TIDY_TITLE,
   VIEW_LABEL
 } from '../common/graph.const.ts';
 import { LEGEND_TITLE } from '../common/legend.const.ts';
@@ -72,8 +74,8 @@ describe('FEATURE: buildToolbar', () => {
     });
 
     it('WHEN each button is read THEN it has its spec title', () => {
-      const { packagesMode, taskMode, controls, details, fit, relayout, exportImage, legend } = elements;
-      const buttons = [packagesMode, taskMode, controls, details, fit, relayout, exportImage, legend];
+      const { packagesMode, taskMode, controls, details, fit, relayout, tidy, exportImage, legend } = elements;
+      const buttons = [packagesMode, taskMode, controls, details, fit, relayout, tidy, exportImage, legend];
       const titles = buttons.map((button): string => button.title);
 
       expect(titles).toStrictEqual([
@@ -83,6 +85,7 @@ describe('FEATURE: buildToolbar', () => {
         DETAILS_TITLE,
         FIT_TITLE,
         RELAYOUT_TITLE,
+        TIDY_TITLE,
         EXPORT_TITLE,
         LEGEND_TITLE
       ]);
@@ -92,6 +95,7 @@ describe('FEATURE: buildToolbar', () => {
       const rows = [
         ['fit', FIT_LABEL, FIT_TITLE],
         ['relayout', RELAYOUT_LABEL, RELAYOUT_TITLE],
+        ['tidy', TIDY_LABEL, TIDY_TITLE],
         ['exportImage', EXPORT_LABEL, EXPORT_TITLE]
       ] as const;
 
@@ -99,13 +103,28 @@ describe('FEATURE: buildToolbar', () => {
         const button = elements[key];
 
         expect([
-          button.className,
+          button.classList.contains('icon-button'),
           button.children.length,
           button.getAttribute('aria-label'),
           button.title,
           button.disabled
-        ]).toStrictEqual(['icon-button', 1, label, title, true]);
+        ]).toStrictEqual([true, 1, label, title, true]);
       });
+    });
+
+    it('WHEN the Tidy lines button is read THEN it carries the tidy-button class CSS hides outside package mode', () => {
+      const isTidy = elements.tidy.classList.contains('tidy-button');
+
+      expect(isTidy).toBe(true);
+    });
+
+    it('WHEN the View group is read THEN Tidy lines sits right after Re-layout', () => {
+      const groups = Array.from(elements.toolbar.children);
+      const view = groups.find((group): boolean => group.getAttribute('aria-label') === VIEW_LABEL);
+      const children = Array.from(view?.children ?? []);
+      const relayoutAt = children.indexOf(elements.relayout);
+
+      expect(children[relayoutAt + 1]).toBe(elements.tidy);
     });
 
     it('WHEN its second part is read THEN it is a separator', () => {
