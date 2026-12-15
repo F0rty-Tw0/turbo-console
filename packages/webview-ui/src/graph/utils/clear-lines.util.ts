@@ -131,8 +131,10 @@ const bestOf = (layout: LeafLayout, constraints: LeafConstraints, input: Candida
 /**
  * Moves package leaves along x only, so ELK's layers hold, until straight centre-to-centre lines clear other boxes by
  * `CLEAR_MARGIN_PX`: row-order, folder-order and line-slot constraints solved by projection sweeps (spec §Design 2).
- * The result never crosses more boxes than the input and stays within the width cap; the input comes back as it is
- * when it crosses nothing, when nothing better is found, or when leaves × edges pass `CLEAR_PAIR_CAP`.
+ * Keep-best counts each checked state before that sweep's pull-back (the spec leaves the order open; after it the slots
+ * sit inside the margin again). The result never crosses more boxes than the input and stays within the width cap; the
+ * input comes back as it is when it crosses nothing, when nothing better is found, when leaves × edges pass
+ * `CLEAR_PAIR_CAP`, or when the constraints would pass `CLEAR_CONSTRAINTS_MAX`.
  */
 export const clearLinesOf = (graph: ElkNode, positions: Positions): Positions => {
   const layout = leafLayoutOf(graph, positions);
@@ -145,6 +147,9 @@ export const clearLinesOf = (graph: ElkNode, positions: Positions): Positions =>
   if (input.crossings === 0) return positions;
 
   const constraints = constraintsOf(layout);
+
+  if (constraints === undefined) return positions;
+
   const best = bestOf(layout, constraints, input);
 
   if (best === input) return positions;

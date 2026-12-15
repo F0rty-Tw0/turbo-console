@@ -1,4 +1,4 @@
-import { CLEAR_LEVEL_PX, CLEAR_MARGIN_PX, CLEAR_ROW_GAP_PX } from '../common/clear-lines.const.ts';
+import { CLEAR_CONSTRAINTS_MAX, CLEAR_LEVEL_PX, CLEAR_MARGIN_PX, CLEAR_ROW_GAP_PX } from '../common/clear-lines.const.ts';
 import type { LeafConstraints, LeafLayout } from '../common/clear-lines.type.ts';
 import { FOLDER_PADDING_PX } from '../common/graph.const.ts';
 
@@ -38,29 +38,54 @@ const addOrder = (list: ConstraintList, layout: LeafLayout, pair: number[], gap:
   add(list, [b, a], [1, -1], bound);
 };
 
-/** Row order: leaves whose boxes overlap in y keep ELK's left-to-right order (tie → input order), folder padding between folders. */
-const addRowOrder = (list: ConstraintList, layout: LeafLayout): void => {
-  const count = layout.ids.length;
+const topOf = (layout: LeafLayout, leaf: number): number => at(layout.y, leaf) - at(layout.height, leaf) / 2;
 
-  for (let a = 0; a < count; a++) {
-    for (let b = 0; b < count; b++) {
-      const xa = at(layout.x, a);
-      const xb = at(layout.x, b);
-      const isTie = xa === xb && a < b;
-      const isLeftOf = xa < xb || isTie;
-      const heightA = at(layout.height, a);
-      const heightB = at(layout.height, b);
-      const reach = (heightA + heightB) / 2;
-      const rise = Math.abs(at(layout.y, a) - at(layout.y, b));
+const bottomOf = (layout: LeafLayout, leaf: number): number => at(layout.y, leaf) + at(layout.height, leaf) / 2;
 
-      if (!isLeftOf || rise >= reach) continue;
+/** One row-order step from `a` to the leaf `b` right of it whose box overlaps a's in y; false once b's y-extent holds a's. */
+const addRowStep = (list: ConstraintList, layout: LeafLayout, a: number, b: number): boolean => {
+  const isAcross = layout.folder[a] !== layout.folder[b];
+  const gap = isAcross ? FOLDER_GAP_PX : CLEAR_ROW_GAP_PX;
+  const [topA, topB] = [topOf(layout, a), topOf(layout, b)];
+  const [bottomA, bottomB] = [bottomOf(layout, a), bottomOf(layout, b)];
+  const isCovered = topB <= topA && bottomB >= bottomA;
 
-      const isAcross = layout.folder[a] !== layout.folder[b];
-      const gap = isAcross ? FOLDER_GAP_PX : CLEAR_ROW_GAP_PX;
+  addOrder(list, layout, [a, b], gap);
 
-      addOrder(list, layout, [a, b], gap);
+  return !isCovered;
+};
+
+/**
+ * Row order: leaves whose boxes overlap in y keep ELK's left-to-right order (tie → input order), folder padding between
+ * folders. Each leaf is ordered against the y-overlapping leaves right of it only up to the first whose y-extent holds its
+ * own: every later overlapping leaf overlaps that one too and is ordered through it, so the gaps add up and a row of n
+ * same-height leaves builds n − 1 constraints, not n²/2.
+ */
+const addRowOrder = (list: ConstraintList, layout: LeafLayout): boolean => {
+  const byX = layout.ids.map((_, leaf) => leaf);
+
+  byX.sort((a, b) => at(layout.x, a) - at(layout.x, b) || a - b);
+
+  for (const [position, a] of byX.entries()) {
+    const topA = topOf(layout, a);
+    const bottomA = bottomOf(layout, a);
+
+    for (const b of byX.slice(position + 1)) {
+      const topB = topOf(layout, b);
+      const bottomB = bottomOf(layout, b);
+      const isApart = topB >= bottomA || topA >= bottomB;
+
+      if (isApart) continue;
+
+      const isOpen = addRowStep(list, layout, a, b);
+
+      if (!isOpen) break;
     }
+
+    if (list.bounds.length > CLEAR_CONSTRAINTS_MAX) return false;
   }
+
+  return list.bounds.length <= CLEAR_CONSTRAINTS_MAX;
 };
 
 const folderBoxOf = (layout: LeafLayout, members: number[]): FolderBox => {
@@ -73,8 +98,11 @@ const folderBoxOf = (layout: LeafLayout, members: number[]): FolderBox => {
   return box;
 };
 
-/** Folder order: folders whose frames could meet in y keep ELK's left-to-right order, every member pair a folder gap apart. */
-const addFolderOrder = (list: ConstraintList, layout: LeafLayout): void => {
+/**
+ * Folder order: folders whose frames could meet in y keep ELK's left-to-right order, every member pair a folder gap apart.
+ * Pairwise, so a folder pair that would pass `CLEAR_CONSTRAINTS_MAX` stops the build before it is added.
+ */
+const addFolderOrder = (list: ConstraintList, layout: LeafLayout): boolean => {
   const leaves = layout.ids.map((_, leaf) => leaf);
   const membersOf = (_: string, folder: number): number[] => leaves.filter((leaf) => layout.folder[leaf] === folder);
   const memberLists = layout.folderIds.map(membersOf).filter((members) => members.length > 0);
@@ -85,11 +113,17 @@ const addFolderOrder = (list: ConstraintList, layout: LeafLayout): void => {
       const isNearInY = left.y1 + FOLDER_GAP_PX > right.y0 && right.y1 + FOLDER_GAP_PX > left.y0;
       const isLeftOf = left.x0 + left.x1 <= right.x0 + right.x1;
 
+      const total = list.bounds.length + left.members.length * right.members.length;
+
       if (left === right || !isNearInY || !isLeftOf) continue;
+
+      if (total > CLEAR_CONSTRAINTS_MAX) return false;
 
       for (const a of left.members) for (const b of right.members) addOrder(list, layout, [a, b], FOLDER_GAP_PX);
     }
   }
+
+  return list.bounds.length <= CLEAR_CONSTRAINTS_MAX;
 };
 
 /** Line slots of edge s→t past leaf `r`: at both ends of r's grown box in y, the line stays on the side of r ELK put it. */
@@ -115,21 +149,25 @@ const addSlots = (list: ConstraintList, layout: LeafLayout, link: number[], r: n
   }
 };
 
-const addLineSlots = (list: ConstraintList, layout: LeafLayout): void => {
+const addLineSlots = (list: ConstraintList, layout: LeafLayout): boolean => {
   const count = layout.ids.length;
 
-  layout.sources.forEach((s, link) => {
+  for (const [link, s] of layout.sources.entries()) {
     const t = at(layout.targets, link);
     const rise = Math.abs(at(layout.y, t) - at(layout.y, s));
 
-    if (rise < CLEAR_LEVEL_PX) return;
+    if (rise < CLEAR_LEVEL_PX) continue;
 
     for (let r = 0; r < count; r++) {
       const isEnd = r === s || r === t;
 
       if (!isEnd) addSlots(list, layout, [s, t], r);
     }
-  });
+
+    if (list.bounds.length > CLEAR_CONSTRAINTS_MAX) return false;
+  }
+
+  return list.bounds.length <= CLEAR_CONSTRAINTS_MAX;
 };
 
 const normOf = (list: ConstraintList, index: number): number => {
@@ -139,13 +177,23 @@ const normOf = (list: ConstraintList, index: number): number => {
   return coefficients.reduce((sum, coefficient) => sum + coefficient * coefficient, 0);
 };
 
-/** The row-order, folder-order and line-slot constraints on the leaf x's, in that build order; a flat input has no folder step. */
-export const constraintsOf = (layout: LeafLayout): LeafConstraints => {
+/**
+ * The row-order, folder-order and line-slot constraints on the leaf x's, in that build order; a flat input has no folder
+ * step. None when they would pass `CLEAR_CONSTRAINTS_MAX`: the build stops there.
+ */
+export const constraintsOf = (layout: LeafLayout): LeafConstraints | undefined => {
   const list: ConstraintList = { starts: [], leaves: [], coefficients: [], bounds: [] };
+  const hasRows = addRowOrder(list, layout);
 
-  addRowOrder(list, layout);
-  addFolderOrder(list, layout);
-  addLineSlots(list, layout);
+  if (!hasRows) return undefined;
+
+  const hasFolders = addFolderOrder(list, layout);
+
+  if (!hasFolders) return undefined;
+
+  const hasSlots = addLineSlots(list, layout);
+
+  if (!hasSlots) return undefined;
 
   const norms = Float64Array.from(list.bounds, (_, index) => normOf(list, index));
   const starts = Int32Array.from([...list.starts, list.leaves.length]);

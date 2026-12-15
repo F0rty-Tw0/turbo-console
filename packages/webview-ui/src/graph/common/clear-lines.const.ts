@@ -10,7 +10,10 @@ export const CLEAR_PULL_BACK = 0.02;
 /** The most projection sweeps one pass runs. */
 export const CLEAR_SWEEPS_MAX = 2000;
 
-/** How many sweeps run between two crossing counts of the keep-best selection. */
+/**
+ * How many sweeps run between two crossing counts of the keep-best selection. A count reads the swept state before that
+ * sweep's pull-back: after it every pulled slot sits inside the margin again, so no state would ever beat the input.
+ */
 export const CLEAR_CHECK_EVERY = 25;
 
 /** A kept state is at most max(this × the input's width, the input's width + `CLEAR_WIDTH_FLOOR_PX`) wide. */
@@ -21,6 +24,13 @@ export const CLEAR_WIDTH_FLOOR_PX = 400;
 
 /** Above this many leaves × edges the pass returns its input, so a huge package graph keeps its open time. */
 export const CLEAR_PAIR_CAP = 200_000;
+
+/**
+ * Above this many constraints the pass returns its input, and the build stops there. One sweep costs about 3 terms per
+ * constraint, 2,000 sweeps run at most, so 20,000 caps the sweeps near 120 M term updates (estimated 0.2–0.5 s); U0
+ * builds 449 (flat) and 541 (grouped), the repo graphs 14 and 21, and a 2,000-leaf row 1,999. Leaves × edges does not bound it: two folders of 150 side by side need 22,500.
+ */
+export const CLEAR_CONSTRAINTS_MAX = 20_000;
 
 /** A constraint short by no more than this many px counts as met. */
 export const CLEAR_SLACK_PX = 0.01;
