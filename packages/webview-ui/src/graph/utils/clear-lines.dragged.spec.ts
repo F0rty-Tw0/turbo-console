@@ -7,6 +7,7 @@ import { nestedCentresOf } from './elk-centres.util.ts';
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { REAL_ELK_HOOK_TIMEOUT_MS, REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
+import { REPO_MODES } from '../test/common/straight-lines.const.ts';
 import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { repoInputOf, straightCrossingsOf } from '../test/utils/straight-lines.spec.util.ts';
 
@@ -16,8 +17,6 @@ type RepoLayout = {
   readonly graph: ElkNode;
   readonly cleared: Positions;
 };
-
-const REPO_MODES: LayoutGrouping[] = ['flat', 'folders'];
 
 const at = (positions: Positions, id: string): Position => positions[id] ?? { x: 0, y: 0 };
 

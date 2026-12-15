@@ -59,7 +59,7 @@ describe('FEATURE: GraphLayouts clear-lines pass and Tidy lines', () => {
       await rig.runs.settle(0, CROSSED_RESULT);
     });
 
-    it('THEN the posted layout is the cleared one, not the ELK one', () => {
+    it('WHEN its first post is read THEN the posted layout is the cleared one, not the ELK one', () => {
       const posted = positionsIn(rig.posts().at(0));
 
       expect(posted).not.toStrictEqual(CROSSED_POSITIONS_STUB);

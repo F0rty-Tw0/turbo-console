@@ -7,23 +7,18 @@ import { nestedCentresOf } from './elk-centres.util.ts';
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { Positions } from '../../bridge/common/graph-state.type.ts';
 import { REAL_ELK_HOOK_TIMEOUT_MS, REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
-import { U0_BASELINE } from '../test/common/straight-lines.const.ts';
+import { REPO_MODES, U0_BASELINE, U0_PACKAGE_VIEWS } from '../test/common/straight-lines.const.ts';
+import type { U0PackageView } from '../test/common/u0-workspace.type.ts';
 import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { monorepoInputOf } from '../test/utils/monorepo-graph.spec.util.ts';
 import { leafWidthOf, repoInputOf, straightCrossingsOf } from '../test/utils/straight-lines.spec.util.ts';
 import { u0InputOf } from '../test/utils/u0-layout.spec.util.ts';
 
-type PackageView = 'pkgFlat' | 'pkgGrouped';
-
-const REPO_MODES: LayoutGrouping[] = ['flat', 'folders'];
-
-const U0_VIEWS: PackageView[] = ['pkgFlat', 'pkgGrouped'];
-
 /**
  * Crossing caps for the U0 package views after the clear-lines pass. pkgGrouped keeps 14 of its 27 baseline crossings:
  * the user accepted that 48% cut (ruling R1, 2026-12-15, ELK options left as they are).
  */
-const U0_CROSSINGS_MAX: [PackageView, number][] = [
+const U0_CROSSINGS_MAX: [U0PackageView, number][] = [
   ['pkgFlat', 8],
   ['pkgGrouped', 14]
 ];
@@ -84,7 +79,7 @@ const fastestPassMsOf = (graph: ElkNode, now: () => number): number => {
 
 describe('FEATURE: clear-lines pass over real elkjs package layouts', { timeout: REAL_ELK_TIMEOUT_MS }, () => {
   let repo: Record<LayoutGrouping, ElkNode>;
-  let u0: Record<PackageView, ElkNode>;
+  let u0: Record<U0PackageView, ElkNode>;
   let monorepo: Record<LayoutGrouping, ElkNode>;
   let midsize: ElkNode;
 
@@ -102,7 +97,9 @@ describe('FEATURE: clear-lines pass over real elkjs package layouts', { timeout:
     it.each(REPO_MODES)('WHEN the %s view is cleared THEN no straight line crosses a box', (mode) => {
       const graph = repo[mode];
 
-      expect(straightCrossingsOf(graph, clearedOf(graph), 2)).toBe(0);
+      const crossings = straightCrossingsOf(graph, clearedOf(graph), 2);
+
+      expect(crossings).toBe(0);
     });
 
     it('WHEN the flat view is cleared on a clock already past the pass budget THEN its positions come back as they are', () => {
@@ -120,17 +117,21 @@ describe('FEATURE: clear-lines pass over real elkjs package layouts', { timeout:
     it.each(U0_CROSSINGS_MAX)('WHEN %s is cleared THEN at most %i straight lines cross a box', (view, most) => {
       const graph = u0[view];
 
-      expect(straightCrossingsOf(graph, clearedOf(graph), 2)).toBeLessThanOrEqual(most);
+      const crossings = straightCrossingsOf(graph, clearedOf(graph), 2);
+
+      expect(crossings).toBeLessThanOrEqual(most);
     });
 
-    it.each(U0_VIEWS)('WHEN %s is cleared THEN its leaf width is at most twice the baseline width', (view) => {
+    it.each(U0_PACKAGE_VIEWS)('WHEN %s is cleared THEN its leaf width is at most twice the baseline width', (view) => {
       const graph = u0[view];
       const widthMax = WIDTH_FACTOR_MAX * U0_BASELINE[view].width;
 
-      expect(leafWidthOf(graph, clearedOf(graph))).toBeLessThanOrEqual(widthMax);
+      const width = leafWidthOf(graph, clearedOf(graph));
+
+      expect(width).toBeLessThanOrEqual(widthMax);
     });
 
-    it.each(U0_VIEWS)('WHEN %s is cleared 5 times THEN the fastest pass takes under 100 ms', (view) => {
+    it.each(U0_PACKAGE_VIEWS)('WHEN %s is cleared 5 times THEN the fastest pass takes under 100 ms', (view) => {
       const fastestMs = fastestPassMsOf(u0[view], realNow);
 
       expect(fastestMs).toBeLessThan(PASS_MS_MAX);
