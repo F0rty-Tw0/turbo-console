@@ -11,6 +11,8 @@ const MOVED: Matrix = [1, 0, 0, 1, 10, 20];
 
 const STRETCHED: Matrix = [2, 0, 0, 4, 0, 0];
 
+const TURNED: Matrix = [0, 1, -1, 0, 0, 0];
+
 describe('FEATURE: svg-geometry', () => {
   describe('GIVEN a number', () => {
     it.each([
@@ -30,6 +32,15 @@ describe('FEATURE: svg-geometry', () => {
 
     it('WHEN a transformed point is brought back THEN it is the first one', () => {
       expect(untransformed(matrix, { x: 16, y: 40 })).toStrictEqual({ x: 3, y: 5 });
+    });
+  });
+
+  describe('GIVEN a move and a quarter turn', () => {
+    const matrix = composed(MOVED, TURNED);
+
+    it('WHEN a transformed point is brought back THEN it is the first one', () => {
+      expect(transformed(matrix, { x: 3, y: 5 })).toStrictEqual({ x: 5, y: 23 });
+      expect(untransformed(matrix, { x: 5, y: 23 })).toStrictEqual({ x: 3, y: 5 });
     });
   });
 
