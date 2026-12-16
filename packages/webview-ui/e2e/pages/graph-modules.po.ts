@@ -5,7 +5,13 @@ import { GraphProbePage } from './graph-probe.po.ts';
 import type { Position } from '../../src/bridge/common/graph-state.type.ts';
 import { MODULE_SLOW_TEXT } from '../../src/graph/common/graph-module.const.ts';
 import type { ProbeEdge, ProbeNode, ProbeState } from '../../src/graph/common/graph-probe.type.ts';
-import { MODULES_BAR, MODULE_CONTROLS, RESET_VIEW_LABEL, SHOW_MODULES_LABEL } from '../common/graph-modules.const.ts';
+import {
+  EXPAND_ALL_LABEL,
+  MODULES_BAR,
+  MODULE_CONTROLS,
+  RESET_VIEW_LABEL,
+  SHOW_MODULES_LABEL
+} from '../common/graph-modules.const.ts';
 import type { Camera } from '../common/graph.type.ts';
 
 /** This far outside a box's children, in CSS pixels, a tap lands on the box's own title band (spec §7.4). */
@@ -18,7 +24,7 @@ const edgeLineOf = (edge: ProbeEdge): string => `${edge.source}→${edge.target}
 
 /**
  * Modules mode's page parts: the modules bar with its buttons, banner and slow notice, the module Controls panel with its
- * View boxes and Reset view, and the drawn modules graph.
+ * View boxes, Expand all and Reset view, and the drawn modules graph.
  */
 export class GraphModulesPage {
   public readonly bar: Locator;
@@ -42,6 +48,10 @@ export class GraphModulesPage {
     await this.bar.getByRole('button', { name: label, exact: true }).click();
   }
 
+  public async pressExpandAll(): Promise<void> {
+    await this.controls.getByRole('button', { name: EXPAND_ALL_LABEL, exact: true }).click();
+  }
+
   public async pressReset(): Promise<void> {
     await this.controls.getByRole('button', { name: RESET_VIEW_LABEL, exact: true }).click();
   }
@@ -55,6 +65,10 @@ export class GraphModulesPage {
 
   public async setShown(label: string, isChecked: boolean): Promise<void> {
     await this.checkOf(label).setChecked(isChecked);
+  }
+
+  public async focusCheck(label: string): Promise<void> {
+    await this.checkOf(label).focus();
   }
 
   /**

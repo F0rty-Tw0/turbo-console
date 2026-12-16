@@ -1,6 +1,13 @@
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { LayoutNotice } from '../common/graph-layouts.type.ts';
-import { FALLBACK_NOTICE, LAYING_OUT_FOLDERS_TEXT, LAYING_OUT_GRAPH_TEXT, NO_NOTICE, OVERSIZE_NOTICE } from '../common/graph.const.ts';
+import {
+  FALLBACK_NOTICE,
+  LAYING_OUT_FOLDERS_TEXT,
+  LAYING_OUT_GRAPH_TEXT,
+  NO_NOTICE,
+  OVERSIZE_NOTICE,
+  TIMEOUT_NOTICE
+} from '../common/graph.const.ts';
 import type { FallbackCause } from '../common/layout.type.ts';
 
 type LayoutArrival = 'ignore' | 'place' | 'store';
@@ -38,6 +45,8 @@ export const fallbackNoticeOf = (fallbackCause: FallbackCause | null): LayoutNot
       return NO_NOTICE;
     case 'oversize':
       return OVERSIZE_NOTICE;
+    case 'timeout':
+      return TIMEOUT_NOTICE;
     case 'failure':
       return FALLBACK_NOTICE;
   }

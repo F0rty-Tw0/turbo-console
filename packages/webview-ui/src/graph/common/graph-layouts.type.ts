@@ -10,7 +10,7 @@ type NoNotice = {
   readonly kind: 'none';
 };
 
-/** A fallback layout after ELK failed or timed out. */
+/** A fallback layout after ELK failed. */
 type FallbackNotice = {
   readonly kind: 'fallback';
 };
@@ -20,6 +20,11 @@ type OversizeNotice = {
   readonly kind: 'oversize';
 };
 
+/** A fallback layout after ELK gave no layout in time. */
+type TimeoutNotice = {
+  readonly kind: 'timeout';
+};
+
 /** A layout of the checkbox's mode in flight while the other mode stays on screen; Retry hidden. */
 type ProgressNotice = {
   readonly kind: 'progress';
@@ -27,7 +32,7 @@ type ProgressNotice = {
 };
 
 /** The notice line above the canvas: hidden, a simplified-layout copy with Retry, or a progress text. */
-export type LayoutNotice = NoNotice | FallbackNotice | OversizeNotice | ProgressNotice;
+export type LayoutNotice = NoNotice | FallbackNotice | OversizeNotice | TimeoutNotice | ProgressNotice;
 
 /** What the layouts show around the canvas: the Loading message, the graph view with its fallback's notice, the notice. */
 export type LayoutScreen = {

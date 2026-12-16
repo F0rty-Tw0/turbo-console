@@ -16,13 +16,15 @@ export type ModuleControlsElements = {
   readonly types: HTMLInputElement;
   readonly tests: HTMLInputElement;
   readonly lazies: HTMLInputElement;
+  readonly expandAll: HTMLButtonElement;
   readonly reset: HTMLButtonElement;
 };
 
-/** What the module Controls report: a valid depth typed, a kind box flipped (all three read), Reset view, Clear focus. */
+/** What the module Controls report: a valid depth typed, a kind box flipped (all three read), Expand all, Reset view, Clear focus. */
 export type ModuleControlsActions = {
   readonly onDepth: (depth: number) => void;
   readonly onShown: (shown: ModuleShown) => void;
+  readonly onExpandAll: () => void;
   readonly onReset: () => void;
   readonly onClearFocus: () => void;
 };

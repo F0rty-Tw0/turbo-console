@@ -36,6 +36,7 @@ const SWITCH_CASES: SwitchCase[] = [
 const CAUSE_CASES: CauseCase[] = [
   ['failure', { kind: 'fallback' }],
   ['oversize', { kind: 'oversize' }],
+  ['timeout', { kind: 'timeout' }],
   [null, { kind: 'none' }]
 ];
 

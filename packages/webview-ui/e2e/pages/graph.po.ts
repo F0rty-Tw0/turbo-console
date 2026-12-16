@@ -38,7 +38,7 @@ export class GraphPage {
     this.diagnostics = new PageDiagnostics(page);
     this.container = page.getByRole('application', { name: GRAPH_LABEL });
     this.loading = page.getByText(LOADING_TEXT, { exact: true });
-    this.notice = page.getByText(FALLBACK_NOTICE_TEXT);
+    this.notice = page.getByText(/^Simplified layout: /);
     this.status = page.getByRole('status').and(page.locator('.graph-status'));
   }
 
@@ -170,11 +170,13 @@ export class GraphPage {
     for (const label of TOOLBAR_LABELS) await this.expectDisabledButtonShown(label);
   }
 
-  public async expectFallbackNotice(): Promise<void> {
-    await expect(this.notice).toBeVisible();
+  /** The simplified-layout notice reads `text`, the worker-failure copy unless given, with Retry beside it. */
+  public async expectFallbackNotice(text = FALLBACK_NOTICE_TEXT, timeout = 5000): Promise<void> {
+    await expect(this.notice.filter({ hasText: text })).toBeVisible({ timeout });
     await expect(this.buttonOf(RETRY_LABEL)).toBeVisible();
   }
 
+  /** No simplified-layout notice, whatever its cause. */
   public async expectNoNotice(): Promise<void> {
     await expect(this.notice).toBeHidden();
   }
