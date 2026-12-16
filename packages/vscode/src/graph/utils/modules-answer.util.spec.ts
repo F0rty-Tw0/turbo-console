@@ -103,7 +103,7 @@ describe('FEATURE: modules answer of one package scan', () => {
   });
 
   describe('GIVEN more than MODULE_FILES_MAX files', () => {
-    it("WHEN src/f0.ts imports './f15000' THEN the last file and the link to it are dropped", () => {
+    it('WHEN src/f0.ts imports the last file THEN that file and the link to it are dropped', () => {
       const last = shortFileOf(MODULE_FILES_MAX);
       const first = shortFileOf(0, [sourceImportOf(`./f${MODULE_FILES_MAX}`, 0)]);
       const files = shortFilesOf(MODULE_FILES_MAX).with(0, first);
