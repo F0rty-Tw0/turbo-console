@@ -66,8 +66,8 @@ describe('FEATURE: SvgContext', () => {
     });
   });
 
-  describe('GIVEN a square that is filled', () => {
-    it('WHEN the same square is stroked THEN one path carries both paints', () => {
+  describe('GIVEN a square to fill and stroke', () => {
+    it('WHEN it is stroked right after its fill THEN one path carries both paints', () => {
       fillSquare();
       context.stroke();
 
@@ -89,7 +89,7 @@ describe('FEATURE: SvgContext', () => {
       expect(markup).toContain('stroke-opacity="0.5"');
     });
 
-    it('WHEN it is stroked twice THEN the second stroke is a path of its own', () => {
+    it('WHEN it is filled, then stroked twice THEN the second stroke is a path of its own', () => {
       fillSquare();
       context.stroke();
       context.stroke();
@@ -99,7 +99,7 @@ describe('FEATURE: SvgContext', () => {
 
     it.each([
       [
-        'another path is stroked',
+        'another path is stroked after its fill',
         (): void => {
           fillSquare();
           context.beginPath();
@@ -108,7 +108,7 @@ describe('FEATURE: SvgContext', () => {
         }
       ],
       [
-        'it is stroked with a gradient',
+        'it is filled, then stroked with a gradient',
         (): void => {
           fillSquare();
           context.strokeStyle = context.createLinearGradient(0, 0, 0, 5);
@@ -116,7 +116,7 @@ describe('FEATURE: SvgContext', () => {
         }
       ],
       [
-        'a text is written before its stroke',
+        'a text is written between its fill and its stroke',
         (): void => {
           fillSquare();
           context.fillText('a', 0, 0);
@@ -124,7 +124,7 @@ describe('FEATURE: SvgContext', () => {
         }
       ],
       [
-        'it was stroked before its fill',
+        'it is stroked before its fill',
         (): void => {
           context.rect(0, 0, 5, 5);
           context.stroke();

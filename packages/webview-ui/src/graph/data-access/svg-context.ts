@@ -27,7 +27,6 @@ export class SvgContext extends SvgContextState {
 
   private gradientCount = 0;
 
-  /** The paint of the last `fill`. */
   private lastFillPaint = '';
 
   private refusal: Error | null = null;
@@ -47,7 +46,10 @@ export class SvgContext extends SvgContextState {
     this.parts.push(pathMarkupOf(data, paint));
   }
 
-  /** A stroke right after the fill of the same path joins that `<path>`, so a box writes its outline once. SVG too paints the stroke over the fill. */
+  /**
+   * A plain-colour stroke right after the fill of the same path joins that `<path>`, so a box writes its outline once; a
+   * gradient stroke stays a path of its own. SVG too paints the stroke over the fill.
+   */
   public stroke(): void {
     if (this.isErasing()) return;
 
