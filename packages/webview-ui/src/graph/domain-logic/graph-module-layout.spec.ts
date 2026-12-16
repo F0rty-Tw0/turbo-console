@@ -2,14 +2,14 @@ import type { Mock, Mocked } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GraphModuleLayout } from './graph-module-layout.ts';
-import type { Position } from '../../bridge/common/graph-state.type.ts';
+import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { LayoutScreen } from '../common/graph-layouts.type.ts';
 import type { GraphView, Viewport } from '../common/graph-page.type.ts';
 import type { LayoutResult, LayoutRunner } from '../common/layout.type.ts';
 import type { ModuleCanvas } from '../common/module-canvas.type.ts';
 import type { ModuleLayoutDeps } from '../common/module-mode.type.ts';
-import type { ModuleMeasures } from '../common/module-scene.type.ts';
+import type { ModuleMeasures, ModuleScene } from '../common/module-scene.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
 import { graphViewMock } from '../test/mocks/graph-view.mock.ts';
 import { layoutRunsMock } from '../test/mocks/layout-runner.mock.ts';
@@ -17,6 +17,7 @@ import { moduleCanvasMock } from '../test/mocks/module-canvas.mock.ts';
 import { MODULES_FOUND_STUB, MODULE_MEASURES_STUB } from '../test/stubs/module-scene.stub.ts';
 import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
+import { folderGridOf } from '../utils/folder-grid.util.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
 
 const PAN: Position = { x: 10, y: 20 };
@@ -38,6 +39,12 @@ const throwSize = (): NodeSize => {
 };
 
 const THROWING_MEASURES: ModuleMeasures = { ...MODULE_MEASURES_STUB, sizeOf: throwSize };
+
+const folderGridIn = (scene: ModuleScene | null): Positions | null => {
+  if (scene === null) return null;
+
+  return folderGridOf(scene, MODULE_MEASURES_STUB);
+};
 
 const laidOut = async (hash: string): Promise<LayoutResult | null> => Promise.resolve(resultOf(hash, {}));
 
@@ -118,12 +125,30 @@ describe('FEATURE: GraphModuleLayout', () => {
   });
 
   describe('GIVEN a draw the fallback engine lays out', () => {
+    it('WHEN it is drawn THEN the run has its own fallback, the folder grid of the drawn scene', async () => {
+      await layout.draw(MODULES_FOUND_STUB, WEB_VIEW, { kind: 'keep' });
+
+      const positions = runner.run.mock.lastCall?.[3]?.();
+      const scene = layout.scene();
+      const grid = folderGridIn(scene);
+
+      expect(positions).toStrictEqual(grid);
+    });
+
     it('WHEN it lands THEN the graph view is shown with the fallback notice', async () => {
       runner.run.mockResolvedValueOnce(resultOf('modules', {}, 'fallback'));
 
       await layout.draw(MODULES_FOUND_STUB, WEB_VIEW, { kind: 'keep' });
 
       expect(showGraph.mock.calls).toStrictEqual([['failure']]);
+    });
+
+    it('WHEN it lands as timed out THEN the graph view is shown with the timeout notice', async () => {
+      runner.run.mockResolvedValueOnce(resultOf('modules', {}, 'fallback', 'timeout'));
+
+      await layout.draw(MODULES_FOUND_STUB, WEB_VIEW, { kind: 'keep' });
+
+      expect(showGraph.mock.calls).toStrictEqual([['timeout']]);
     });
 
     it('WHEN it lands as oversize THEN the graph view is shown with the oversize notice', async () => {

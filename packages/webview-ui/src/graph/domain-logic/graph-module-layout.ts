@@ -1,11 +1,12 @@
 import type { ModulesFound } from '../../bridge/common/graph-modules.type.ts';
-import type { Position } from '../../bridge/common/graph-state.type.ts';
+import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { LayoutResult } from '../common/layout.type.ts';
 import type { ModuleLayoutDeps, ModuleRedraw } from '../common/module-mode.type.ts';
 import type { ModuleBox, ModuleFocus, ModuleMeasures, ModuleScene, ModuleSceneView } from '../common/module-scene.type.ts';
 import { clearNestedLinesOf } from '../utils/clear-nested-lines.util.ts';
 import { elkModuleGraphOf } from '../utils/elk-module-graph.util.ts';
+import { folderGridOf } from '../utils/folder-grid.util.ts';
 import { moduleSceneOf } from '../utils/module-scene.util.ts';
 import { moduleTreeOf } from '../utils/module-tree.util.ts';
 
@@ -108,14 +109,15 @@ export class GraphModuleLayout {
     view.modules.setPositions(positions);
   }
 
-  /** Builds the scene and lays it out; a run that lands after `ticket` was overtaken, or that the runner dropped, shows nothing. */
+  /** Builds the scene and lays it out, folder by folder when ELK gives no layout; a run that lands after `ticket` was overtaken, or that the runner dropped, shows nothing. */
   private async layOut(found: ModulesFound, view: ModulesViewState, redraw: ModuleRedraw, ticket: number): Promise<void> {
     const tree = moduleTreeOf(found.files);
     const scene = moduleSceneOf(tree, found, sceneViewOf(view));
     const graph = elkModuleGraphOf(scene, this.deps.measures);
     const key = layoutKeyOf(view);
     const isForced = redraw.kind === 'relayout';
-    const result = await this.deps.runner.run(key, graph, isForced);
+    const fallback = (): Positions => folderGridOf(scene, this.deps.measures);
+    const result = await this.deps.runner.run(key, graph, isForced, fallback);
     const isOvertaken = ticket !== this.ticket;
 
     if (result === null || isOvertaken) return;
