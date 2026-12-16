@@ -30,12 +30,10 @@ export class GraphImageSaver {
     this.ports = ports;
   }
 
-  public async save(png: string): Promise<void> {
-    if (this.isSaving) {
-      this.ports.log('Dropped a graph message: exportImage while a save is open');
+  public async savePng(png: string): Promise<void> {
+    const isDropped = this.isDropped('exportImage');
 
-      return;
-    }
+    if (isDropped) return;
 
     const head = Buffer.from(png.slice(0, SIGNATURE_CHARS), 'base64');
     const isPng = PNG_SIGNATURE.every((byte, index) => head[index] === byte);
@@ -53,11 +51,9 @@ export class GraphImageSaver {
   }
 
   public async saveSvg(svg: string): Promise<void> {
-    if (this.isSaving) {
-      this.ports.log('Dropped a graph message: exportSvg while a save is open');
+    const isDropped = this.isDropped('exportSvg');
 
-      return;
-    }
+    if (isDropped) return;
 
     const isSvg = svg.startsWith(EXPORT_SVG_START);
 
@@ -71,6 +67,13 @@ export class GraphImageSaver {
     const bytes = new TextEncoder().encode(svg);
 
     await this.saveBytes(bytes, 'svg');
+  }
+
+  /** Whether a post of `type` is dropped because a save is open; a dropped one is logged. */
+  private isDropped(type: string): boolean {
+    if (this.isSaving) this.ports.log(`Dropped a graph message: ${type} while a save is open`);
+
+    return this.isSaving;
   }
 
   private async saveBytes(bytes: Uint8Array, format: GraphImageFormat): Promise<void> {

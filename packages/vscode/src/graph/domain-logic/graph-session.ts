@@ -192,9 +192,11 @@ export class GraphSession {
 
         return;
       case 'exportSvg':
-        return this.images.saveSvg(message.svg);
+        await this.images.saveSvg(message.svg);
+
+        return;
       case 'exportImage':
-        await this.images.save(message.png);
+        await this.images.savePng(message.png);
     }
   }
 

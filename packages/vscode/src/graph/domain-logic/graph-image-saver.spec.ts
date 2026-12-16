@@ -41,19 +41,19 @@ describe('FEATURE: the graph image saver', () => {
     });
 
     it('WHEN it is saved THEN the dialog opens at <root>/<basename>-package-graph.png', async () => {
-      await saver.save(PNG_STUB);
+      await saver.savePng(PNG_STUB);
 
       expect(ports.pickSaveUri).toHaveBeenCalledExactlyOnceWith(join('/ws', 'ws-package-graph.png'), 'png');
     });
 
     it('WHEN it is saved THEN the plain bytes are written to the picked path', async () => {
-      await saver.save(PNG_STUB);
+      await saver.savePng(PNG_STUB);
 
       expect(ports.writeBytes).toHaveBeenCalledExactlyOnceWith('/out/x.png', PNG_BYTES);
     });
 
     it('WHEN it is saved THEN an info shows the path', async () => {
-      await saver.save(PNG_STUB);
+      await saver.savePng(PNG_STUB);
 
       expect(ports.showInfo).toHaveBeenCalledExactlyOnceWith('Saved the graph image to /out/x.png.');
     });
@@ -61,7 +61,7 @@ describe('FEATURE: the graph image saver', () => {
     it('WHEN the write rejects THEN an error shows its message and the failure is logged', async () => {
       vi.mocked(ports.writeBytes).mockRejectedValue(new Error('disk full'));
 
-      await saver.save(PNG_STUB);
+      await saver.savePng(PNG_STUB);
 
       expect(ports.showError).toHaveBeenCalledExactlyOnceWith('Could not save the graph image: disk full');
       expect(ports.log).toHaveBeenCalledExactlyOnceWith('disk full');
@@ -71,7 +71,7 @@ describe('FEATURE: the graph image saver', () => {
     it('WHEN the write rejects with a message starting "Error: " THEN the error shows it once and the log keeps it whole', async () => {
       vi.mocked(ports.writeBytes).mockRejectedValue(new Error('Error: EACCES: permission denied'));
 
-      await saver.save(PNG_STUB);
+      await saver.savePng(PNG_STUB);
 
       expect(ports.showError).toHaveBeenCalledExactlyOnceWith('Could not save the graph image: EACCES: permission denied');
       expect(ports.log).toHaveBeenCalledExactlyOnceWith('Error: EACCES: permission denied');
@@ -80,8 +80,8 @@ describe('FEATURE: the graph image saver', () => {
     it('WHEN the dialog rejects THEN an error shows its message and the next save opens a dialog', async () => {
       vi.mocked(ports.pickSaveUri).mockRejectedValueOnce(new Error('no window'));
 
-      await saver.save(PNG_STUB);
-      await saver.save(PNG_STUB);
+      await saver.savePng(PNG_STUB);
+      await saver.savePng(PNG_STUB);
 
       expect(ports.showError).toHaveBeenCalledExactlyOnceWith('Could not save the graph image: no window');
       expect(ports.pickSaveUri).toHaveBeenCalledTimes(2);
@@ -135,7 +135,7 @@ describe('FEATURE: the graph image saver', () => {
     it('WHEN a PNG is saved THEN nothing is written and no message shows', async () => {
       vi.mocked(ports.pickSaveUri).mockResolvedValue(null);
 
-      await saver.save(PNG_STUB);
+      await saver.savePng(PNG_STUB);
 
       expect(ports.writeBytes).not.toHaveBeenCalled();
       expect(ports.showInfo).not.toHaveBeenCalled();
@@ -151,13 +151,13 @@ describe('FEATURE: the graph image saver', () => {
     it('WHEN they are saved THEN only their first 12 characters are decoded', async () => {
       const from = vi.spyOn(Buffer, 'from');
 
-      await saver.save(NOT_PNG);
+      await saver.savePng(NOT_PNG);
 
       expect(from).toHaveBeenCalledExactlyOnceWith(NOT_PNG.slice(0, 12), 'base64');
     });
 
     it('WHEN they are saved THEN an error shows, the dialog stays shut and the failure is logged', async () => {
-      await saver.save(NOT_PNG);
+      await saver.savePng(NOT_PNG);
 
       expect(ports.showError).toHaveBeenCalledExactlyOnceWith('The graph image was not a PNG.');
       expect(ports.pickSaveUri).not.toHaveBeenCalled();
@@ -165,8 +165,8 @@ describe('FEATURE: the graph image saver', () => {
     });
 
     it('WHEN they are saved THEN the next PNG still opens a dialog', async () => {
-      await saver.save(NOT_PNG);
-      await saver.save(PNG_STUB);
+      await saver.savePng(NOT_PNG);
+      await saver.savePng(PNG_STUB);
 
       expect(ports.pickSaveUri).toHaveBeenCalledOnce();
     });
@@ -179,11 +179,11 @@ describe('FEATURE: the graph image saver', () => {
     beforeEach(() => {
       first = deferred();
       vi.mocked(ports.pickSaveUri).mockReturnValueOnce(first.promise);
-      firstSave = saver.save(PNG_STUB);
+      firstSave = saver.savePng(PNG_STUB);
     });
 
     it('WHEN a second arrives THEN it is dropped and logged with no second dialog', async () => {
-      await saver.save(PNG_STUB);
+      await saver.savePng(PNG_STUB);
 
       expect(ports.pickSaveUri).toHaveBeenCalledOnce();
       expect(ports.log).toHaveBeenCalledExactlyOnceWith('Dropped a graph message: exportImage while a save is open');
@@ -200,7 +200,7 @@ describe('FEATURE: the graph image saver', () => {
       first.resolve(null);
       await firstSave;
 
-      await saver.save(PNG_STUB);
+      await saver.savePng(PNG_STUB);
 
       expect(ports.pickSaveUri).toHaveBeenCalledTimes(2);
     });
@@ -211,7 +211,7 @@ describe('FEATURE: the graph image saver', () => {
       vi.mocked(ports.pickSaveUri).mockReturnValueOnce(deferred().promise);
       void saver.saveSvg(SVG_STUB);
 
-      await saver.save(PNG_STUB);
+      await saver.savePng(PNG_STUB);
 
       expect(ports.pickSaveUri).toHaveBeenCalledOnce();
       expect(ports.log).toHaveBeenCalledExactlyOnceWith('Dropped a graph message: exportImage while a save is open');
