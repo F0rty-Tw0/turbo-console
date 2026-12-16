@@ -57,8 +57,8 @@ export const modulesAtCapOf = (): ModulesFound => {
 };
 
 /**
- * `fileCount` files in folders of 20, named as in `modulesAtCapOf`. Each file imports the files one to `linksPerFile` folders
- * on, the last folders wrapping to the first, each through `importCount` static imports. No stub and no test file.
+ * `fileCount` files in folders of 20, named as in `modulesAtCapOf`. Each file imports the file at its own place in each of
+ * the next `linksPerFile` folders, wrapping past the last, through `importCount` static imports. No stub and no test file.
  */
 export const manyModulesOf = (fileCount: number, linksPerFile: number, importCount: number): ModulesFound => {
   const files = Array.from({ length: fileCount }, (_, index): string => capFileOf(index));
