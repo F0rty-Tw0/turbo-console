@@ -26,6 +26,7 @@ export class GraphModuleControls {
     this.deps = deps;
     this.elements = elements;
     elements.depth.addEventListener('input', (): void => this.depthTyped());
+    elements.expandAll.addEventListener('click', (): void => actions.onExpandAll());
     elements.reset.addEventListener('click', (): void => actions.onReset());
     elements.clearFocus.addEventListener('click', (): void => actions.onClearFocus());
     deps.page.controls.addEventListener('click', (): void => this.toggleOpen());

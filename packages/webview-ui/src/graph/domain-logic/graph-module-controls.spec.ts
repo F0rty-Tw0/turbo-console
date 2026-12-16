@@ -29,7 +29,13 @@ const rigOf = (): ModuleControlsRig => {
     packagesMode: document.createElement('button'),
     modeGroup: document.createElement('div')
   };
-  const actions: Mocked<ModuleControlsActions> = { onDepth: vi.fn(), onShown: vi.fn(), onReset: vi.fn(), onClearFocus: vi.fn() };
+  const actions: Mocked<ModuleControlsActions> = {
+    onDepth: vi.fn(),
+    onShown: vi.fn(),
+    onExpandAll: vi.fn(),
+    onReset: vi.fn(),
+    onClearFocus: vi.fn()
+  };
   const savePanels = vi.fn<TaskModes['savePanels']>();
   const views = { controls: (): ModuleControlsElements => elements };
   const modes = { savePanels };
@@ -129,6 +135,12 @@ describe('FEATURE: module Controls panel', () => {
       rig.elements.clearFocus.click();
 
       expect([rig.actions.onReset.mock.calls, rig.actions.onClearFocus.mock.calls]).toStrictEqual([[[]], [[]]]);
+    });
+
+    it('WHEN Expand all is clicked THEN onExpandAll fires once and onReset does not', () => {
+      rig.elements.expandAll.click();
+
+      expect([rig.actions.onExpandAll.mock.calls, rig.actions.onReset.mock.calls]).toStrictEqual([[[]], []]);
     });
 
     it('WHEN the Controls toggle is clicked THEN the aside hides, aria-expanded reads false and savePanels gets controlsOpen false', () => {
