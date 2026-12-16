@@ -124,7 +124,7 @@ describe('FEATURE: GraphModuleLayout', () => {
     });
   });
 
-  describe('GIVEN a draw the fallback engine lays out', () => {
+  describe('GIVEN a keep redraw', () => {
     it('WHEN it is drawn THEN the run has its own fallback, the folder grid of the drawn scene', async () => {
       await layout.draw(MODULES_FOUND_STUB, WEB_VIEW, { kind: 'keep' });
 
@@ -134,7 +134,9 @@ describe('FEATURE: GraphModuleLayout', () => {
 
       expect(positions).toStrictEqual(grid);
     });
+  });
 
+  describe('GIVEN a draw the fallback engine lays out', () => {
     it('WHEN it lands THEN the graph view is shown with the fallback notice', async () => {
       runner.run.mockResolvedValueOnce(resultOf('modules', {}, 'fallback'));
 

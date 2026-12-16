@@ -223,11 +223,11 @@ describe('FEATURE: createLayoutRunner', () => {
       fail(mock);
     });
 
-    it(`THEN the positions are its own and the cause is ${cause}`, async () => {
+    it(`WHEN it settles THEN the positions are its own and the cause is ${cause}`, async () => {
       await expect(pending).resolves.toMatchObject({ engine: 'fallback', fallbackCause: cause, positions: OWN_POSITIONS });
     });
 
-    it('THEN the default fallback is not called', async () => {
+    it('WHEN it settles THEN the default fallback is not called', async () => {
       await pending;
 
       expect(fallback).not.toHaveBeenCalled();
