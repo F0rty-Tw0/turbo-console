@@ -140,7 +140,7 @@ export class GraphModuleLayout {
     this.deps.frames.arm();
   }
 
-  /** `first`: the saved camera, else open; `keep` and `relayout`: as it is; `anchor`: the folder's centre stays put; `fit`: a fit. */
+  /** `first`: the saved camera, else open; `keep` and `relayout`: as it is; `anchor`: the folder's centre stays put; `fit` and `expand`: a fit. */
   private placeCamera(view: ModulesViewState, redraw: ModuleRedraw, before: Position | null): void {
     const { camera } = view;
 
@@ -156,6 +156,7 @@ export class GraphModuleLayout {
         this.anchor(redraw.id, before);
         break;
       case 'fit':
+      case 'expand':
         this.deps.view.fit();
         break;
     }
