@@ -5,6 +5,7 @@ import { setBoxes } from './graph-boxes.ts';
 import { exportImageOf } from './graph-export.ts';
 import type { GraphImage } from '../common/graph-image.type.ts';
 import { boxedCyMock } from '../test/mocks/folder-boxes.mock.ts';
+import { graphRendererMock } from '../test/mocks/graph-renderer.mock.ts';
 import { BOX_GROUPS_STUB, BOX_IDS_STUB } from '../test/stubs/folder-boxes.stub.ts';
 import { styleTextOf } from '../test/utils/folder-boxes.spec.util.ts';
 
@@ -74,13 +75,7 @@ const throwingDraw = (): string => {
 
 /** Both ways out of the graph go through `draw`: `cy.png`, and the renderer the SVG export draws with. */
 const stubDraw = (cy: Core, draw: () => string): void => {
-  const renderer = {
-    drawElements: draw,
-    getCachedZSortedEles: (): unknown => null,
-    path2dEnabled: (): boolean => true,
-    notify: (): undefined => undefined,
-    recalculateRenderedStyle: (): undefined => undefined
-  };
+  const renderer = graphRendererMock(draw);
 
   Object.assign(cy, { png: draw, renderer: () => renderer });
 };

@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { exportLabelOf, probeExportOf } from './graph-probe-export.ts';
 import type { ProbeExport } from '../common/graph-probe-titles.type.ts';
 import { EXPORTING_CLASS, FOLDER_NODE_CLASS } from '../common/graph.const.ts';
+import { graphRendererMock } from '../test/mocks/graph-renderer.mock.ts';
 import { PROBE_EXPORT_SOURCE_STUB } from '../test/stubs/graph-probe.stub.ts';
 
 const COUNTS_TEXT = '10 files · 3 cached · 1 failed';
@@ -89,13 +90,7 @@ describe('FEATURE: graph-probe-export', () => {
 
     it('WHEN the graph is read as SVG THEN the export labels are on while it draws and off after', () => {
       const seen: boolean[] = [];
-      const renderer = {
-        drawElements: (): number => seen.push(folder.hasClass(EXPORTING_CLASS)),
-        getCachedZSortedEles: (): unknown => seen,
-        path2dEnabled: (): boolean => true,
-        notify: (): undefined => undefined,
-        recalculateRenderedStyle: (): undefined => undefined
-      };
+      const renderer = graphRendererMock(() => seen.push(folder.hasClass(EXPORTING_CLASS)));
 
       Object.assign(cy, { renderer: () => renderer });
 

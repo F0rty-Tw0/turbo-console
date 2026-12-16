@@ -4,22 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { svgOf } from './graph-svg.ts';
 import { PACKAGE_GLYPH } from '../common/graph-glyph.const.ts';
-import { TEXT_METRICS_STUB } from '../test/stubs/svg-context.stub.ts';
-
-type Draw = (context: CanvasRenderingContext2D, elements: unknown) => void;
-
-/** The renderer members the export reads, and whether Path2D was on at each draw. */
-type FakeRenderer = {
-  readonly drawElements: Draw;
-  readonly getCachedZSortedEles: () => unknown;
-  readonly path2dEnabled: (isOn?: boolean) => boolean;
-  /** What Cytoscape itself calls when a style changes or a box is measured. */
-  readonly notify: () => void;
-  readonly recalculateRenderedStyle: () => void;
-  readonly drawnWithPath2d: () => boolean[];
-};
-
-const SORTED = ['sorted elements'];
+import type { GraphRendererMock, RendererDraw } from '../test/common/graph-renderer.type.ts';
+import { graphRendererMock } from '../test/mocks/graph-renderer.mock.ts';
+import { FONT_METRICS_STUB } from '../test/stubs/svg-context.stub.ts';
 
 const ICON_FONT = 'AAEC';
 
@@ -33,49 +20,24 @@ const NODE_POSITION = { x: 10, y: 20 };
 
 const ELEMENTS: ElementDefinition[] = [{ data: NODE_DATA, position: NODE_POSITION }];
 
-/** A renderer that draws with `draw` and keeps the Path2D switch as Cytoscape's does; the switch starts at `isOnAtStart`. */
-const rendererOf = (draw: Draw, isOnAtStart: boolean): FakeRenderer => {
-  const drawnWith: boolean[] = [];
-  let isEnabled = isOnAtStart;
-  const path2dEnabled = (isOn?: boolean): boolean => {
-    isEnabled = isOn ?? isEnabled;
+const drawSquare: RendererDraw = (context) => context.fillRect(0, 0, 5, 5);
 
-    return isEnabled;
-  };
-  const drawElements: Draw = (context, elements) => {
-    drawnWith.push(isEnabled);
-    draw(context, elements);
-  };
-  const renderer: FakeRenderer = {
-    drawElements,
-    getCachedZSortedEles: () => SORTED,
-    path2dEnabled,
-    notify: () => undefined,
-    recalculateRenderedStyle: () => undefined,
-    drawnWithPath2d: () => drawnWith
-  };
-
-  return renderer;
-};
-
-const drawSquare: Draw = (context) => context.fillRect(0, 0, 5, 5);
-
-const drawIcon: Draw = (context) => {
+const drawIcon: RendererDraw = (context) => {
   context.font = '12px codicon, Segoe UI';
   context.fillText(PACKAGE_GLYPH, 0, 0);
 };
 
-const drawWord: Draw = (context) => {
+const drawWord: RendererDraw = (context) => {
   context.font = '12px Segoe UI';
   context.fillText('build', 0, 0);
 };
 
-const failToDraw: Draw = () => {
+const failToDraw: RendererDraw = () => {
   throw new Error('draw failed');
 };
 
 /** Cytoscape's own image draw catches what the canvas throws and only warns. */
-const swallowImage: Draw = (context) => {
+const swallowImage: RendererDraw = (context) => {
   const { drawImage } = context;
 
   try {
@@ -89,7 +51,7 @@ describe('FEATURE: svgOf', () => {
   let cy: Core;
 
   beforeEach(() => {
-    const context = { font: '', measureText: (): unknown => TEXT_METRICS_STUB };
+    const context = { font: '', measureText: (): unknown => FONT_METRICS_STUB };
     const canvas = { getContext: (): unknown => context };
 
     vi.stubGlobal('document', { createElement: (): unknown => canvas });
@@ -101,8 +63,8 @@ describe('FEATURE: svgOf', () => {
     vi.unstubAllGlobals();
   });
 
-  const useRenderer = (draw: Draw, isOnAtStart = true): FakeRenderer => {
-    const fake = rendererOf(draw, isOnAtStart);
+  const useRenderer = (draw: RendererDraw, isOnAtStart = true): GraphRendererMock => {
+    const fake = graphRendererMock(draw, isOnAtStart);
 
     Object.assign(cy, { renderer: (): unknown => fake });
 
@@ -134,12 +96,13 @@ describe('FEATURE: svgOf', () => {
     });
 
     it('WHEN the graph is written THEN the renderer draws its own sorted elements', () => {
-      const draw = vi.fn<Draw>();
+      const draw = vi.fn<RendererDraw>();
 
-      useRenderer(draw);
+      const fake = useRenderer(draw);
+
       svgOf(cy, '#1e1e1e', ICON_FONT);
 
-      expect(draw).toHaveBeenCalledExactlyOnceWith(expect.anything(), SORTED);
+      expect(draw).toHaveBeenCalledExactlyOnceWith(expect.anything(), fake.getCachedZSortedEles());
     });
   });
 
