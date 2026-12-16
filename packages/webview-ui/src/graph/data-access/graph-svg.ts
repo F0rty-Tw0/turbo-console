@@ -81,7 +81,7 @@ const recordingOf = (cy: Core, corner: Point): SvgContext => {
 /**
  * The visible graph as an SVG document on `bg`, in model px. `iconFont` is the codicon font file as base64; it is in the
  * document only when a label draws an icon. The drawing starts at 0 0 and is whole px wide and high, as in a PNG: Chromium
- * stretches a side with a fraction to whole px, and on macOS, where a text stands on a whole px, some labels moved by 1 px.
+ * stretches a side with a fraction to whole px and stands a text on a whole px row, so a stretch can move a label by 1 px.
  */
 export const svgOf = (cy: Core, bg: string, iconFont: string): string => {
   const { x1, y1, w, h } = cy.elements(':visible').boundingBox();
