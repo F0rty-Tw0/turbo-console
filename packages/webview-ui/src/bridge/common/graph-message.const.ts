@@ -34,6 +34,9 @@ export const MODULE_STUB_NAME_MAX = 214;
 /** The most characters an `exportSvg` message carries (32 Mi); the page posts nothing for a longer SVG. */
 export const EXPORT_SVG_MAX = 33_554_432;
 
+/** How every SVG the graph page exports starts; the host saves no text that starts otherwise. */
+export const EXPORT_SVG_START = '<svg xmlns="http://www.w3.org/2000/svg"';
+
 /** The import kinds a site may carry; a `Record`, so a new kind must be added here. */
 export const IMPORT_KINDS: Readonly<Record<ImportKind, true>> = { static: true, reexport: true, dynamic: true, require: true };
 

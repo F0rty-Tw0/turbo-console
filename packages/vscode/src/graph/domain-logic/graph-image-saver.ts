@@ -1,5 +1,7 @@
 import { basename, join } from 'node:path';
 
+import { EXPORT_SVG_START } from '@turbo-console/webview-ui';
+
 import { logTextOf } from '../../shared/utils/log-text.util.ts';
 import type { GraphImageFormat, GraphPorts } from '../common/graph.type.ts';
 
@@ -8,9 +10,6 @@ const PNG_SIGNATURE: number[] = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]
 
 /** 12 base64 characters decode to 9 bytes, enough for the 8-byte signature. */
 const SIGNATURE_CHARS = 12;
-
-/** How every SVG the graph page writes starts. */
-const SVG_START = '<svg xmlns="http://www.w3.org/2000/svg"';
 
 /** VS Code's `FileSystemError` message already starts with this, which the toast would show twice. */
 const ERROR_PREFIX = /^Error: /;
@@ -60,7 +59,7 @@ export class GraphImageSaver {
       return;
     }
 
-    const isSvg = svg.startsWith(SVG_START);
+    const isSvg = svg.startsWith(EXPORT_SVG_START);
 
     if (!isSvg) {
       this.ports.log('Dropped a graph message: exportSvg that is not an SVG');

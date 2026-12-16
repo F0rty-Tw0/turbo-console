@@ -1,6 +1,7 @@
 import type { Core } from 'cytoscape';
 
 import { SvgContext } from './svg-context.ts';
+import { EXPORT_SVG_START } from '../../bridge/common/graph-message.const.ts';
 import type { FontMeasure, FontMetrics } from '../common/svg-context.type.ts';
 import { decimalsOf } from '../utils/svg-geometry.util.ts';
 import { textMarkupOf } from '../utils/svg-text.util.ts';
@@ -83,7 +84,7 @@ export const svgOf = (cy: Core, bg: string, iconFont: string): string => {
   const recording = recordingOf(cy);
   const face = `<style>@font-face{font-family:${ICON_FAMILY};src:url(data:font/ttf;base64,${iconFont})}</style>`;
   const parts = [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${width} ${height}" width="${width}" height="${height}">`,
+    `${EXPORT_SVG_START} viewBox="${x} ${y} ${width} ${height}" width="${width}" height="${height}">`,
     `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${textMarkupOf(bg)}"/>`,
     recording.usesFamily(ICON_FAMILY) ? face : '',
     recording.markup(),
