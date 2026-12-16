@@ -17,7 +17,7 @@ const typescriptFiles = {
 
 /**
  * webview-ui code is for the webview page; the extension bundle may take its types, the two HTML-shell helpers, the two
- * pure duration formatters, the pure hidden-scripts hint and the icon-id pattern, tool-icon prefix and graph limit, import-site cap, module caps, layout version and route bend limit constants only.
+ * pure duration formatters, the pure hidden-scripts hint and the icon-id pattern, tool-icon prefix and graph limit, import-site cap, module caps, SVG export cap, layout version and route bend limit constants only.
  */
 const webviewHostImports: FlatConfig.Config = {
   name: 'vscode/webview-host-imports',
@@ -32,6 +32,7 @@ const webviewHostImports: FlatConfig.Config = {
             allowTypeImports: true,
             allowImportNames: [
               'ENTRY_TEXT_MAX',
+              'EXPORT_SVG_MAX',
               'ICON_ID_PATTERN',
               'IMPORT_SITES_MAX',
               'LAYOUT_VERSION',
@@ -58,7 +59,7 @@ const webviewHostImports: FlatConfig.Config = {
               'webviewCsp'
             ],
             message:
-              'Types, HTML-shell helpers, pure text formatters, the edge-id function and the icon-id pattern, tool-icon prefix and graph limit, import-site cap, module caps, layout version and route bend limit constants only: webview code must not enter the extension bundle.'
+              'Types, HTML-shell helpers, pure text formatters, the edge-id function and the icon-id pattern, tool-icon prefix and graph limit, import-site cap, module caps, SVG export cap, layout version and route bend limit constants only: webview code must not enter the extension bundle.'
           }
         ]
       }

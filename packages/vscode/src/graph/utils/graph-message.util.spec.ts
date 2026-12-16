@@ -1,3 +1,4 @@
+import { EXPORT_SVG_MAX } from '@turbo-console/webview-ui';
 import type { GraphWebviewMessage, Positions } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
@@ -59,7 +60,8 @@ describe('FEATURE: graph webview message validation', () => {
       { type: 'openManifest', packageName: 'web', line: 0 },
       { type: 'openManifest', packageName: 'web', line: 1_000_000 },
       { type: 'explainEdge', source: '__proto__', target: 'constructor' },
-      { type: 'exportImage', png: 'iVBORw0KGgo=' }
+      { type: 'exportImage', png: 'iVBORw0KGgo=' },
+      { type: 'exportSvg', svg: '<svg/>' }
     ])('WHEN parsed THEN $type passes unchanged', (message) => {
       expect(parseGraphMessage(message)).toStrictEqual(message);
     });
@@ -272,6 +274,20 @@ describe('FEATURE: graph webview message validation', () => {
     describe('GIVEN an exportImage with a numeric png', () => {
       it('WHEN logged THEN the text is its JSON', () => {
         expect(droppedGraphText({ type: 'exportImage', png: 7 })).toBe('{"type":"exportImage","png":7}');
+      });
+    });
+
+    describe('GIVEN an exportSvg past EXPORT_SVG_MAX characters', () => {
+      it('WHEN logged THEN the text is only its character count', () => {
+        const tooLong = 'a'.repeat(EXPORT_SVG_MAX + 1);
+
+        expect(droppedGraphText({ type: 'exportSvg', svg: tooLong })).toBe(`exportSvg with ${tooLong.length} chars`);
+      });
+    });
+
+    describe('GIVEN an exportSvg with a numeric svg', () => {
+      it('WHEN logged THEN the text is its JSON', () => {
+        expect(droppedGraphText({ type: 'exportSvg', svg: 7 })).toBe('{"type":"exportSvg","svg":7}');
       });
     });
 

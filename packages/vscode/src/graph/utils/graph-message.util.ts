@@ -21,16 +21,20 @@ const sizeOf = (raw: unknown, field: SizedField): number => {
   return Object.keys(value).length;
 };
 
-/** The character count of `raw.png` when `raw` is an `exportImage` whose `png` is a string, else `null`. A throwing getter throws. */
-const pngLengthOf = (raw: unknown): number | null => {
-  if (!isRecord(raw) || !('type' in raw) || !('png' in raw)) return null;
+/** The type and character count of an `exportImage` whose `png`, or an `exportSvg` whose `svg`, is a string, else `null`. A throwing getter throws. */
+const exportSizeTextOf = (raw: unknown): string | null => {
+  if (!isRecord(raw)) return null;
 
-  const { type, png } = raw;
-  const isExportText = type === 'exportImage' && typeof png === 'string';
+  const type: unknown = Reflect.get(raw, 'type');
 
-  if (!isExportText) return null;
+  if (type !== 'exportImage' && type !== 'exportSvg') return null;
 
-  return png.length;
+  const field = type === 'exportImage' ? 'png' : 'svg';
+  const image: unknown = Reflect.get(raw, field);
+
+  if (typeof image !== 'string') return null;
+
+  return `${type} with ${image.length} chars`;
 };
 
 /** The routes `parseRoutes` keeps; `{}` when `raw` is not a record or has more than `POSITIONS_MAX` keys, whose values are then never read. */
@@ -87,7 +91,8 @@ export const parseGraphMessage = (raw: unknown): GraphWebviewMessage | null => {
 
 /**
  * The log text of a dropped graph message: only its size when its `positions` or `routes` is past `POSITIONS_MAX` or it
- * is an `exportImage` with a string `png`, which can be 32 MiB and is never stringified; else its cut JSON. Never throws.
+ * is an `exportImage` with a string `png` or an `exportSvg` with a string `svg`, which can be 32 MiB and is never
+ * stringified; else its cut JSON. Never throws.
  */
 export const droppedGraphText = (raw: unknown): string => {
   try {
@@ -98,9 +103,9 @@ export const droppedGraphText = (raw: unknown): string => {
 
     if (routesSize > POSITIONS_MAX) return `routes with ${routesSize} keys`;
 
-    const pngLength = pngLengthOf(raw);
+    const exportSizeText = exportSizeTextOf(raw);
 
-    if (pngLength !== null) return `exportImage with ${pngLength} chars`;
+    if (exportSizeText !== null) return exportSizeText;
   } catch {
     return UNPRINTABLE_MESSAGE;
   }
