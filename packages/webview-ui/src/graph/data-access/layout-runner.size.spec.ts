@@ -3,12 +3,17 @@ import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createLayoutRunner } from './layout-runner.ts';
+import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { ELK_NODES_MAX } from '../common/graph.const.ts';
 import type { ElkLike, LayoutRunner } from '../common/layout.type.ts';
 import type { ElkMock } from '../test/common/elk-mock.type.ts';
-import { elkMock } from '../test/mocks/elk.mock.ts';
-import { ELK_GRAPH_STUB, LAID_OUT_STUB } from '../test/stubs/layout.stub.ts';
+import { elkMock, fallbackMock } from '../test/mocks/elk.mock.ts';
+import { ELK_GRAPH_STUB, FALLBACK_POSITIONS_STUB, LAID_OUT_STUB } from '../test/stubs/layout.stub.ts';
 import { runnerDepsOf } from '../test/utils/layout-runner.spec.util.ts';
+
+const OWN_APP: Position = { x: 7, y: 8 };
+
+const OWN_POSITIONS: Positions = { app: OWN_APP };
 
 const leafAt = (index: number): ElkNode => {
   const leaf: ElkNode = { id: `p${index}`, width: 10, height: 10 };
@@ -60,6 +65,16 @@ describe('FEATURE: createLayoutRunner, a graph past ELK_NODES_MAX', () => {
 
     it('WHEN it runs THEN the fallback cause is oversize', async () => {
       await expect(runner.run('h1', PAST_MAX_NESTED)).resolves.toMatchObject({ fallbackCause: 'oversize' });
+    });
+
+    it('WHEN it runs with its own fallback THEN the positions are its own and the default one is not called', async () => {
+      const fallback = fallbackMock(FALLBACK_POSITIONS_STUB);
+      const runs = createLayoutRunner(runnerDepsOf(createElk, fallback));
+
+      const result = await runs.run('h1', PAST_MAX_NESTED, false, () => OWN_POSITIONS);
+
+      expect(result).toMatchObject({ fallbackCause: 'oversize', positions: OWN_POSITIONS });
+      expect(fallback).not.toHaveBeenCalled();
     });
 
     it('WHEN it runs forced THEN ELK lays it out with no fallback cause', async () => {

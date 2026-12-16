@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLayoutRunner } from './layout-runner.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { FALLBACK_TIMEOUT_MS } from '../common/graph.const.ts';
-import type { BoxFrame, ElkLike, LayoutResult, LayoutRunner } from '../common/layout.type.ts';
+import type { BoxFrame, ElkLike, FallbackCause, LayoutResult, LayoutRunner, LayoutRunnerDeps } from '../common/layout.type.ts';
 import type { ElkMock } from '../test/common/elk-mock.type.ts';
 import { elkMock, failingFallbackMock, fallbackMock } from '../test/mocks/elk.mock.ts';
 import {
@@ -22,8 +22,24 @@ import { runnerDepsOf } from '../test/utils/layout-runner.spec.util.ts';
 import { flatElkGraphOf } from '../utils/elk-flat-graph.util.ts';
 import { isTitleSlotId, titledRowOf } from '../utils/task-compound.util.ts';
 
+type FailureCase = [string, FallbackCause, (elk: ElkMock) => void];
+
 const GRID_APP: Position = { x: 0, y: 0 };
 const GRID_POSITIONS: Positions = { app: GRID_APP };
+const OWN_APP: Position = { x: 7, y: 8 };
+const OWN_POSITIONS: Positions = { app: OWN_APP };
+
+const FAILURE_CASES: FailureCase[] = [
+  ['the worker fires an error event', 'failure', (elk: ElkMock): void => elk.fireError('boom')],
+  ['the layout rejects', 'failure', (elk: ElkMock): void => elk.rejectLayout(new Error('bad graph'))],
+  [
+    'no layout settles within the timeout',
+    'timeout',
+    (): void => {
+      vi.advanceTimersByTime(FALLBACK_TIMEOUT_MS);
+    }
+  ]
+];
 
 const positionKeysOf = (result: LayoutResult | null): string[] => Object.keys(result?.positions ?? {});
 
@@ -150,16 +166,7 @@ describe('FEATURE: createLayoutRunner', () => {
     });
   });
 
-  describe.each([
-    ['the worker fires an error event', (elk: ElkMock): void => elk.fireError('boom')],
-    ['the layout rejects', (elk: ElkMock): void => elk.rejectLayout(new Error('bad graph'))],
-    [
-      'no layout settles within the timeout',
-      (): void => {
-        vi.advanceTimersByTime(FALLBACK_TIMEOUT_MS);
-      }
-    ]
-  ])('GIVEN %s during the current run', (_title, fail) => {
+  describe.each(FAILURE_CASES)('GIVEN %s during the current run', (_title, cause, fail) => {
     let createElk: Mock<() => ElkLike>;
     let runner: LayoutRunner;
     let pending: Promise<LayoutResult | null>;
@@ -171,10 +178,10 @@ describe('FEATURE: createLayoutRunner', () => {
       fail(mock);
     });
 
-    it('THEN the result is the fallback', async () => {
+    it(`THEN the result is the fallback of cause ${cause}`, async () => {
       const result = await pending;
 
-      expect(result).toMatchObject({ hash: 'h1', engine: 'fallback', fallbackCause: 'failure', positions: FALLBACK_POSITIONS_STUB });
+      expect(result).toMatchObject({ hash: 'h1', engine: 'fallback', fallbackCause: cause, positions: FALLBACK_POSITIONS_STUB });
     });
 
     it('THEN the worker is terminated once', async () => {
@@ -203,6 +210,43 @@ describe('FEATURE: createLayoutRunner', () => {
       mock.resolveLayout(LAID_OUT_STUB);
 
       await expect(pending).resolves.toMatchObject({ engine: 'fallback' });
+    });
+  });
+
+  describe.each(FAILURE_CASES)('GIVEN a run with its own fallback and %s', (_title, cause, fail) => {
+    let fallback: Mock<LayoutRunnerDeps['fallback']>;
+    let pending: Promise<LayoutResult | null>;
+
+    beforeEach((): void => {
+      fallback = fallbackMock(FALLBACK_POSITIONS_STUB);
+      pending = createLayoutRunner(runnerDepsOf(() => mock.elk, fallback)).run('h1', ELK_GRAPH_STUB, false, () => OWN_POSITIONS);
+      fail(mock);
+    });
+
+    it(`THEN the positions are its own and the cause is ${cause}`, async () => {
+      await expect(pending).resolves.toMatchObject({ engine: 'fallback', fallbackCause: cause, positions: OWN_POSITIONS });
+    });
+
+    it('THEN the default fallback is not called', async () => {
+      await pending;
+
+      expect(fallback).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('GIVEN no ELK and a run whose own fallback throws', () => {
+    it('WHEN it starts THEN the result is the grid fallback, not the default one', async () => {
+      const refuse = (): ElkLike => {
+        throw new Error('Trusted Types policy tc-elk is unavailable');
+      };
+      const throwGrid = (): Positions => {
+        throw new Error('folder grid failed');
+      };
+      const runner = createLayoutRunner(runnerDepsOf(refuse));
+
+      const result = await runner.run('h1', ELK_GRAPH_STUB, false, throwGrid);
+
+      expect(result).toMatchObject({ engine: 'fallback', fallbackCause: 'failure', positions: GRID_POSITIONS });
     });
   });
 

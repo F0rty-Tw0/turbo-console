@@ -39,8 +39,8 @@ export type BoxFrame = {
 /** The frames of the titled-row boxes of a layout, by box id. */
 export type BoxFrames = Readonly<Record<string, BoxFrame>>;
 
-/** Why a run fell back: the graph was past `ELK_NODES_MAX` so ELK never ran, or ELK failed or timed out. */
-export type FallbackCause = 'oversize' | 'failure';
+/** Why a run fell back: the graph was past `ELK_NODES_MAX` so ELK never ran, ELK gave no layout in time, or ELK failed. */
+export type FallbackCause = 'oversize' | 'timeout' | 'failure';
 
 export type LayoutResult = {
   readonly hash: string;
@@ -57,7 +57,8 @@ export type LayoutResult = {
 export type LayoutRunner = {
   /**
    * Resolves `null` when a newer run started before this one settled. `isForced` (Re-layout, Retry) tries ELK on a graph
-   * past `ELK_NODES_MAX` too.
+   * past `ELK_NODES_MAX` too. `fallback` gives this run's positions in place of `LayoutRunnerDeps.fallback`, whatever
+   * the cause.
    */
-  readonly run: (hash: string, graph: ElkNode, isForced?: boolean) => Promise<LayoutResult | null>;
+  readonly run: (hash: string, graph: ElkNode, isForced?: boolean, fallback?: () => Positions) => Promise<LayoutResult | null>;
 };

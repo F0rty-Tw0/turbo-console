@@ -10,10 +10,13 @@ import { elkNodeCountOf } from '../utils/elk-node-count.util.ts';
 import { routesOf } from '../utils/elk-routes.util.ts';
 import { gridPositions } from '../utils/grid-layout.util.ts';
 
-/** Rejects on a worker `error` event, a rejected layout, or no layout within `timeoutMs`; the timer never outlives it. */
-const layoutWithin = async (elk: ElkLike, graph: ElkNode, timeoutMs: number): Promise<ElkNode> => {
-  const race = (resolve: (laidOut: ElkNode) => void, reject: (error: unknown) => void): void => {
-    const timeOut = (): void => reject(new Error(`no ELK layout within ${timeoutMs} ms`));
+/**
+ * Resolves `timeout` when no layout lands within `timeoutMs`; rejects on a worker `error` event or a rejected layout. The
+ * timer never outlives it.
+ */
+const layoutWithin = async (elk: ElkLike, graph: ElkNode, timeoutMs: number): Promise<ElkNode | 'timeout'> => {
+  const race = (resolve: (outcome: ElkNode | 'timeout') => void, reject: (error: unknown) => void): void => {
+    const timeOut = (): void => resolve('timeout');
     const timer = setTimeout(timeOut, timeoutMs);
     const succeed = (laidOut: ElkNode): void => {
       clearTimeout(timer);
@@ -32,7 +35,7 @@ const layoutWithin = async (elk: ElkLike, graph: ElkNode, timeoutMs: number): Pr
   return new Promise(race);
 };
 
-const failed = (): null => null;
+const failed = (): 'failure' => 'failure';
 
 const engineOf = (fallbackCause: FallbackCause | null): LayoutResult['engine'] => {
   return fallbackCause === null ? 'elk' : 'fallback';
@@ -50,10 +53,10 @@ const fallbackPositions = (fallback: LayoutRunnerDeps['fallback'], graph: ElkNod
 };
 
 /**
- * Lays graphs out on one reused ELK. Any failure of the current run (no ELK, worker error, rejected layout, timeout)
- * drops that ELK and returns `deps.fallback` positions, cause `failure`; the next run creates a fresh one. A graph of
- * more than `ELK_NODES_MAX` nodes goes to the fallback, cause `oversize`, without ELK unless the run `isForced`
- * (Re-layout, Retry).
+ * Lays graphs out on one reused ELK. A current run that times out (cause `timeout`) or fails (no ELK, worker error,
+ * rejected layout; cause `failure`) drops that ELK and returns fallback positions; the next run creates a fresh one. A
+ * graph of more than `ELK_NODES_MAX` nodes goes to the fallback, cause `oversize`, without ELK unless the run `isForced`
+ * (Re-layout, Retry). The fallback is the run's own when it passes one, else `deps.fallback`.
  * A run that a newer run overtook resolves `null` whatever its outcome and touches nothing, so a stale timeout never
  * terminates the worker the newer run is using. A run that starts while another is in flight terminates that ELK and
  * lays out on a fresh one, because ELK works one job at a time: queued behind the stale job, the new run's timeout
@@ -69,7 +72,7 @@ export const createLayoutRunner = (deps: LayoutRunnerDeps): LayoutRunner => {
     busy.terminate();
     elk = null;
   };
-  const run = async (hash: string, graph: ElkNode, isForced = false): Promise<LayoutResult | null> => {
+  const run = async (hash: string, graph: ElkNode, isForced = false, fallback = deps.fallback): Promise<LayoutResult | null> => {
     latest += 1;
 
     const ticket = latest;
@@ -81,7 +84,7 @@ export const createLayoutRunner = (deps: LayoutRunnerDeps): LayoutRunner => {
       return result;
     };
     const fallbackResult = (cause: FallbackCause): LayoutResult => {
-      const positions = fallbackPositions(deps.fallback, graph);
+      const positions = fallbackPositions(fallback, graph);
 
       return resultOf(positions, {}, {}, cause);
     };
@@ -104,7 +107,7 @@ export const createLayoutRunner = (deps: LayoutRunnerDeps): LayoutRunner => {
     busy = current;
 
     const settled = layoutWithin(current, graph, deps.timeoutMs);
-    const laidOut = await settled.catch(failed);
+    const outcome = await settled.catch(failed);
 
     if (busy === current) busy = null;
 
@@ -112,17 +115,17 @@ export const createLayoutRunner = (deps: LayoutRunnerDeps): LayoutRunner => {
 
     if (isStale) return null;
 
-    if (laidOut === null) {
+    if (typeof outcome === 'string') {
       current.terminate();
       elk = null;
 
-      return fallbackResult('failure');
+      return fallbackResult(outcome);
     }
 
-    const positions = nestedCentresOf(laidOut);
-    const routes = routesOf(laidOut);
+    const positions = nestedCentresOf(outcome);
+    const routes = routesOf(outcome);
 
-    return resultOf(positions, routes, boxFramesOf(laidOut), null);
+    return resultOf(positions, routes, boxFramesOf(outcome), null);
   };
   const runner: LayoutRunner = { run };
 

@@ -1,6 +1,12 @@
 import type { GraphReady, GraphState } from '../../bridge/common/graph-state.type.ts';
 import type { LayoutNotice, LayoutScreen } from '../common/graph-layouts.type.ts';
-import { FALLBACK_NOTICE_TEXT, LAYOUT_FAILED_TEXT, LOADING_TEXT, OVERSIZE_NOTICE_TEXT } from '../common/graph.const.ts';
+import {
+  FALLBACK_NOTICE_TEXT,
+  LAYOUT_FAILED_TEXT,
+  LOADING_TEXT,
+  OVERSIZE_NOTICE_TEXT,
+  TIMEOUT_NOTICE_TEXT
+} from '../common/graph.const.ts';
 import type { FallbackCause } from '../common/layout.type.ts';
 import type { PageElements } from '../common/page-elements.type.ts';
 import { fallbackNoticeOf } from '../utils/layout-plan.util.ts';
@@ -61,16 +67,18 @@ const noticeTextOf = (notice: LayoutNotice): string => {
       return notice.text;
     case 'oversize':
       return OVERSIZE_NOTICE_TEXT;
+    case 'timeout':
+      return TIMEOUT_NOTICE_TEXT;
     case 'fallback':
     case 'none':
       return FALLBACK_NOTICE_TEXT;
   }
 };
 
-/** The notice line: hidden for `none`; a simplified-layout copy with Retry for `fallback` and `oversize`; a progress text without Retry. */
+/** The notice line: hidden for `none`; a simplified-layout copy with Retry for `fallback`, `oversize` and `timeout`; a progress text without Retry. */
 const showLayoutNotice = (page: PageElements, notice: LayoutNotice): void => {
   const text = noticeTextOf(notice);
-  const hasRetry = notice.kind === 'fallback' || notice.kind === 'oversize';
+  const hasRetry = notice.kind === 'fallback' || notice.kind === 'oversize' || notice.kind === 'timeout';
 
   page.noticeText.textContent = text;
   page.retry.hidden = !hasRetry;

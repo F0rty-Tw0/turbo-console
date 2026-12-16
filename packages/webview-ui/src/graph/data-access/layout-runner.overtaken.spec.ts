@@ -2,6 +2,7 @@ import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createLayoutRunner } from './layout-runner.ts';
+import type { Positions } from '../../bridge/common/graph-state.type.ts';
 import { FALLBACK_TIMEOUT_MS } from '../common/graph.const.ts';
 import type { ElkLike, LayoutResult, LayoutRunner, LayoutRunnerDeps } from '../common/layout.type.ts';
 import type { ElkMock } from '../test/common/elk-mock.type.ts';
@@ -23,6 +24,7 @@ describe('FEATURE: createLayoutRunner, a run overtaken by a newer one', () => {
 
   describe('GIVEN a newer run starts a second after the first', () => {
     let fallback: Mock<LayoutRunnerDeps['fallback']>;
+    let ownFallback: Mock<() => Positions>;
     let createElk: Mock<() => ElkLike>;
     let firstElk: ElkMock;
     let secondElk: ElkMock;
@@ -32,11 +34,12 @@ describe('FEATURE: createLayoutRunner, a run overtaken by a newer one', () => {
 
     beforeEach((): void => {
       fallback = fallbackMock(FALLBACK_POSITIONS_STUB);
+      ownFallback = vi.fn(() => FALLBACK_POSITIONS_STUB);
       firstElk = elkMock();
       secondElk = elkMock();
       createElk = vi.fn<() => ElkLike>().mockReturnValueOnce(firstElk.elk).mockReturnValueOnce(secondElk.elk);
       runner = createLayoutRunner(runnerDepsOf(createElk, fallback));
-      first = runner.run('h1', ELK_GRAPH_STUB);
+      first = runner.run('h1', ELK_GRAPH_STUB, false, ownFallback);
       vi.advanceTimersByTime(1000);
       second = runner.run('h2', ELK_GRAPH_STUB);
     });
@@ -86,6 +89,13 @@ describe('FEATURE: createLayoutRunner, a run overtaken by a newer one', () => {
 
       expect(fallback).not.toHaveBeenCalled();
       expect(secondElk.terminate).not.toHaveBeenCalled();
+    });
+
+    it('WHEN the first run times out THEN its own fallback does not run either', async () => {
+      vi.advanceTimersByTime(FALLBACK_TIMEOUT_MS - 1000);
+      await first;
+
+      expect(ownFallback).not.toHaveBeenCalled();
     });
 
     it('WHEN the second run times out a second later THEN it resolves the fallback', async () => {

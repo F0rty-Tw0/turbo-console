@@ -75,7 +75,8 @@ describe('FEATURE: layoutScreenOf', () => {
 
   describe.each([
     ['failure', FALLBACK_NOTICE_TEXT],
-    ['oversize', OVERSIZE_NOTICE_TEXT]
+    ['oversize', OVERSIZE_NOTICE_TEXT],
+    ['timeout', 'Simplified layout: the full layout took too long']
   ] as const)('GIVEN a fallback layout of cause %j', (fallbackCause, text) => {
     it(`WHEN the graph shows THEN the notice reads ${JSON.stringify(text)} with Retry`, () => {
       layoutScreenOf(page).showGraph(fallbackCause);
