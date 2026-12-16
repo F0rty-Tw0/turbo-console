@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Mocked } from 'vitest';
 
-import { depthEdited, focusCleared, focusToggled, resetView, toggleShown } from './graph-module-view-edits.ts';
+import { depthEdited, expandAll, focusCleared, focusToggled, resetView, toggleShown } from './graph-module-view-edits.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ModuleViewEditMode } from '../common/module-controls.type.ts';
 import type { ModulePhase } from '../common/module-mode.type.ts';
@@ -16,7 +16,16 @@ const WEB_FOCUSED: ModulesViewState = { ...FRESH_WEB, focus: 'file:src/a.ts' };
 
 const LOADING: ModulePhase = { kind: 'loading', name: 'web' };
 
+const OFF: ModulePhase = { kind: 'off' };
+
+const WAITING: ModulePhase = { kind: 'waiting', name: 'web' };
+
+const FAILED: ModulePhase = { kind: 'failed', name: 'web', found: MODULES_FOUND_STUB };
+
 const SHOWN: ModulePhase = { kind: 'shown', name: 'web', found: MODULES_FOUND_STUB };
+
+/** Every folder of `MODULES_FOUND_STUB`, whose default expansion is empty. */
+const WEB_FOLDERS = ['src', 'src/lib', 'src/ui'];
 
 const modeOf = (view: ModulesViewState | null, phase: ModulePhase = LOADING): EditedMode => {
   const mode: EditedMode = { view: vi.fn(() => view), phase: vi.fn(() => phase), update: vi.fn(), save: vi.fn() };
@@ -90,6 +99,50 @@ describe('FEATURE: module view edits', () => {
       resetView(mode);
 
       expect(mode.update).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('GIVEN Expand all pressed while Shown', () => {
+    it('WHEN the view has no focus THEN it is drawn once with every folder open, the rest unchanged, and a fit', () => {
+      const mode = modeOf(FRESH_WEB, SHOWN);
+
+      expandAll(mode);
+
+      expect(mode.update.mock.calls).toStrictEqual([[{ ...FRESH_WEB, expanded: WEB_FOLDERS }, { kind: 'fit' }]]);
+    });
+
+    it('WHEN a focus is set and tests are hidden THEN both stay and every folder is still listed', () => {
+      const mode = modeOf(WEB_FOCUSED, SHOWN);
+
+      expandAll(mode);
+
+      expect(WEB_FOCUSED.shown.tests).toBe(false);
+      expect(mode.update.mock.calls).toStrictEqual([[{ ...WEB_FOCUSED, expanded: WEB_FOLDERS }, { kind: 'fit' }]]);
+    });
+
+    it('WHEN every folder is already open THEN it is drawn again with a fit', () => {
+      const opened: ModulesViewState = { ...FRESH_WEB, expanded: WEB_FOLDERS };
+      const mode = modeOf(opened, SHOWN);
+
+      expandAll(mode);
+
+      expect(mode.update.mock.calls).toStrictEqual([[opened, { kind: 'fit' }]]);
+    });
+  });
+
+  describe('GIVEN Expand all pressed with nothing shown to open', () => {
+    it.each<[string, ModulesViewState | null, ModulePhase]>([
+      ['off', FRESH_WEB, OFF],
+      ['waiting', FRESH_WEB, WAITING],
+      ['loading', FRESH_WEB, LOADING],
+      ['failed', FRESH_WEB, FAILED],
+      ['shown with no saved view', null, SHOWN]
+    ])('WHEN the page is %s THEN nothing is drawn or saved', (_name, view, phase) => {
+      const mode = modeOf(view, phase);
+
+      expandAll(mode);
+
+      expect([mode.update.mock.calls, mode.save.mock.calls]).toStrictEqual([[], []]);
     });
   });
 

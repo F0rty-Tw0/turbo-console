@@ -3,7 +3,8 @@ import { MODULE_REDRAW_KEEP } from '../common/graph-module.const.ts';
 import type { ModuleViewEditMode } from '../common/module-controls.type.ts';
 import type { ModuleRedraw } from '../common/module-mode.type.ts';
 import type { ModuleShown } from '../common/module-scene.type.ts';
-import { defaultExpandedOf } from '../utils/module-expand.util.ts';
+import type { ModuleTree } from '../common/module-tree.type.ts';
+import { allFoldersOf, defaultExpandedOf } from '../utils/module-expand.util.ts';
 import { moduleTreeOf } from '../utils/module-tree.util.ts';
 
 const FIT: ModuleRedraw = { kind: 'fit' };
@@ -19,19 +20,25 @@ export const toggleShown = (mode: ModuleViewEditMode, shown: ModuleShown): void 
   mode.update(toggled, MODULE_REDRAW_KEEP);
 };
 
-/** Reset view while Shown: the shown package's default expansion, then a fit. */
-export const resetView = (mode: ModuleViewEditMode): void => {
+/** While Shown: the saved view with the folders `foldersOf` picks from the shown package open, drawn with a fit. */
+const openFolders = (mode: ModuleViewEditMode, foldersOf: (tree: ModuleTree) => string[]): void => {
   const view = mode.view();
   const phase = mode.phase();
 
   if (view === null || phase.kind !== 'shown') return;
 
   const tree = moduleTreeOf(phase.found.files);
-  const expanded = defaultExpandedOf(tree);
-  const reset: ModulesViewState = { ...view, expanded };
+  const expanded = foldersOf(tree);
+  const opened: ModulesViewState = { ...view, expanded };
 
-  mode.update(reset, FIT);
+  mode.update(opened, FIT);
 };
+
+/** Expand all while Shown: every folder of the shown package open, then a fit. */
+export const expandAll = (mode: ModuleViewEditMode): void => openFolders(mode, allFoldersOf);
+
+/** Reset view while Shown: the shown package's default expansion, then a fit. */
+export const resetView = (mode: ModuleViewEditMode): void => openFolders(mode, defaultExpandedOf);
 
 /** Spec §6.5 setDepth: a new depth draws again with a fit while a focus is set, and is only saved without one. */
 export const depthEdited = (mode: ModuleViewEditMode, depth: number): void => {
