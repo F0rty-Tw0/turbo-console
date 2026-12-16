@@ -1,11 +1,24 @@
+import type { Page } from '@playwright/test';
+
 import { test } from './graph.fixture.ts';
 import { DIAMOND_CHAIN_CACHED_STUB, DIAMOND_CHAIN_STUB } from './test/stubs/graph-state.stub.ts';
 import { stateNamesOf } from './test/utils/graph-package.spec.util.ts';
+import { TIMEOUT_NOTICE_TEXT } from '../src/graph/common/graph.const.ts';
 
 const AC4 = { description: 'M4-1 AC4', type: 'requirement' };
 
 /** A page timeout well under the production 5 s, so a page that ignores it never falls back on the fake clock. */
 const SHORT_LAYOUT_TIMEOUT_MS = 1000;
+
+/** 50 frames of 16 ms: the fake clock stands still, so the canvas draws only on ticked frames. */
+const DRAW_FRAMES = 50;
+
+const attachShot = async (page: Page, name: string): Promise<void> => {
+  const path = test.info().outputPath(name);
+
+  await page.screenshot({ path });
+  await test.info().attach(name, { path, contentType: 'image/png' });
+};
 
 test.describe('FEATURE: graph layout fallback', () => {
   test(
@@ -76,7 +89,7 @@ test.describe('FEATURE: graph layout fallback', () => {
   test(
     'GIVEN a worker that never answers, the page falls back after the timeout',
     { annotation: AC4 },
-    async ({ graphHost, graphPage, graphProbe, pageClock }): Promise<void> => {
+    async ({ graphHost, graphPage, graphProbe, page, pageClock }): Promise<void> => {
       await test.step('WHEN the fake clock is installed', async (): Promise<void> => pageClock.install());
 
       await test.step('AND the page is opened with a silent worker', async (): Promise<void> => graphPage.open({ workers: 'silent' }));
@@ -87,8 +100,13 @@ test.describe('FEATURE: graph layout fallback', () => {
 
       await test.step('WHEN five seconds pass', async (): Promise<void> => pageClock.tick(5000));
 
-      await test.step('THEN the simplified-layout notice shows with Retry', async (): Promise<void> =>
-        graphPage.expectFallbackNotice());
+      await test.step('THEN the notice says the full layout took too long, with Retry', async (): Promise<void> =>
+        graphPage.expectFallbackNotice(TIMEOUT_NOTICE_TEXT));
+
+      await test.step('WHEN the canvas draws', async (): Promise<void> => pageClock.tickFrames(DRAW_FRAMES));
+
+      await test.step('THEN a screenshot of the notice over the drawn graph is attached', async (): Promise<void> =>
+        attachShot(page, 'timeout-notice.png'));
 
       await test.step('AND the layout is the fallback', async (): Promise<void> => graphProbe.expectLayoutEngine('fallback'));
 
