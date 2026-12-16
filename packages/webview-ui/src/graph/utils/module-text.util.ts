@@ -16,6 +16,13 @@ export const sitesScanLabelOf = (heading: string): string => `${SCAN_AGAIN_TITLE
 /** The scan line of Waiting and Loading (spec §7.2). */
 export const scanningTextOf = (name: string): string => `Scanning ${name}…`;
 
+/** The status line while Expand all opens a package of `count` files. */
+export const openingTextOf = (count: number): string => {
+  const files = count.toLocaleString('en-US');
+
+  return `Opening ${files} files…`;
+};
+
 /** The notice shown when a graph state no longer lists the package modules mode shows (spec §7.2). */
 export const moduleGoneTextOf = (name: string): string => `${name} is no longer in the workspace`;
 

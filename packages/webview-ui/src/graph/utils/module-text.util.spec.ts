@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { moduleFocusTextOf, moduleGoneTextOf, moduleIdLabelOf, moduleLeafLabelOf, scanningTextOf } from './module-text.util.ts';
+import {
+  moduleFocusTextOf,
+  moduleGoneTextOf,
+  moduleIdLabelOf,
+  moduleLeafLabelOf,
+  openingTextOf,
+  scanningTextOf
+} from './module-text.util.ts';
 import type { ModuleLeaf } from '../common/module-scene.type.ts';
 
 const DIR_LEAF: ModuleLeaf = { kind: 'dir', id: 'dir:src/lib', path: 'src/lib', label: 'lib/', fileCount: 2, parent: 'dir:src' };
@@ -15,6 +22,12 @@ describe('FEATURE: module mode texts', () => {
 
     it('WHEN its gone notice is written THEN it names the package', () => {
       expect(moduleGoneTextOf('web')).toBe('web is no longer in the workspace');
+    });
+  });
+
+  describe('GIVEN a package of 10,000 files', () => {
+    it('WHEN its Expand all notice is written THEN the count has a thousands comma', () => {
+      expect(openingTextOf(10_000)).toBe('Opening 10,000 files…');
     });
   });
 
