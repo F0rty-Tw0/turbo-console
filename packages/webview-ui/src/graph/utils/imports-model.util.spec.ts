@@ -60,7 +60,7 @@ const LIMIT_ROWS: StateTextRow[] = [
   {
     label: 'found with the files limit',
     state: foundOf(sitesOf(2), { limit: 'files' }),
-    expected: 'Stopped at 5,000 files; there may be more.'
+    expected: 'Stopped at 15,000 files; there may be more.'
   },
   {
     label: 'found with the entries limit',
@@ -70,15 +70,15 @@ const LIMIT_ROWS: StateTextRow[] = [
   {
     label: 'found with the time limit',
     state: foundOf(sitesOf(2), { limit: 'time' }),
-    expected: 'Stopped after 4 s; there may be more.'
+    expected: 'Stopped after 10 s; there may be more.'
   },
-  { label: 'none with the files limit', state: noneOf({ limit: 'files' }), expected: 'Stopped at 5,000 files; there may be more.' },
+  { label: 'none with the files limit', state: noneOf({ limit: 'files' }), expected: 'Stopped at 15,000 files; there may be more.' },
   {
     label: 'none with the entries limit',
     state: noneOf({ limit: 'entries' }),
     expected: 'Stopped at 50,000 folder entries; there may be more.'
   },
-  { label: 'none with the time limit', state: noneOf({ limit: 'time' }), expected: 'Stopped after 4 s; there may be more.' }
+  { label: 'none with the time limit', state: noneOf({ limit: 'time' }), expected: 'Stopped after 10 s; there may be more.' }
 ];
 
 describe('FEATURE: imports model', () => {
@@ -189,7 +189,7 @@ describe('FEATURE: imports model', () => {
       expect(model.notes).toStrictEqual([
         'Showing 2 of 5 imports.',
         'Scanned 3 files, skipped 1 (over 1 MiB, unreadable or path too long).',
-        'Stopped after 4 s; there may be more.'
+        'Stopped after 10 s; there may be more.'
       ]);
     });
   });

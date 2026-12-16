@@ -25,9 +25,9 @@ const NONE_LINE = 'No file in web imports ui (3 files scanned).';
 const SKIPPED_NOTE = 'Scanned 3 files, skipped 2 (over 1 MiB, unreadable or path too long).';
 
 const LIMIT_NOTES: Record<ImportLimit, string> = {
-  files: 'Stopped at 5,000 files; there may be more.',
+  files: 'Stopped at 15,000 files; there may be more.',
   entries: 'Stopped at 50,000 folder entries; there may be more.',
-  time: 'Stopped after 4 s; there may be more.'
+  time: 'Stopped after 10 s; there may be more.'
 };
 
 const LIMITS: ImportLimit[] = ['files', 'entries', 'time'];
