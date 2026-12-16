@@ -158,6 +158,12 @@ type GraphExportImageMessage = {
   readonly png: string;
 };
 
+/** The graph as an SVG document for the host to save, at most `EXPORT_SVG_MAX` characters; posted when the graph is too large for a PNG. */
+export type GraphExportSvgMessage = {
+  readonly type: 'exportSvg';
+  readonly svg: string;
+};
+
 type GraphRunTaskMessage = {
   readonly type: 'runTask';
   readonly taskId: string;
@@ -203,6 +209,7 @@ export type GraphWebviewMessage =
   | GraphScanImportsMessage
   | GraphOpenImportMessage
   | GraphExportImageMessage
+  | GraphExportSvgMessage
   | GraphRunTaskMessage
   | GraphStopTaskMessage
   | GraphShownUmbrellasMessage

@@ -31,6 +31,9 @@ export const MODULE_LINKS_MAX = 50_000;
 /** The longest stub name a `packageModules` reply carries: npm's package name limit, equal to the host's `PACKAGE_NAME_MAX`. */
 export const MODULE_STUB_NAME_MAX = 214;
 
+/** The most characters an `exportSvg` message carries (32 Mi); the page posts nothing for a longer SVG. */
+export const EXPORT_SVG_MAX = 33_554_432;
+
 /** The import kinds a site may carry; a `Record`, so a new kind must be added here. */
 export const IMPORT_KINDS: Readonly<Record<ImportKind, true>> = { static: true, reexport: true, dynamic: true, require: true };
 
