@@ -66,6 +66,81 @@ describe('FEATURE: SvgContext', () => {
     });
   });
 
+  describe('GIVEN a square that is filled', () => {
+    it('WHEN the same square is stroked THEN one path carries both paints', () => {
+      fillSquare();
+      context.stroke();
+
+      expect(context.markup()).toBe(
+        '<path d="M0 0L5 0L5 5L0 5Z" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="1" stroke-miterlimit="10"/>'
+      );
+    });
+
+    it('WHEN fill and stroke have their own alpha THEN the one path carries both opacities', () => {
+      context.globalAlpha = 0.25;
+      fillSquare();
+      context.globalAlpha = 0.5;
+      context.stroke();
+
+      const markup = context.markup();
+
+      expect(countOf(markup, '<path ')).toBe(1);
+      expect(markup).toContain('fill-opacity="0.25"');
+      expect(markup).toContain('stroke-opacity="0.5"');
+    });
+
+    it('WHEN it is stroked twice THEN the second stroke is a path of its own', () => {
+      fillSquare();
+      context.stroke();
+      context.stroke();
+
+      expect(countOf(context.markup(), '<path ')).toBe(2);
+    });
+
+    it.each([
+      [
+        'another path is stroked',
+        (): void => {
+          fillSquare();
+          context.beginPath();
+          context.rect(1, 1, 5, 5);
+          context.stroke();
+        }
+      ],
+      [
+        'it is stroked with a gradient',
+        (): void => {
+          fillSquare();
+          context.strokeStyle = context.createLinearGradient(0, 0, 0, 5);
+          context.stroke();
+        }
+      ],
+      [
+        'a text is written before its stroke',
+        (): void => {
+          fillSquare();
+          context.fillText('a', 0, 0);
+          context.stroke();
+        }
+      ],
+      [
+        'it was stroked before its fill',
+        (): void => {
+          context.rect(0, 0, 5, 5);
+          context.stroke();
+          context.fill();
+        }
+      ]
+    ])('WHEN %s THEN fill and stroke stay two paths', (_name, draw) => {
+      draw();
+
+      const markup = context.markup();
+
+      expect(countOf(markup, '<path ')).toBe(2);
+      expect(countOf(markup, 'fill="none"')).toBe(1);
+    });
+  });
+
   describe('GIVEN a translucent context', () => {
     it('WHEN a square is filled at alpha 0.25 THEN its opacity is 0.25', () => {
       context.globalAlpha = 0.25;
