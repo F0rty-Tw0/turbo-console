@@ -100,8 +100,9 @@ const noticeLineOf = (notice: HTMLElement): ((text: string | null) => void) => {
  * and summary, which the package inspection writes again once its graph shows; leaving moves the bar back into the
  * package aside, once it exists. Show all tasks and Show every task hide themselves with the banner and the prompt, so
  * each hands focus to the canvas (`wireShowButtons`). A notice shown in package mode, where no task render replaces it,
- * hides after `PACKAGE_NOTICE_MS`. The banner and its `role=status` text are written only when they change, so a
- * same-key state re-posted by the host does not make a screen reader announce the banner again.
+ * hides after `PACKAGE_NOTICE_MS`; most of that time starts when its text is written, since a page that froze after a
+ * large export otherwise hid the notice before it was ever painted. The banner and its `role=status` text are written only
+ * when they change, so a same-key state re-posted by the host does not make a screen reader announce the banner again.
  */
 export const taskPanelOf = (page: TaskPanelPage, actions: TaskPanelActions, asides: TaskPanelAsides): TaskPanel => {
   const { prompt, banner, bannerText, notice } = page.taskScreen;
@@ -127,15 +128,20 @@ export const taskPanelOf = (page: TaskPanelPage, actions: TaskPanelActions, asid
     actions.onShown();
   };
   const showNotice = noticeLineOf(notice);
+  const runAfter = (delayMs: number, run: () => void): void => {
+    const timer = setTimeout(run, delayMs);
+
+    cancelTimer = (): void => clearTimeout(timer);
+  };
+  const hide = (): void => showNotice(null);
+  const hideLater = (): void => runAfter(PACKAGE_NOTICE_MS - NOTICE_TEXT_DELAY_MS, hide);
   const noticeFor = (text: string | null): void => {
     cancelTimer();
     showNotice(text);
 
     if (isTaskMode || text === null) return;
 
-    const timer = setTimeout((): void => showNotice(null), PACKAGE_NOTICE_MS);
-
-    cancelTimer = (): void => clearTimeout(timer);
+    runAfter(NOTICE_TEXT_DELAY_MS, hideLater);
   };
   const enter = (): void => {
     setOn(true);
