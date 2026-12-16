@@ -1,14 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { nextPaint } from './next-paint.ts';
-
-const settledTasks = async (): Promise<void> => {
-  const wait = (resolve: () => void): void => {
-    setTimeout(resolve, 0);
-  };
-
-  return new Promise(wait);
-};
+import { settled } from '../test/utils/graph-package-side.spec.util.ts';
 
 describe('FEATURE: nextPaint', () => {
   let callbacks: FrameRequestCallback[];
@@ -18,7 +11,7 @@ describe('FEATURE: nextPaint', () => {
     const due = callbacks.splice(0);
 
     due.forEach((callback) => callback(0));
-    await settledTasks();
+    await settled();
   };
 
   beforeEach(() => {
