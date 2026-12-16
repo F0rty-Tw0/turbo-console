@@ -1,12 +1,14 @@
 /** The modules bar, by the id spec §7.4 names. */
 export const MODULES_BAR = '#graph-modules-bar';
 
-/** The module Controls panel, which holds the View boxes and Reset view (spec §6.2). */
+/** The module Controls panel, which holds the View boxes, Expand all and Reset view (spec §6.2). */
 export const MODULE_CONTROLS = '#graph-module-controls';
 
 export const BACK_LABEL = 'Back';
 
 export const REFRESH_LABEL = 'Refresh';
+
+export const EXPAND_ALL_LABEL = 'Expand all';
 
 export const RESET_VIEW_LABEL = 'Reset view';
 
@@ -50,6 +52,9 @@ export const VIEWS_EDGES = [
 export const VIEWS_TESTS_IDS = [...VIEWS_IDS, TEST_FILE_ID];
 
 export const VIEWS_TESTS_EDGES = [...VIEWS_EDGES, TEST_FILE_EDGE];
+
+/** Every folder of `MODULES_APP_STUB` open, its test file hidden. */
+export const ALL_OPEN_IDS = [...VIEWS_IDS, 'dir:src/model/util', 'file:src/model/util/math.ts', 'file:src/model/util/text.ts'];
 
 /** The src folder of `MODULES_DENSE_STUB`. */
 export const DENSE_SRC_ID = 'dir:src';

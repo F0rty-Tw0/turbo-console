@@ -116,6 +116,15 @@ export class GraphSvgPage {
     this.file = file;
   }
 
+  /** Saves `svg` as `name`.svg and opens the file; a close-up, its top left corner at full size, is attached. */
+  public async openCloseUp(name: string, svg: string): Promise<void> {
+    const file = await this.openFile(`${name}.svg`, svg);
+    const picture = await file.screenshot();
+
+    await attachPng(`${name}.png`, picture.toString('base64'));
+    this.file = file;
+  }
+
   /** The opened file is well-formed: a browser puts a `parsererror` element in one that is not. */
   public async expectWellFormed(): Promise<void> {
     await expect(this.openedFile().locator('parsererror')).toHaveCount(0);
@@ -123,7 +132,19 @@ export class GraphSvgPage {
 
   /** The opened file draws exactly `count` package names of the large graph. */
   public async expectPackageNames(count: number): Promise<void> {
-    await expect(this.openedFile().locator('text', { hasText: PACKAGE_NAME })).toHaveCount(count);
+    await this.expectTexts(PACKAGE_NAME, count);
+  }
+
+  /** The opened file draws exactly `count` texts that match `label`. */
+  public async expectTexts(label: RegExp, count: number): Promise<void> {
+    await expect(this.openedFile().locator('text', { hasText: label })).toHaveCount(count);
+  }
+
+  /** The longest side of the opened file's drawing is at most `ratio` times its shortest. */
+  public async expectSidesWithin(ratio: number): Promise<void> {
+    const { width, height } = await this.openedFile().evaluate(drawingSizeOf);
+
+    expect(Math.max(width, height) / Math.min(width, height)).toBeLessThanOrEqual(ratio);
   }
 
   /** The import counts the opened file draws are exactly `counts`, sorted. */
