@@ -126,8 +126,9 @@ export const FALLBACK_TIMEOUT_MS = 5000;
 /**
  * The most nodes, at any depth and compounds included, a run hands ELK unless the user asked for it (Re-layout, Retry);
  * a larger graph goes straight to the fallback, since ELK never lays out 10,000 packages within `FALLBACK_TIMEOUT_MS`.
- * The Modules view at its 5000-file cap sends about 5350 even with every folder open (5000 files, 250 folders, the root
- * box, 50 stubs and the pack wrappers in the cap fixture), so 8000 keeps it on ELK with room for deeper folder trees.
+ * In the Modules view with every folder open, 5000 files send about 5350 nodes (250 folders, the root box, 50 stubs and
+ * the pack wrappers in the 5000-file fixture) and stay on ELK; past about 7500 files that view goes to the folder grid
+ * at once.
  */
 export const ELK_NODES_MAX = 8000;
 

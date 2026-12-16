@@ -166,6 +166,20 @@ describe('FEATURE: taskPanelOf', () => {
         expect(notice.hidden).toBe(false);
       });
 
+      it('WHEN the page freezes until every timer set so far is due THEN it still shows its text', () => {
+        vi.runOnlyPendingTimers();
+
+        expect({ hidden: notice.hidden, text: notice.textContent }).toStrictEqual({ hidden: false, text: UNKNOWN_TASKS_TEXT });
+      });
+
+      it('WHEN a newer notice shows after its text is written THEN the newer one gets the whole notice time', () => {
+        vi.advanceTimersByTime(NOTICE_TEXT_DELAY_MS);
+        panel.notice(droppedTasksText(1));
+        vi.advanceTimersByTime(PACKAGE_NOTICE_MS - 1);
+
+        expect({ hidden: notice.hidden, text: notice.textContent }).toStrictEqual({ hidden: false, text: droppedTasksText(1) });
+      });
+
       it('WHEN the notice time passes THEN it is hidden and empty', () => {
         vi.advanceTimersByTime(PACKAGE_NOTICE_MS);
 

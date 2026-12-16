@@ -42,7 +42,7 @@ export const VIA_TAGS: Readonly<Record<ImportVia, string | null>> = {
 
 /** The numbers mirror the core scan caps; a cap change must update them (spec D14). */
 export const LIMIT_NOTES: Readonly<Record<ImportLimit, string>> = {
-  files: 'Stopped at 5,000 files; there may be more.',
+  files: 'Stopped at 15,000 files; there may be more.',
   entries: 'Stopped at 50,000 folder entries; there may be more.',
-  time: 'Stopped after 4 s; there may be more.'
+  time: 'Stopped after 10 s; there may be more.'
 };
