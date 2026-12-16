@@ -56,8 +56,8 @@ export class GraphExport {
   }
 
   /** Exactly one image was posted, an `exportSvg`; returns its SVG text. */
-  public async expectOneSvg(): Promise<string> {
-    await expect.poll(async (): Promise<number> => this.postedCount()).toBe(1);
+  public async expectOneSvg(timeout = 5000): Promise<string> {
+    await expect.poll(async (): Promise<number> => this.postedCount(), { timeout }).toBe(1);
 
     const svgs = await this.svgMessages();
 

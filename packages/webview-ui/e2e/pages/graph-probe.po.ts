@@ -88,8 +88,8 @@ export class GraphProbePage {
     expect(isExposed).toBe(false);
   }
 
-  public async expectNodeCount(count: number): Promise<void> {
-    await expect.poll(async (): Promise<number> => this.nodeCount()).toBe(count);
+  public async expectNodeCount(count: number, timeout = 5000): Promise<void> {
+    await expect.poll(async (): Promise<number> => this.nodeCount(), { timeout }).toBe(count);
   }
 
   public async expectEdgeCount(count: number): Promise<void> {

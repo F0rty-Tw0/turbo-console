@@ -56,6 +56,25 @@ export const modulesAtCapOf = (): ModulesFound => {
   return found;
 };
 
+/**
+ * `fileCount` files in folders of 20, named as in `modulesAtCapOf`. Each file imports the files one to `linksPerFile` folders
+ * on, the last folders wrapping to the first, each through `importCount` static imports. No stub and no test file.
+ */
+export const manyModulesOf = (fileCount: number, linksPerFile: number, importCount: number): ModulesFound => {
+  const files = Array.from({ length: fileCount }, (_, index): string => capFileOf(index));
+  const linkOf = (_value: unknown, position: number): ModuleLink => {
+    const index = Math.floor(position / linksPerFile);
+    const foldersOn = (position % linksPerFile) + 1;
+    const target = (index + foldersOn * CAP_FILES_PER_FOLDER) % fileCount;
+
+    return [index, target, importCount, 0, 0];
+  };
+  const fileLinks = Array.from({ length: fileCount * linksPerFile }, linkOf);
+  const found: ModulesFound = { ...MODULES_APP_STUB, files, tests: [], stubs: [], fileLinks, stubLinks: [], scanned: fileCount };
+
+  return found;
+};
+
 const ALL_SHOWN: ModulesViewState['shown'] = { types: true, tests: true, lazies: true };
 
 /** A saved view of `TASK_MODE_STATE_STUB`'s hash in modules mode on `packageName`, not set up yet: D9 and a fit on first Shown. */
