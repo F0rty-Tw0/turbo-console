@@ -22,8 +22,8 @@ const EXPANDED_PAN: BenchRowDef = { name: 'graph 10k grouped expanded pan p95 fr
 const GROUPED_TOGGLE: BenchRowDef = { name: 'graph 10k grouped folder toggle', gate: false, samples: 3 };
 const TASK_OPEN: BenchRowDef = { name: 'graph 10k task open', gate: false, samples: 3 };
 const TASK_PAN: BenchRowDef = { name: 'graph 10k task pan p95 frame', gate: false, samples: 3 };
-const MODULES_OPEN: BenchRowDef = { name: 'graph 10k modules open at file cap', gate: false, samples: 3 };
-const MODULES_PAN: BenchRowDef = { name: 'graph 10k modules pan p95 frame at file cap', gate: false, samples: 3 };
+const MODULES_OPEN: BenchRowDef = { name: 'graph 10k modules open at 5000 files', gate: false, samples: 3 };
+const MODULES_PAN: BenchRowDef = { name: 'graph 10k modules pan p95 frame at 5000 files', gate: false, samples: 3 };
 
 /**
  * The 10k rows: 10,000 packages flat and in 50 folders of 200, 10,000 tasks (2000 packages of five) with Show every task,
