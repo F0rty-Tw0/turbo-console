@@ -100,9 +100,9 @@ const noticeLineOf = (notice: HTMLElement): ((text: string | null) => void) => {
  * and summary, which the package inspection writes again once its graph shows; leaving moves the bar back into the
  * package aside, once it exists. Show all tasks and Show every task hide themselves with the banner and the prompt, so
  * each hands focus to the canvas (`wireShowButtons`). A notice shown in package mode, where no task render replaces it,
- * hides after `PACKAGE_NOTICE_MS`; most of that time starts when its text is written, since a page that froze after a
- * large export otherwise hid the notice before it was ever painted. The banner and its `role=status` text are written only
- * when they change, so a same-key state re-posted by the host does not make a screen reader announce the banner again.
+ * hides after `PACKAGE_NOTICE_MS`. The timer that hides it is set only once its text is written, so a page that freezes
+ * after a large export still paints the notice. The banner and its `role=status` text are written only when they change,
+ * so a same-key state re-posted by the host does not make a screen reader announce the banner again.
  */
 export const taskPanelOf = (page: TaskPanelPage, actions: TaskPanelActions, asides: TaskPanelAsides): TaskPanel => {
   const { prompt, banner, bannerText, notice } = page.taskScreen;
