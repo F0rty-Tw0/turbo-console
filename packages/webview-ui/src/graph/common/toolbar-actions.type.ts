@@ -4,11 +4,11 @@ import type { PageElements } from './page-elements.type.ts';
 import type { Bridge } from '../../bridge/common/bridge.type.ts';
 
 /**
- * What one Export image press goes through: the view's PNG on `background()`, posted to the host; a failure shows on the
+ * What one Export image press goes through: the view's image on `background()`, posted to the host; a failure shows on the
  * visible notice line, a status live region, so screen readers read it once.
  */
 export type ExportActions = {
-  readonly view: Pick<GraphView, 'exportPng'>;
+  readonly view: Pick<GraphView, 'exportImage'>;
   readonly background: () => string;
   readonly post: Bridge['post'];
   /** The notice line, read to tell whether it still shows a failure. */
@@ -19,7 +19,7 @@ export type ExportActions = {
 /** What `wireToolbar` hangs the toolbar, Retry and Reload clicks on; `relayout` and `tidy` act by mode (`layoutRoutingOf`). */
 export type ToolbarWiring = {
   readonly page: Pick<PageElements, 'fit' | 'relayout' | 'tidy' | 'exportImage' | 'retry' | 'reload' | 'taskScreen'>;
-  readonly view: Pick<GraphView, 'fit' | 'exportPng'>;
+  readonly view: Pick<GraphView, 'fit' | 'exportImage'>;
   readonly bridge: Pick<Bridge, 'post'>;
   readonly background: () => string;
   readonly relayout: () => void;

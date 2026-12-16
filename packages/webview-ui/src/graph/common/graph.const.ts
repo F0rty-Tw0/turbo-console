@@ -66,7 +66,7 @@ export const TIDY_TITLE = 'Tidy lines: move boxes off links';
 
 export const EXPORT_LABEL = 'Export image';
 
-export const EXPORT_TITLE = 'Save the graph as a PNG image';
+export const EXPORT_TITLE = 'Save the graph as an image';
 
 export const CLEAR_LABEL = 'Clear selection';
 
@@ -175,7 +175,7 @@ export const BOX_STATE_CLASS_NAMES: string[] = [...STATE_CLASS_NAMES, DIMMED_BOX
 /** Room ELK leaves around a folder's packages, and Cytoscape's compound padding, in px. */
 export const FOLDER_PADDING_PX = 32;
 
-/** The class `exportPngOf` gives every folder box while `cy.png` runs, so the stylesheet draws the box titles into the image. */
+/** The class `exportImageOf` gives boxes, collapsed folders and umbrellas while it draws, so the stylesheet draws their titles and counts into the image. */
 export const EXPORTING_CLASS = 'exporting';
 
 /** The border of a package, folder box or collapsed node while not selected, highlighted ones included, in px. */

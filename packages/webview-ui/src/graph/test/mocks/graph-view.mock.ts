@@ -3,9 +3,12 @@ import { vi } from 'vitest';
 
 import { moduleCanvasMock } from './module-canvas.mock.ts';
 import type { Positions } from '../../../bridge/common/graph-state.type.ts';
+import type { GraphImage } from '../../common/graph-image.type.ts';
 import type { GraphView, Viewport } from '../../common/graph-page.type.ts';
 import type { AtomCanvas, TaskCanvas } from '../../common/task-canvas.type.ts';
 import type { WidgetRects } from '../../common/widget.type.ts';
+
+const EMPTY_IMAGE: GraphImage = { format: 'png', png: '' };
 
 /** Rects of a canvas that drew no folder: the rows exist but no plan places one. */
 const noRects = (): WidgetRects => {
@@ -78,7 +81,7 @@ export const graphViewMock = (camera: Viewport): Mocked<GraphView> => {
     applyTheme: vi.fn<GraphView['applyTheme']>(),
     widgetRects: vi.fn<GraphView['widgetRects']>(noRects),
     markRowLess: vi.fn<GraphView['markRowLess']>(),
-    exportPng: vi.fn<GraphView['exportPng']>(() => ''),
+    exportImage: vi.fn<GraphView['exportImage']>(() => EMPTY_IMAGE),
     flowEdges: vi.fn<GraphView['flowEdges']>(() => []),
     cy: vi.fn<GraphView['cy']>(),
     tasks: taskCanvasMock(),
