@@ -23,7 +23,7 @@ const CENTRE_TOLERANCE_PX = 2;
 const edgeLineOf = (edge: ProbeEdge): string => `${edge.source}→${edge.target} ${edge.lineStyle}`;
 
 /**
- * Modules mode's page parts: the modules bar with its buttons, banner and slow notice, the module Controls panel with its
+ * Modules mode's page parts: the modules bar with its buttons, status, banner and slow notice, the module Controls panel with its
  * View boxes, Expand all and Reset view, and the drawn modules graph.
  */
 export class GraphModulesPage {
@@ -34,6 +34,7 @@ export class GraphModulesPage {
   private readonly controls: Locator;
   private readonly banner: Locator;
   private readonly slow: Locator;
+  private readonly status: Locator;
 
   public constructor(page: Page) {
     this.page = page;
@@ -42,6 +43,7 @@ export class GraphModulesPage {
     this.controls = page.locator(MODULE_CONTROLS);
     this.banner = this.bar.getByRole('status');
     this.slow = this.bar.getByText(MODULE_SLOW_TEXT, { exact: true });
+    this.status = this.bar.locator('.modules-bar-status');
   }
 
   public async pressBar(label: string): Promise<void> {
@@ -109,6 +111,11 @@ export class GraphModulesPage {
 
   public async expectBarText(text: string): Promise<void> {
     await expect(this.bar).toContainText(text);
+  }
+
+  /** The bar's status line: the counts, "Scanning <P>…" or Expand all's "Opening <count> files…". */
+  public async expectStatus(text: RegExp): Promise<void> {
+    await expect(this.status).toHaveText(text);
   }
 
   /** The banner reads exactly `text`; `null`: no banner shows. */

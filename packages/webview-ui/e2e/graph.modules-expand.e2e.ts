@@ -19,6 +19,10 @@ const CLOSED_COUNT = 301;
 /** The same with the 5000 files in their opened folders. */
 const OPEN_COUNT = 5301;
 
+const OPENING_STATUS = /^Opening 5,000 files…$/u;
+
+const COUNTS_STATUS = /^5000 files · /u;
+
 const FILE_NAME = /^f\d\d\.ts$/u;
 
 const FOLDER_NAME = /^m\d{3}$/u;
@@ -112,8 +116,18 @@ test.describe('FEATURE: package modules Expand all', () => {
 
       await test.step('AND Expand all is pressed', async (): Promise<void> => graphModules.pressExpandAll());
 
-      await test.step('THEN the notice says the full layout took too long', async (): Promise<void> =>
+      await test.step('THEN the bar says the files are opening, with the folders still closed', async (): Promise<void> => {
+        await graphModules.expectStatus(OPENING_STATUS);
+        await graphProbe.expectNodeCount(CLOSED_COUNT);
+      });
+
+      await test.step('AND a picture of the bar is attached', async (): Promise<void> =>
+        attachShot(graphModules.bar, 'opening-bar.png'));
+
+      await test.step('AND the notice says the full layout took too long', async (): Promise<void> =>
         graphPage.expectFallbackNotice(TIMEOUT_NOTICE_TEXT, NOTICE_WAIT_MS));
+
+      await test.step('AND the bar reads the counts again', async (): Promise<void> => graphModules.expectStatus(COUNTS_STATUS));
 
       await test.step('AND every file is drawn, with the slow notice', async (): Promise<void> => {
         await graphProbe.expectNodeCount(OPEN_COUNT);
