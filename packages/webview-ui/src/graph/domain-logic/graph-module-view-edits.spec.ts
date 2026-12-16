@@ -103,12 +103,12 @@ describe('FEATURE: module view edits', () => {
   });
 
   describe('GIVEN Expand all pressed while Shown', () => {
-    it('WHEN the view has no focus THEN it is drawn once with every folder open, the rest unchanged, and a fit', () => {
+    it('WHEN the view has no focus THEN it is drawn once with every folder open, the rest unchanged, by an expand redraw', () => {
       const mode = modeOf(FRESH_WEB, SHOWN);
 
       expandAll(mode);
 
-      expect(mode.update.mock.calls).toStrictEqual([[{ ...FRESH_WEB, expanded: WEB_FOLDERS }, { kind: 'fit' }]]);
+      expect(mode.update.mock.calls).toStrictEqual([[{ ...FRESH_WEB, expanded: WEB_FOLDERS }, { kind: 'expand' }]]);
     });
 
     it('WHEN a focus is set and tests are hidden THEN both stay and every folder is still listed', () => {
@@ -117,16 +117,16 @@ describe('FEATURE: module view edits', () => {
       expandAll(mode);
 
       expect(WEB_FOCUSED.shown.tests).toBe(false);
-      expect(mode.update.mock.calls).toStrictEqual([[{ ...WEB_FOCUSED, expanded: WEB_FOLDERS }, { kind: 'fit' }]]);
+      expect(mode.update.mock.calls).toStrictEqual([[{ ...WEB_FOCUSED, expanded: WEB_FOLDERS }, { kind: 'expand' }]]);
     });
 
-    it('WHEN every folder is already open THEN it is drawn again with a fit', () => {
+    it('WHEN every folder is already open THEN it is drawn again by an expand redraw', () => {
       const opened: ModulesViewState = { ...FRESH_WEB, expanded: WEB_FOLDERS };
       const mode = modeOf(opened, SHOWN);
 
       expandAll(mode);
 
-      expect(mode.update.mock.calls).toStrictEqual([[opened, { kind: 'fit' }]]);
+      expect(mode.update.mock.calls).toStrictEqual([[opened, { kind: 'expand' }]]);
     });
   });
 

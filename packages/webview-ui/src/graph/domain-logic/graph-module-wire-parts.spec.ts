@@ -41,7 +41,7 @@ describe('FEATURE: module wire parts', () => {
   });
 
   describe('GIVEN web shown with its folders closed', () => {
-    it('WHEN the Controls report Expand all THEN web is drawn once with every folder open and a fit', () => {
+    it('WHEN the Controls report Expand all THEN web is drawn once with every folder open, by an expand redraw', () => {
       const mode: Mocked<ModuleViewEditMode> = {
         view: vi.fn(() => WEB_VIEW),
         phase: vi.fn(() => WEB_SHOWN),
@@ -61,7 +61,7 @@ describe('FEATURE: module wire parts', () => {
 
       const opened: ModulesViewState = { ...WEB_VIEW, expanded: ['src', 'src/lib', 'src/ui'] };
 
-      expect(mode.update.mock.calls).toStrictEqual([[opened, { kind: 'fit' }]]);
+      expect(mode.update.mock.calls).toStrictEqual([[opened, { kind: 'expand' }]]);
     });
   });
 });
