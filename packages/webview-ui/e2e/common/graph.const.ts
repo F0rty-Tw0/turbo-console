@@ -36,6 +36,9 @@ export const THREAD_TIME_METRIC = 'ThreadTime';
 
 export const MS_PER_SECOND = 1000;
 
+/** Playwright's default `expect` timeout, which this config keeps. */
+export const DEFAULT_POLL_MS = 5_000;
+
 /**
  * macOS runners read the grouped pan 683-1422 ms and the header-rows pan 1559-2842 ms (C58, 2026-10-23, `pan-cpu-ms`
  * log lines): about 2x spread on one runner image, inferred to be host CPU loss counted as thread time. Their budgets

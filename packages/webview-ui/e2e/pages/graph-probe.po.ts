@@ -4,7 +4,7 @@ import { expect } from '@playwright/test';
 import type { Position, Positions } from '../../src/bridge/common/graph-state.type.ts';
 import type { LayoutEngine, ProbeEdge, ProbeNode, ProbeState } from '../../src/graph/common/graph-probe.type.ts';
 import { NODE_HEIGHT, NODE_PADDING_X } from '../../src/graph/common/graph.const.ts';
-import { LAYOUT_SETTLE_MS, NEXT_FRAME } from '../common/graph.const.ts';
+import { DEFAULT_POLL_MS, LAYOUT_SETTLE_MS, NEXT_FRAME } from '../common/graph.const.ts';
 import type { EdgeStates, NodeStates } from '../common/graph.type.ts';
 import { sortedNames } from '../test/utils/graph-package.spec.util.ts';
 import { centresOf } from '../test/utils/graph-positions.spec.util.ts';
@@ -88,7 +88,7 @@ export class GraphProbePage {
     expect(isExposed).toBe(false);
   }
 
-  public async expectNodeCount(count: number, timeout = 5000): Promise<void> {
+  public async expectNodeCount(count: number, timeout = DEFAULT_POLL_MS): Promise<void> {
     await expect.poll(async (): Promise<number> => this.nodeCount(), { timeout }).toBe(count);
   }
 
