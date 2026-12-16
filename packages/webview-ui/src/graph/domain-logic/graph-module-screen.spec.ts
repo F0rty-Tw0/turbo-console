@@ -11,6 +11,7 @@ import type { PageElements } from '../common/page-elements.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { pageMock } from '../test/mocks/page.mock.ts';
 import { MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
+import { settled } from '../test/utils/graph-package-side.spec.util.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
 import { moduleStatusOf, moduleTooltipOf } from '../utils/module-banner.util.ts';
 
@@ -53,14 +54,6 @@ const LEAVES_301: ModuleLeaf[] = Array.from({ length: 301 }, fileLeafOf);
 const FILE_IDS_301 = LEAVES_301.map((leaf) => leaf.id);
 
 const SCENE_OF_301: ModuleScene = { boxes: [], leaves: LEAVES_301, links: [], leafCount: 301, fileIds: FILE_IDS_301 };
-
-const settledTasks = async (): Promise<void> => {
-  const wait = (resolve: () => void): void => {
-    setTimeout(resolve, 0);
-  };
-
-  return new Promise(wait);
-};
 
 describe('FEATURE: moduleScreenOf', () => {
   let page: PageElements;
@@ -155,7 +148,7 @@ describe('FEATURE: moduleScreenOf', () => {
 
     it('WHEN a draw lands on nothing THEN onDrawn is not called', async () => {
       screen.drawAgain(FOUND, FRESH_WEB, { kind: 'keep' });
-      await settledTasks();
+      await settled();
 
       expect(onDrawn).not.toHaveBeenCalled();
     });
@@ -215,11 +208,11 @@ describe('FEATURE: moduleScreenOf', () => {
 
     const paintFrame = async (index: number): Promise<void> => {
       frames.at(index)?.();
-      await settledTasks();
+      await settled();
     };
     const endDraw = async (index: number): Promise<void> => {
       draws.at(index)?.();
-      await settledTasks();
+      await settled();
     };
     const pendingIn = async (list: PendingStep[]): Promise<void> => {
       const keep = (resolve: PendingStep): void => {
@@ -256,6 +249,18 @@ describe('FEATURE: moduleScreenOf', () => {
       expect([statusText(), page.modules.status.title]).toStrictEqual([COUNTS_TEXT, moduleTooltipOf(FOUND_10K)]);
     });
 
+    it('WHEN the draw ends and it is pressed again THEN the notice is back and it is drawn again', async () => {
+      await paintFrame(0);
+      await endDraw(0);
+      expandAll();
+
+      const text = statusText();
+
+      await paintFrame(1);
+
+      expect([text, layout.draw.mock.calls.length]).toStrictEqual([OPENING_TEXT, 2]);
+    });
+
     it('WHEN the draw fails THEN the counts are back and the slow notice is hidden', async () => {
       layout.scene.mockReturnValue(null);
       await paintFrame(0);
@@ -285,7 +290,7 @@ describe('FEATURE: moduleScreenOf', () => {
       expect([text, statusText()]).toStrictEqual([moduleStatusOf(FOUND), moduleStatusOf(FOUND)]);
     });
 
-    it('WHEN web is shown again and Expand all pressed again before the frame THEN only the second press is drawn', async () => {
+    it('WHEN web is shown again and Expand all pressed again before the frame THEN the first press never draws and the second one does', async () => {
       screen.shown('web', FOUND_10K, FRESH_WEB, { kind: 'keep' });
       expandAll();
       await paintFrame(0);

@@ -47,7 +47,10 @@ const drawAndWarn = async (
   if (drawn !== null) deps.onDrawn(drawn);
 };
 
-/** Lets go of the Expand all draw that shows the opening notice, if any: it writes nothing more and, still waiting, never starts. */
+/**
+ * Lets go of the Expand all draw that shows the opening notice, if any: it no longer writes the status line, and does not
+ * start if it still waits for its frame.
+ */
 type ModuleLetGo = { readonly letGo: () => void };
 
 type ModuleDraws = ModuleLetGo & Pick<ModuleScreen, 'drawAgain' | 'shown'>;
