@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { baselineShiftOf, familiesOf, textAnchorOf, textMarkupOf } from './svg-text.util.ts';
-import { FONT_METRICS_STUB } from '../test/stubs/svg-context.stub.ts';
+import { familiesOf, textAnchorOf, textMarkupOf } from './svg-text.util.ts';
 
 describe('FEATURE: svg-text', () => {
   describe('GIVEN a label with markup characters, two spaces and a control character', () => {
@@ -41,19 +40,6 @@ describe('FEATURE: svg-text', () => {
       ['end', 'end']
     ] as const)('WHEN it is %s THEN the anchor is %s', (align, anchor) => {
       expect(textAnchorOf(align)).toBe(anchor);
-    });
-  });
-
-  describe('GIVEN a font 10 px above and 4 px below its baseline', () => {
-    it.each([
-      ['alphabetic', 0],
-      ['bottom', -4],
-      ['ideographic', -3],
-      ['middle', 3],
-      ['hanging', 8],
-      ['top', 10]
-    ] as const)('WHEN the text hangs on its %s line THEN the baseline is %d px further down', (baseline, shift) => {
-      expect(baselineShiftOf(baseline, FONT_METRICS_STUB)).toBe(shift);
     });
   });
 });

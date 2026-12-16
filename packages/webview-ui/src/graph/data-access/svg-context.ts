@@ -3,7 +3,7 @@ import type { FontMeasure, FontMetrics, Matrix, SvgGradient } from '../common/sv
 import type { Point } from '../common/widget.type.ts';
 import { IDENTITY_MATRIX, decimalsOf, lengthScaleOf, transformed } from '../utils/svg-geometry.util.ts';
 import { colourMarkupOf, gradientMarkupOf, linearGradientOf } from '../utils/svg-paint.util.ts';
-import { baselineShiftOf, familiesOf, textAnchorOf, textMarkupOf } from '../utils/svg-text.util.ts';
+import { familiesOf, textAnchorOf, textMarkupOf } from '../utils/svg-text.util.ts';
 
 const clearNothing: (...area: number[]) => void = () => undefined;
 
@@ -75,7 +75,7 @@ export class SvgContext extends SvgContextState {
   }
 
   public measureText(text: string): FontMetrics {
-    return this.measure(text, this.font);
+    return this.measure(text, this.font, this.textBaseline);
   }
 
   public drawImage(): never {
@@ -153,7 +153,10 @@ export class SvgContext extends SvgContextState {
     return colourMarkupOf(target, `url(#${id})`, this.globalAlpha);
   }
 
-  /** A text stands at its transformed point; a turned or scaled one keeps its own point and carries the transform. */
+  /**
+   * A text stands at its transformed point; a turned or scaled one keeps its own point and carries the transform. An SVG
+   * text stands on its baseline, and not every viewer knows `dominant-baseline`, so the canvas says where that lies.
+   */
   private writeText(text: string, point: Point, paintOf: (matrix: Matrix) => string): void {
     if (this.isErasing() || text === '') return;
 
@@ -161,8 +164,8 @@ export class SvgContext extends SvgContextState {
     const [a, b, c, d, e, f] = matrix;
     const turnAndScale = `${a} ${b} ${c} ${d}`;
     const isOnlyMoved = turnAndScale === '1 0 0 1';
-    const metrics = this.measureText(text);
-    const standing = { x: point.x, y: point.y + baselineShiftOf(this.textBaseline, metrics) };
+    const { alphabeticBaseline } = this.measureText(text);
+    const standing = { x: point.x, y: point.y - alphabeticBaseline };
     const placed = transformed(matrix, standing);
     const { x, y } = isOnlyMoved ? placed : standing;
     const transform = isOnlyMoved ? '' : ` transform="matrix(${turnAndScale} ${decimalsOf(e)} ${decimalsOf(f)})"`;

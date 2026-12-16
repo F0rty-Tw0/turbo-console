@@ -1,10 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { SvgContext } from './svg-context.ts';
-import type { FontMetrics } from '../common/svg-context.type.ts';
-import { FONT_METRICS_STUB } from '../test/stubs/svg-context.stub.ts';
-
-const measure = (): FontMetrics => FONT_METRICS_STUB;
+import { FONT_MEASURE_STUB } from '../test/stubs/svg-context.stub.ts';
 
 const countOf = (markup: string, part: string): number => markup.split(part).length - 1;
 
@@ -12,7 +9,7 @@ describe('FEATURE: SvgContext', () => {
   let context: SvgContext;
 
   beforeEach(() => {
-    context = new SvgContext(measure);
+    context = new SvgContext(FONT_MEASURE_STUB);
   });
 
   const fillSquare = (): void => {
@@ -142,6 +139,20 @@ describe('FEATURE: SvgContext', () => {
       expect(context.markup()).toBe(
         '<text x="15" y="21" xml:space="preserve" style="font:normal 400 12px &#34;Segoe UI&#34;" text-anchor="middle" fill="rgb(0,0,0)">a  b</text>'
       );
+    });
+
+    it.each([
+      ['alphabetic', 20],
+      ['bottom', 16],
+      ['ideographic', 17],
+      ['middle', 23],
+      ['hanging', 28],
+      ['top', 30]
+    ] as const)('WHEN it hangs on its %s line at 20 THEN it stands on the baseline the canvas measures, at %d', (baseline, y) => {
+      context.textBaseline = baseline;
+      context.fillText('a', 5, 20);
+
+      expect(context.markup()).toContain(`<text x="5" y="${y}" `);
     });
 
     it('WHEN the context is turned THEN the text carries the unrounded transform', () => {

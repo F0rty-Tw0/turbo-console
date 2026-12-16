@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { SvgContext } from './svg-context.ts';
-import { FONT_METRICS_STUB } from '../test/stubs/svg-context.stub.ts';
+import { FONT_MEASURE_STUB } from '../test/stubs/svg-context.stub.ts';
 
 describe('FEATURE: SvgContextState', () => {
   let context: SvgContext;
 
   beforeEach(() => {
-    context = new SvgContext(() => FONT_METRICS_STUB);
+    context = new SvgContext(FONT_MEASURE_STUB);
   });
 
   const fillSquare = (): void => {

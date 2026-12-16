@@ -19,14 +19,11 @@ export type EllipseArc = {
   readonly sweep: number;
 };
 
-/** The canvas measures a recorded text needs. */
-export type FontMetrics = Pick<
-  TextMetrics,
-  'width' | 'fontBoundingBoxAscent' | 'fontBoundingBoxDescent' | 'hangingBaseline' | 'ideographicBaseline'
->;
+/** The canvas measures a recorded text needs; `alphabeticBaseline` is how far the baseline lies above the line the text hangs on. */
+export type FontMetrics = Pick<TextMetrics, 'width' | 'alphabeticBaseline'>;
 
-/** Measures a text in a canvas `font`. */
-export type FontMeasure = (text: string, font: string) => FontMetrics;
+/** Measures a text in a canvas `font`, hung on its `baseline` line. */
+export type FontMeasure = (text: string, font: string, baseline: CanvasTextBaseline) => FontMetrics;
 
 /** One colour of a gradient, at `offset` 0 to 1. */
 export type GradientStop = {
