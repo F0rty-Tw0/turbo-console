@@ -1,4 +1,4 @@
-import { resetView, toggleShown } from './graph-module-view-edits.ts';
+import { expandAll, resetView, toggleShown } from './graph-module-view-edits.ts';
 import type { GraphModuleSitesMessage } from '../../bridge/common/graph-module-sites.type.ts';
 import type { GraphPackageModulesMessage, GraphShowModulesMessage } from '../../bridge/common/graph-modules.type.ts';
 import { isRecord } from '../../bridge/utils/record.util.ts';
@@ -53,6 +53,7 @@ export const controlsActionsOf = (mode: ModuleViewEditMode, selection: ModulePan
   const actions: ModuleControlsActions = {
     onDepth: (depth: number): void => selection.setDepth(depth),
     onShown: (shown: ModuleShown): void => toggleShown(mode, shown),
+    onExpandAll: (): void => expandAll(mode),
     onReset: (): void => resetView(mode),
     onClearFocus: (): void => selection.clearFocus()
   };
