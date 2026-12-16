@@ -4,7 +4,6 @@ import { SvgContext } from './svg-context.ts';
 import { EXPORT_SVG_START } from '../../bridge/common/graph-message.const.ts';
 import type { FontMeasure, FontMetrics } from '../common/svg-context.type.ts';
 import type { Point } from '../common/widget.type.ts';
-import { decimalsOf } from '../utils/svg-geometry.util.ts';
 import { textMarkupOf } from '../utils/svg-text.util.ts';
 
 const ICON_FAMILY = 'codicon';
@@ -81,12 +80,12 @@ const recordingOf = (cy: Core, corner: Point): SvgContext => {
 
 /**
  * The visible graph as an SVG document on `bg`, in model px. `iconFont` is the codicon font file as base64; it is in the
- * document only when a label draws an icon. The drawing starts at 0 0, as in a PNG: Chromium on macOS puts a text on a
- * whole px before it applies the corner of the `viewBox`, so a fraction there moves some labels by 1 px.
+ * document only when a label draws an icon. The drawing starts at 0 0 and is whole px wide and high, as in a PNG: Chromium
+ * stretches a side with a fraction to whole px, and on macOS, where a text stands on a whole px, some labels moved by 1 px.
  */
 export const svgOf = (cy: Core, bg: string, iconFont: string): string => {
   const { x1, y1, w, h } = cy.elements(':visible').boundingBox();
-  const [width, height] = [decimalsOf(w), decimalsOf(h)];
+  const [width, height] = [Math.ceil(w), Math.ceil(h)];
   const recording = recordingOf(cy, { x: x1, y: y1 });
   const face = `<style>@font-face{font-family:${ICON_FAMILY};src:url(data:font/ttf;base64,${iconFont})}</style>`;
   const parts = [

@@ -56,10 +56,10 @@ test.use({ launchOptions: GREY_TEXT });
  *
  * | graph       | dark   | light  |
  * | ----------- | ------ | ------ |
- * | target-like | 0.0053 | 0.0140 |
- * | selected    | 0.0140 | 0.0139 |
- * | task-runs   | 0.0068 | 0.0057 |
- * | modules     | 0.0076 | 0.0049 |
+ * | target-like | 0.0002 | 0.0002 |
+ * | selected    | 0.0033 | 0.0033 |
+ * | task-runs   | 0.0020 | 0.0020 |
+ * | modules     | 0.0000 | 0.0000 |
  *
  * Coloured text smoothing left on gave up to 0.0306, on the light target-like graph.
  */

@@ -28,6 +28,11 @@ const NODE_DATA = { id: 'a' };
 
 const NODE_POSITION = { x: 10, y: 20 };
 
+/** Beside the first node, so the box around both has a fraction of a px on each side. */
+const OFF_GRID_DATA = { id: 'b' };
+
+const OFF_GRID_POSITION = { x: 30.3, y: 50.4 };
+
 const ELEMENTS: ElementDefinition[] = [{ data: NODE_DATA, position: NODE_POSITION }];
 
 const drawSquare: RendererDraw = (context) => context.fillRect(0, 0, 5, 5);
@@ -123,6 +128,21 @@ describe('FEATURE: svgOf', () => {
       svgOf(cy, '#1e1e1e', ICON_FONT);
 
       expect(draw).toHaveBeenCalledExactlyOnceWith(expect.anything(), fake.getCachedZSortedEles());
+    });
+  });
+
+  describe('GIVEN a visible box with a fraction of a px on each side', () => {
+    it('WHEN the graph is written THEN the document and its background have the next whole size, so no viewer stretches it', () => {
+      useRenderer(drawSquare);
+      cy.add({ data: OFF_GRID_DATA, position: OFF_GRID_POSITION });
+
+      const { w, h } = cy.elements(':visible').boundingBox();
+      const [width, height] = [Math.ceil(w), Math.ceil(h)];
+      const svg = svgOf(cy, '#1e1e1e', ICON_FONT);
+
+      expect(Number.isInteger(w) || Number.isInteger(h)).toBe(false);
+      expect(svg).toContain(` viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`);
+      expect(svg).toContain(`<rect x="0" y="0" width="${width}" height="${height}" fill="#1e1e1e"/>`);
     });
   });
 
