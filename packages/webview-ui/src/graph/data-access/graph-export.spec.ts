@@ -2,18 +2,33 @@ import type { Core, ExportStringOptions } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { setBoxes } from './graph-boxes.ts';
-import { exportPngOf } from './graph-export.ts';
+import { exportImageOf } from './graph-export.ts';
+import type { GraphImage } from '../common/graph-image.type.ts';
 import { boxedCyMock } from '../test/mocks/folder-boxes.mock.ts';
+import { graphRendererMock } from '../test/mocks/graph-renderer.mock.ts';
 import { BOX_GROUPS_STUB, BOX_IDS_STUB } from '../test/stubs/folder-boxes.stub.ts';
 import { styleTextOf } from '../test/utils/folder-boxes.spec.util.ts';
 
 const BG = '#1f1f1f';
+
+const ICON_FONT = 'AAEC';
 
 const MAX_PX = 4096;
 
 const UMBRELLA_ID = 'web#build';
 
 const UMBRELLA_DATA = { id: UMBRELLA_ID, name: 'build', countsText: '3 files' };
+
+const FOLDER_ID = 'libs';
+
+const FOLDER_DATA = { id: FOLDER_ID, label: 'libs\n4 packages', width: 180, height: 56 };
+
+/** Three boxes, a collapsed folder and an umbrella: every kind of node an export draws differently. */
+const MARKED_IDS = [...BOX_IDS_STUB, FOLDER_ID, UMBRELLA_ID];
+
+const ALL_MARKED = MARKED_IDS.map((): boolean => true);
+
+const NONE_MARKED = MARKED_IDS.map((): boolean => false);
 
 type PngSeen = {
   readonly options: ExportStringOptions | undefined;
@@ -31,6 +46,8 @@ const hasExportingClass = (cy: Core, id: string): boolean => cy.getElementById(i
 const labelOf = (cy: Core, id: string): string => styleTextOf(cy, id, 'label');
 
 const classesOf = (cy: Core): boolean[] => BOX_IDS_STUB.map((id: string): boolean => hasExportingClass(cy, id));
+
+const marksOf = (cy: Core): boolean[] => MARKED_IDS.map((id: string): boolean => hasExportingClass(cy, id));
 
 const labelsOf = (cy: Core): string[] => BOX_IDS_STUB.map((id: string): string => labelOf(cy, id));
 
@@ -52,9 +69,19 @@ const stubPng = (cy: Core, result: string): PngSeen[] => {
   return seen;
 };
 
-const throwingPng = (): string => {
+const throwingDraw = (): string => {
   throw new Error('boom');
 };
+
+/** Both ways out of the graph go through `draw`: `cy.png`, and the renderer the SVG export draws with. */
+const stubDraw = (cy: Core, draw: () => string): void => {
+  const renderer = graphRendererMock(draw);
+
+  Object.assign(cy, { png: draw, renderer: () => renderer });
+};
+
+/** The document of an SVG image, empty for a PNG. */
+const svgTextOf = (image: GraphImage): string => (image.format === 'svg' ? image.svg : '');
 
 const callOf = (seen: PngSeen[], index: number): PngSeen => seen[index] ?? EMPTY_SEEN;
 
@@ -62,7 +89,21 @@ const movePackage = (cy: Core, id: string, x: number, y: number): void => {
   cy.getElementById(id).position({ x, y });
 };
 
-describe('FEATURE: exportPngOf', () => {
+/** Moves `c`, the rightmost package, until the graph is `width` wide. */
+const widenTo = (cy: Core, width: number): void => {
+  const { w } = cy.elements(':visible').boundingBox();
+
+  cy.getElementById('c').shift({ x: width - w, y: 0 });
+};
+
+/** Moves `d`, the lowest package, until the graph is `height` tall. */
+const heightenTo = (cy: Core, height: number): void => {
+  const { h } = cy.elements(':visible').boundingBox();
+
+  cy.getElementById('d').shift({ x: 0, y: height - h });
+};
+
+describe('FEATURE: exportImageOf', () => {
   let cy: Core;
 
   beforeEach(() => {
@@ -78,23 +119,23 @@ describe('FEATURE: exportPngOf', () => {
     it('WHEN exporting THEN every box has the class during the call and none after', () => {
       const seen = stubPng(cy, 'AAAA');
 
-      exportPngOf(cy, BG, 1);
+      exportImageOf(cy, BG, 1, ICON_FONT);
 
       expect(callOf(seen, 0).classes).toStrictEqual([true, true, true]);
       expect(classesOf(cy)).toStrictEqual([false, false, false]);
     });
 
     it('WHEN cy.png throws THEN the error propagates and no box keeps the class', () => {
-      Object.assign(cy, { png: throwingPng });
+      Object.assign(cy, { png: throwingDraw });
 
-      expect(() => exportPngOf(cy, BG, 1)).toThrow('boom');
+      expect(() => exportImageOf(cy, BG, 1, ICON_FONT)).toThrow('boom');
       expect(classesOf(cy)).toStrictEqual([false, false, false]);
     });
 
     it('WHEN exporting THEN each box label equals its folder title', () => {
       const seen = stubPng(cy, 'AAAA');
 
-      exportPngOf(cy, BG, 1);
+      exportImageOf(cy, BG, 1, ICON_FONT);
 
       expect(callOf(seen, 0).labels).toStrictEqual(['(root)', 'apps', 'packages']);
       expect(labelsOf(cy)).toStrictEqual(['', '', '']);
@@ -103,33 +144,32 @@ describe('FEATURE: exportPngOf', () => {
     it('WHEN exporting THEN the options are output base64, full true, the bg, and no maxWidth or maxHeight', () => {
       const seen = stubPng(cy, 'AAAA');
 
-      exportPngOf(cy, BG, 1);
+      exportImageOf(cy, BG, 1, ICON_FONT);
 
       expect(callOf(seen, 0).options).toStrictEqual({ output: 'base64', full: true, scale: 2, bg: BG });
     });
 
     it('WHEN a collapsed folder node is exported THEN its label is drawn during the call and blank again after', () => {
       const position = { x: 0, y: 0 };
-      const data = { id: 'libs', label: 'libs\n4 packages', width: 180, height: 56 };
       const drawn: string[] = [];
       const png = (): string => {
-        drawn.push(labelOf(cy, 'libs'));
+        drawn.push(labelOf(cy, FOLDER_ID));
 
         return 'AAAA';
       };
 
-      cy.add({ group: 'nodes', data, classes: 'folder-node', position });
+      cy.add({ group: 'nodes', data: FOLDER_DATA, classes: 'folder-node', position });
       Object.assign(cy, { png });
-      exportPngOf(cy, BG, 1);
+      exportImageOf(cy, BG, 1, ICON_FONT);
 
       expect(drawn).toStrictEqual(['libs\n4 packages']);
-      expect(labelOf(cy, 'libs')).toBe('');
+      expect(labelOf(cy, FOLDER_ID)).toBe('');
     });
 
-    it('WHEN cy.png returns a string THEN exportPngOf returns it unchanged', () => {
+    it('WHEN cy.png returns a string THEN it is the PNG image, unchanged', () => {
       stubPng(cy, 'iVBORw0KGgo=');
 
-      expect(exportPngOf(cy, BG, 1)).toBe('iVBORw0KGgo=');
+      expect(exportImageOf(cy, BG, 1, ICON_FONT)).toStrictEqual({ format: 'png', png: 'iVBORw0KGgo=' });
     });
   });
 
@@ -141,7 +181,7 @@ describe('FEATURE: exportPngOf', () => {
     it('WHEN exporting THEN the umbrella carries the exporting class during cy.png', () => {
       const seen = stubPng(cy, 'PNG');
 
-      exportPngOf(cy, BG, 1);
+      exportImageOf(cy, BG, 1, ICON_FONT);
 
       expect(callOf(seen, 0).umbrellaExporting).toBe(true);
     });
@@ -149,15 +189,15 @@ describe('FEATURE: exportPngOf', () => {
     it('WHEN exporting THEN the umbrella loses the exporting class after cy.png', () => {
       stubPng(cy, 'PNG');
 
-      exportPngOf(cy, BG, 1);
+      exportImageOf(cy, BG, 1, ICON_FONT);
 
       expect(hasExportingClass(cy, UMBRELLA_ID)).toBe(false);
     });
 
     it('WHEN cy.png throws THEN the umbrella loses the exporting class', () => {
-      Object.assign(cy, { png: throwingPng });
+      Object.assign(cy, { png: throwingDraw });
 
-      expect(() => exportPngOf(cy, BG, 1)).toThrow('boom');
+      expect(() => exportImageOf(cy, BG, 1, ICON_FONT)).toThrow('boom');
       expect(hasExportingClass(cy, UMBRELLA_ID)).toBe(false);
     });
   });
@@ -166,8 +206,8 @@ describe('FEATURE: exportPngOf', () => {
     it('WHEN the ratio is 1 THEN scale is 2, and at ratio 2 it is 1', () => {
       const seen = stubPng(cy, 'AAAA');
 
-      exportPngOf(cy, BG, 1);
-      exportPngOf(cy, BG, 2);
+      exportImageOf(cy, BG, 1, ICON_FONT);
+      exportImageOf(cy, BG, 2, ICON_FONT);
 
       const scales = seen.map((call: PngSeen): number | undefined => call.options?.scale);
 
@@ -177,37 +217,96 @@ describe('FEATURE: exportPngOf', () => {
     });
   });
 
-  describe('GIVEN a graph over 8000 graph px wide', () => {
-    it('WHEN the ratio is 2 THEN scale is 4096 / ceil(width) / 2 and the image is at most 4096 px', () => {
-      movePackage(cy, 'c', 9000.4, 0);
+  describe('GIVEN a graph 3000 graph px wide', () => {
+    it('WHEN exporting THEN it is a PNG at scale 4096 / 3000', () => {
+      widenTo(cy, 3000);
 
       const seen = stubPng(cy, 'AAAA');
+      const image = exportImageOf(cy, BG, 1, ICON_FONT);
 
-      exportPngOf(cy, BG, 2);
+      expect(image.format).toBe('png');
+      expect(callOf(seen, 0).options?.scale).toBe(MAX_PX / 3000);
+    });
+  });
 
-      const { width, options } = callOf(seen, 0);
-      const scale = options?.scale ?? 0;
+  describe('GIVEN a graph with a side at the 4096 px limit', () => {
+    it.each([
+      { name: '4096 wide', resize: widenTo, side: 4096, ratio: 1, format: 'png' },
+      { name: '4096 wide', resize: widenTo, side: 4096, ratio: 2, format: 'png' },
+      { name: '4096.4 wide', resize: widenTo, side: 4096.4, ratio: 1, format: 'svg' },
+      { name: '4096.4 wide', resize: widenTo, side: 4096.4, ratio: 2, format: 'svg' },
+      { name: '4096 tall', resize: heightenTo, side: 4096, ratio: 1, format: 'png' },
+      { name: '4096 tall', resize: heightenTo, side: 4096, ratio: 2, format: 'png' },
+      { name: '4096.4 tall', resize: heightenTo, side: 4096.4, ratio: 1, format: 'svg' },
+      { name: '4096.4 tall', resize: heightenTo, side: 4096.4, ratio: 2, format: 'svg' }
+    ])('WHEN it is $name at ratio $ratio THEN it is exported as $format', ({ resize, side, ratio, format }) => {
+      resize(cy, side);
+      stubDraw(cy, () => 'AAAA');
 
-      expect(width).toBeGreaterThan(8000);
-      expect(scale).toBe(MAX_PX / Math.ceil(width) / 2);
-      expect(width * scale * 2).toBeLessThanOrEqual(MAX_PX);
+      expect(exportImageOf(cy, BG, ratio, ICON_FONT).format).toBe(format);
+    });
+  });
+
+  describe('GIVEN a graph over 8000 graph px wide', () => {
+    it('WHEN the ratio is 2 THEN it is an SVG of the whole graph on the bg', () => {
+      movePackage(cy, 'c', 9000, 0);
+
+      const { w } = cy.elements(':visible').boundingBox();
+
+      stubDraw(cy, () => 'AAAA');
+
+      const image = exportImageOf(cy, BG, 2, ICON_FONT);
+
+      expect(w).toBeGreaterThan(8000);
+      expect(svgTextOf(image)).toContain(` width="${w}" `);
+      expect(svgTextOf(image)).toContain(`fill="${BG}"`);
     });
   });
 
   describe('GIVEN a graph over 8000 graph px tall', () => {
-    it('WHEN the ratio is 1 THEN scale is 4096 / ceil(height) and the image is at most 4096 px', () => {
-      movePackage(cy, 'd', 250, 9000.4);
+    it('WHEN the ratio is 1 THEN it is an SVG of the whole graph', () => {
+      movePackage(cy, 'd', 250, 9000);
 
-      const seen = stubPng(cy, 'AAAA');
+      const { h } = cy.elements(':visible').boundingBox();
 
-      exportPngOf(cy, BG, 1);
+      stubDraw(cy, () => 'AAAA');
 
-      const { height, options } = callOf(seen, 0);
-      const scale = options?.scale ?? 0;
+      const image = exportImageOf(cy, BG, 1, ICON_FONT);
 
-      expect(height).toBeGreaterThan(8000);
-      expect(scale).toBe(MAX_PX / Math.ceil(height));
-      expect(height * scale).toBeLessThanOrEqual(MAX_PX);
+      expect(h).toBeGreaterThan(8000);
+      expect(svgTextOf(image)).toContain(` height="${h}">`);
+    });
+  });
+
+  describe.each([
+    { format: 'png', width: 3000 },
+    { format: 'svg', width: 5000 }
+  ])('GIVEN boxes, a collapsed folder and an umbrella in a graph exported as $format', ({ format, width }) => {
+    beforeEach(() => {
+      cy.add({ group: 'nodes', data: FOLDER_DATA, classes: 'folder-node' });
+      cy.add({ group: 'nodes', data: UMBRELLA_DATA, classes: 'task atom-umbrella' });
+      widenTo(cy, width);
+    });
+
+    it('WHEN exporting THEN each carries the exporting class while it draws and not after', () => {
+      const seen: boolean[][] = [];
+
+      stubDraw(cy, () => {
+        seen.push(marksOf(cy));
+
+        return 'AAAA';
+      });
+
+      expect(exportImageOf(cy, BG, 1, ICON_FONT).format).toBe(format);
+      expect(seen).toStrictEqual([ALL_MARKED]);
+      expect(marksOf(cy)).toStrictEqual(NONE_MARKED);
+    });
+
+    it('WHEN drawing throws THEN the error propagates and none keeps the exporting class', () => {
+      stubDraw(cy, throwingDraw);
+
+      expect(() => exportImageOf(cy, BG, 1, ICON_FONT)).toThrow('boom');
+      expect(marksOf(cy)).toStrictEqual(NONE_MARKED);
     });
   });
 });

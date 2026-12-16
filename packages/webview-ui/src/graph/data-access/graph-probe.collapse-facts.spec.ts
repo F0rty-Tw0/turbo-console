@@ -9,7 +9,7 @@ import type { FoldersView, GraphView, Viewport } from '../common/graph-page.type
 import type { GraphProbe, ProbeFacts, ProbeFolder, ProbeNode, ProbeState } from '../common/graph-probe.type.ts';
 import type { Paint } from '../common/paint.type.ts';
 import { boardsCyMock, groupedCyMock } from '../test/mocks/folder-boards.mock.ts';
-import { GRAPH_PROBE_STUB } from '../test/stubs/graph-probe.stub.ts';
+import { GRAPH_PROBE_STUB, PROBE_EXPORT_SOURCE_STUB } from '../test/stubs/graph-probe.stub.ts';
 import { BOARDS_NAMES, boardsSceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { collapsedIdOf } from '../utils/folder-id.util.ts';
 
@@ -52,7 +52,7 @@ describe('FEATURE: createGraphProbe collapse facts', () => {
     const view: Pick<GraphView, 'cy' | 'viewport'> = { cy: (): Core => cy, viewport };
     const facts: ProbeFacts = { ...GRAPH_PROBE_STUB, toggleMs: (): number => 40 };
 
-    probe = createGraphProbe(view, facts);
+    probe = createGraphProbe(view, facts, PROBE_EXPORT_SOURCE_STUB);
   });
 
   afterEach(() => {

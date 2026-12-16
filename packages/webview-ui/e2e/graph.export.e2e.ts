@@ -1,11 +1,17 @@
+import { mergeTests } from '@playwright/test';
+
+import { LARGE_PACKAGE_COUNT } from './common/graph.const.ts';
 import type { PngBounds } from './common/graph.type.ts';
-import { expect, test } from './graph-task.fixture.ts';
+import { test as svgTest } from './graph-svg.fixture.ts';
+import { expect, test as taskTest } from './graph-task.fixture.ts';
 import { CONTROLS_CACHED_STUB } from './test/stubs/graph-controls.stub.ts';
 import { WIDE_TITLE_STUB } from './test/stubs/graph-export.stub.ts';
-import { largeState } from './test/utils/graph-large.spec.util.ts';
+import { largeState, wideLargeState } from './test/utils/graph-large.spec.util.ts';
 import { groupedSavedState } from './test/utils/graph-saved-state.spec.util.ts';
 import { targetLikeState } from './test/utils/graph-target-like.spec.util.ts';
 import { EXPORT_LABEL } from '../src/graph/common/graph.const.ts';
+
+const test = mergeTests(taskTest, svgTest);
 
 const AC5 = { description: 'M4-6 AC5', type: 'requirement' };
 
@@ -74,8 +80,34 @@ test.describe('FEATURE: graph export image', () => {
     );
   });
 
+  test('GIVEN the large flat graph three times as wide, the SVG it exports opens from disk with all 300 package names', async ({
+    graphExport,
+    graphHost,
+    graphPage,
+    graphProbe,
+    graphSvg
+  }): Promise<void> => {
+    await test.step('WHEN the page is opened', async (): Promise<void> => graphPage.open());
+
+    await test.step('AND the wide 300-package state is sent', async (): Promise<void> => graphHost.sendState(wideLargeState()));
+
+    await test.step('AND the graph is drawn from the cache', async (): Promise<void> => graphProbe.expectLayoutEngine('cache'));
+
+    await test.step('AND Export image is pressed', async (): Promise<void> => graphExport.press());
+
+    const svg = await test.step('THEN one exportSvg is posted and no exportImage', async (): Promise<string> =>
+      graphExport.expectOneSvg());
+
+    await test.step('WHEN the SVG is saved and opened from disk', async (): Promise<void> => graphSvg.openSaved('wide', svg));
+
+    await test.step('THEN the file is well-formed', async (): Promise<void> => graphSvg.expectWellFormed());
+
+    await test.step('AND it draws 300 package names', async (): Promise<void> => graphSvg.expectPackageNames(LARGE_PACKAGE_COUNT));
+  });
+
+  /** ELK lays the 30 boxes out 2707 by 11158 model px (measured 2026-12-16), so the height is past the 4096 px a PNG may have. */
   test(
-    'GIVEN the large graph grouped into 30 boxes, WHEN Export image is pressed, THEN the PNG is at most 4096 px per side',
+    'GIVEN the large graph grouped into 30 boxes, WHEN Export image is pressed, THEN an SVG is posted',
     { annotation: AC5 },
     async ({ graphExport, graphGrouping, graphHost, graphPage, graphProbe }): Promise<void> => {
       await test.step('WHEN the page is opened with a grouped view state', async (): Promise<void> =>
@@ -90,8 +122,7 @@ test.describe('FEATURE: graph export image', () => {
 
       await test.step('AND Export image is pressed', async (): Promise<void> => graphExport.press());
 
-      await test.step('THEN one exportImage is posted, a PNG with each side 1 to 4096 px', async (): Promise<void> =>
-        graphExport.expectOnePng(ANY_SIDE));
+      await test.step('THEN one exportSvg is posted and no exportImage', async (): Promise<string> => graphExport.expectOneSvg());
     }
   );
 
@@ -151,7 +182,7 @@ test.describe('FEATURE: graph export image', () => {
 
       await test.step('WHEN the disabled Export image is clicked', async (): Promise<void> => graphExport.pressDisabled());
 
-      await test.step('THEN no exportImage was posted', async (): Promise<void> => graphExport.expectNonePosted());
+      await test.step('THEN no image was posted', async (): Promise<void> => graphExport.expectNonePosted());
 
       await test.step('WHEN Show all is pressed', async (): Promise<void> => graphControls.showAll());
 

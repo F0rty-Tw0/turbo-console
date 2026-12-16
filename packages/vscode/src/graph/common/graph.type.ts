@@ -17,6 +17,9 @@ import type { SharedAffected } from '../../tree/common/affected.type.ts';
 import type { SharedAtoms } from '../../tree/common/atom-load.type.ts';
 import type { SharedPrediction } from '../../tree/common/prediction.type.ts';
 
+/** The file format of a saved graph image, which is also its file extension. */
+export type GraphImageFormat = 'png' | 'svg';
+
 /**
  * Editor effects of one graph panel. `openDetails` and `openAt` may reject; `readText` rejects on a file it cannot open and gives
  * `null` for one over the read cap; `realPath` gives the path with its symlinks resolved, `null` when it cannot and never
@@ -37,7 +40,7 @@ export type GraphPorts = {
   readonly setPanelVisible: (visible: boolean) => void;
   readonly log: (text: string) => void;
   readonly info: (text: string) => void;
-  readonly pickSaveUri: (defaultPath: string) => Promise<string | null>;
+  readonly pickSaveUri: (defaultPath: string, format: GraphImageFormat) => Promise<string | null>;
   readonly writeBytes: (path: string, bytes: Uint8Array) => Promise<void>;
   readonly showInfo: (text: string) => void;
   readonly showError: (text: string) => void;

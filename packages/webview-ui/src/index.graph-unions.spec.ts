@@ -3,6 +3,7 @@ import { describe, expectTypeOf, it } from 'vitest';
 import type {
   GraphAtomsMessage,
   GraphEdgeImportsMessage,
+  GraphExportSvgMessage,
   GraphHostMessage,
   GraphModuleSitesMessage,
   GraphPackageModulesMessage,
@@ -17,6 +18,7 @@ import type {
 
 type ExpectedShowPackageMessage = { readonly type: 'showPackage'; readonly name: string };
 type ExpectedStateMessage = { readonly type: 'state'; readonly state: GraphState };
+type ExpectedExportSvgMessage = { readonly type: 'exportSvg'; readonly svg: string };
 type ExpectedContext = { readonly before?: string; readonly after?: string };
 type ExpectedEntry = {
   readonly field: 'dependencies' | 'devDependencies' | 'peerDependencies' | 'optionalDependencies';
@@ -53,6 +55,7 @@ describe('FEATURE: webview-ui package entry, graph message unions', () => {
         | GraphShowModulesMessage
         | GraphModuleSitesMessage
       >();
+      expectTypeOf<GraphExportSvgMessage>().toEqualTypeOf<ExpectedExportSvgMessage>();
       expectTypeOf<GraphWebviewMessage['type']>().toEqualTypeOf<
         | 'ready'
         | 'reload'
@@ -64,6 +67,7 @@ describe('FEATURE: webview-ui package entry, graph message unions', () => {
         | 'scanImports'
         | 'openImport'
         | 'exportImage'
+        | 'exportSvg'
         | 'runTask'
         | 'stopTask'
         | 'shownUmbrellas'

@@ -1,15 +1,19 @@
 import * as vscode from 'vscode';
 
+import type { GraphImageFormat } from '../common/graph.type.ts';
+
 /** The save dialog's title for the graph image. */
 const SAVE_TITLE = 'Export Package Graph Image';
 
-/** The save dialog's file filter for the graph image. */
-const SAVE_FILTERS: Record<string, string[]> = { 'PNG image': ['png'] };
+const PNG_FILTERS: Record<string, string[]> = { 'PNG image': ['png'] };
 
-/** The path the user picked in the save dialog, or `null` when they cancelled. */
-export const pickSaveUri = async (defaultPath: string): Promise<string | null> => {
+const SVG_FILTERS: Record<string, string[]> = { 'SVG image': ['svg'] };
+
+/** The path the user picked in the save dialog, which lists only `format` files, or `null` when they cancelled. */
+export const pickSaveUri = async (defaultPath: string, format: GraphImageFormat): Promise<string | null> => {
+  const filters = format === 'png' ? PNG_FILTERS : SVG_FILTERS;
   const defaultUri = vscode.Uri.file(defaultPath);
-  const uri = await vscode.window.showSaveDialog({ defaultUri, filters: SAVE_FILTERS, title: SAVE_TITLE });
+  const uri = await vscode.window.showSaveDialog({ defaultUri, filters, title: SAVE_TITLE });
 
   return uri?.fsPath ?? null;
 };

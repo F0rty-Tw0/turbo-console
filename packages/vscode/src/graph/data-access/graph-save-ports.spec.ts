@@ -40,25 +40,30 @@ vi.mock('vscode', () => {
 
 describe('FEATURE: the save ports of the Package Graph', () => {
   describe('GIVEN the editor save dialog', () => {
-    it('WHEN pickSaveUri opens it THEN it gets the default file, the PNG filter and the title', async () => {
-      const defaultUri: UriFake = { fsPath: '/ws/a.png' };
-      const filters = { 'PNG image': ['png'] };
+    it.each([
+      ['png', { 'PNG image': ['png'] }],
+      ['svg', { 'SVG image': ['svg'] }]
+    ] as const)(
+      'WHEN pickSaveUri opens it for %s THEN it gets the default file, that filter and the title',
+      async (format, filters) => {
+        const defaultUri: UriFake = { fsPath: `/ws/a.${format}` };
 
-      editor.showSaveDialog.mockResolvedValue({ fsPath: '/out/x.png' });
+        editor.showSaveDialog.mockResolvedValue({ fsPath: `/out/x.${format}` });
 
-      await pickSaveUri('/ws/a.png');
+        await pickSaveUri(`/ws/a.${format}`, format);
 
-      expect(editor.showSaveDialog).toHaveBeenCalledExactlyOnceWith({
-        defaultUri,
-        filters,
-        title: 'Export Package Graph Image'
-      });
-    });
+        expect(editor.showSaveDialog).toHaveBeenCalledExactlyOnceWith({
+          defaultUri,
+          filters,
+          title: 'Export Package Graph Image'
+        });
+      }
+    );
 
     it('WHEN a file is chosen THEN pickSaveUri resolves its fsPath', async () => {
       editor.showSaveDialog.mockResolvedValue({ fsPath: '/out/x.png' });
 
-      const path = await pickSaveUri('/ws/a.png');
+      const path = await pickSaveUri('/ws/a.png', 'png');
 
       expect(path).toBe('/out/x.png');
     });
@@ -66,7 +71,7 @@ describe('FEATURE: the save ports of the Package Graph', () => {
     it('WHEN the dialog is cancelled THEN pickSaveUri resolves null', async () => {
       editor.showSaveDialog.mockResolvedValue(undefined);
 
-      const path = await pickSaveUri('/ws/a.png');
+      const path = await pickSaveUri('/ws/a.png', 'png');
 
       expect(path).toBeNull();
     });

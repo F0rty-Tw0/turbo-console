@@ -7,7 +7,7 @@ import { graphStyleOf } from './graph-style.ts';
 import type { GraphView, Viewport } from '../common/graph-page.type.ts';
 import type { GraphProbe } from '../common/graph-probe.type.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
-import { GRAPH_PROBE_STUB } from '../test/stubs/graph-probe.stub.ts';
+import { GRAPH_PROBE_STUB, PROBE_EXPORT_SOURCE_STUB } from '../test/stubs/graph-probe.stub.ts';
 import { CANVAS_COLORS, canvasNodeOf } from '../test/utils/canvas-elements.spec.util.ts';
 
 describe('FEATURE: createGraphProbe label fit', () => {
@@ -30,7 +30,7 @@ describe('FEATURE: createGraphProbe label fit', () => {
     };
     const view: Pick<GraphView, 'cy' | 'viewport'> = { cy: (): Core => cy, viewport };
 
-    return createGraphProbe(view, GRAPH_PROBE_STUB);
+    return createGraphProbe(view, GRAPH_PROBE_STUB, PROBE_EXPORT_SOURCE_STUB);
   };
 
   describe('GIVEN a headless graph', () => {

@@ -35,6 +35,7 @@ export type {
 export type {
   EdgeExplainResult,
   GraphEdgeExplainedMessage,
+  GraphExportSvgMessage,
   GraphHostMessage,
   GraphPrediction,
   GraphRunsMessage,
@@ -101,6 +102,8 @@ export type { WebviewSlots } from './shell/common/webview-html.type.ts';
 
 export {
   ENTRY_TEXT_MAX,
+  EXPORT_SVG_MAX,
+  EXPORT_SVG_START,
   IMPORT_SITES_MAX,
   MANIFEST_ENTRIES_MAX,
   MANIFEST_FIELDS,

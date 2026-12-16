@@ -6,9 +6,10 @@ export type CardMeasures = {
   readonly bold: TextMeasure;
 };
 
-/** What the page draws its labels in: the body family, whether the codicon font arrived, and the card measures. */
+/** What the page draws its labels in: the body family, whether the codicon font arrived, the card measures, and the codicon font file as base64. */
 export type GraphFonts = {
   readonly family: string;
   readonly glyphs: boolean;
   readonly cards: CardMeasures;
+  readonly icon: string;
 };

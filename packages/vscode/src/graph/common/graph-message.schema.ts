@@ -1,4 +1,4 @@
-import { MANIFEST_FILE_MAX, MANIFEST_LINE_MAX, TASK_COUNT_MAX } from '@turbo-console/webview-ui';
+import { EXPORT_SVG_MAX, MANIFEST_FILE_MAX, MANIFEST_LINE_MAX, TASK_COUNT_MAX } from '@turbo-console/webview-ui';
 import {
   array,
   boolean,
@@ -88,6 +88,8 @@ const exportImageSchema = object({
   png: string().check(maxLength(EXPORT_PNG_MAX, { abort: true }), regex(BASE64_PATTERN))
 });
 
+const exportSvgSchema = object({ type: literal('exportSvg'), svg: string().check(maxLength(EXPORT_SVG_MAX)) });
+
 const runTaskSchema = object({ type: literal('runTask'), taskId: taskIdSchema, noCache: boolean() });
 
 const stopTaskSchema = object({ type: literal('stopTask'), taskId: taskIdSchema });
@@ -122,6 +124,7 @@ export const graphMessageSchema = discriminatedUnion('type', [
   scanModuleSitesSchema,
   openImportSchema,
   exportImageSchema,
+  exportSvgSchema,
   runTaskSchema,
   stopTaskSchema,
   shownUmbrellasSchema,

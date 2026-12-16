@@ -76,6 +76,17 @@ export const largeState = (count = LARGE_PACKAGE_COUNT): GraphReady => {
   return state;
 };
 
+/** `largeState()` with its columns three times as far apart, so the graph is wider than 4096 model px. */
+export const wideLargeState = (): GraphReady => {
+  const base = largeState();
+  const widen = ([name, { x, y }]: [string, Position]): [string, Position] => [name, { x: x * 3, y }];
+  const entries = Object.entries(base.positions ?? {});
+  const positions: Positions = Object.fromEntries(entries.map(widen));
+  const state: GraphReady = { ...base, positions };
+
+  return state;
+};
+
 /** `largeState(count)` with no cached positions, so the page runs ELK on it. */
 export const uncachedLargeState = (count: number): GraphReady => {
   const cached = largeState(count);

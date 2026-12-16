@@ -1,13 +1,18 @@
 import cytoscape from 'cytoscape';
-import type { Core, ElementDefinition } from 'cytoscape';
+import type { CollectionReturnValue, Core, ElementDefinition } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { exportLabelOf } from './graph-probe-export.ts';
-import { EXPORTING_CLASS } from '../common/graph.const.ts';
+import { exportLabelOf, probeExportOf } from './graph-probe-export.ts';
+import type { ProbeExport } from '../common/graph-probe-titles.type.ts';
+import { EXPORTING_CLASS, FOLDER_NODE_CLASS } from '../common/graph.const.ts';
+import { graphRendererMock } from '../test/mocks/graph-renderer.mock.ts';
+import { PROBE_EXPORT_SOURCE_STUB } from '../test/stubs/graph-probe.stub.ts';
 
 const COUNTS_TEXT = '10 files · 3 cached · 1 failed';
 
 const UMBRELLA_DATA = { id: 'u', label: 'e2e-ci', countsText: COUNTS_TEXT };
+
+const FOLDER_DATA = { id: 'f', label: 'src' };
 
 const ELEMENTS: ElementDefinition[] = [{ data: UMBRELLA_DATA }];
 
@@ -21,7 +26,7 @@ const STYLE = [
   { selector: `node.${EXPORTING_CLASS}`, style: COUNTS_LABEL }
 ];
 
-describe('FEATURE: exportLabelOf', () => {
+describe('FEATURE: graph-probe-export', () => {
   let cy: Core;
 
   beforeEach(() => {
@@ -56,6 +61,42 @@ describe('FEATURE: exportLabelOf', () => {
 
       expect(() => exportLabelOf(cy, 'u')).toThrow('style read failed');
       expect(node.hasClass(EXPORTING_CLASS)).toBe(false);
+    });
+  });
+
+  describe('GIVEN a folder node and a device pixel ratio of 2', () => {
+    let exportReads: ProbeExport;
+    let folder: CollectionReturnValue;
+
+    beforeEach(() => {
+      vi.stubGlobal('window', { devicePixelRatio: 2 });
+      folder = cy.add({ data: FOLDER_DATA, classes: FOLDER_NODE_CLASS });
+      exportReads = probeExportOf({ cy: () => cy }, PROBE_EXPORT_SOURCE_STUB);
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it('WHEN the graph is read as PNG THEN it is drawn at scale 1 with the export labels on', () => {
+      const png = vi.fn((): string => `${folder.hasClass(EXPORTING_CLASS)}`);
+
+      Object.assign(cy, { png });
+
+      expect(exportReads.exportPngAtOne()).toBe('true');
+      expect(png).toHaveBeenCalledExactlyOnceWith({ output: 'base64', full: true, scale: 0.5, bg: '#1f1f1f' });
+      expect(folder.hasClass(EXPORTING_CLASS)).toBe(false);
+    });
+
+    it('WHEN the graph is read as SVG THEN the export labels are on while it draws and off after', () => {
+      const seen: boolean[] = [];
+      const renderer = graphRendererMock(() => seen.push(folder.hasClass(EXPORTING_CLASS)));
+
+      Object.assign(cy, { renderer: () => renderer });
+
+      expect(exportReads.exportSvg()).toContain('fill="#1f1f1f"');
+      expect(seen).toStrictEqual([true]);
+      expect(folder.hasClass(EXPORTING_CLASS)).toBe(false);
     });
   });
 });

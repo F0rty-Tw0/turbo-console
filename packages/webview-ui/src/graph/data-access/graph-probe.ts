@@ -2,7 +2,7 @@ import type { Core, EdgeSingular, NodeSingular } from 'cytoscape';
 
 import { packageEdges, packageNodes } from './graph-boxes.ts';
 import { dirtyEdgeEndIdsOf } from './graph-probe-edge-ends.ts';
-import { exportLabelOf } from './graph-probe-export.ts';
+import { probeExportOf } from './graph-probe-export.ts';
 import { probeFolderLinksOf, probeFoldersOf } from './graph-probe-folders.ts';
 import { labelFitOf } from './graph-probe-label.ts';
 import { drawWithoutLayers } from './graph-probe-layers.ts';
@@ -12,7 +12,7 @@ import { probeTitlesOf } from './graph-probe-titles.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { GraphView } from '../common/graph-page.type.ts';
 import type { ProbeLabelFit } from '../common/graph-probe-label.type.ts';
-import type { ProbeTitle } from '../common/graph-probe-titles.type.ts';
+import type { ProbeExportSource, ProbeTitle } from '../common/graph-probe-titles.type.ts';
 import type {
   GraphProbe,
   ProbeEdge,
@@ -24,6 +24,8 @@ import type {
   ProbeNode
 } from '../common/graph-probe.type.ts';
 import { BOX_COLLAPSED_CLASS, GHOST_CLASS } from '../common/graph.const.ts';
+
+type ProbeView = Pick<GraphView, 'cy' | 'viewport'>;
 
 const idOf = (node: NodeSingular): string => node.id();
 
@@ -100,8 +102,8 @@ const edgeColorOf = (cy: Core): string => {
   return styleText(first, 'line-color');
 };
 
-/** Reads the drawn graph from `view` and the page facts from `facts`; empty lists while nothing is drawn. */
-export const createGraphProbe = (view: Pick<GraphView, 'cy' | 'viewport'>, facts: ProbeFacts): GraphProbe => {
+/** Reads the drawn graph from `view` and the page facts from `facts`, and exports it with `source`; empty lists while nothing is drawn. */
+export const createGraphProbe = (view: ProbeView, facts: ProbeFacts, source: ProbeExportSource): GraphProbe => {
   const originOf = (): Position => {
     const rect = view.cy().container()?.getBoundingClientRect();
     const origin: Position = { x: rect?.left ?? 0, y: rect?.top ?? 0 };
@@ -125,6 +127,7 @@ export const createGraphProbe = (view: Pick<GraphView, 'cy' | 'viewport'>, facts
   const folderLinkLines = (): ProbeEdgeLine[] => folderLinkLinesOf(view.cy(), originOf());
   const folderLinks = (): ProbeFolderLink[] => probeFolderLinksOf(view.cy(), originOf());
   const edgeColor = (): string => edgeColorOf(view.cy());
+  const exportReads = probeExportOf(view, source);
   let renders = 0;
 
   view.cy().on('render', (): void => {
@@ -133,6 +136,7 @@ export const createGraphProbe = (view: Pick<GraphView, 'cy' | 'viewport'>, facts
 
   const probe: GraphProbe = {
     ...facts,
+    ...exportReads,
     nodes,
     edges,
     labelFit: (id: string): ProbeLabelFit | null => labelFitOf(view.cy(), id),
@@ -142,7 +146,6 @@ export const createGraphProbe = (view: Pick<GraphView, 'cy' | 'viewport'>, facts
     folderLinks,
     folderLinkLines,
     boxTitles: (): ProbeTitle[] => probeTitlesOf(view.cy(), originOf()),
-    exportLabel: (id: string): string => exportLabelOf(view.cy(), id),
     edgeColor,
     zoom: (): number => view.viewport().zoom,
     pan: (): Position => view.viewport().pan,

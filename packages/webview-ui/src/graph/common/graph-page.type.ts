@@ -7,6 +7,7 @@ import type { FlowControl, FlowEdgeGeometry } from './flow.type.ts';
 import type { FolderGroup } from './folder-group.type.ts';
 import type { FolderScene } from './folder-scene.type.ts';
 import type { GhostMarks } from './ghost.type.ts';
+import type { GraphImage } from './graph-image.type.ts';
 import type { ProbeFacts } from './graph-probe.type.ts';
 import type { AnchorBox } from './keep-clear.type.ts';
 import type { LayoutRunner } from './layout.type.ts';
@@ -160,8 +161,8 @@ export type GraphView = {
   readonly widgetRects: (selected: string | null) => WidgetRects;
   /** Draws the canvas label on each collapsed folder with no row in `rows`, and clears it from the rest. */
   readonly markRowLess: (rows: RowPlan[]) => void;
-  /** The whole graph as a PNG, base64 with no data-URI prefix, folder titles drawn on the boxes; throws when the canvas cannot render it. */
-  readonly exportPng: (bg: string) => string;
+  /** The whole graph as an image, a PNG or past 4096 px an SVG, folder titles drawn on the boxes; throws when it cannot be drawn. */
+  readonly exportImage: (bg: string) => GraphImage;
   /** The highlighted task edges drawn now, in model coordinates, for the flow overlay; never a package graph edge. */
   readonly flowEdges: () => FlowEdgeGeometry[];
   /** For the test probe only. */

@@ -148,9 +148,11 @@ type PositionsKey = { readonly type: 'positions' };
 type ExportImageKey = { readonly type: 'exportImage' };
 type RunTaskKey = { readonly type: 'runTask' };
 
-/** The host-facing API: the HTML renderer, CSP, duration and atom-counts formatters, hidden-scripts hint and the icon-id pattern, tool-icon prefix, task cap, the import sites cap, the module caps, root tasks title, root task package, layout version and route bend limit constants; everything else is wire-contract types. The webview-only bridge stays internal. */
+/** The host-facing API: the HTML renderer, CSP, duration and atom-counts formatters, hidden-scripts hint and the icon-id pattern, tool-icon prefix, task cap, the import sites cap, the module caps, the SVG export cap and start, root tasks title, root task package, layout version and route bend limit constants; everything else is wire-contract types. The webview-only bridge stays internal. */
 const RUNTIME_EXPORTS = [
   'ENTRY_TEXT_MAX',
+  'EXPORT_SVG_MAX',
+  'EXPORT_SVG_START',
   'ICON_ID_PATTERN',
   'IMPORT_SITES_MAX',
   'LAYOUT_VERSION',
@@ -186,6 +188,8 @@ describe('FEATURE: webview-ui package entry', () => {
 
       expect(names).toStrictEqual(RUNTIME_EXPORTS);
       expect(entry.ENTRY_TEXT_MAX).toBe(200);
+      expect(entry.EXPORT_SVG_MAX).toBe(33_554_432);
+      expect(entry.EXPORT_SVG_START).toBe('<svg xmlns="http://www.w3.org/2000/svg"');
       expect(entry.MANIFEST_ENTRIES_MAX).toBe(8);
       expect(entry.MANIFEST_FILE_MAX).toBe(1_024);
       expect(entry.MANIFEST_LINE_MAX).toBe(1_000_000);

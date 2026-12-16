@@ -30,7 +30,7 @@ const titleWidthOf = (box: NodeSingular): string => {
 
 /**
  * A box's title centred in the top padding band, inside the frame, cut with an ellipsis when wider than the box. A folder
- * box draws it only while `exportPngOf` runs, since the page shows its DOM header row instead; `taskRulesOf` left-aligns
+ * box draws it only while `exportImageOf` runs, since the page shows its DOM header row instead; `taskRulesOf` left-aligns
  * it for a task box. `cy.png` bounds skip the title, so outside the frame it would be cut off at the image edge.
  */
 export const BOX_TITLE = {

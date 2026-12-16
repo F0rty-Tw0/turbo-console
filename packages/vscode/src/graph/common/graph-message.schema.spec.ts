@@ -1,4 +1,4 @@
-import { MANIFEST_FILE_MAX, MANIFEST_LINE_MAX, TASK_COUNT_MAX } from '@turbo-console/webview-ui';
+import { EXPORT_SVG_MAX, MANIFEST_FILE_MAX, MANIFEST_LINE_MAX, TASK_COUNT_MAX } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
 import { graphMessageSchema } from './graph-message.schema.ts';
@@ -28,6 +28,26 @@ describe('FEATURE: graph message schema', () => {
       const codes = parsed.error?.issues.map((issue) => issue.code);
 
       expect(codes).toStrictEqual(['too_big']);
+    });
+  });
+
+  describe('GIVEN an exportSvg message', () => {
+    it('WHEN svg is exactly EXPORT_SVG_MAX characters THEN it parses to it and an unknown key is stripped', () => {
+      const svg = 'a'.repeat(EXPORT_SVG_MAX);
+
+      const parsed = graphMessageSchema.safeParse({ type: 'exportSvg', svg, extra: 1 });
+
+      expect(parsed.data).toStrictEqual({ type: 'exportSvg', svg });
+    });
+
+    it.each([
+      ['an svg one character past EXPORT_SVG_MAX', { svg: 'a'.repeat(EXPORT_SVG_MAX + 1) }],
+      ['a numeric svg', { svg: 7 }],
+      ['no svg', {}]
+    ])('WHEN it has %s THEN parse fails', (_label, fields) => {
+      const parsed = graphMessageSchema.safeParse({ type: 'exportSvg', ...fields });
+
+      expect(parsed.success).toBe(false);
     });
   });
 

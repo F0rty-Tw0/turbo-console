@@ -91,7 +91,7 @@ const LABELLED_NODE = { label: 'data(label)' } as const;
 /** A collapsed folder: no label, since its DOM header row shows the title; its corners as round as a box's. */
 const FOLDER_NODE = { label: '', 'corner-radius': '8px' } as const;
 
-/** A collapsed folder with no header row to show its title: while `exportPngOf` runs, or `row-less`; its label drawn, wrapped. */
+/** A collapsed folder with no header row to show its title: while `exportImageOf` runs, or `row-less`; its label drawn, wrapped. */
 const FOLDER_NODE_LABELLED = { label: 'data(label)', 'text-wrap': 'wrap', 'text-max-width': `${COLLAPSED_LABEL_MAX_PX}px` } as const;
 
 const FOLDER_NODE_LABELLED_SELECTOR = `node.${FOLDER_NODE_CLASS}.${EXPORTING_CLASS}, node.${FOLDER_NODE_CLASS}.${ROW_LESS_CLASS}`;

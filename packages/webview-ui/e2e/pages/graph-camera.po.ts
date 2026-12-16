@@ -85,6 +85,11 @@ export class GraphCamera {
     await expect.poll(isZoom).toBe(true);
   }
 
+  /** Polls until the graph is drawn at a zoom below `limit`. */
+  public async expectZoomBelow(limit: number): Promise<void> {
+    await expect.poll(async (): Promise<number> => this.probe.zoom()).toBeLessThan(limit);
+  }
+
   public async expectVisible(ids: string[]): Promise<void> {
     const sorted = sortedNames(ids);
 

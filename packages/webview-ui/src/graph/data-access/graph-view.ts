@@ -4,7 +4,7 @@ import type { Core } from 'cytoscape';
 import { createAtomCanvas } from './graph-atom-view.ts';
 import { setBoxes } from './graph-boxes.ts';
 import { anchorBoxOf, viewportOf } from './graph-camera.ts';
-import { exportPngOf } from './graph-export.ts';
+import { exportImageOf } from './graph-export.ts';
 import { createFittedCamera } from './graph-fitted.ts';
 import { flowEdgesOf } from './graph-flow-edges.ts';
 import { createFoldersView } from './graph-folders-view.ts';
@@ -25,6 +25,7 @@ import type { FolderGroup } from '../common/folder-group.type.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
 import type { GhostMarks } from '../common/ghost.type.ts';
 import type { GraphFonts } from '../common/graph-card.type.ts';
+import type { GraphImage } from '../common/graph-image.type.ts';
 import type { FoldersView, GraphView, GraphViewHandlers, PackageRuns, Viewport } from '../common/graph-page.type.ts';
 import type { AnchorBox } from '../common/keep-clear.type.ts';
 import type { Paint } from '../common/paint.type.ts';
@@ -108,7 +109,7 @@ export const createGraphView = (container: HTMLElement, handlers: GraphViewHandl
     applyTheme: (colors: ThemeColors): void => void cy.style(graphStyleOf(colors, fonts.family, fonts.glyphs, fonts.cards)),
     widgetRects: (selected: string | null): WidgetRects => widgetRectsOf(cy, selected),
     markRowLess: (rows: RowPlan[]): void => markRowLess(cy, rows),
-    exportPng: (bg: string): string => exportPngOf(cy, bg, window.devicePixelRatio),
+    exportImage: (bg: string): GraphImage => exportImageOf(cy, bg, window.devicePixelRatio, fonts.icon),
     flowEdges: (): FlowEdgeGeometry[] => flowEdgesOf(cy),
     cy: (): Core => cy,
     tasks,

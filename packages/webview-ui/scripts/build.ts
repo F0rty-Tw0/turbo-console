@@ -29,8 +29,13 @@ const elkWorkerText: Plugin = {
   }
 };
 
+/** The graph bundle holds the codicon font file as base64, for the SVG export: the page's CSP lets no script fetch it. */
+const FONT_AS_BASE64: BuildOptions['loader'] = { '.ttf': 'base64' };
+
+const GRAPH_BUNDLE: BuildOptions = { ...BROWSER_BUNDLE, plugins: [elkWorkerText], loader: FONT_AS_BASE64 };
+
 const BUNDLES: BuildOptions[] = [
-  { ...BROWSER_BUNDLE, entryPoints: ['src/graph/main.ts'], outfile: 'dist/graph/main.js', plugins: [elkWorkerText] },
+  { ...GRAPH_BUNDLE, entryPoints: ['src/graph/main.ts'], outfile: 'dist/graph/main.js' },
   { ...BROWSER_BUNDLE, entryPoints: ['src/details/main.ts'], outfile: 'dist/details/main.js' },
   { ...BUNDLE, platform: 'neutral', format: 'esm', entryPoints: ['src/index.ts'], outfile: 'dist/lib/index.js' }
 ];
