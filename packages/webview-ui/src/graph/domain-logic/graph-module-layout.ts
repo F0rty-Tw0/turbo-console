@@ -3,7 +3,8 @@ import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { LayoutResult } from '../common/layout.type.ts';
 import type { ModuleLayoutDeps, ModuleRedraw } from '../common/module-mode.type.ts';
-import type { ModuleFocus, ModuleScene, ModuleSceneView } from '../common/module-scene.type.ts';
+import type { ModuleBox, ModuleFocus, ModuleMeasures, ModuleScene, ModuleSceneView } from '../common/module-scene.type.ts';
+import { clearNestedLinesOf } from '../utils/clear-nested-lines.util.ts';
 import { elkModuleGraphOf } from '../utils/elk-module-graph.util.ts';
 import { moduleSceneOf } from '../utils/module-scene.util.ts';
 import { moduleTreeOf } from '../utils/module-tree.util.ts';
@@ -32,6 +33,14 @@ const sceneViewOf = (view: ModulesViewState): ModuleSceneView => {
   return sceneView;
 };
 
+/** Each drawn box's title width by its id. */
+const titleWidthsOf = (scene: ModuleScene, measures: ModuleMeasures): ReadonlyMap<string, number> => {
+  const entryOf = (box: ModuleBox): [string, number] => [box.id, measures.titleWidthOf(box)];
+  const entries = scene.boxes.map(entryOf);
+
+  return new Map(entries);
+};
+
 /**
  * The modules graph's layout (spec §7.4): builds the scene, lays it out on the shared runner (latest call wins, and a
  * `clear` drops the run in flight), shows it and places the camera as `redraw` says. A draw that throws while it is
@@ -41,6 +50,8 @@ export class GraphModuleLayout {
   private readonly deps: ModuleLayoutDeps;
   private drawn: ModuleScene | null = null;
   private ticket = 0;
+  /** From the latest `draw` until that same draw settles, or `clear`; an overtaken draw settling leaves it. */
+  private isLayingOut = false;
 
   public constructor(deps: ModuleLayoutDeps) {
     this.deps = deps;
@@ -48,6 +59,7 @@ export class GraphModuleLayout {
 
   public async draw(found: ModulesFound, view: ModulesViewState, redraw: ModuleRedraw): Promise<void> {
     this.ticket += 1;
+    this.isLayingOut = true;
 
     const { ticket } = this;
 
@@ -58,6 +70,8 @@ export class GraphModuleLayout {
 
       this.clear();
       this.deps.onFailure(error);
+    } finally {
+      if (ticket === this.ticket) this.isLayingOut = false;
     }
   }
 
@@ -69,8 +83,29 @@ export class GraphModuleLayout {
   /** Empties the canvas and drops the run in flight, so it lands on nothing. */
   public clear(): void {
     this.ticket += 1;
+    this.isLayingOut = false;
     this.drawn = null;
     this.deps.view.modules.clear();
+  }
+
+  /**
+   * Tidy lines: the clear-lines pass on the cards as they stand on the canvas, drags and all, with no ELK run. The camera
+   * and the paint stay, and nothing is posted or saved, so the next draw shows the runner's layout again.
+   */
+  public tidy(): void {
+    const scene = this.drawn;
+
+    if (scene === null || this.isLayingOut) return;
+
+    const { view, measures, now } = this.deps;
+    const graph = elkModuleGraphOf(scene, measures);
+    const titleWidths = titleWidthsOf(scene, measures);
+    const before = view.modules.positions();
+    const positions = clearNestedLinesOf(graph, titleWidths, before, now);
+
+    if (positions === before) return;
+
+    view.modules.setPositions(positions);
   }
 
   /** Builds the scene and lays it out; a run that lands after `ticket` was overtaken, or that the runner dropped, shows nothing. */

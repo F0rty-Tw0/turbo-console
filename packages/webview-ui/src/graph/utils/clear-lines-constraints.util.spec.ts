@@ -1,10 +1,12 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
-import { constraintsOf } from './clear-lines-constraints.util.ts';
+import { addLineSlots, constraintsOf, packedOf } from './clear-lines-constraints.util.ts';
 import { leafLayoutOf } from './leaf-layout.util.ts';
 import { lineSidesOf } from './line-sides.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
+import type { ConstraintList, LeafConstraints } from '../common/clear-lines.type.ts';
+import { COLUMN_GRAPH_STUB, COLUMN_POSITIONS_STUB } from '../test/stubs/clear-lines.stub.ts';
 import { idsOf, leafOf } from '../test/utils/clear-lines-graph.spec.util.ts';
 
 type Placed = {
@@ -57,6 +59,15 @@ const twoTallFoldersOf = (count: number): Placed => {
   return placed;
 };
 
+/** A list that already holds `count` rows without terms. */
+const filledListOf = (count: number): ConstraintList => {
+  const starts = Array.from({ length: count }, (): number => 0);
+  const bounds = Array.from({ length: count }, (): number => 0);
+  const list: ConstraintList = { starts, leaves: [], coefficients: [], bounds };
+
+  return list;
+};
+
 describe('FEATURE: clear-lines constraints', () => {
   describe('GIVEN 2,000 leaves in one row and two level edges', () => {
     it('WHEN the constraints are built THEN each leaf is ordered against its right neighbour only', () => {
@@ -88,6 +99,40 @@ describe('FEATURE: clear-lines constraints', () => {
       const constraints = constraintsOf(layout, lineSidesOf(layout));
 
       expect(constraints?.bounds.length).toBe(3 + 9 + 2 * 4);
+    });
+  });
+
+  describe('GIVEN a list that already holds 20,001 rows', () => {
+    const layout = leafLayoutOf(COLUMN_GRAPH_STUB, COLUMN_POSITIONS_STUB);
+    const sides = lineSidesOf(layout);
+
+    it('WHEN line slots are added without a row cap THEN the build goes through', () => {
+      const isBuilt = addLineSlots(filledListOf(20_001), layout, sides, Infinity);
+
+      expect(isBuilt).toBe(true);
+    });
+
+    it('WHEN line slots are added with a cap of 20,000 rows THEN the build stops', () => {
+      const isBuilt = addLineSlots(filledListOf(20_001), layout, sides, 20_000);
+
+      expect(isBuilt).toBe(false);
+    });
+  });
+
+  describe('GIVEN a list of the rows x1 − x0 ≥ 10 and 2·x0 − x1 + 0.5·x2 ≥ −5', () => {
+    it('WHEN it is packed THEN starts, leaves, coefficients, bounds and norms hold both rows', () => {
+      const list: ConstraintList = { starts: [0, 2], leaves: [1, 0, 0, 1, 2], coefficients: [1, -1, 2, -1, 0.5], bounds: [10, -5] };
+      const expected: LeafConstraints = {
+        starts: Int32Array.from([0, 2, 5]),
+        leaves: Int32Array.from([1, 0, 0, 1, 2]),
+        coefficients: Float64Array.from([1, -1, 2, -1, 0.5]),
+        bounds: Float64Array.from([10, -5]),
+        norms: Float64Array.from([2, 5.25])
+      };
+
+      const packed = packedOf(list);
+
+      expect(packed).toStrictEqual(expected);
     });
   });
 });

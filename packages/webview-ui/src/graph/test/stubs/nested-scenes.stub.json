@@ -1,0 +1,1885 @@
+{
+  "coreFolders": {
+    "boxes": [
+      {
+        "id": "dir:",
+        "path": "",
+        "name": "",
+        "parent": null
+      },
+      {
+        "id": "dir:src",
+        "path": "src",
+        "name": "src",
+        "parent": "dir:"
+      },
+      {
+        "id": "dir:src/affected",
+        "path": "src/affected",
+        "name": "affected",
+        "parent": "dir:src"
+      },
+      {
+        "id": "dir:src/binary",
+        "path": "src/binary",
+        "name": "binary",
+        "parent": "dir:src"
+      },
+      {
+        "id": "dir:src/cache",
+        "path": "src/cache",
+        "name": "cache",
+        "parent": "dir:src"
+      },
+      {
+        "id": "dir:src/dry-run",
+        "path": "src/dry-run",
+        "name": "dry-run",
+        "parent": "dir:src"
+      },
+      {
+        "id": "dir:src/imports",
+        "path": "src/imports",
+        "name": "imports",
+        "parent": "dir:src"
+      },
+      {
+        "id": "dir:src/run-args",
+        "path": "src/run-args",
+        "name": "run-args",
+        "parent": "dir:src"
+      },
+      {
+        "id": "dir:src/run-log",
+        "path": "src/run-log",
+        "name": "run-log",
+        "parent": "dir:src"
+      },
+      {
+        "id": "dir:src/run-summary",
+        "path": "src/run-summary",
+        "name": "run-summary",
+        "parent": "dir:src"
+      },
+      {
+        "id": "dir:src/shared",
+        "path": "src/shared",
+        "name": "shared",
+        "parent": "dir:src"
+      },
+      {
+        "id": "dir:src/workspace",
+        "path": "src/workspace",
+        "name": "workspace",
+        "parent": "dir:src"
+      }
+    ],
+    "leaves": [
+      {
+        "kind": "dir",
+        "id": "dir:src/affected/common",
+        "path": "src/affected/common",
+        "label": "common/",
+        "fileCount": 1,
+        "parent": "dir:src/affected"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/affected/domain-logic",
+        "path": "src/affected/domain-logic",
+        "label": "domain-logic/",
+        "fileCount": 1,
+        "parent": "dir:src/affected"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/affected/utils",
+        "path": "src/affected/utils",
+        "label": "utils/",
+        "fileCount": 2,
+        "parent": "dir:src/affected"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/binary/common",
+        "path": "src/binary/common",
+        "label": "common/",
+        "fileCount": 3,
+        "parent": "dir:src/binary"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/binary/data-access",
+        "path": "src/binary/data-access",
+        "label": "data-access/",
+        "fileCount": 3,
+        "parent": "dir:src/binary"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/binary/domain-logic",
+        "path": "src/binary/domain-logic",
+        "label": "domain-logic/",
+        "fileCount": 1,
+        "parent": "dir:src/binary"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/cache/common",
+        "path": "src/cache/common",
+        "label": "common/",
+        "fileCount": 3,
+        "parent": "dir:src/cache"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/cache/data-access",
+        "path": "src/cache/data-access",
+        "label": "data-access/",
+        "fileCount": 4,
+        "parent": "dir:src/cache"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/cache/domain-logic",
+        "path": "src/cache/domain-logic",
+        "label": "domain-logic/",
+        "fileCount": 1,
+        "parent": "dir:src/cache"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/cache/utils",
+        "path": "src/cache/utils",
+        "label": "utils/",
+        "fileCount": 3,
+        "parent": "dir:src/cache"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/dry-run/common",
+        "path": "src/dry-run/common",
+        "label": "common/",
+        "fileCount": 1,
+        "parent": "dir:src/dry-run"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/dry-run/domain-logic",
+        "path": "src/dry-run/domain-logic",
+        "label": "domain-logic/",
+        "fileCount": 1,
+        "parent": "dir:src/dry-run"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/dry-run/utils",
+        "path": "src/dry-run/utils",
+        "label": "utils/",
+        "fileCount": 1,
+        "parent": "dir:src/dry-run"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/imports/common",
+        "path": "src/imports/common",
+        "label": "common/",
+        "fileCount": 10,
+        "parent": "dir:src/imports"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/imports/data-access",
+        "path": "src/imports/data-access",
+        "label": "data-access/",
+        "fileCount": 4,
+        "parent": "dir:src/imports"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/imports/domain-logic",
+        "path": "src/imports/domain-logic",
+        "label": "domain-logic/",
+        "fileCount": 1,
+        "parent": "dir:src/imports"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/imports/utils",
+        "path": "src/imports/utils",
+        "label": "utils/",
+        "fileCount": 19,
+        "parent": "dir:src/imports"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/run-args/common",
+        "path": "src/run-args/common",
+        "label": "common/",
+        "fileCount": 1,
+        "parent": "dir:src/run-args"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/run-args/utils",
+        "path": "src/run-args/utils",
+        "label": "utils/",
+        "fileCount": 2,
+        "parent": "dir:src/run-args"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/run-log/common",
+        "path": "src/run-log/common",
+        "label": "common/",
+        "fileCount": 2,
+        "parent": "dir:src/run-log"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/run-log/utils",
+        "path": "src/run-log/utils",
+        "label": "utils/",
+        "fileCount": 2,
+        "parent": "dir:src/run-log"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/run-summary/common",
+        "path": "src/run-summary/common",
+        "label": "common/",
+        "fileCount": 4,
+        "parent": "dir:src/run-summary"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/run-summary/data-access",
+        "path": "src/run-summary/data-access",
+        "label": "data-access/",
+        "fileCount": 2,
+        "parent": "dir:src/run-summary"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/run-summary/domain-logic",
+        "path": "src/run-summary/domain-logic",
+        "label": "domain-logic/",
+        "fileCount": 4,
+        "parent": "dir:src/run-summary"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/run-summary/utils",
+        "path": "src/run-summary/utils",
+        "label": "utils/",
+        "fileCount": 3,
+        "parent": "dir:src/run-summary"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/shared/errors",
+        "path": "src/shared/errors",
+        "label": "errors/",
+        "fileCount": 7,
+        "parent": "dir:src/shared"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/shared/fs",
+        "path": "src/shared/fs",
+        "label": "fs/",
+        "fileCount": 4,
+        "parent": "dir:src/shared"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/shared/text",
+        "path": "src/shared/text",
+        "label": "text/",
+        "fileCount": 2,
+        "parent": "dir:src/shared"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/shared/turbo",
+        "path": "src/shared/turbo",
+        "label": "turbo/",
+        "fileCount": 32,
+        "parent": "dir:src/shared"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/workspace/common",
+        "path": "src/workspace/common",
+        "label": "common/",
+        "fileCount": 8,
+        "parent": "dir:src/workspace"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/workspace/data-access",
+        "path": "src/workspace/data-access",
+        "label": "data-access/",
+        "fileCount": 3,
+        "parent": "dir:src/workspace"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/workspace/domain-logic",
+        "path": "src/workspace/domain-logic",
+        "label": "domain-logic/",
+        "fileCount": 1,
+        "parent": "dir:src/workspace"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/workspace/utils",
+        "path": "src/workspace/utils",
+        "label": "utils/",
+        "fileCount": 14,
+        "parent": "dir:src/workspace"
+      },
+      {
+        "kind": "file",
+        "id": "file:src/index.ts",
+        "path": "src/index.ts",
+        "label": "index.ts",
+        "parent": "dir:src"
+      },
+      {
+        "kind": "file",
+        "id": "file:eslint.config.ts",
+        "path": "eslint.config.ts",
+        "label": "eslint.config.ts",
+        "parent": "dir:"
+      },
+      {
+        "kind": "file",
+        "id": "file:vitest.config.ts",
+        "path": "vitest.config.ts",
+        "label": "vitest.config.ts",
+        "parent": "dir:"
+      },
+      {
+        "kind": "file",
+        "id": "file:vitest.contract.config.ts",
+        "path": "vitest.contract.config.ts",
+        "label": "vitest.contract.config.ts",
+        "parent": "dir:"
+      }
+    ],
+    "links": [
+      {
+        "source": "dir:src/affected/common",
+        "target": "dir:src/workspace/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/affected/domain-logic",
+        "target": "dir:src/affected/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/affected/domain-logic",
+        "target": "dir:src/affected/utils",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/affected/domain-logic",
+        "target": "dir:src/binary/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/affected/domain-logic",
+        "target": "dir:src/shared/errors",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/affected/domain-logic",
+        "target": "dir:src/shared/turbo",
+        "statics": 6,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/affected/domain-logic",
+        "target": "dir:src/workspace/data-access",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/affected/domain-logic",
+        "target": "dir:src/workspace/utils",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/affected/utils",
+        "target": "dir:src/shared/turbo",
+        "statics": 1,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/affected/utils",
+        "target": "dir:src/affected/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/affected/utils",
+        "target": "dir:src/shared/text",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/affected/utils",
+        "target": "dir:src/workspace/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/binary/data-access",
+        "target": "dir:src/shared/errors",
+        "statics": 7,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/binary/data-access",
+        "target": "dir:src/shared/turbo",
+        "statics": 5,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/binary/data-access",
+        "target": "dir:src/shared/fs",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/binary/data-access",
+        "target": "dir:src/binary/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/binary/domain-logic",
+        "target": "dir:src/binary/common",
+        "statics": 1,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/binary/domain-logic",
+        "target": "dir:src/binary/data-access",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/binary/domain-logic",
+        "target": "dir:src/shared/errors",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/binary/domain-logic",
+        "target": "dir:src/shared/fs",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/binary/domain-logic",
+        "target": "dir:src/shared/turbo",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/common",
+        "target": "dir:src/workspace/common",
+        "statics": 1,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/common",
+        "target": "dir:src/binary/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/data-access",
+        "target": "dir:src/cache/common",
+        "statics": 3,
+        "types": 4,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/data-access",
+        "target": "dir:src/cache/utils",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/data-access",
+        "target": "dir:src/shared/errors",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/data-access",
+        "target": "dir:src/shared/fs",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/data-access",
+        "target": "dir:src/shared/turbo",
+        "statics": 1,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/data-access",
+        "target": "dir:src/workspace/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/domain-logic",
+        "target": "dir:src/binary/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/domain-logic",
+        "target": "dir:src/cache/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/domain-logic",
+        "target": "dir:src/cache/data-access",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/domain-logic",
+        "target": "dir:src/cache/utils",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/domain-logic",
+        "target": "dir:src/shared/errors",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/domain-logic",
+        "target": "dir:src/shared/fs",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/utils",
+        "target": "dir:src/cache/common",
+        "statics": 3,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/utils",
+        "target": "dir:src/shared/turbo",
+        "statics": 1,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/utils",
+        "target": "dir:src/workspace/utils",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/cache/utils",
+        "target": "dir:src/workspace/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/dry-run/domain-logic",
+        "target": "dir:src/binary/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/dry-run/domain-logic",
+        "target": "dir:src/dry-run/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/dry-run/domain-logic",
+        "target": "dir:src/dry-run/utils",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/dry-run/domain-logic",
+        "target": "dir:src/shared/errors",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/dry-run/domain-logic",
+        "target": "dir:src/shared/turbo",
+        "statics": 6,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/dry-run/utils",
+        "target": "dir:src/dry-run/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/dry-run/utils",
+        "target": "dir:src/shared/errors",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/dry-run/utils",
+        "target": "dir:src/shared/text",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/dry-run/utils",
+        "target": "dir:src/shared/turbo",
+        "statics": 2,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/dry-run/utils",
+        "target": "dir:src/workspace/utils",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/imports/data-access",
+        "target": "dir:src/imports/common",
+        "statics": 2,
+        "types": 7,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/imports/data-access",
+        "target": "dir:src/imports/utils",
+        "statics": 4,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/imports/data-access",
+        "target": "dir:src/shared/fs",
+        "statics": 5,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/imports/data-access",
+        "target": "dir:src/shared/text",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/imports/domain-logic",
+        "target": "dir:src/imports/common",
+        "statics": 1,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/imports/domain-logic",
+        "target": "dir:src/imports/data-access",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/imports/domain-logic",
+        "target": "dir:src/imports/utils",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/imports/utils",
+        "target": "dir:src/imports/common",
+        "statics": 8,
+        "types": 23,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/imports/utils",
+        "target": "dir:src/shared/text",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/affected/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/affected/domain-logic",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/binary/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/binary/domain-logic",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/cache/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/cache/domain-logic",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/dry-run/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/dry-run/domain-logic",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/imports/common",
+        "statics": 1,
+        "types": 3,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/imports/data-access",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/imports/domain-logic",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/imports/utils",
+        "statics": 5,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/run-args/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/run-args/utils",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/run-log/common",
+        "statics": 1,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/run-log/utils",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/run-summary/common",
+        "statics": 0,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/run-summary/domain-logic",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/shared/errors",
+        "statics": 2,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/shared/fs",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/shared/turbo",
+        "statics": 8,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/workspace/common",
+        "statics": 0,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/workspace/domain-logic",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/index.ts",
+        "target": "dir:src/workspace/utils",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-args/utils",
+        "target": "dir:src/run-args/common",
+        "statics": 0,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-args/utils",
+        "target": "dir:src/shared/turbo",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-args/utils",
+        "target": "dir:src/workspace/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-args/utils",
+        "target": "dir:src/shared/errors",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-log/common",
+        "target": "dir:src/shared/turbo",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-log/utils",
+        "target": "dir:src/run-log/common",
+        "statics": 2,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-log/utils",
+        "target": "dir:src/shared/turbo",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/common",
+        "target": "dir:src/run-args/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/common",
+        "target": "dir:src/workspace/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/data-access",
+        "target": "dir:src/run-summary/common",
+        "statics": 1,
+        "types": 3,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/data-access",
+        "target": "dir:src/run-summary/utils",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/data-access",
+        "target": "dir:src/shared/errors",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/data-access",
+        "target": "dir:src/shared/fs",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/data-access",
+        "target": "dir:src/shared/turbo",
+        "statics": 1,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/data-access",
+        "target": "dir:src/workspace/utils",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/domain-logic",
+        "target": "dir:src/run-summary/common",
+        "statics": 1,
+        "types": 4,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/domain-logic",
+        "target": "dir:src/run-summary/data-access",
+        "statics": 4,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/domain-logic",
+        "target": "dir:src/run-summary/utils",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/domain-logic",
+        "target": "dir:src/shared/turbo",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/utils",
+        "target": "dir:src/run-summary/common",
+        "statics": 1,
+        "types": 5,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/utils",
+        "target": "dir:src/shared/turbo",
+        "statics": 0,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/utils",
+        "target": "dir:src/workspace/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run-summary/utils",
+        "target": "dir:src/shared/text",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/shared/errors",
+        "target": "dir:src/shared/turbo",
+        "statics": 1,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/shared/fs",
+        "target": "dir:src/shared/errors",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/shared/turbo",
+        "target": "dir:src/shared/errors",
+        "statics": 4,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/data-access",
+        "target": "dir:src/cache/common",
+        "statics": 2,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/data-access",
+        "target": "dir:src/shared/errors",
+        "statics": 6,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/data-access",
+        "target": "dir:src/shared/fs",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/data-access",
+        "target": "dir:src/shared/text",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/data-access",
+        "target": "dir:src/shared/turbo",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/data-access",
+        "target": "dir:src/cache/utils",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/data-access",
+        "target": "dir:src/workspace/common",
+        "statics": 1,
+        "types": 3,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/data-access",
+        "target": "dir:src/workspace/utils",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/domain-logic",
+        "target": "dir:src/binary/common",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/domain-logic",
+        "target": "dir:src/cache/common",
+        "statics": 1,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/domain-logic",
+        "target": "dir:src/cache/data-access",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/domain-logic",
+        "target": "dir:src/cache/utils",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/domain-logic",
+        "target": "dir:src/shared/errors",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/domain-logic",
+        "target": "dir:src/shared/fs",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/domain-logic",
+        "target": "dir:src/shared/turbo",
+        "statics": 9,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/domain-logic",
+        "target": "dir:src/workspace/common",
+        "statics": 0,
+        "types": 4,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/domain-logic",
+        "target": "dir:src/workspace/data-access",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/domain-logic",
+        "target": "dir:src/workspace/utils",
+        "statics": 3,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/utils",
+        "target": "dir:src/workspace/common",
+        "statics": 4,
+        "types": 17,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/utils",
+        "target": "dir:src/shared/turbo",
+        "statics": 4,
+        "types": 3,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/utils",
+        "target": "dir:src/shared/text",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/workspace/utils",
+        "target": "dir:src/shared/errors",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      }
+    ],
+    "leafCount": 37,
+    "fileIds": []
+  },
+  "vscodeFeature": {
+    "boxes": [
+      {
+        "id": "dir:",
+        "path": "",
+        "name": "",
+        "parent": null
+      },
+      {
+        "id": "dir:src",
+        "path": "src",
+        "name": "src",
+        "parent": "dir:"
+      },
+      {
+        "id": "dir:src/codelens",
+        "path": "src/codelens",
+        "name": "codelens",
+        "parent": "dir:src"
+      },
+      {
+        "id": "dir:src/codelens/common",
+        "path": "src/codelens/common",
+        "name": "common",
+        "parent": "dir:src/codelens"
+      }
+    ],
+    "leaves": [
+      {
+        "kind": "dir",
+        "id": "dir:dist-test",
+        "path": "dist-test",
+        "label": "dist-test/",
+        "fileCount": 19,
+        "parent": "dir:"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:scripts",
+        "path": "scripts",
+        "label": "scripts/",
+        "fileCount": 12,
+        "parent": "dir:"
+      },
+      {
+        "kind": "file",
+        "id": "file:src/codelens/common/codelens.const.ts",
+        "path": "src/codelens/common/codelens.const.ts",
+        "label": "codelens.const.ts",
+        "parent": "dir:src/codelens/common"
+      },
+      {
+        "kind": "file",
+        "id": "file:src/codelens/common/codelens.type.ts",
+        "path": "src/codelens/common/codelens.type.ts",
+        "label": "codelens.type.ts",
+        "parent": "dir:src/codelens/common"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/codelens/feature",
+        "path": "src/codelens/feature",
+        "label": "feature/",
+        "fileCount": 1,
+        "parent": "dir:src/codelens"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/codelens/utils",
+        "path": "src/codelens/utils",
+        "label": "utils/",
+        "fileCount": 1,
+        "parent": "dir:src/codelens"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/details",
+        "path": "src/details",
+        "label": "details/",
+        "fileCount": 26,
+        "parent": "dir:src"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/graph",
+        "path": "src/graph",
+        "label": "graph/",
+        "fileCount": 63,
+        "parent": "dir:src"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/roots",
+        "path": "src/roots",
+        "label": "roots/",
+        "fileCount": 19,
+        "parent": "dir:src"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/run",
+        "path": "src/run",
+        "label": "run/",
+        "fileCount": 71,
+        "parent": "dir:src"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/shared",
+        "path": "src/shared",
+        "label": "shared/",
+        "fileCount": 34,
+        "parent": "dir:src"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/tool",
+        "path": "src/tool",
+        "label": "tool/",
+        "fileCount": 6,
+        "parent": "dir:src"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/tree",
+        "path": "src/tree",
+        "label": "tree/",
+        "fileCount": 138,
+        "parent": "dir:src"
+      },
+      {
+        "kind": "dir",
+        "id": "dir:src/watch",
+        "path": "src/watch",
+        "label": "watch/",
+        "fileCount": 7,
+        "parent": "dir:src"
+      },
+      {
+        "kind": "file",
+        "id": "file:src/extension-api.ts",
+        "path": "src/extension-api.ts",
+        "label": "extension-api.ts",
+        "parent": "dir:src"
+      },
+      {
+        "kind": "file",
+        "id": "file:src/extension.ts",
+        "path": "src/extension.ts",
+        "label": "extension.ts",
+        "parent": "dir:src"
+      },
+      {
+        "kind": "file",
+        "id": "file:eslint.config.ts",
+        "path": "eslint.config.ts",
+        "label": "eslint.config.ts",
+        "parent": "dir:"
+      },
+      {
+        "kind": "file",
+        "id": "file:vitest.config.ts",
+        "path": "vitest.config.ts",
+        "label": "vitest.config.ts",
+        "parent": "dir:"
+      },
+      {
+        "kind": "stub",
+        "id": "pkg:@turbo-console/core",
+        "name": "@turbo-console/core",
+        "label": "@turbo-console/core",
+        "parent": null
+      },
+      {
+        "kind": "stub",
+        "id": "pkg:@turbo-console/webview-ui",
+        "name": "@turbo-console/webview-ui",
+        "label": "@turbo-console/webview-ui",
+        "parent": null
+      }
+    ],
+    "links": [
+      {
+        "source": "dir:scripts",
+        "target": "dir:src/tool",
+        "statics": 1,
+        "types": 3,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/codelens/feature",
+        "target": "file:src/codelens/common/codelens.const.ts",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/codelens/feature",
+        "target": "file:src/codelens/common/codelens.type.ts",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/codelens/feature",
+        "target": "dir:src/codelens/utils",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/codelens/feature",
+        "target": "dir:src/roots",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/codelens/feature",
+        "target": "dir:src/shared",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/codelens/utils",
+        "target": "file:src/codelens/common/codelens.const.ts",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/codelens/utils",
+        "target": "file:src/codelens/common/codelens.type.ts",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/codelens/utils",
+        "target": "dir:src/roots",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/codelens/utils",
+        "target": "dir:src/run",
+        "statics": 2,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/codelens/utils",
+        "target": "dir:src/shared",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/details",
+        "target": "dir:src/roots",
+        "statics": 0,
+        "types": 7,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/details",
+        "target": "dir:src/run",
+        "statics": 6,
+        "types": 8,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/details",
+        "target": "dir:src/tool",
+        "statics": 2,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/details",
+        "target": "dir:src/shared",
+        "statics": 14,
+        "types": 7,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/details",
+        "target": "dir:src/tree",
+        "statics": 9,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/details",
+        "target": "dir:src/graph",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/extension-api.ts",
+        "target": "dir:src/graph",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/extension-api.ts",
+        "target": "dir:src/shared",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/extension.ts",
+        "target": "dir:src/codelens/feature",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/extension.ts",
+        "target": "dir:src/details",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/extension.ts",
+        "target": "file:src/extension-api.ts",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/extension.ts",
+        "target": "dir:src/graph",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/extension.ts",
+        "target": "dir:src/roots",
+        "statics": 3,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/extension.ts",
+        "target": "dir:src/run",
+        "statics": 10,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/extension.ts",
+        "target": "dir:src/shared",
+        "statics": 2,
+        "types": 3,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/extension.ts",
+        "target": "dir:src/tree",
+        "statics": 17,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "file:src/extension.ts",
+        "target": "dir:src/watch",
+        "statics": 2,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/graph",
+        "target": "dir:src/details",
+        "statics": 0,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/graph",
+        "target": "dir:src/roots",
+        "statics": 0,
+        "types": 11,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/graph",
+        "target": "dir:src/run",
+        "statics": 3,
+        "types": 12,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/graph",
+        "target": "dir:src/shared",
+        "statics": 20,
+        "types": 10,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/graph",
+        "target": "dir:src/tree",
+        "statics": 10,
+        "types": 12,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/roots",
+        "target": "dir:src/shared",
+        "statics": 6,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/roots",
+        "target": "dir:src/watch",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run",
+        "target": "dir:src/roots",
+        "statics": 0,
+        "types": 16,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run",
+        "target": "dir:src/shared",
+        "statics": 14,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run",
+        "target": "dir:src/tree",
+        "statics": 7,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/shared",
+        "target": "dir:src/roots",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/shared",
+        "target": "dir:src/run",
+        "statics": 0,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/shared",
+        "target": "dir:src/tree",
+        "statics": 0,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/tree",
+        "target": "dir:src/roots",
+        "statics": 0,
+        "types": 34,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/tree",
+        "target": "dir:src/shared",
+        "statics": 26,
+        "types": 19,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/tree",
+        "target": "dir:src/run",
+        "statics": 7,
+        "types": 20,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/tree",
+        "target": "dir:src/tool",
+        "statics": 4,
+        "types": 5,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/watch",
+        "target": "dir:src/roots",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/details",
+        "target": "pkg:@turbo-console/core",
+        "statics": 1,
+        "types": 12,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/details",
+        "target": "pkg:@turbo-console/webview-ui",
+        "statics": 1,
+        "types": 10,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/graph",
+        "target": "pkg:@turbo-console/core",
+        "statics": 9,
+        "types": 16,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/graph",
+        "target": "pkg:@turbo-console/webview-ui",
+        "statics": 13,
+        "types": 36,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/roots",
+        "target": "pkg:@turbo-console/core",
+        "statics": 3,
+        "types": 4,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run",
+        "target": "pkg:@turbo-console/core",
+        "statics": 13,
+        "types": 30,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/run",
+        "target": "pkg:@turbo-console/webview-ui",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/shared",
+        "target": "pkg:@turbo-console/webview-ui",
+        "statics": 0,
+        "types": 1,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/shared",
+        "target": "pkg:@turbo-console/core",
+        "statics": 2,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/tool",
+        "target": "pkg:@turbo-console/core",
+        "statics": 1,
+        "types": 2,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/tool",
+        "target": "pkg:@turbo-console/webview-ui",
+        "statics": 1,
+        "types": 0,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/tree",
+        "target": "pkg:@turbo-console/core",
+        "statics": 10,
+        "types": 50,
+        "lazies": 0
+      },
+      {
+        "source": "dir:src/tree",
+        "target": "pkg:@turbo-console/webview-ui",
+        "statics": 3,
+        "types": 1,
+        "lazies": 0
+      }
+    ],
+    "leafCount": 20,
+    "fileIds": []
+  }
+}

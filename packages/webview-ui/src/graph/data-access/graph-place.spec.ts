@@ -2,7 +2,7 @@ import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { setBoxes } from './graph-boxes.ts';
-import { placeNodes } from './graph-place.ts';
+import { centresOf, moveNodes, placeNodes } from './graph-place.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { boxedCyMock } from '../test/mocks/folder-boxes.mock.ts';
 import { BOX_GROUPS_STUB } from '../test/stubs/folder-boxes.stub.ts';
@@ -23,9 +23,17 @@ const PLACED_IDS = ['a', 'b', 'c', 'd'];
 
 const BOXED_IDS = ['a', 'b'];
 
+/** Two packages, one whose name is no plain object key. */
+const PAIR_IDS = ['a', '__proto__'];
+
+const PAIR_CENTRES: [string, Position][] = [
+  ['__proto__', ORIGIN],
+  ['a', A_AT]
+];
+
 const BOX_AT: Position = { x: 900, y: 900 };
 
-describe('FEATURE: placeNodes', () => {
+describe('FEATURE: reading and moving node centres', () => {
   let cy: Core;
 
   beforeEach(() => {
@@ -58,6 +66,34 @@ describe('FEATURE: placeNodes', () => {
       const centres = BOXED_IDS.map((id: string): Position => cy.getElementById(id).position());
 
       expect(centres).toStrictEqual([A_AT, B_AT]);
+    });
+  });
+
+  describe('GIVEN the four packages placed', () => {
+    beforeEach(() => {
+      placeNodes(cy, PLACED);
+    });
+
+    it('WHEN the centres of a and __proto__ are read THEN each is listed under its own id', () => {
+      const nodes = cy.nodes().filter((node) => PAIR_IDS.includes(node.id()));
+
+      const centres = centresOf(nodes);
+
+      expect(new Map(Object.entries(centres))).toStrictEqual(new Map(PAIR_CENTRES));
+    });
+
+    it('WHEN only a is moved, with a position for b too, THEN b stays', () => {
+      moveNodes(cy.$id('a'), { a: C_AT, b: D_AT });
+
+      const centres = BOXED_IDS.map((id: string): Position => cy.getElementById(id).position());
+
+      expect(centres).toStrictEqual([C_AT, B_AT]);
+    });
+
+    it('WHEN a is moved with no position of its own THEN it goes to the origin', () => {
+      moveNodes(cy.$id('a'), {});
+
+      expect(cy.$id('a').position()).toStrictEqual(ORIGIN);
     });
   });
 });

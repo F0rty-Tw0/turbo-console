@@ -5,6 +5,7 @@ import { GraphModulePanels } from './pages/graph-module-panels.po.ts';
 import { GraphModuleSitesHost } from './pages/graph-module-sites-host.po.ts';
 import { GraphModulesHost } from './pages/graph-modules-host.po.ts';
 import { GraphModulesLinks } from './pages/graph-modules-links.po.ts';
+import { GraphModulesTidy } from './pages/graph-modules-tidy.po.ts';
 import { GraphModulesTiming } from './pages/graph-modules-timing.po.ts';
 import { GraphModulesPage } from './pages/graph-modules.po.ts';
 import { MODULES_APP_STUB } from './test/stubs/graph-modules.stub.ts';
@@ -20,13 +21,14 @@ type GraphModulesFixtures = {
   readonly graphModules: GraphModulesPage;
   readonly graphModulesHost: GraphModulesHost;
   readonly graphModulesLinks: GraphModulesLinks;
+  readonly graphModulesTidy: GraphModulesTidy;
   readonly graphModulesTiming: GraphModulesTiming;
   readonly shownModules: ShownModules;
 };
 
 /**
  * The task fixtures plus modules mode's page parts, its panels and Details views, its host side for modules and sites, its
- * drawn links and the reply-to-frame timing.
+ * drawn links, what Tidy lines moves and the reply-to-frame timing.
  */
 export const test = base.extend<GraphModulesFixtures>({
   graphModuleDetails: async ({ page }, use): Promise<void> => {
@@ -46,6 +48,9 @@ export const test = base.extend<GraphModulesFixtures>({
   },
   graphModulesLinks: async ({ page }, use): Promise<void> => {
     await use(new GraphModulesLinks(page));
+  },
+  graphModulesTidy: async ({ page }, use): Promise<void> => {
+    await use(new GraphModulesTidy(page));
   },
   graphModulesTiming: async ({ page }, use): Promise<void> => {
     await use(new GraphModulesTiming(page));

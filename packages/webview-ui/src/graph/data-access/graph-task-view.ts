@@ -1,13 +1,13 @@
-import type { Core, ElementDefinition, NodeSingular } from 'cytoscape';
+import type { Core, ElementDefinition } from 'cytoscape';
 
 import { setCountLabels, taskClassesOf } from './graph-atom-view.ts';
-import { positionOf } from './graph-place.ts';
+import { centresOf, moveNodes, positionOf } from './graph-place.ts';
 import { boxesOf } from './graph-task-boxes.ts';
 import { applyBoxFrames, refitBoxFrames } from './graph-task-frames.ts';
 import { markAffected, markClocks, markPredictions, markRuns, taskNodes } from './graph-task-marks.ts';
 import { paintTasks } from './graph-task-paint.ts';
 import type { GraphAtomCounts } from '../../bridge/common/graph-atoms-message.type.ts';
-import type { GraphEdge, GraphTask, Position, Positions } from '../../bridge/common/graph-state.type.ts';
+import type { GraphEdge, GraphTask, Positions } from '../../bridge/common/graph-state.type.ts';
 import { atomCountsText } from '../../bridge/utils/atom-counts-text.util.ts';
 import { NO_AFFECTED, NO_PREDICTIONS, TASK_LINK_CLASS } from '../common/graph-task.const.ts';
 import type { TaskAffectedMarks, TaskCanvas, TaskClocks, TaskDrawing, TaskPredictions } from '../common/task-canvas.type.ts';
@@ -58,19 +58,6 @@ const elementsOf = (drawing: TaskDrawing): ElementDefinition[] => {
   return [...boxes, ...nodes, ...links];
 };
 
-const centreEntryOf = (node: NodeSingular): [string, Position] => {
-  const { x, y } = node.position();
-  const centre: Position = { x, y };
-
-  return [node.id(), centre];
-};
-
-const centresOf = (cy: Core): Positions => {
-  const entries = taskNodes(cy).map(centreEntryOf);
-
-  return Object.fromEntries(entries);
-};
-
 /** Replaces every element with the drawn tasks, their box frames and their links, drawn straight; marks and paint come after. */
 const drawTasks = (cy: Core, drawing: TaskDrawing): void => {
   const elements = elementsOf(drawing);
@@ -81,16 +68,10 @@ const drawTasks = (cy: Core, drawing: TaskDrawing): void => {
   applyBoxFrames(cy, drawing.boxFrames);
 };
 
-const moveTasks = (cy: Core, positions: Positions): void => {
-  const placeNode = (node: NodeSingular): Position => positionOf(positions, node.id());
-
-  taskNodes(cy).positions(placeNode);
-};
-
 /** The members that read, move or clear the drawn elements and keep no state of their own. */
 const elementPartsOf = (cy: Core): Pick<TaskCanvas, 'clear' | 'setPositions' | 'positions' | 'setCounts'> => {
-  const setPositions = (positions: Positions): void => moveTasks(cy, positions);
-  const positions = (): Positions => centresOf(cy);
+  const setPositions = (positions: Positions): void => moveNodes(taskNodes(cy), positions);
+  const positions = (): Positions => centresOf(taskNodes(cy));
   const clear = (): void => void cy.elements().remove();
   const setCounts = (counts: ReadonlyMap<string, GraphAtomCounts>): void => setCountLabels(cy, counts);
   const parts = { clear, setPositions, positions, setCounts };

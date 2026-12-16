@@ -7,6 +7,7 @@ import { NODE_HEIGHT, NODE_PADDING_X } from '../../src/graph/common/graph.const.
 import { LAYOUT_SETTLE_MS, NEXT_FRAME } from '../common/graph.const.ts';
 import type { EdgeStates, NodeStates } from '../common/graph.type.ts';
 import { sortedNames } from '../test/utils/graph-package.spec.util.ts';
+import { centresOf } from '../test/utils/graph-positions.spec.util.ts';
 import { lastPositionsPosted, readPosted } from '../test/utils/graph-posted.spec.util.ts';
 
 const idOf = (node: ProbeNode): string => node.id;
@@ -14,12 +15,6 @@ const idOf = (node: ProbeNode): string => node.id;
 const nodeStateEntry = (node: ProbeNode): [string, ProbeState] => [node.id, node.state];
 
 const edgeStateEntry = (edge: ProbeEdge): [string, ProbeState] => [`${edge.source}>${edge.target}`, edge.state];
-
-const centreEntry = (node: ProbeNode): [string, Position] => {
-  const centre: Position = { x: node.x, y: node.y };
-
-  return [node.id, centre];
-};
 
 const nodeNamed = (nodes: ProbeNode[], name: string): ProbeNode | undefined => nodes.find((node): boolean => node.id === name);
 
@@ -210,6 +205,6 @@ export class GraphProbePage {
   private async centres(): Promise<Positions> {
     const nodes = await this.nodes();
 
-    return Object.fromEntries(nodes.map(centreEntry));
+    return centresOf(nodes);
   }
 }

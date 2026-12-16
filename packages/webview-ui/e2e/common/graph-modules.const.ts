@@ -50,3 +50,34 @@ export const VIEWS_EDGES = [
 export const VIEWS_TESTS_IDS = [...VIEWS_IDS, TEST_FILE_ID];
 
 export const VIEWS_TESTS_EDGES = [...VIEWS_EDGES, TEST_FILE_EDGE];
+
+/** The src folder of `MODULES_DENSE_STUB`. */
+export const DENSE_SRC_ID = 'dir:src';
+
+/** The src/graph folder of `MODULES_DENSE_STUB`. */
+export const DENSE_GRAPH_ID = 'dir:src/graph';
+
+const DENSE_SRC_CARD_IDS = ['file:src/main.ts', 'dir:src/bridge', 'dir:src/details', 'dir:src/shared', 'dir:src/styles'];
+
+const DENSE_GRAPH_CARD_IDS = [
+  'file:src/graph/graph.ts',
+  'dir:src/graph/common',
+  'dir:src/graph/data-access',
+  'dir:src/graph/domain-logic',
+  'dir:src/graph/feature',
+  'dir:src/graph/test',
+  'dir:src/graph/ui',
+  'dir:src/graph/utils'
+];
+
+/** The first view of `MODULES_DENSE_STUB`: under D9 only the root opens, as src holds main.ts directly. */
+export const DENSE_D9_IDS = ['dir:', DENSE_SRC_ID, 'file:index.ts', 'pkg:lib'];
+
+/** With src open, src/graph is one card among src's. */
+export const DENSE_SRC_OPEN_IDS = [...DENSE_D9_IDS, ...DENSE_SRC_CARD_IDS, DENSE_GRAPH_ID];
+
+/** The cards drawn with src and src/graph open; those two and the root are boxes round them. */
+export const DENSE_CARD_IDS = ['file:index.ts', ...DENSE_SRC_CARD_IDS, ...DENSE_GRAPH_CARD_IDS, 'pkg:lib'];
+
+/** Every node drawn with src and src/graph open. */
+export const DENSE_GRAPH_OPEN_IDS = ['dir:', DENSE_SRC_ID, DENSE_GRAPH_ID, ...DENSE_CARD_IDS];

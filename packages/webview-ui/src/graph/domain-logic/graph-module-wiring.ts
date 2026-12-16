@@ -113,14 +113,14 @@ export const modeGroupHiderOf = (
 
 /** Modules mode over the page; Packages and Tasks leave it, wired before task mode's listeners, so they run first. */
 export const moduleModeOf = (deps: GraphControllerDeps, view: GraphView, hooks: ModuleModeHooks): PageModuleMode => {
-  const { page, bridge, runner } = deps;
+  const { page, bridge, runner, now } = deps;
   const { frames, modes, onExit, tasks } = hooks;
   const notice = (text: string): void => hooks.tasks().notice(text);
   const viewport = (): Viewport => view.viewport();
   const { showGraph } = layoutScreenOf(page);
   const measures = measuresOf(deps);
   const onFailure = (error: unknown): void => showFailure(page, error);
-  const layout = new GraphModuleLayout({ view, runner, measures, frames, showGraph, onFailure });
+  const layout = new GraphModuleLayout({ view, runner, measures, frames, showGraph, onFailure, now });
   const built: ModulePanelsRef = { current: null };
   const { onView, onFound, onDrawn, show } = reportsOf(built);
   const screen = moduleScreenOf({ page, layout, showGraph, onDrawn });
@@ -144,6 +144,7 @@ export const moduleModeOf = (deps: GraphControllerDeps, view: GraphView, hooks: 
     receive: moduleReceiverOf(mode, selection),
     suspend: (): void => mode.suspend(),
     relayout: (): void => relayoutOf(mode),
+    tidy: (): void => layout.tidy(),
     input
   };
 

@@ -1,14 +1,7 @@
 import { valueAt } from './typed-array.util.ts';
 import { CLEAR_CONSTRAINTS_MAX, CLEAR_MARGIN_PX, CLEAR_ROW_GAP_PX } from '../common/clear-lines.const.ts';
-import type { LeafConstraints, LeafLayout } from '../common/clear-lines.type.ts';
+import type { ConstraintList, LeafConstraints, LeafLayout } from '../common/clear-lines.type.ts';
 import { FOLDER_PADDING_PX } from '../common/graph.const.ts';
-
-type ConstraintList = {
-  readonly starts: number[];
-  readonly leaves: number[];
-  readonly coefficients: number[];
-  readonly bounds: number[];
-};
 
 /** The leaf extent of one folder and its members, by leaf index. */
 type FolderBox = {
@@ -28,7 +21,7 @@ type LineSlot = readonly [s: number, t: number, r: number, side: number];
 const FOLDER_GAP_PX = 2 * FOLDER_PADDING_PX + CLEAR_ROW_GAP_PX;
 
 /** Appends `Σ coefficients[i] × x[leaves[i]] ≥ bound`. */
-const add = (list: ConstraintList, leaves: number[], coefficients: number[], bound: number): void => {
+export const addConstraint = (list: ConstraintList, leaves: number[], coefficients: number[], bound: number): void => {
   list.starts.push(list.leaves.length);
   list.leaves.push(...leaves);
   list.coefficients.push(...coefficients);
@@ -40,7 +33,7 @@ const addOrder = (list: ConstraintList, layout: LeafLayout, pair: LeafPair, gap:
   const [a, b] = pair;
   const bound = (valueAt(layout.width, a) + valueAt(layout.width, b)) / 2 + gap;
 
-  add(list, [b, a], [1, -1], bound);
+  addConstraint(list, [b, a], [1, -1], bound);
 };
 
 const topOf = (layout: LeafLayout, leaf: number): number => valueAt(layout.y, leaf) - valueAt(layout.height, leaf) / 2;
@@ -149,12 +142,12 @@ const addSlots = (list: ConstraintList, layout: LeafLayout, slot: LineSlot): voi
   for (const y of [Math.max(lo, yr - reach), Math.min(hi, yr + reach)]) {
     const lambda = (y - ys) / (yt - ys);
 
-    add(list, [s, t, r], [side * (1 - lambda), side * lambda, -side], bound);
+    addConstraint(list, [s, t, r], [side * (1 - lambda), side * lambda, -side], bound);
   }
 };
 
-/** The slots of every (edge, leaf) pair with a side in `sides` (see `lineSidesOf`). */
-const addLineSlots = (list: ConstraintList, layout: LeafLayout, sides: Int8Array): boolean => {
+/** Appends the slots of every (edge, leaf) pair with a side in `sides` (see `lineSidesOf`); false once the list passes `rowsMax`, and the build stops there. */
+export const addLineSlots = (list: ConstraintList, layout: LeafLayout, sides: Int8Array, rowsMax: number): boolean => {
   const count = layout.ids.length;
 
   for (const [link, s] of layout.sources.entries()) {
@@ -168,7 +161,7 @@ const addLineSlots = (list: ConstraintList, layout: LeafLayout, sides: Int8Array
       }
     }
 
-    if (list.bounds.length > CLEAR_CONSTRAINTS_MAX) return false;
+    if (list.bounds.length > rowsMax) return false;
   }
 
   return true;
@@ -179,6 +172,18 @@ const normOf = (list: ConstraintList, index: number): number => {
   const coefficients = list.coefficients.slice(list.starts[index], end);
 
   return coefficients.reduce((sum, coefficient) => sum + coefficient * coefficient, 0);
+};
+
+/** `list` in the typed arrays a sweep reads, in the same order, with each constraint's norm. */
+export const packedOf = (list: ConstraintList): LeafConstraints => {
+  const norms = Float64Array.from(list.bounds, (_, index) => normOf(list, index));
+  const starts = Int32Array.from([...list.starts, list.leaves.length]);
+  const leaves = Int32Array.from(list.leaves);
+  const coefficients = Float64Array.from(list.coefficients);
+  const bounds = Float64Array.from(list.bounds);
+  const constraints: LeafConstraints = { starts, leaves, coefficients, bounds, norms };
+
+  return constraints;
 };
 
 /**
@@ -195,16 +200,9 @@ export const constraintsOf = (layout: LeafLayout, sides: Int8Array): LeafConstra
 
   if (!hasFolders) return undefined;
 
-  const hasSlots = addLineSlots(list, layout, sides);
+  const hasSlots = addLineSlots(list, layout, sides, CLEAR_CONSTRAINTS_MAX);
 
   if (!hasSlots) return undefined;
 
-  const norms = Float64Array.from(list.bounds, (_, index) => normOf(list, index));
-  const starts = Int32Array.from([...list.starts, list.leaves.length]);
-  const leaves = Int32Array.from(list.leaves);
-  const coefficients = Float64Array.from(list.coefficients);
-  const bounds = Float64Array.from(list.bounds);
-  const constraints: LeafConstraints = { starts, leaves, coefficients, bounds, norms };
-
-  return constraints;
+  return packedOf(list);
 };

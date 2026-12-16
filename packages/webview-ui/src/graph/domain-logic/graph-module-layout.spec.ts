@@ -15,6 +15,7 @@ import { graphViewMock } from '../test/mocks/graph-view.mock.ts';
 import { layoutRunsMock } from '../test/mocks/layout-runner.mock.ts';
 import { moduleCanvasMock } from '../test/mocks/module-canvas.mock.ts';
 import { MODULES_FOUND_STUB, MODULE_MEASURES_STUB } from '../test/stubs/module-scene.stub.ts';
+import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
 
@@ -51,7 +52,7 @@ describe('FEATURE: GraphModuleLayout', () => {
 
   const layoutWith = (run: LayoutRunner, measures: ModuleMeasures): GraphModuleLayout => {
     const frames = { arm };
-    const deps: ModuleLayoutDeps = { view, runner: run, measures, frames, showGraph, onFailure };
+    const deps: ModuleLayoutDeps = { view, runner: run, measures, frames, showGraph, onFailure, now: frozenNow };
 
     return new GraphModuleLayout(deps);
   };
