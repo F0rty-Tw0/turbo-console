@@ -1,3 +1,5 @@
+import type { ViewportSize } from '@playwright/test';
+
 import type { ExportPair, PixelComparison } from '../../common/graph-svg.type.ts';
 import type { ScreenClip } from '../../common/playwright.type.ts';
 
@@ -53,6 +55,17 @@ export const embeddedFontsOf = async (): Promise<string[]> => {
   const faces = await document.fonts.ready;
 
   return Array.from(faces, (face): string => `${face.family} ${face.status}`);
+};
+
+/** Runs in an opened SVG file: the size of its whole drawing in px. */
+export const drawingSizeOf = (): ViewportSize => {
+  const box = document.querySelector('svg')?.viewBox.baseVal;
+
+  if (box === undefined) throw new Error('graph e2e: the file holds no SVG');
+
+  const size: ViewportSize = { width: Math.ceil(box.width), height: Math.ceil(box.height) };
+
+  return size;
 };
 
 /** Runs in an opened SVG file: the box of the first character of the first text in the icon font, which is its icon. */

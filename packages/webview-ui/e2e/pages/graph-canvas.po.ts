@@ -89,6 +89,15 @@ export class GraphCanvas {
     );
   }
 
+  /** Wheels out until the graph is drawn at a zoom below `limit`. */
+  public async zoomOutBelow(limit: number): Promise<void> {
+    await this.zoomUntil(WHEEL_NOTCH, async (): Promise<boolean> => {
+      const zoom = await this.probe.zoom();
+
+      return zoom < limit;
+    });
+  }
+
   /** Drags the canvas by (`dx`, `dy`) from `spot`, or from an empty spot of the flat graph; a grouped graph passes a spot no folder box covers. */
   public async panBy(dx: number, dy: number, spot?: ViewportPoint): Promise<void> {
     const start = spot ?? (await this.emptySpot());

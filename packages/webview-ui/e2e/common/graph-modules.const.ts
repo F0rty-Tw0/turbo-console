@@ -81,3 +81,6 @@ export const DENSE_CARD_IDS = ['file:index.ts', ...DENSE_SRC_CARD_IDS, ...DENSE_
 
 /** Every node drawn with src and src/graph open. */
 export const DENSE_GRAPH_OPEN_IDS = ['dir:', DENSE_SRC_ID, DENSE_GRAPH_ID, ...DENSE_CARD_IDS];
+
+/** The import counts drawn with src and src/graph open, sorted: 12 of the 33 links stand for more than one import. */
+export const DENSE_GRAPH_OPEN_COUNTS = ['2', '2', '2', '2', '2', '2', '2', '2', '3', '3', '3', '3'];

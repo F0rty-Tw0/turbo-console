@@ -11,13 +11,25 @@ import type { PressPngs } from '../common/graph.type.ts';
 import { pngInfoOf } from '../test/utils/graph-png.spec.util.ts';
 import { maxChannelDeltaOf } from '../test/utils/graph-press-delta.spec.util.ts';
 import { drawsWithoutLayers, forcesRender } from '../test/utils/graph-quiet-canvas.spec.util.ts';
-import { differingShareOf, embeddedFontsOf, exportedPairOf, firstIconClipOf } from '../test/utils/graph-svg.spec.util.ts';
+import {
+  differingShareOf,
+  drawingSizeOf,
+  embeddedFontsOf,
+  exportedPairOf,
+  firstIconClipOf
+} from '../test/utils/graph-svg.spec.util.ts';
 
 /** A pixel counts as different when some channel is more than this many levels off: text is anti-aliased otherwise in a canvas than in an SVG. */
 const CHANNEL_TOLERANCE = 32;
 
 /** The largest share of different pixels an SVG may have next to the PNG of the same graph. */
 const MOST_DIFFERENT = 0.02;
+
+/** A drawn label that is one package name of the large graph. */
+const PACKAGE_NAME = /^pkg-\d{3}$/u;
+
+/** A drawn label that is a number alone: a module link's import count. */
+const IMPORT_COUNT = /^\d+$/u;
 
 const FONT_FACE = /<style>@font-face.*?<\/style>/u;
 
@@ -28,7 +40,7 @@ const attachPng = async (name: string, png: string): Promise<void> => {
   await test.info().attach(name, { path, contentType: 'image/png' });
 };
 
-/** Exports the drawn graph as SVG through the probe, and opens the saved file in a page of its own, as a browser opens a download. */
+/** Exports the drawn graph as SVG through the probe, or takes an SVG the page posted, and opens the saved file in a page of its own, as a browser opens a download. */
 export class GraphSvgPage {
   private readonly graph: GraphPage;
   private readonly page: Page;
@@ -88,6 +100,36 @@ export class GraphSvgPage {
 
     this.svg = svg;
     this.file = await this.openFile('graph.svg', svg);
+  }
+
+  /** Saves `svg` as `name`.svg and opens the file; its whole picture is attached. */
+  public async openSaved(name: string, svg: string): Promise<void> {
+    const file = await this.openFile(`${name}.svg`, svg);
+    const size = await file.evaluate(drawingSizeOf);
+
+    await file.setViewportSize(size);
+
+    const picture = await file.screenshot();
+
+    await attachPng(`${name}.png`, picture.toString('base64'));
+    this.file = file;
+  }
+
+  /** The opened file is well-formed: a browser puts a `parsererror` element in one that is not. */
+  public async expectWellFormed(): Promise<void> {
+    await expect(this.openedFile().locator('parsererror')).toHaveCount(0);
+  }
+
+  /** The opened file draws exactly `count` package names of the large graph. */
+  public async expectPackageNames(count: number): Promise<void> {
+    await expect(this.openedFile().locator('text', { hasText: PACKAGE_NAME })).toHaveCount(count);
+  }
+
+  /** The import counts the opened file draws are exactly `counts`, sorted. */
+  public async expectImportCounts(counts: string[]): Promise<void> {
+    const texts = await this.openedFile().locator('text', { hasText: IMPORT_COUNT }).allTextContents();
+
+    expect(texts.sort()).toEqual(counts);
   }
 
   /** The last `compareWithPng` found at most 2% of the pixels different; throws when none ran. */

@@ -1,10 +1,26 @@
+import { mergeTests } from '@playwright/test';
+
+import {
+  DENSE_D9_IDS,
+  DENSE_GRAPH_ID,
+  DENSE_GRAPH_OPEN_COUNTS,
+  DENSE_GRAPH_OPEN_IDS,
+  DENSE_SRC_ID,
+  DENSE_SRC_OPEN_IDS
+} from './common/graph-modules.const.ts';
 import type { ShotSetup } from './common/graph-shots.type.ts';
-import { test } from './graph-svg.fixture.ts';
+import { test as modulesTest } from './graph-modules.fixture.ts';
+import { test as svgTest } from './graph-svg.fixture.ts';
+import { MODULES_DENSE_STUB } from './test/stubs/graph-modules.stub.ts';
+import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { THEME_DARK_STUB, THEME_LIGHT_STUB } from './test/stubs/graph-theme.stub.ts';
 import { closedPanelsSavedState } from './test/utils/graph-shot-state.spec.util.ts';
 import { TARGET_LIKE_CHOSEN_TASK, TARGET_LIKE_HUB_TASK } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import { targetLikeState } from './test/utils/graph-target-like.spec.util.ts';
 import { taskShotSetup } from './test/utils/graph-task-shot.spec.util.ts';
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
+
+const test = mergeTests(modulesTest, svgTest);
 
 const THEMES = [
   { name: 'dark', theme: THEME_DARK_STUB },
@@ -23,6 +39,9 @@ const TASKS = taskShotSetup();
 
 /** One running and one failed card: a run state fills its card with a gradient. */
 const RUNS = { [TARGET_LIKE_CHOSEN_TASK]: 'running', [TARGET_LIKE_HUB_TASK]: 'failed' } as const;
+
+/** Below this zoom the canvas hides a module link's import count. */
+const COUNTS_HIDDEN_ZOOM = 0.5;
 
 /**
  * A page smooths text with coloured subpixels where a canvas uses greys, so the same glyph at the same place differs in
@@ -95,6 +114,43 @@ test.describe('FEATURE: graph SVG export', () => {
       await test.step('THEN at most 2% of the pixels differ', (): void => graphSvg.expectSameDrawing());
     });
   }
+
+  test('GIVEN a module graph zoomed out until the canvas hides its import counts, its SVG draws every count', async ({
+    graphCamera,
+    graphCanvas,
+    graphHost,
+    graphModules,
+    graphModulesHost,
+    graphPage,
+    graphSvg
+  }): Promise<void> => {
+    await test.step('WHEN the dense app is shown in modules mode', async (): Promise<void> => {
+      await graphPage.open();
+      await graphHost.sendState(TASK_MODE_STATE_STUB);
+      await graphModulesHost.sendShowModules('app');
+      await graphModulesHost.answerModules(MODULES_DENSE_STUB);
+      await graphModules.expectIds(DENSE_D9_IDS);
+    });
+
+    await test.step('AND its src and src/graph cards are opened', async (): Promise<void> => {
+      await graphCanvas.tapNode(DENSE_SRC_ID);
+      await graphModules.expectIds(DENSE_SRC_OPEN_IDS);
+      await graphCanvas.tapNode(DENSE_GRAPH_ID);
+      await graphModules.expectIds(DENSE_GRAPH_OPEN_IDS);
+    });
+
+    await test.step('AND the graph is fitted and zoomed out', async (): Promise<void> => {
+      await graphPage.pressButton(FIT_LABEL);
+      await graphCanvas.zoomOutBelow(COUNTS_HIDDEN_ZOOM);
+    });
+
+    await test.step('THEN the zoom is below 0.5', async (): Promise<void> => graphCamera.expectZoomBelow(COUNTS_HIDDEN_ZOOM));
+
+    await test.step('WHEN its SVG is saved and opened from disk', async (): Promise<void> => graphSvg.openExport());
+
+    await test.step('THEN every import count is a text in the file', async (): Promise<void> =>
+      graphSvg.expectImportCounts(DENSE_GRAPH_OPEN_COUNTS));
+  });
 
   test('GIVEN a drawn graph, an SVG export leaves the canvas as it was', async ({ graphShots, graphSvg }): Promise<void> => {
     await test.step('WHEN the graph is drawn', async (): Promise<void> => graphShots.openCached(TARGET_LIKE, THEME_DARK_STUB));
