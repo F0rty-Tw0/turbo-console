@@ -56,7 +56,7 @@ test.use({ launchOptions: GREY_TEXT });
  *
  * | graph       | dark   | light  |
  * | ----------- | ------ | ------ |
- * | target-like | 0.0054 | 0.0145 |
+ * | target-like | 0.0053 | 0.0140 |
  * | selected    | 0.0140 | 0.0139 |
  * | task-runs   | 0.0068 | 0.0057 |
  * | modules     | 0.0076 | 0.0049 |
