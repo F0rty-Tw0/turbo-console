@@ -1,7 +1,14 @@
-import type { ViewportSize } from '@playwright/test';
-
 import type { ExportPair, PixelComparison } from '../../common/graph-svg.type.ts';
-import type { ScreenClip } from '../../common/playwright.type.ts';
+import type { ScreenClip, ViewportSize } from '../../common/playwright.type.ts';
+
+/** Runs in the page: the graph as SVG. */
+export const exportedSvgOf = (): string => {
+  const probe = window.tcGraphProbe;
+
+  if (probe === undefined) throw new Error('graph e2e: the page exposes no probe to export with');
+
+  return probe.exportSvg();
+};
 
 /** Runs in the page: the graph as SVG and as PNG from one synchronous run, so no clock or message changes it in between. */
 export const exportedPairOf = (): ExportPair => {

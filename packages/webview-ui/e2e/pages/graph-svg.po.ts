@@ -16,6 +16,7 @@ import {
   drawingSizeOf,
   embeddedFontsOf,
   exportedPairOf,
+  exportedSvgOf,
   firstIconClipOf
 } from '../test/utils/graph-svg.spec.util.ts';
 
@@ -74,7 +75,7 @@ export class GraphSvgPage {
     const share = await this.page.evaluate(differingShareOf, { drawn, expected: png, tolerance: CHANNEL_TOLERANCE });
 
     this.differingShare = share;
-    test.info().annotations.push({ type: 'share', description: `${name} ${share.toFixed(4)}, svg ${svg.length} bytes` });
+    test.info().annotations.push({ type: 'share', description: `${name} ${share.toFixed(4)}, svg ${svg.length} chars` });
     await attachPng(`${name}-svg.png`, drawn);
     await attachPng(`${name}-png.png`, png);
   }
@@ -85,7 +86,7 @@ export class GraphSvgPage {
 
     const before = await this.canvasShot();
 
-    await this.page.evaluate(exportedPairOf);
+    await this.page.evaluate(exportedSvgOf);
     await this.page.evaluate(forcesRender);
 
     const during = await this.canvasShot();
@@ -96,7 +97,7 @@ export class GraphSvgPage {
 
   /** Exports the SVG and opens the saved file. */
   public async openExport(): Promise<void> {
-    const { svg } = await this.page.evaluate(exportedPairOf);
+    const svg = await this.page.evaluate(exportedSvgOf);
 
     this.svg = svg;
     this.file = await this.openFile('graph.svg', svg);

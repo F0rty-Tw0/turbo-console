@@ -1,8 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
+import type { GraphExportSvgMessage } from '../../src/bridge/common/graph-message.type.ts';
 import { EXPORT_LABEL } from '../../src/graph/common/graph.const.ts';
-import type { ExportSvgMessage } from '../common/graph-export.type.ts';
 import { BREAK_CANVAS_READS, NEXT_FRAME } from '../common/graph.const.ts';
 import type { ExportImageMessage, PngBounds, PngInfo, TitleBandInk } from '../common/graph.type.ts';
 import { pngInfoOf, titleBandInkOf } from '../test/utils/graph-png.spec.util.ts';
@@ -111,7 +111,7 @@ export class GraphExport {
     return exportImagePosted(posted);
   }
 
-  private async svgMessages(): Promise<ExportSvgMessage[]> {
+  private async svgMessages(): Promise<GraphExportSvgMessage[]> {
     const posted = await readPosted(this.page);
 
     return exportSvgPosted(posted);

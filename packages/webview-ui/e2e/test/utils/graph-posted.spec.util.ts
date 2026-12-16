@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 
 import type { GraphOpenImportMessage } from '../../../src/bridge/common/graph-imports.type.ts';
 import type {
+  GraphExportSvgMessage,
   GraphSetViewToggleMessage,
   GraphShownTaskPackagesMessage,
   GraphShownUmbrellasMessage,
@@ -10,7 +11,6 @@ import type {
 import type { GraphScanModuleSitesMessage } from '../../../src/bridge/common/graph-module-sites.type.ts';
 import type { GraphScanModulesMessage } from '../../../src/bridge/common/graph-modules.type.ts';
 import type { Positions, Routes } from '../../../src/bridge/common/graph-state.type.ts';
-import type { ExportSvgMessage } from '../../common/graph-export.type.ts';
 import type {
   ExplainEdgeMessage,
   ExportImageMessage,
@@ -41,7 +41,7 @@ const isOpenImport = (message: GraphWebviewMessage): message is GraphOpenImportM
 
 const isExportImage = (message: GraphWebviewMessage): message is ExportImageMessage => message.type === 'exportImage';
 
-const isExportSvg = (message: GraphWebviewMessage): message is ExportSvgMessage => message.type === 'exportSvg';
+const isExportSvg = (message: GraphWebviewMessage): message is GraphExportSvgMessage => message.type === 'exportSvg';
 
 const isShownUmbrellas = (message: GraphWebviewMessage): message is GraphShownUmbrellasMessage => message.type === 'shownUmbrellas';
 
@@ -73,7 +73,7 @@ export const openImportPosted = (posted: GraphWebviewMessage[]): GraphOpenImport
 
 export const exportImagePosted = (posted: GraphWebviewMessage[]): ExportImageMessage[] => posted.filter(isExportImage);
 
-export const exportSvgPosted = (posted: GraphWebviewMessage[]): ExportSvgMessage[] => posted.filter(isExportSvg);
+export const exportSvgPosted = (posted: GraphWebviewMessage[]): GraphExportSvgMessage[] => posted.filter(isExportSvg);
 
 /** The `shownUmbrellas` messages, oldest first. */
 export const shownUmbrellasPosted = (posted: GraphWebviewMessage[]): GraphShownUmbrellasMessage[] => posted.filter(isShownUmbrellas);
