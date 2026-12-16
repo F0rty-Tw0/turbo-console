@@ -13,7 +13,7 @@ export const NODE_MODULES_DIR = 'node_modules';
 export const UNREADABLE_DIR_CODES: ReadonlySet<string> = new Set(['EACCES', 'EPERM', 'ENOENT', 'ENOTDIR', 'ENAMETOOLONG']);
 
 /** D8 caps per package scan; `fileBytes` matches `readSmallFile`'s default, which is not exported. */
-export const IMPORT_SCAN_CAPS: ImportScanCaps = { files: 5000, entries: 50_000, timeMs: 4000, fileBytes: 1024 * 1024, reads: 8 };
+export const IMPORT_SCAN_CAPS: ImportScanCaps = { files: 15_000, entries: 50_000, timeMs: 10_000, fileBytes: 1024 * 1024, reads: 8 };
 
 /** D9: entries across every dir's map before a swap clears them all. */
 export const IMPORT_CACHE_MAX = 20_000;
