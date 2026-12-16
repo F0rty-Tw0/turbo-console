@@ -38,14 +38,18 @@ type ModuleRedrawAnchor = { readonly kind: 'anchor'; readonly id: string };
 
 type ModuleRedrawFit = { readonly kind: 'fit' };
 
+/** Expand all: a fresh fit, with the opening notice on a package of more than `MODULE_SHOWN_CAP` files. */
+type ModuleRedrawExpand = { readonly kind: 'expand' };
+
 /** Re-layout and Retry: the camera as it was, and ELK forced past `ELK_NODES_MAX`. */
 type ModuleRedrawRelayout = { readonly kind: 'relayout' };
 
 /**
- * How a draw places the camera: the saved one or a fit, as it was, around a toggled folder, a fresh fit, or as it was
- * on a forced Re-layout (spec §7.4).
+ * How a draw places the camera: the saved one or a fit, as it was, around a toggled folder, a fresh fit (also on
+ * Expand all), or as it was on a forced Re-layout (spec §7.4).
  */
-export type ModuleRedraw = ModuleRedrawFirst | ModuleRedrawKeep | ModuleRedrawAnchor | ModuleRedrawFit | ModuleRedrawRelayout;
+export type ModuleRedraw =
+  ModuleRedrawFirst | ModuleRedrawKeep | ModuleRedrawAnchor | ModuleRedrawFit | ModuleRedrawExpand | ModuleRedrawRelayout;
 
 /** What the mode asks of the page: the canvas, the modules bar and its banners. */
 export type ModuleScreen = {
@@ -53,7 +57,10 @@ export type ModuleScreen = {
   /** Waiting and Loading: empty canvas, "Scanning <P>…", Refresh visible. */
   readonly scanning: (name: string) => void;
   readonly shown: (name: string, found: ModulesFound, view: ModulesViewState, redraw: ModuleRedraw) => void;
-  /** Failed with the old graph kept: draws `view` again placed by `redraw`, leaving the bar and its failed banner as they are. */
+  /**
+   * Failed with the old graph kept: draws `view` again placed by `redraw`, leaving the failed banner as it is, and the rest
+   * of the bar too unless Expand all's opening notice shows, which gives way to the counts.
+   */
   readonly drawAgain: (found: ModulesFound, view: ModulesViewState, redraw: ModuleRedraw) => void;
   /** A module draw has landed and is on screen; false before the first one lands and after the canvas is cleared. */
   readonly isDrawn: () => boolean;
@@ -166,6 +173,8 @@ export type ModuleScreenDeps = {
   readonly showGraph: LayoutScreen['showGraph'];
   /** Each draw that landed with a scene on screen. */
   readonly onDrawn: (scene: ModuleScene) => void;
+  /** Resolves once what the bar now reads has been painted. */
+  readonly nextPaint: () => Promise<void>;
 };
 
 type ModuleRefresh = { readonly refresh: () => void };
