@@ -191,6 +191,8 @@ export class GraphSession {
         this.ports.info(`graph layout ${message.engine} ${message.ms} ms`);
 
         return;
+      case 'exportSvg':
+        return this.images.saveSvg(message.svg);
       case 'exportImage':
         await this.images.save(message.png);
     }
