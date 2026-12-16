@@ -3,7 +3,7 @@ import { expect } from '@playwright/test';
 
 import type { GraphExportSvgMessage } from '../../src/bridge/common/graph-message.type.ts';
 import { EXPORT_LABEL } from '../../src/graph/common/graph.const.ts';
-import { BREAK_CANVAS_READS, NEXT_FRAME } from '../common/graph.const.ts';
+import { BREAK_CANVAS_READS, DEFAULT_POLL_MS, NEXT_FRAME } from '../common/graph.const.ts';
 import type { ExportImageMessage, PngBounds, PngInfo, TitleBandInk } from '../common/graph.type.ts';
 import { pngInfoOf, titleBandInkOf } from '../test/utils/graph-png.spec.util.ts';
 import { exportImagePosted, exportSvgPosted, readPosted } from '../test/utils/graph-posted.spec.util.ts';
@@ -56,8 +56,8 @@ export class GraphExport {
   }
 
   /** Exactly one image was posted, an `exportSvg`; returns its SVG text. */
-  public async expectOneSvg(): Promise<string> {
-    await expect.poll(async (): Promise<number> => this.postedCount()).toBe(1);
+  public async expectOneSvg(timeout = DEFAULT_POLL_MS): Promise<string> {
+    await expect.poll(async (): Promise<number> => this.postedCount(), { timeout }).toBe(1);
 
     const svgs = await this.svgMessages();
 

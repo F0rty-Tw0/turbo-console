@@ -7,6 +7,8 @@ import { familiesOf, textAnchorOf, textMarkupOf } from '../utils/svg-text.util.t
 
 const clearNothing: (...area: number[]) => void = () => undefined;
 
+const pathMarkupOf = (data: string, paint: string): string => `<path d="${data}" ${paint}/>`;
+
 /**
  * A stand-in for a 2D canvas context that records what is drawn as SVG markup. A call it cannot record throws, and so
  * does `markup` afterwards, because Cytoscape swallows what `drawImage` throws. An unlisted property is ignored.
@@ -25,6 +27,8 @@ export class SvgContext extends SvgContextState {
 
   private gradientCount = 0;
 
+  private lastFillPaint = '';
+
   private refusal: Error | null = null;
 
   public constructor(measure: FontMeasure) {
@@ -35,17 +39,30 @@ export class SvgContext extends SvgContextState {
   public fill(): void {
     if (this.isErasing()) return;
 
+    const data = this.path.data();
     const paint = this.fillMarkup(this.matrix);
 
-    this.parts.push(`<path d="${this.path.data()}" ${paint}/>`);
+    this.lastFillPaint = paint;
+    this.parts.push(pathMarkupOf(data, paint));
   }
 
+  /**
+   * A plain-colour stroke right after the fill of the same path joins that `<path>`, so a box writes its outline once; a
+   * gradient stroke stays a path of its own. SVG too paints the stroke over the fill.
+   */
   public stroke(): void {
     if (this.isErasing()) return;
 
+    const data = this.path.data();
     const paint = this.strokeMarkup(this.matrix);
+    const lastPart = this.parts.at(-1);
+    const filled = pathMarkupOf(data, this.lastFillPaint);
+    const isJustFilled = lastPart === filled;
+    const fillPaint = isJustFilled ? this.lastFillPaint : 'fill="none"';
 
-    this.parts.push(`<path d="${this.path.data()}" ${paint}/>`);
+    if (isJustFilled) this.parts.pop();
+
+    this.parts.push(pathMarkupOf(data, `${fillPaint} ${paint}`));
   }
 
   public fillRect(x: number, y: number, width: number, height: number): void {
@@ -71,7 +88,7 @@ export class SvgContext extends SvgContextState {
   }
 
   public strokeText(text: string, x: number, y: number): void {
-    this.writeText(text, { x, y }, (matrix) => this.strokeMarkup(matrix));
+    this.writeText(text, { x, y }, (matrix) => `fill="none" ${this.strokeMarkup(matrix)}`);
   }
 
   public measureText(text: string): FontMetrics {
@@ -127,7 +144,6 @@ export class SvgContext extends SvgContextState {
     const dash = this.dash.map((length) => decimalsOf(length * scale)).join(' ');
     const join = this.lineJoin === 'miter' ? 'stroke-miterlimit="10"' : `stroke-linejoin="${this.lineJoin}"`;
     const markup = [
-      'fill="none"',
       this.paintMarkup('stroke', this.strokeStyle, matrix),
       `stroke-width="${decimalsOf(this.lineWidth * scale)}"`,
       join

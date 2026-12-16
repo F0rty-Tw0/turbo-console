@@ -219,7 +219,7 @@ describe('FEATURE: walking a package for source files', () => {
 
   describe('GIVEN the D8 caps', () => {
     it('WHEN IMPORT_SCAN_CAPS is read THEN it equals the D8 values', () => {
-      expect(IMPORT_SCAN_CAPS).toStrictEqual({ files: 5000, entries: 50_000, timeMs: 4000, fileBytes: 1024 * 1024, reads: 8 });
+      expect(IMPORT_SCAN_CAPS).toStrictEqual({ files: 15_000, entries: 50_000, timeMs: 10_000, fileBytes: 1024 * 1024, reads: 8 });
     });
   });
 

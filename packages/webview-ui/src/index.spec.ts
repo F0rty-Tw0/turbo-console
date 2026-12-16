@@ -188,7 +188,7 @@ describe('FEATURE: webview-ui package entry', () => {
 
       expect(names).toStrictEqual(RUNTIME_EXPORTS);
       expect(entry.ENTRY_TEXT_MAX).toBe(200);
-      expect(entry.EXPORT_SVG_MAX).toBe(33_554_432);
+      expect(entry.EXPORT_SVG_MAX).toBe(67_108_864);
       expect(entry.EXPORT_SVG_START).toBe('<svg xmlns="http://www.w3.org/2000/svg"');
       expect(entry.MANIFEST_ENTRIES_MAX).toBe(8);
       expect(entry.MANIFEST_FILE_MAX).toBe(1_024);

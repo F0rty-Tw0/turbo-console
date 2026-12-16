@@ -1,7 +1,6 @@
-import type { Page } from '@playwright/test';
-
 import { test } from './graph.fixture.ts';
 import { DIAMOND_CHAIN_CACHED_STUB, DIAMOND_CHAIN_STUB } from './test/stubs/graph-state.stub.ts';
+import { attachShot } from './test/utils/attach-shot.spec.util.ts';
 import { stateNamesOf } from './test/utils/graph-package.spec.util.ts';
 import { TIMEOUT_NOTICE_TEXT } from '../src/graph/common/graph.const.ts';
 
@@ -12,13 +11,6 @@ const SHORT_LAYOUT_TIMEOUT_MS = 1000;
 
 /** 50 frames of 16 ms: the fake clock stands still, so the canvas draws only on ticked frames. */
 const DRAW_FRAMES = 50;
-
-const attachShot = async (page: Page, name: string): Promise<void> => {
-  const path = test.info().outputPath(name);
-
-  await page.screenshot({ path });
-  await test.info().attach(name, { path, contentType: 'image/png' });
-};
 
 test.describe('FEATURE: graph layout fallback', () => {
   test(

@@ -1,4 +1,3 @@
-import type { Locator, Page } from '@playwright/test';
 import { mergeTests } from '@playwright/test';
 
 import { ALL_OPEN_IDS, D9_IDS, EXPAND_ALL_LABEL, LAZIES_LABEL, RESET_VIEW_LABEL } from './common/graph-modules.const.ts';
@@ -6,6 +5,7 @@ import { test as modulesTest } from './graph-modules.fixture.ts';
 import { test as svgTest } from './graph-svg.fixture.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { THEME_DARK_STUB } from './test/stubs/graph-theme.stub.ts';
+import { attachShot } from './test/utils/attach-shot.spec.util.ts';
 import { loneFilesOf, modulesAtCapOf } from './test/utils/graph-modules.spec.util.ts';
 import { OVERSIZE_NOTICE_TEXT, TIMEOUT_NOTICE_TEXT } from '../src/graph/common/graph.const.ts';
 
@@ -37,13 +37,6 @@ const FOLDER_NAME = /^m\d{3}$/u;
 
 /** The production 5 s layout limit and the draw after it, 8 s in all on an idle PC; the rest is room for a loaded one. */
 const NOTICE_WAIT_MS = 20_000;
-
-const attachShot = async (target: Locator | Page, name: string): Promise<void> => {
-  const path = test.info().outputPath(name);
-
-  await target.screenshot({ path });
-  await test.info().attach(name, { path, contentType: 'image/png' });
-};
 
 test.describe('FEATURE: package modules Expand all', () => {
   test(

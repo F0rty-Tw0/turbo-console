@@ -9,7 +9,7 @@ import type { GraphWebviewMessage } from '../../src/bridge/common/graph-message.
 import type { GraphState } from '../../src/bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../src/bridge/common/graph-view-state.type.ts';
 import { readGraphViewState } from '../../src/graph/utils/graph-view-state.util.ts';
-import { GRAPH_DIST_DIR, NEXT_FRAME } from '../common/graph.const.ts';
+import { DEFAULT_POLL_MS, GRAPH_DIST_DIR, NEXT_FRAME } from '../common/graph.const.ts';
 import type { LayoutDoneMessage, OpenDetailsMessage, PostedPositions } from '../common/graph.type.ts';
 import { postStates } from '../test/utils/graph-host-state.spec.util.ts';
 import {
@@ -25,9 +25,6 @@ import { savedStateScript } from '../test/utils/graph-saved-state.spec.util.ts';
 type LayoutEngineName = LayoutDoneMessage['engine'];
 
 const engineOf = (message: LayoutDoneMessage): LayoutEngineName => message.engine;
-
-/** Playwright's default `expect` timeout, which this config keeps. */
-const DEFAULT_POLL_MS = 5_000;
 
 /** The VS Code host stand-in: states in, posted messages and worker counts out, the saved view state kept across a reopen. */
 export class GraphHost {
