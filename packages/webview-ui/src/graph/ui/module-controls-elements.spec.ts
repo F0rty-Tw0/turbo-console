@@ -39,8 +39,21 @@ describe('FEATURE: module Controls elements', () => {
       expect(elements.depth.getAttribute('aria-describedby')).toBe('graph-module-depth-hint');
     });
 
-    it('WHEN the buttons are read THEN they read Clear focus and Reset view', () => {
-      expect([elements.clearFocus.textContent, elements.reset.textContent]).toStrictEqual(['Clear focus', 'Reset view']);
+    it('WHEN the buttons are read THEN they read Clear focus, Expand all and Reset view', () => {
+      const { clearFocus, expandAll, reset } = elements;
+
+      expect([clearFocus.textContent, expandAll.textContent, reset.textContent]).toStrictEqual([
+        'Clear focus',
+        'Expand all',
+        'Reset view'
+      ]);
+    });
+
+    it('WHEN the View section is read THEN it ends with Expand all, right before Reset view', () => {
+      const view = elements.panel.children[1];
+      const controls = Array.from(view?.children ?? []);
+
+      expect(controls.slice(-2)).toStrictEqual([elements.expandAll, elements.reset]);
     });
   });
 });

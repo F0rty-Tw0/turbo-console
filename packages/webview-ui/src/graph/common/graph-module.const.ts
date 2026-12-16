@@ -70,6 +70,8 @@ export const MODULE_TESTS_LABEL = 'Test files';
 
 export const MODULE_LAZIES_LABEL = 'Dynamic/require';
 
+export const MODULES_EXPAND_LABEL = 'Expand all';
+
 export const MODULES_RESET_LABEL = 'Reset view';
 
 /** The banner of a scan that found no source file (spec §7.4). */
