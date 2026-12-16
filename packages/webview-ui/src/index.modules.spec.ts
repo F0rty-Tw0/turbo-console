@@ -101,8 +101,8 @@ type ExpectedShowModules = { readonly type: 'showModules'; readonly name: string
 describe('FEATURE: webview-ui package entry, modules contract', () => {
   describe('GIVEN the package entry point', () => {
     it('WHEN the modules contract is read THEN the three caps hold and each modules type has its exact shape', () => {
-      expect(MODULE_FILES_MAX).toBe(5000);
-      expect(MODULE_LINKS_MAX).toBe(50_000);
+      expect(MODULE_FILES_MAX).toBe(15_000);
+      expect(MODULE_LINKS_MAX).toBe(100_000);
       expect(MODULE_STUB_NAME_MAX).toBe(214);
       expectTypeOf<ModuleLink>().toEqualTypeOf<ExpectedLink>();
       expectTypeOf<ModulesResult>().toEqualTypeOf<ExpectedFound | ExpectedFailed>();

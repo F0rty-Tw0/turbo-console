@@ -50,7 +50,7 @@ const shownAtCap = async (session: BenchSession): Promise<number> => {
   return settledOf(async (): Promise<number | null> => session.timings.firstFrameMs(), 'the modules first frame');
 };
 
-/** The modules first frame at the file cap, timed from the scan reply's receipt. */
+/** The modules first frame at 5000 files, timed from the scan reply's receipt. */
 export const tenKModulesOpen = async (browser: Browser): Promise<number> => withSession(browser, modulesOptions(), shownAtCap);
 
 const isLeaf = (node: ProbeNode): boolean => node.id !== ROOT_BOX_ID;
@@ -69,7 +69,7 @@ const leafFreeSpotOf = async (session: BenchSession): Promise<ViewportPoint> => 
   return freeSpotOf(region, boxes, lines);
 };
 
-/** The modules view at the file cap, fitted on its first Shown, panned for 2 s from a spot clear of its leaves. */
+/** The modules view of 5000 files, fitted on its first Shown, panned for 2 s from a spot clear of its leaves. */
 export const tenKModulesPan = async (browser: Browser): Promise<StretchPan> => {
   const pannedAtCap = async (session: BenchSession): Promise<StretchPan> => {
     await shownAtCap(session);

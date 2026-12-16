@@ -23,16 +23,16 @@ export const MANIFEST_FILE_MAX = 1_024;
 export const IMPORT_SITES_MAX = 200;
 
 /** The most files one `packageModules` reply lists; the host leaves out the rest and counts them in `dropped`. */
-export const MODULE_FILES_MAX = 5000;
+export const MODULE_FILES_MAX = 15_000;
 
 /** The most `fileLinks` and `stubLinks` together one `packageModules` reply carries; the host counts the rest in `dropped`. */
-export const MODULE_LINKS_MAX = 50_000;
+export const MODULE_LINKS_MAX = 100_000;
 
 /** The longest stub name a `packageModules` reply carries: npm's package name limit, equal to the host's `PACKAGE_NAME_MAX`. */
 export const MODULE_STUB_NAME_MAX = 214;
 
-/** The most characters an `exportSvg` message carries (32 Mi); the page posts nothing for a longer SVG. */
-export const EXPORT_SVG_MAX = 33_554_432;
+/** The most characters an `exportSvg` message carries (64 Mi); the page posts nothing for a longer SVG. */
+export const EXPORT_SVG_MAX = 67_108_864;
 
 /** How every SVG the graph page exports starts; the host saves no text that starts otherwise. */
 export const EXPORT_SVG_START = '<svg xmlns="http://www.w3.org/2000/svg"';

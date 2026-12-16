@@ -91,8 +91,8 @@ export const parseGraphMessage = (raw: unknown): GraphWebviewMessage | null => {
 
 /**
  * The log text of a dropped graph message: only its size when its `positions` or `routes` is past `POSITIONS_MAX` or it
- * is an `exportImage` with a string `png` or an `exportSvg` with a string `svg`, which can be 32 MiB and is never
- * stringified; else its cut JSON. Never throws.
+ * is an `exportImage` with a string `png` or an `exportSvg` with a string `svg`, which can be 32 MiB and 64 Mi
+ * characters and are never stringified; else its cut JSON. Never throws.
  */
 export const droppedGraphText = (raw: unknown): string => {
   try {

@@ -27,7 +27,7 @@ const MODULES_PAN: BenchRowDef = { name: 'graph 10k modules pan p95 frame at fil
 
 /**
  * The 10k rows: 10,000 packages flat and in 50 folders of 200, 10,000 tasks (2000 packages of five) with Show every task,
- * and the modules view at its 5000-file scan cap. The targets are a first frame of 3 s or less and a p95 frame of 33.3 ms
+ * and the modules view of 5000 files. The targets are a first frame of 3 s or less and a p95 frame of 33.3 ms
  * or less (30 fps) while panning, zooming or expanding. Like the stretch rows they record without gating and run only
  * under `playwright.stretch.config.ts`. Open and toggle rows are ms; pan and zoom rows are the p95 frame time in ms.
  */
