@@ -61,7 +61,7 @@ test.use({ launchOptions: GREY_TEXT });
  * | task-runs   | 0.0020 | 0.0020 |
  * | modules     | 0.0000 | 0.0000 |
  *
- * Coloured text smoothing left on gave up to 0.0306, on the light target-like graph.
+ * Coloured text smoothing left on gave up to 0.0186, on the light target-like graph.
  */
 test.describe('FEATURE: graph SVG export', () => {
   for (const { name, theme } of THEMES) {
