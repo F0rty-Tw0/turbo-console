@@ -189,6 +189,12 @@ describe('FEATURE: GraphModuleLayout', () => {
 
       expect(view.fit).toHaveBeenCalledOnce();
     });
+
+    it('WHEN it is drawn with expand THEN the view fits', async () => {
+      await layout.draw(MODULES_FOUND_STUB, WEB_VIEW, { kind: 'expand' });
+
+      expect(view.fit).toHaveBeenCalledOnce();
+    });
   });
 
   describe('GIVEN src/lib at (100, 50) on screen before an expand and at (140, 80) after it', () => {

@@ -16,6 +16,10 @@ const CAP_STUBS = 50;
 /** Each stub is imported by every hundredth file. */
 const CAP_STUB_STRIDE = 100;
 
+const LONE_FILES = 5000;
+
+const LONE_FOLDERS_PER_ROOT_FOLDER = 100;
+
 const paddedOf = (value: number, width: number): string => String(value).padStart(width, '0');
 
 const flatFileOf = (index: number): string => `f${paddedOf(index, 3)}.ts`;
@@ -25,6 +29,13 @@ const capFileOf = (index: number): string => {
   const file = index % CAP_FILES_PER_FOLDER;
 
   return `m${paddedOf(folder, 3)}/f${paddedOf(file, 2)}.ts`;
+};
+
+const loneFileOf = (index: number): string => {
+  const rootFolder = Math.floor(index / LONE_FOLDERS_PER_ROOT_FOLDER);
+  const folder = index % LONE_FOLDERS_PER_ROOT_FOLDER;
+
+  return `m${paddedOf(rootFolder, 3)}/d${paddedOf(folder, 2)}/f.ts`;
 };
 
 const capStubOf = (index: number): string => `@s/p${paddedOf(index, 2)}`;
@@ -38,6 +49,17 @@ const capStubLinkOf = (index: number): ModuleLink => [index * CAP_STUB_STRIDE, i
 export const flatModulesOf = (count: number): ModulesFound => {
   const files = Array.from({ length: count }, (_, index): string => flatFileOf(index));
   const found: ModulesFound = { ...MODULES_APP_STUB, files, tests: [], stubs: [], fileLinks: [], stubLinks: [], scanned: count };
+
+  return found;
+};
+
+/**
+ * 5000 files with no link, each alone in its folder, in 50 root folders of 100 (`m000/d00/f.ts` … `m049/d99/f.ts`). Open, they
+ * are past `ELK_NODES_MAX`, so the page lays them out itself and is blocked meanwhile.
+ */
+export const loneFilesOf = (): ModulesFound => {
+  const files = Array.from({ length: LONE_FILES }, (_, index): string => loneFileOf(index));
+  const found: ModulesFound = { ...MODULES_APP_STUB, files, tests: [], stubs: [], fileLinks: [], stubLinks: [], scanned: LONE_FILES };
 
   return found;
 };

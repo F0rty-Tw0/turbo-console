@@ -33,6 +33,7 @@ import type { ModuleScene } from '../common/module-scene.type.ts';
 import type { ModuleDetailsSink } from '../common/module-selection.type.ts';
 import type { PageElements } from '../common/page-elements.type.ts';
 import type { PageTaskMode } from '../common/page-task-mode.type.ts';
+import { nextPaint } from '../data-access/next-paint.ts';
 
 /** The panels and the selection, built after the mode that reports to them. */
 type ModulePanelsBuilt = {
@@ -123,7 +124,7 @@ export const moduleModeOf = (deps: GraphControllerDeps, view: GraphView, hooks: 
   const layout = new GraphModuleLayout({ view, runner, measures, frames, showGraph, onFailure, now });
   const built: ModulePanelsRef = { current: null };
   const { onView, onFound, onDrawn, show } = reportsOf(built);
-  const screen = moduleScreenOf({ page, layout, showGraph, onDrawn });
+  const screen = moduleScreenOf({ page, layout, showGraph, onDrawn, nextPaint });
   const panels = panelHooksOf(built, modes);
   const mode = new GraphModuleMode({ modes, bridge, screen, tasks, onExit, notice, viewport, frames, onView, panels, onFound });
   const sink: ModuleDetailsSink = { show };

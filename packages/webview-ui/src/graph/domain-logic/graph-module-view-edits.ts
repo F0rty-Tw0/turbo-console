@@ -9,6 +9,8 @@ import { moduleTreeOf } from '../utils/module-tree.util.ts';
 
 const FIT: ModuleRedraw = { kind: 'fit' };
 
+const EXPAND: ModuleRedraw = { kind: 'expand' };
+
 /** A View box changed: the saved view shows `shown`, drawn again with the camera kept; nothing is posted. */
 export const toggleShown = (mode: ModuleViewEditMode, shown: ModuleShown): void => {
   const view = mode.view();
@@ -20,8 +22,8 @@ export const toggleShown = (mode: ModuleViewEditMode, shown: ModuleShown): void 
   mode.update(toggled, MODULE_REDRAW_KEEP);
 };
 
-/** While Shown: the saved view with the folders `foldersOf` picks from the shown package open, drawn with a fit. */
-const openFolders = (mode: ModuleViewEditMode, foldersOf: (tree: ModuleTree) => string[]): void => {
+/** While Shown: the saved view with the folders `foldersOf` picks from the shown package open, drawn by `redraw`. */
+const openFolders = (mode: ModuleViewEditMode, foldersOf: (tree: ModuleTree) => string[], redraw: ModuleRedraw): void => {
   const view = mode.view();
   const phase = mode.phase();
 
@@ -31,14 +33,14 @@ const openFolders = (mode: ModuleViewEditMode, foldersOf: (tree: ModuleTree) => 
   const expanded = foldersOf(tree);
   const opened: ModulesViewState = { ...view, expanded };
 
-  mode.update(opened, FIT);
+  mode.update(opened, redraw);
 };
 
-/** Expand all while Shown: every folder of the shown package open, then a fit. */
-export const expandAll = (mode: ModuleViewEditMode): void => openFolders(mode, allFoldersOf);
+/** Expand all while Shown: every folder of the shown package open, then a fit; a big package shows the opening notice. */
+export const expandAll = (mode: ModuleViewEditMode): void => openFolders(mode, allFoldersOf, EXPAND);
 
 /** Reset view while Shown: the shown package's default expansion, then a fit. */
-export const resetView = (mode: ModuleViewEditMode): void => openFolders(mode, defaultExpandedOf);
+export const resetView = (mode: ModuleViewEditMode): void => openFolders(mode, defaultExpandedOf, FIT);
 
 /** Spec §6.5 setDepth: a new depth draws again with a fit while a focus is set, and is only saved without one. */
 export const depthEdited = (mode: ModuleViewEditMode, depth: number): void => {
