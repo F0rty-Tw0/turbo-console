@@ -4,9 +4,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { svgOf } from './graph-svg.ts';
 import { PACKAGE_GLYPH } from '../common/graph-glyph.const.ts';
+import type { FontMetrics } from '../common/svg-context.type.ts';
 import type { GraphRendererMock, RendererDraw } from '../test/common/graph-renderer.type.ts';
 import { graphRendererMock } from '../test/mocks/graph-renderer.mock.ts';
-import { FONT_METRICS_STUB } from '../test/stubs/svg-context.stub.ts';
+import { FONT_MEASURE_STUB } from '../test/stubs/svg-context.stub.ts';
+
+type FontSetting = Pick<CanvasRenderingContext2D, 'font' | 'textBaseline'>;
+
+type TextMeasuring = {
+  readonly measureText: (text: string) => FontMetrics;
+};
+
+/** The canvas members a text is measured with. */
+type FakeContext = FontSetting & TextMeasuring;
 
 const ICON_FONT = 'AAEC';
 
@@ -32,6 +42,14 @@ const drawWord: RendererDraw = (context) => {
   context.fillText('build', 0, 0);
 };
 
+const drawHungWords: RendererDraw = (context) => {
+  context.font = '12px Segoe UI';
+  context.textBaseline = 'bottom';
+  context.fillText('low', 0, 20);
+  context.textBaseline = 'top';
+  context.fillText('high', 0, 20);
+};
+
 const failToDraw: RendererDraw = () => {
   throw new Error('draw failed');
 };
@@ -51,7 +69,11 @@ describe('FEATURE: svgOf', () => {
   let cy: Core;
 
   beforeEach(() => {
-    const context = { font: '', measureText: (): unknown => FONT_METRICS_STUB };
+    const context: FakeContext = {
+      font: '',
+      textBaseline: 'alphabetic',
+      measureText: (text: string): FontMetrics => FONT_MEASURE_STUB(text, context.font, context.textBaseline)
+    };
     const canvas = { getContext: (): unknown => context };
 
     vi.stubGlobal('document', { createElement: (): unknown => canvas });
@@ -130,6 +152,17 @@ describe('FEATURE: svgOf', () => {
       useRenderer(drawWord);
 
       expect(svgOf(cy, '#1e1e1e', ICON_FONT)).not.toContain('@font-face');
+    });
+  });
+
+  describe('GIVEN one label hung on its bottom line and one on its top line', () => {
+    it('WHEN the graph is written THEN each stands on the baseline the canvas measures for its own line', () => {
+      useRenderer(drawHungWords);
+
+      const svg = svgOf(cy, '#1e1e1e', ICON_FONT);
+
+      expect(svg).toContain('<text x="0" y="16" ');
+      expect(svg).toContain('<text x="0" y="30" ');
     });
   });
 

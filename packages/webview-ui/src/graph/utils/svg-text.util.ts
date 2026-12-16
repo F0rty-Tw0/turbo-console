@@ -1,5 +1,3 @@
-import type { FontMetrics } from '../common/svg-context.type.ts';
-
 /** Control characters other than white space, halves of a surrogate pair, and the two codes XML 1.0 forbids besides. */
 const FORBIDDEN = /(?![\t\n\r])[\p{Cc}\p{Cs}\uFFFE\uFFFF]/gu;
 
@@ -31,18 +29,3 @@ export const familiesOf = (font: string): string[] => {
 };
 
 export const textAnchorOf = (align: CanvasTextAlign): string => ANCHORS[align];
-
-/** How far below the canvas text position the baseline lies: an SVG text stands on its baseline, and not every viewer knows `dominant-baseline`. */
-export const baselineShiftOf = (baseline: CanvasTextBaseline, metrics: FontMetrics): number => {
-  const { fontBoundingBoxAscent: ascent, fontBoundingBoxDescent: descent, hangingBaseline, ideographicBaseline } = metrics;
-  const shifts: Readonly<Record<CanvasTextBaseline, number>> = {
-    alphabetic: 0,
-    bottom: -descent,
-    hanging: hangingBaseline,
-    ideographic: ideographicBaseline,
-    middle: (ascent - descent) / 2,
-    top: ascent
-  };
-
-  return shifts[baseline];
-};

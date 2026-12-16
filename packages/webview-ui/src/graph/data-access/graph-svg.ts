@@ -46,12 +46,13 @@ const rendererOf = (cy: Core): DrawingRenderer => {
 /** Measures on one canvas, made for the first text. */
 const canvasMeasure = (): FontMeasure => {
   let context: CanvasRenderingContext2D | null = null;
-  const measure = (text: string, font: string): FontMetrics => {
+  const measure = (text: string, font: string, baseline: CanvasTextBaseline): FontMetrics => {
     context ??= document.createElement('canvas').getContext('2d');
 
     if (context === null) throw new Error('svg export: no 2d canvas context to measure text');
 
     context.font = font;
+    context.textBaseline = baseline;
 
     return context.measureText(text);
   };
