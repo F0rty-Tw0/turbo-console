@@ -94,27 +94,25 @@ describe('FEATURE: svgOf', () => {
   };
 
   describe('GIVEN one drawn node', () => {
-    it('WHEN the graph is written THEN the document starts with the namespace and has the size of the visible box', () => {
+    it('WHEN the graph is written THEN the document starts with the namespace, at 0 0, with the size of the visible box', () => {
       useRenderer(drawSquare);
 
-      const { x1, y1, w, h } = cy.elements(':visible').boundingBox();
+      const { w, h } = cy.elements(':visible').boundingBox();
       const svg = svgOf(cy, '#1e1e1e', ICON_FONT);
 
-      expect(
-        svg.startsWith(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x1} ${y1} ${w} ${h}" width="${w}" height="${h}">`)
-      ).toBe(true);
+      expect(svg.startsWith(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`)).toBe(true);
     });
 
-    it('WHEN the graph is written THEN the background fills that box before the drawing', () => {
+    it('WHEN the graph is written THEN the background fills that box before the drawing, which starts at its corner', () => {
       useRenderer(drawSquare);
 
       const { x1, y1, w, h } = cy.elements(':visible').boundingBox();
       const svg = svgOf(cy, '#1e1e1e', ICON_FONT);
       const [, body] = svg.split(/^<svg [^>]+>/u);
+      const [left, top] = [-x1, -y1];
+      const square = `M${left} ${top}L${left + 5} ${top}L${left + 5} ${top + 5}L${left} ${top + 5}Z`;
 
-      expect(body).toBe(
-        `<rect x="${x1}" y="${y1}" width="${w}" height="${h}" fill="#1e1e1e"/><path d="M0 0L5 0L5 5L0 5Z" fill="rgb(0,0,0)"/></svg>`
-      );
+      expect(body).toBe(`<rect x="0" y="0" width="${w}" height="${h}" fill="#1e1e1e"/><path d="${square}" fill="rgb(0,0,0)"/></svg>`);
     });
 
     it('WHEN the graph is written THEN the renderer draws its own sorted elements', () => {
@@ -159,10 +157,11 @@ describe('FEATURE: svgOf', () => {
     it('WHEN the graph is written THEN each stands on the baseline the canvas measures for its own line', () => {
       useRenderer(drawHungWords);
 
+      const { x1, y1 } = cy.elements(':visible').boundingBox();
       const svg = svgOf(cy, '#1e1e1e', ICON_FONT);
 
-      expect(svg).toContain('<text x="0" y="16" ');
-      expect(svg).toContain('<text x="0" y="30" ');
+      expect(svg).toContain(`<text x="${-x1}" y="${16 - y1}" `);
+      expect(svg).toContain(`<text x="${-x1}" y="${30 - y1}" `);
     });
   });
 

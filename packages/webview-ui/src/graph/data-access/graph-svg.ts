@@ -3,6 +3,7 @@ import type { Core } from 'cytoscape';
 import { SvgContext } from './svg-context.ts';
 import { EXPORT_SVG_START } from '../../bridge/common/graph-message.const.ts';
 import type { FontMeasure, FontMetrics } from '../common/svg-context.type.ts';
+import type { Point } from '../common/widget.type.ts';
 import { decimalsOf } from '../utils/svg-geometry.util.ts';
 import { textMarkupOf } from '../utils/svg-text.util.ts';
 
@@ -60,12 +61,13 @@ const canvasMeasure = (): FontMeasure => {
   return measure;
 };
 
-/** Draws the graph into a recorder; the canvas has its `Path2D` setting back afterwards, also when a draw throws. */
-const recordingOf = (cy: Core): SvgContext => {
+/** Draws the graph into a recorder with `corner` at 0 0; the canvas has its `Path2D` setting back afterwards, also when a draw throws. */
+const recordingOf = (cy: Core, corner: Point): SvgContext => {
   const renderer = rendererOf(cy);
   const context = new SvgContext(canvasMeasure());
   const wasOn = renderer.path2dEnabled() === true;
 
+  context.translate(-corner.x, -corner.y);
   renderer.path2dEnabled(false);
 
   try {
@@ -77,16 +79,19 @@ const recordingOf = (cy: Core): SvgContext => {
   return context;
 };
 
-/** The visible graph as an SVG document on `bg`, in model px. `iconFont` is the codicon font file as base64; it is in the document only when a label draws an icon. */
+/**
+ * The visible graph as an SVG document on `bg`, in model px. `iconFont` is the codicon font file as base64; it is in the
+ * document only when a label draws an icon. The drawing starts at 0 0, as in a PNG: Chromium on macOS puts a text on a
+ * whole px before it applies the corner of the `viewBox`, so a fraction there moves some labels by 1 px.
+ */
 export const svgOf = (cy: Core, bg: string, iconFont: string): string => {
   const { x1, y1, w, h } = cy.elements(':visible').boundingBox();
-  const sides = [x1, y1, w, h];
-  const [x, y, width, height] = sides.map(decimalsOf);
-  const recording = recordingOf(cy);
+  const [width, height] = [decimalsOf(w), decimalsOf(h)];
+  const recording = recordingOf(cy, { x: x1, y: y1 });
   const face = `<style>@font-face{font-family:${ICON_FAMILY};src:url(data:font/ttf;base64,${iconFont})}</style>`;
   const parts = [
-    `${EXPORT_SVG_START} viewBox="${x} ${y} ${width} ${height}" width="${width}" height="${height}">`,
-    `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${textMarkupOf(bg)}"/>`,
+    `${EXPORT_SVG_START} viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`,
+    `<rect x="0" y="0" width="${width}" height="${height}" fill="${textMarkupOf(bg)}"/>`,
     recording.usesFamily(ICON_FAMILY) ? face : '',
     recording.markup(),
     '</svg>'
