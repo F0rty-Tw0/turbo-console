@@ -19,7 +19,10 @@ export const FILE_PREFIX = 'file:';
 /** The id prefix of a stub, another workspace package. */
 export const STUB_PREFIX = 'pkg:';
 
-/** Past this many drawn leaves the module view warns that drawing can be slow (D10). */
+/**
+ * Past this many drawn leaves the module view warns that drawing can be slow (D10); past this many files Expand all shows
+ * its opening notice.
+ */
 export const MODULE_SHOWN_CAP = 300;
 
 /** The warning shown past `MODULE_SHOWN_CAP` drawn leaves (§7.4). */

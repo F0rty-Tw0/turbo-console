@@ -58,8 +58,8 @@ export type ModuleScreen = {
   readonly scanning: (name: string) => void;
   readonly shown: (name: string, found: ModulesFound, view: ModulesViewState, redraw: ModuleRedraw) => void;
   /**
-   * Failed with the old graph kept: draws `view` again placed by `redraw`, leaving the failed banner as it is, and the rest
-   * of the bar too unless Expand all's opening notice shows, which gives way to the counts.
+   * Failed with the old graph kept: draws `view` again placed by `redraw`. The failed banner stays. The status line changes
+   * only when it shows Expand all's opening notice: the counts come back.
    */
   readonly drawAgain: (found: ModulesFound, view: ModulesViewState, redraw: ModuleRedraw) => void;
   /** A module draw has landed and is on screen; false before the first one lands and after the canvas is cleared. */
