@@ -17,17 +17,26 @@ const scaleOf = (cy: Core, pixelRatio: number): number => {
   return limit / pixelRatio;
 };
 
-/** The visible graph as base64 PNG at `pixelRatio`-corrected scale, folder titles, collapsed folder labels and umbrella counts drawn; a throw from `cy.png` reaches the caller, the class is removed either way. */
-export const exportPngOf = (cy: Core, bg: string, pixelRatio: number): string => {
+/** What `read` returns while folder titles, collapsed folder labels and umbrella counts are drawn as an export draws them; the class is removed either way. */
+export const readWhileExporting = (cy: Core, read: () => string): string => {
   const boxes = cy.nodes(`:parent, .${FOLDER_NODE_CLASS}, .${ATOM_UMBRELLA_CLASS}`);
 
   boxes.addClass(EXPORTING_CLASS);
 
   try {
-    const scale = scaleOf(cy, pixelRatio);
-
-    return cy.png({ output: 'base64', full: true, scale, bg });
+    return read();
   } finally {
     boxes.removeClass(EXPORTING_CLASS);
   }
+};
+
+/** The visible graph as base64 PNG at `pixelRatio`-corrected scale, folder titles, collapsed folder labels and umbrella counts drawn; a throw from `cy.png` reaches the caller, the class is removed either way. */
+export const exportPngOf = (cy: Core, bg: string, pixelRatio: number): string => {
+  const draw = (): string => {
+    const scale = scaleOf(cy, pixelRatio);
+
+    return cy.png({ output: 'base64', full: true, scale, bg });
+  };
+
+  return readWhileExporting(cy, draw);
 };

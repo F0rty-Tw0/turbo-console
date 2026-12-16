@@ -7,7 +7,7 @@ import type { GraphView, Viewport } from '../common/graph-page.type.ts';
 import type { GraphProbe, ProbeEdge, ProbeFolder, ProbeNode } from '../common/graph-probe.type.ts';
 import { boxedCyMock, containerAtMock } from '../test/mocks/folder-boxes.mock.ts';
 import { BOX_GROUPS_STUB } from '../test/stubs/folder-boxes.stub.ts';
-import { GRAPH_PROBE_STUB } from '../test/stubs/graph-probe.stub.ts';
+import { GRAPH_PROBE_STUB, PROBE_EXPORT_SOURCE_STUB } from '../test/stubs/graph-probe.stub.ts';
 import { folderLinkIdOf } from '../utils/folder-id.util.ts';
 
 const nodeOf = (probe: GraphProbe, id: string): ProbeNode | undefined => {
@@ -31,7 +31,7 @@ describe('FEATURE: createGraphProbe folder facts', () => {
     };
     const view: Pick<GraphView, 'cy' | 'viewport'> = { cy: (): Core => cy, viewport };
 
-    probe = createGraphProbe(view, GRAPH_PROBE_STUB);
+    probe = createGraphProbe(view, GRAPH_PROBE_STUB, PROBE_EXPORT_SOURCE_STUB);
   });
 
   afterEach(() => {

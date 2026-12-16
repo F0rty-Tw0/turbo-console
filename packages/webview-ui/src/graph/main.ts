@@ -1,3 +1,5 @@
+import iconFont from '@vscode/codicons/dist/codicon.ttf';
+
 import { REDUCED_MOTION_QUERY } from './common/flow.const.ts';
 import type { FlowControl, FlowEdgeGeometry } from './common/flow.type.ts';
 import { ATOM_CHIP_FONT_PX } from './common/graph-atom.const.ts';
@@ -79,7 +81,7 @@ const controllerOf = (glyphs: boolean): GraphController => {
   const glyphCards: CardMeasures = { regular: glyphMeasure, bold: boldGlyphMeasure };
   const plainCards: CardMeasures = { regular: measure, bold: boldMeasure };
   const cards = glyphs ? glyphCards : plainCards;
-  const fonts: GraphFonts = { family: fontFamily, glyphs, cards };
+  const fonts: GraphFonts = { family: fontFamily, glyphs, cards, icon: iconFont };
   const createView: GraphViewFactory = (container, handlers) => createGraphView(container, handlers, fonts);
   const controller = createGraphController({
     bridge,
@@ -158,7 +160,7 @@ const start = (glyphs: boolean): void => {
   observePage(controller, legend);
   bridge.onMessage(receive);
   bridge.ready();
-  exposeProbe(window, (): GraphProbe => createGraphProbe(controller.view, controller.facts));
+  exposeProbe(window, (): GraphProbe => createGraphProbe(controller.view, controller.facts, { background, iconFont }));
 };
 
 const loadCodicon = async (): Promise<unknown[]> => document.fonts.load(CODICON_FONT, GLYPH_CODE_POINTS.pass);

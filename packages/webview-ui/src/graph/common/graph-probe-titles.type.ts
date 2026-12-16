@@ -33,5 +33,15 @@ export type ProbeLink = {
   readonly target: string;
 };
 
-/** The export read: the label a node draws while an export is on. */
-export type ProbeExport = { readonly exportLabel: (id: string) => string };
+/** The export reads: the label a node draws while an export is on, the graph as an SVG document, and as a base64 PNG at scale 1. */
+export type ProbeExport = {
+  readonly exportLabel: (id: string) => string;
+  readonly exportSvg: () => string;
+  readonly exportPngAtOne: () => string;
+};
+
+/** What the export reads draw with: the graph's background colour now, and the codicon font file as base64. */
+export type ProbeExportSource = {
+  readonly background: () => string;
+  readonly iconFont: string;
+};

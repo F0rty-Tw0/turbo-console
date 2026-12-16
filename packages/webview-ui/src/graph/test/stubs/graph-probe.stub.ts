@@ -1,4 +1,5 @@
 import type { Position } from '../../../bridge/common/graph-state.type.ts';
+import type { ProbeExportSource } from '../../common/graph-probe-titles.type.ts';
 import type { GraphProbe } from '../../common/graph-probe.type.ts';
 import { NO_INSPECTION } from '../../common/inspection.const.ts';
 
@@ -26,6 +27,8 @@ export const GRAPH_PROBE_STUB: GraphProbe = {
   folderLinks: () => [],
   boxTitles: () => [],
   exportLabel: () => '',
+  exportSvg: () => '',
+  exportPngAtOne: () => '',
   toggleMs: () => null,
   atomToggleMs: () => null,
   controlsBuiltMs: () => null,
@@ -35,3 +38,6 @@ export const GRAPH_PROBE_STUB: GraphProbe = {
   pickingBuiltMs: () => null,
   traceMs: () => null
 };
+
+/** What a probe exports with: a dark background and a font file of three bytes. */
+export const PROBE_EXPORT_SOURCE_STUB: ProbeExportSource = { background: () => '#1f1f1f', iconFont: 'AAEC' };
