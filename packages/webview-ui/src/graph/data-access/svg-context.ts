@@ -1,9 +1,9 @@
-import { SvgContextState } from './svg-context-state.util.ts';
-import { colourMarkupOf, gradientMarkupOf, linearGradientOf } from './svg-paint.util.ts';
-import { IDENTITY_MATRIX, decimalsOf, lengthScaleOf, transformed } from './svg-path.util.ts';
-import { baselineShiftOf, familiesOf, textAnchorOf, textMarkupOf } from './svg-text.util.ts';
+import { SvgContextState } from './svg-context-state.ts';
 import type { FontMeasure, FontMetrics, Matrix, SvgGradient } from '../common/svg-context.type.ts';
 import type { Point } from '../common/widget.type.ts';
+import { IDENTITY_MATRIX, decimalsOf, lengthScaleOf, transformed } from '../utils/svg-geometry.util.ts';
+import { colourMarkupOf, gradientMarkupOf, linearGradientOf } from '../utils/svg-paint.util.ts';
+import { baselineShiftOf, familiesOf, textAnchorOf, textMarkupOf } from '../utils/svg-text.util.ts';
 
 const clearNothing: (...area: number[]) => void = () => undefined;
 

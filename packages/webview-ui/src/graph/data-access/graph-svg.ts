@@ -1,8 +1,8 @@
 import type { Core } from 'cytoscape';
 
+import { SvgContext } from './svg-context.ts';
 import type { FontMeasure, FontMetrics } from '../common/svg-context.type.ts';
-import { SvgContext } from '../utils/svg-context.util.ts';
-import { decimalsOf } from '../utils/svg-path.util.ts';
+import { decimalsOf } from '../utils/svg-geometry.util.ts';
 import { textMarkupOf } from '../utils/svg-text.util.ts';
 
 const ICON_FAMILY = 'codicon';

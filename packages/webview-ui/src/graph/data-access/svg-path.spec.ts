@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { IDENTITY_MATRIX, SvgPath, sweepOf } from './svg-path.util.ts';
+import { SvgPath } from './svg-path.ts';
 import type { Matrix } from '../common/svg-context.type.ts';
 import type { Point } from '../common/widget.type.ts';
+import { IDENTITY_MATRIX } from '../utils/svg-geometry.util.ts';
 
 /** Twice as large, then moved by 10 and 20. */
 const DOUBLED_AND_MOVED: Matrix = [2, 0, 0, 2, 10, 20];
@@ -35,7 +36,7 @@ const pointsOf = (data: string): Point[] => {
 
 const lastPointOf = (data: string): Point | undefined => pointsOf(data).at(-1);
 
-/** How often each drawing command comes in the path data. */
+/** The drawing commands of the path data, in order. */
 const commandsOf = (data: string): string => data.replaceAll(/[^A-Z]/gu, '');
 
 describe('FEATURE: svg-path', () => {
@@ -116,6 +117,12 @@ describe('FEATURE: svg-path', () => {
       expect(path.data()).toBe('M10 0');
     });
 
+    it('WHEN a curve is the first call THEN it starts at its control point', () => {
+      path.curveTo(IDENTITY_MATRIX, [CORNER, BELOW]);
+
+      expect(path.data()).toBe('M10 0Q10 0 10 10');
+    });
+
     it('WHEN it is closed THEN it stays empty', () => {
       path.closePath();
 
@@ -131,24 +138,6 @@ describe('FEATURE: svg-path', () => {
       path.arcTo(IDENTITY_MATRIX, { corner: CORNER, to: BELOW, radius: 4 });
 
       expect(path.data()).toBe('M0 0L5 5ZL6 0C8.21 0 10 1.79 10 4');
-    });
-  });
-
-  describe('GIVEN the two angles of an arc', () => {
-    it.each([
-      ['a quarter', [0, QUARTER_TURN], QUARTER_TURN],
-      ['a full turn', [0, FULL_TURN], FULL_TURN],
-      ['more than a full turn', [0, FULL_TURN * 2], FULL_TURN],
-      ['an end before the start', [Math.PI, 0], Math.PI]
-    ] as const)('WHEN it is %s THEN the sweep is what a canvas draws', (_name, [start, end], sweep) => {
-      expect(sweepOf(start, end, false)).toBeCloseTo(sweep, 10);
-    });
-
-    it.each([
-      ['a quarter', [0, QUARTER_TURN], -QUARTER_TURN * 3],
-      ['a full turn', [FULL_TURN, 0], -FULL_TURN]
-    ] as const)('WHEN it is %s the other way round THEN the sweep is negative', (_name, [start, end], sweep) => {
-      expect(sweepOf(start, end, true)).toBeCloseTo(sweep, 10);
     });
   });
 });

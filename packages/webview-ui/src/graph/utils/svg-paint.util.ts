@@ -1,5 +1,5 @@
 import { rgbaOf } from './colour-parse.util.ts';
-import { decimalsOf, transformed } from './svg-path.util.ts';
+import { decimalsOf, transformed } from './svg-geometry.util.ts';
 import { textMarkupOf } from './svg-text.util.ts';
 import type { GradientStop, Matrix, SvgGradient } from '../common/svg-context.type.ts';
 

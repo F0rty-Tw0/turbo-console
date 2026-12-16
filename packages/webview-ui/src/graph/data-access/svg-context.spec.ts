@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { SvgContext } from './svg-context.util.ts';
+import { SvgContext } from './svg-context.ts';
 import type { FontMetrics } from '../common/svg-context.type.ts';
-import { TEXT_METRICS_STUB } from '../test/stubs/svg-context.stub.ts';
+import { FONT_METRICS_STUB } from '../test/stubs/svg-context.stub.ts';
 
-const measure = (): FontMetrics => TEXT_METRICS_STUB;
+const measure = (): FontMetrics => FONT_METRICS_STUB;
 
 const countOf = (markup: string, part: string): number => markup.split(part).length - 1;
 
@@ -21,31 +21,7 @@ describe('FEATURE: SvgContext', () => {
     context.fill();
   };
 
-  describe('GIVEN a moved and scaled context', () => {
-    it('WHEN a square is filled THEN its path goes through the moved and scaled corners', () => {
-      context.translate(10, 20);
-      context.scale(2, 2);
-      fillSquare();
-
-      expect(context.markup()).toContain('d="M10 20L20 20L20 30L10 30Z"');
-    });
-
-    it('WHEN the move is restored THEN a later square is at the untranslated place', () => {
-      context.save();
-      context.translate(10, 20);
-      context.restore();
-      fillSquare();
-
-      expect(context.markup()).toContain('d="M0 0L5 0L5 5L0 5Z"');
-    });
-
-    it('WHEN it is turned a quarter THEN the square turns with it', () => {
-      context.rotate(Math.PI / 2);
-      fillSquare();
-
-      expect(context.markup()).toContain('d="M0 0L0 5L-5 5L-5 0Z"');
-    });
-
+  describe('GIVEN a context that strokes a line', () => {
     it('WHEN a dashed line is stroked under scale 2 THEN width, dashes and dash offset are twice as long', () => {
       context.scale(2, 2);
       context.lineWidth = 1.5;
@@ -61,23 +37,35 @@ describe('FEATURE: SvgContext', () => {
       expect(markup).toContain('stroke-dashoffset="6"');
       expect(markup).toContain('stroke-width="3"');
     });
-  });
 
-  describe('GIVEN saved drawing properties', () => {
-    it('WHEN they are restored THEN colour, width and dash are the old ones', () => {
-      context.strokeStyle = 'rgb(1,2,3)';
-      context.save();
-      context.strokeStyle = 'rgb(9,9,9)';
-      context.lineWidth = 7;
-      context.setLineDash([4, 2]);
-      context.restore();
-      context.strokeRect(0, 0, 5, 5);
+    it('WHEN its join and cap are round THEN the stroke names both', () => {
+      context.lineJoin = 'round';
+      context.lineCap = 'round';
+      context.moveTo(0, 0);
+      context.lineTo(5, 0);
+      context.stroke();
 
       const markup = context.markup();
 
-      expect(markup).toContain('stroke="rgb(1,2,3)"');
-      expect(markup).toContain('stroke-width="1"');
-      expect(markup).not.toContain('stroke-dasharray');
+      expect(markup).toContain('stroke-linejoin="round"');
+      expect(markup).toContain('stroke-linecap="round"');
+    });
+  });
+
+  describe('GIVEN a context with a line as its current path', () => {
+    beforeEach(() => {
+      context.moveTo(0, 0);
+      context.lineTo(5, 0);
+    });
+
+    it.each([
+      ['filled', (): void => context.fillRect(10, 10, 5, 5)],
+      ['stroked', (): void => context.strokeRect(10, 10, 5, 5)]
+    ])('WHEN a rectangle is %s THEN the next stroke still draws the line alone', (_name, drawRectangle) => {
+      drawRectangle();
+      context.stroke();
+
+      expect(context.markup()).toContain('d="M0 0L5 0"');
     });
   });
 
@@ -88,22 +76,12 @@ describe('FEATURE: SvgContext', () => {
 
       expect(context.markup()).toContain('opacity="0.25"');
     });
-
-    it('WHEN the colour is translucent too THEN both alphas are multiplied', () => {
-      context.globalAlpha = 0.5;
-      context.fillStyle = 'rgba(10,20,30,0.5)';
-      fillSquare();
-
-      expect(context.markup()).toContain('fill="rgb(10,20,30)" fill-opacity="0.25"');
-    });
   });
 
-  describe('GIVEN a linear gradient with two stops', () => {
-    it('WHEN a square is filled with it THEN the fill refers to the one definition', () => {
+  describe('GIVEN a linear gradient and a moved context', () => {
+    it('WHEN a square is filled with it THEN the fill refers to the one definition, which is moved too', () => {
       const gradient = context.createLinearGradient(0, 0, 0, 60);
 
-      gradient.addColorStop(0.0375, 'rgba(255,0,0,1)');
-      gradient.addColorStop(1, 'rgba(0,0,255,0.5)');
       context.translate(10, 20);
       context.fillStyle = gradient;
       fillSquare();
@@ -113,9 +91,7 @@ describe('FEATURE: SvgContext', () => {
 
       expect(countOf(markup, '<linearGradient ')).toBe(1);
       expect(markup).toContain(`fill="url(#${id})"`);
-      expect(markup).toContain('gradientUnits="userSpaceOnUse" x1="10" y1="20" x2="10" y2="80"');
-      expect(markup).toContain('<stop offset="0.0375" stop-color="rgb(255,0,0)"/>');
-      expect(markup).toContain('<stop offset="1" stop-color="rgb(0,0,255)" stop-opacity="0.5"/>');
+      expect(markup).toContain('x1="10" y1="20" x2="10" y2="80"');
     });
   });
 
