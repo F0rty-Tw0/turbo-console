@@ -66,8 +66,14 @@ const measuresOf = (sizes: Record<string, NodeSize>, titles: Record<string, numb
   return measures;
 };
 
-const unionOf = (left: RectPx, right: RectPx): RectPx =>
-  rectOf(Math.min(left.x1, right.x1), Math.min(left.y1, right.y1), Math.max(left.x2, right.x2), Math.max(left.y2, right.y2));
+const unionOf = (left: RectPx, right: RectPx): RectPx => {
+  const x1 = Math.min(left.x1, right.x1);
+  const y1 = Math.min(left.y1, right.y1);
+  const x2 = Math.max(left.x2, right.x2);
+  const y2 = Math.max(left.y2, right.y2);
+
+  return rectOf(x1, y1, x2, y2);
+};
 
 const centreIn = (positions: Positions, id: string): Position => {
   const centre = positions[id];
@@ -92,13 +98,18 @@ const rectIn = (rects: RectById, id: string): RectPx => {
   return rect;
 };
 
+/** How far a child's bounds reach past its body: half its 1 px border and Cytoscape's 1 px margin. */
+const CHILD_REACH_PX = 1.5;
+
 /** A box as Cytoscape derives it from its children: their bounds, at least the title wide, plus the padding. */
 const boxRectOf = (children: RectPx[], titleWidth: number): RectPx => {
   const content = children.reduce(unionOf);
-  const right = Math.max(content.x2, content.x1 + titleWidth);
+  const left = content.x1 - CHILD_REACH_PX;
+  const right = Math.max(content.x2 + CHILD_REACH_PX, left + titleWidth);
   const pad = FOLDER_PADDING_PX;
+  const padDown = pad + CHILD_REACH_PX;
 
-  return rectOf(content.x1 - pad, content.y1 - pad, right + pad, content.y2 + pad);
+  return rectOf(left - pad, content.y1 - padDown, right + pad, content.y2 + padDown);
 };
 
 /** Every leaf's rectangle, and every box's, children before parents. */
@@ -127,7 +138,13 @@ const gapOf = (left: RectPx, right: RectPx): number => {
 
 /** The smallest gap between any two of `ids`. */
 const closestOf = (rects: RectById, ids: string[]): number => {
-  const gaps = ids.flatMap((id, index) => ids.slice(index + 1).map((other) => gapOf(rectIn(rects, id), rectIn(rects, other))));
+  const gapsAfter = (id: string, index: number): number[] => {
+    const rect = rectIn(rects, id);
+    const others = ids.slice(index + 1);
+
+    return others.map((other) => gapOf(rect, rectIn(rects, other)));
+  };
+  const gaps = ids.flatMap(gapsAfter);
 
   return gaps.reduce((least, gap) => Math.min(least, gap), Infinity);
 };

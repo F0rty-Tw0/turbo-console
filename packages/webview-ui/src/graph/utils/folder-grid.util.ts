@@ -1,5 +1,5 @@
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
-import { FOLDER_PADDING_PX } from '../common/graph.const.ts';
+import { FOLDER_PADDING_PX, NODE_BORDER_PX } from '../common/graph.const.ts';
 import type { ModuleBox, ModuleLeaf, ModuleMeasures, ModuleScene } from '../common/module-scene.type.ts';
 
 /** A leaf, or a box with its content packed; `cells` is null for a leaf. */
@@ -24,6 +24,12 @@ type GridContent = {
 };
 
 const GRID_GAP_PX = 24;
+
+/** How far Cytoscape's bounds of a child reach past its body, on each side: half its border and a 1 px antialiasing margin. A box is drawn around those bounds. */
+const CHILD_REACH_PX = NODE_BORDER_PX / 2 + 1;
+
+/** From a box's left and top edge to the body of its first item. */
+const BOX_INSET_PX = FOLDER_PADDING_PX + CHILD_REACH_PX;
 
 /** How many times wider than high the rows aim to be. */
 const GRID_ASPECT = 1.5;
@@ -67,8 +73,9 @@ const contentOf = (items: GridItem[]): GridContent => {
 
 const boxItemOf = (box: ModuleBox, content: GridContent, measures: ModuleMeasures): GridItem => {
   const titleWidth = measures.titleWidthOf(box);
-  const width = Math.max(content.width, titleWidth) + 2 * FOLDER_PADDING_PX;
-  const height = content.height + 2 * FOLDER_PADDING_PX;
+  const reachWidth = content.width + 2 * CHILD_REACH_PX;
+  const width = Math.max(reachWidth, titleWidth) + 2 * FOLDER_PADDING_PX;
+  const height = content.height + 2 * BOX_INSET_PX;
   const item: GridItem = { id: box.id, width, height, cells: content.cells };
 
   return item;
@@ -109,7 +116,7 @@ export const folderGridOf = (scene: ModuleScene, measures: ModuleMeasures): Posi
       const y = originY + top;
 
       if (item.cells === null) entries.push([item.id, centreOf(item, x, y)]);
-      else place(item.cells, x + FOLDER_PADDING_PX, y + FOLDER_PADDING_PX);
+      else place(item.cells, x + BOX_INSET_PX, y + BOX_INSET_PX);
     }
   };
   const root = contentUnder(null);
