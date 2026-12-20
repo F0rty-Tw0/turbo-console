@@ -41,7 +41,7 @@ describe('FEATURE: collapsedLabelOf', () => {
     it('WHEN the label is built THEN it is cut by code point, not into a surrogate', () => {
       const label = collapsedLabelOf('😀'.repeat(20), 3, measureOf);
       const [firstLine = ''] = label.split('\n');
-      const characters = [...firstLine];
+      const characters = Array.from(firstLine);
 
       expect(firstLine).toBe(`${'😀'.repeat(7)}…`);
       expect(characters).toHaveLength(8);

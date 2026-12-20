@@ -26,7 +26,7 @@ const edgeOf = (source: string, target: string): GraphEdge => {
 const STATES: Record<string, ProbeState> = { n: 'normal', s: 'selected', h: 'highlighted', d: 'dimmed' };
 
 const statesIn = (letters: string): ProbeState[] => {
-  const letterList = [...letters];
+  const letterList = Array.from(letters);
 
   return letterList.map((letter: string): ProbeState => STATES[letter] ?? 'normal');
 };

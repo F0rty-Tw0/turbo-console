@@ -64,7 +64,7 @@ describe('FEATURE: script name', () => {
     });
 
     it('WHEN the passing names are scanned THEN none holds a shell metacharacter', () => {
-      const metaChars = [...METACHARACTERS];
+      const metaChars = Array.from(METACHARACTERS);
       const hasMeta = (name: string): boolean => metaChars.some((char) => name.includes(char));
 
       expect(passing.filter(hasMeta)).toStrictEqual([]);

@@ -64,7 +64,7 @@ const withoutOsc = (text: string): string => {
 
 const keptChars = (text: string, isKept: (char: string) => boolean): string => {
   const unescaped = stripVTControlCharacters(withoutOsc(text));
-  const chars = [...unescaped];
+  const chars = Array.from(unescaped);
 
   return chars.filter(isKept).join('');
 };

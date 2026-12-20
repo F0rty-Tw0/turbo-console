@@ -11,7 +11,7 @@ const shortTitleOf = (title: string, measure: (text: string) => number): string 
 
   if (titleFits) return title;
 
-  const points = [...title];
+  const points = Array.from(title);
 
   for (let length = points.length - 1; length > 0; length -= 1) {
     const prefix = points.slice(0, length).join('');

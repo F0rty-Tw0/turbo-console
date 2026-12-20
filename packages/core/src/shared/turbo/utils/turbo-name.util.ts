@@ -29,7 +29,7 @@ const escapedIfDropped = (char: string): string => {
 /** The name's first 200 characters, JSON-quoted, then on one plain line with every dropped character escaped. */
 const invalidName = (name: string, reason: string): TurboException => {
   const quoted = JSON.stringify(name.slice(0, MAX_ECHOED_LENGTH));
-  const chars = [...quoted];
+  const chars = Array.from(quoted);
   const echoed = chars.map(escapedIfDropped).join('');
 
   return new TurboException('invalid-argument', `invalid turbo name ${echoed}: ${reason}`);
@@ -43,7 +43,7 @@ export const assertTurboName = (name: string): void => {
 
   if (isFlagLike) throw invalidName(name, 'starts with -');
 
-  const chars = [...name];
+  const chars = Array.from(name);
   const hasControl = chars.some(isControl);
 
   if (hasControl) throw invalidName(name, 'contains a control character');
