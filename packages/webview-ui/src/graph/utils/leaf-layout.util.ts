@@ -1,11 +1,11 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { isElkLeaf } from './elk-flat-graph.util.ts';
-import { valueAt } from './typed-array.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { CLEAR_WIDTH_FACTOR, CLEAR_WIDTH_FLOOR_PX } from '../common/clear-lines.const.ts';
 import type { LeafLayout } from '../common/clear-lines.type.ts';
 import { WRAPPER_ID_PREFIX } from '../common/graph.const.ts';
+import { isElkLeaf } from './elk-flat-graph.util.ts';
+import { valueAt } from './typed-array.util.ts';
 
 type PlacedLeaf = {
   readonly leaf: ElkNode;

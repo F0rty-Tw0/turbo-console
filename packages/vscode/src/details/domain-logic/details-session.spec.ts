@@ -1,7 +1,6 @@
 import { TurboException } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DetailsSession } from './details-session.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { flushSettles } from '../../roots/test/utils/deferred-ports.spec.util.ts';
@@ -23,6 +22,7 @@ import {
   WEB_BUILD_TASK_STUB
 } from '../test/stubs/details-model.stub.ts';
 import { deferDryRuns, dryRunAt, postedOf, postedPhasesOf } from '../test/utils/deferred-dry-runs.spec.util.ts';
+import { DetailsSession } from './details-session.ts';
 
 const ABORTED = new TurboException('failed', 'This operation was aborted');
 const OTHER_FOLDER = { root: '/other', name: 'other' };

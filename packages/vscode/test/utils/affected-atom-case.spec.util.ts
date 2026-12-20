@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 
 import type { TaskKind } from '@turbo-console/repo-gen';
 
+import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
+import { WORD_DEPENDENCY } from '../common/affected.const.ts';
+import type { AffectedMarkKind, AffectedScene } from '../common/affected.type.ts';
+import type { ShownPackage, ShownTask } from '../common/launch.type.ts';
 import { allEditsOf } from './affected-edit-set.spec.util.ts';
 import { isAtomTest } from './affected-edits.spec.util.ts';
 import { expectedAffected } from './affected-oracle.spec.util.ts';
@@ -10,11 +15,6 @@ import { descriptionIfAny, packageOfTask } from './prediction-scene.spec.util.ts
 import { step } from './suite-env.spec.util.ts';
 import { tooltipLinesOf } from './tree-polish-tree.spec.util.ts';
 import { packageNodeNamed } from './tree-walk.spec.util.ts';
-import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
-import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
-import { WORD_DEPENDENCY } from '../common/affected.const.ts';
-import type { AffectedMarkKind, AffectedScene } from '../common/affected.type.ts';
-import type { ShownPackage, ShownTask } from '../common/launch.type.ts';
 
 /** The package A4 reads and its umbrella task. */
 type AtomTestScene = {

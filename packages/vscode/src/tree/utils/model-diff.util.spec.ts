@@ -1,8 +1,8 @@
 import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { diffModels } from './model-diff.util.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { diffModels } from './model-diff.util.ts';
 
 const withPackages = (packages: PackageNode[]): WorkspaceModel => {
   const model: WorkspaceModel = { ...WORKSPACE_MODEL_STUB, packages };

@@ -1,5 +1,8 @@
+import type { WebviewMessage } from '../src/bridge/common/details-message.type.ts';
+import type { PackageDetails, RunView, TaskCard } from '../src/bridge/common/details-state.type.ts';
+import { RUN_SWAP_HOLD_MS } from '../src/details/common/run-view.const.ts';
 import { expect, test } from './details.fixture.ts';
-import { CONTINUOUS_CHIP, FULL_TERMS, RUNNING_ICON_COLOR } from './test/common/details.const.ts';
+import { CONTINUOUS_CHIP, FOCUS_KEPT_CASES, FULL_TERMS, RUNNING_ICON_COLOR } from './test/common/details.const.ts';
 import {
   HOSTILE_NAME_STUB,
   MISSING_PACKAGE_STUB,
@@ -10,9 +13,6 @@ import {
   TASK_CARD_STUB
 } from './test/stubs/details-state.stub.ts';
 import { packageWithTasks, taskNames } from './test/utils/details-state.spec.util.ts';
-import type { WebviewMessage } from '../src/bridge/common/details-message.type.ts';
-import type { PackageDetails, RunView, TaskCard } from '../src/bridge/common/details-state.type.ts';
-import { RUN_SWAP_HOLD_MS } from '../src/details/common/run-view.const.ts';
 
 const AC1 = { description: 'AC1', type: 'requirement' };
 const AC4 = { description: 'AC4', type: 'requirement' };
@@ -35,8 +35,6 @@ const PENDING_CARD: TaskCard = { ...TASK_CARD_STUB, definition: null, cacheStatu
 const LOADING_STATE: PackageDetails = { ...PACKAGE_DETAILS_STUB, dryRun: 'loading', tasks: [PENDING_CARD] };
 
 const SHORT_LOADING_STATE: PackageDetails = { ...PACKAGE_DETAILS_STUB, dryRun: 'loading', tasks: [] };
-
-const FOCUS_KEPT_LABELS = ['Refresh', 'Run build', 'Copy command for build'];
 
 const ALL_ACTIONS_POSTED: WebviewMessage[] = [
   { type: 'ready' },
@@ -219,15 +217,15 @@ test.describe('FEATURE: package details page', () => {
     await test.step('THEN the Stop button has focus', async (): Promise<void> => detailsPage.expectFocused('Stop build'));
   });
 
-  for (const label of FOCUS_KEPT_LABELS) {
-    test(`GIVEN focus on ${label}, a new state keeps it there`, async ({ detailsPage }): Promise<void> => {
+  for (const { label, title, focusStep, keptStep } of FOCUS_KEPT_CASES) {
+    test(title, async ({ detailsPage }): Promise<void> => {
       await test.step('WHEN the page shows the state', async (): Promise<void> => detailsPage.open(PACKAGE_DETAILS_STUB));
 
-      await test.step(`AND ${label} is focused`, async (): Promise<void> => detailsPage.focusButton(label));
+      await test.step(focusStep, async (): Promise<void> => detailsPage.focusButton(label));
 
       await test.step('AND the host posts a new state', async (): Promise<void> => detailsPage.sendState(PACKAGE_DETAILS_STUB));
 
-      await test.step(`THEN ${label} still has focus`, async (): Promise<void> => detailsPage.expectFocused(label));
+      await test.step(keptStep, async (): Promise<void> => detailsPage.expectFocused(label));
     });
   }
 

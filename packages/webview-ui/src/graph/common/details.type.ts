@@ -1,3 +1,5 @@
+import type { ManifestEntry } from '../../bridge/common/graph-message.type.ts';
+import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { ImportsViewModel } from './details-imports.type.ts';
 import type {
   BundleDetails,
@@ -13,8 +15,6 @@ import type {
 } from './details-view.type.ts';
 import type { GraphIconId } from './graph-icon.type.ts';
 import type { TraceDirection } from './trace.type.ts';
-import type { ManifestEntry } from '../../bridge/common/graph-message.type.ts';
-import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 
 /** One line of the empty view's guide: an icon, what can be selected, and how. */
 export type GuideItem = {

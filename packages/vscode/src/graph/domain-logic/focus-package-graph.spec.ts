@@ -2,9 +2,9 @@ import type { GraphHostMessage } from '@turbo-console/webview-ui';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { focusPackageInGraph } from './focus-package-graph.ts';
 import { viewMock } from '../../shared/test/mocks/panel-view.mock.ts';
 import type { GraphOpener, OpenGraphPanel, RootPickPorts } from '../common/graph-panel.type.ts';
+import { focusPackageInGraph } from './focus-package-graph.ts';
 
 const OPEN_FAILED_TEXT = 'Could not open the Package Graph. See Output.';
 const PACKAGE_ROW = { kind: 'pkg', root: '/r', packageName: 'web' };

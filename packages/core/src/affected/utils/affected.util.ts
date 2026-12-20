@@ -1,17 +1,16 @@
-import { affectedDetailOf } from './affected-detail.util.ts';
 import { compareText } from '../../shared/text/utils/compare-text.util.ts';
 import type { AffectedTasks } from '../../shared/turbo/common/turbo.type.ts';
 import { assertTurboName } from '../../shared/turbo/utils/turbo-name.util.ts';
 import type { AffectedMode } from '../../workspace/common/workspace-model.type.ts';
 import type { AffectedResult, AffectedTask, ReadAffectedOptions } from '../common/affected.type.ts';
+import { affectedDetailOf } from './affected-detail.util.ts';
 
 type ChangedTask = AffectedTasks['data']['affectedTasks']['items'][number];
 
 const compareIds = (left: AffectedTask, right: AffectedTask): number => compareText(left.id, right.id);
 
 const toAffectedTask = (item: ChangedTask): AffectedTask => {
-  // eslint-disable-next-line no-underscore-dangle -- GraphQL's own __typename key, copied from turbo's output.
-  const reason = item.reason.__typename;
+  const { __typename: reason } = item.reason;
   const detail = affectedDetailOf(item.reason);
   const task: AffectedTask = { id: item.fullName, reason, detail };
 

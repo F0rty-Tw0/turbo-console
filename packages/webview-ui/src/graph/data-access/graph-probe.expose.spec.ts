@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { exposeProbe } from './graph-probe.ts';
 import type { GraphProbe, ProbeHost } from '../common/graph-probe.type.ts';
 import { GRAPH_PROBE_STUB } from '../test/stubs/graph-probe.stub.ts';
+import { exposeProbe } from './graph-probe.ts';
 
 describe('FEATURE: exposeProbe', () => {
   describe.each([

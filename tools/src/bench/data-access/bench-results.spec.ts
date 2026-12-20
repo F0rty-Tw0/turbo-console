@@ -5,10 +5,10 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { writeBenchResults } from './bench-results.ts';
 import { benchResultsSchema } from '../common/bench.schema.ts';
 import type { BenchResult } from '../common/bench.type.ts';
 import { FS_SPEC_TIMEOUT_MS } from '../test/common/bench.const.ts';
+import { writeBenchResults } from './bench-results.ts';
 
 const RESULT: BenchResult = { name: 'core/parse', medianNs: 1500, samples: 25, gate: true };
 

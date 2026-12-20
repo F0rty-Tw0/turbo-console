@@ -5,12 +5,12 @@ import type { ModuleEnd } from '@turbo-console/webview-ui';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { GraphLookups, isLookupMessage } from './graph-lookups.ts';
 import type { ExplainRequest, GraphPorts, LookupGate, LookupRequest } from '../common/graph.type.ts';
 import { graphPortsMock } from '../test/mocks/graph-ports.mock.ts';
 import { GRAPH_STATE_STUB } from '../test/stubs/graph-model.stub.ts';
 import { importScanOf } from '../test/utils/import-scan.spec.util.ts';
 import { pendingScanOf } from '../test/utils/import-scans.spec.util.ts';
+import { GraphLookups, isLookupMessage } from './graph-lookups.ts';
 
 const WEB_TO_A: ExplainRequest = { type: 'explainEdge', source: 'web', target: 'a' };
 const WEB_TO_X: ExplainRequest = { type: 'explainEdge', source: 'web', target: '@org/x' };

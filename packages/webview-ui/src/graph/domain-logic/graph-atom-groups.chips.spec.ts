@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphAtomGroups } from './graph-atom-groups.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { AtomChipBox } from '../common/atom-chips.type.ts';
 import type { AtomRig } from '../test/common/graph-atom-groups.type.ts';
@@ -8,6 +7,7 @@ import { atomChipsMock } from '../test/mocks/atom-chips.mock.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { layerRowAt, layerRowsOf, textRowOf } from '../test/utils/atom-chips.spec.util.ts';
 import { BASE, E2E_CI, LIB_CI, SIZES, TASKS, atomRigOf, layoutOf, statesOf } from '../test/utils/graph-atom-groups.spec.util.ts';
+import { GraphAtomGroups } from './graph-atom-groups.ts';
 
 const UMBRELLA = 'app#e2e-ci';
 

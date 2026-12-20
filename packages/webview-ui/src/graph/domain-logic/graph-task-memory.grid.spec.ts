@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphTaskMemory } from './graph-task-memory.ts';
 import type { GraphReady, GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { TaskMemoryModes } from '../common/graph-task.type.ts';
@@ -12,6 +11,7 @@ import {
   WEB_LINT_STUB
 } from '../test/stubs/graph-task.stub.ts';
 import { scriptOf } from '../test/utils/shown-set.spec.util.ts';
+import { GraphTaskMemory } from './graph-task-memory.ts';
 
 /** `web#lint` as a package script, not a turbo task. */
 const SCRIPT_STUB: GraphTask = { ...WEB_LINT_STUB, isTurboTask: false };

@@ -3,7 +3,6 @@ import type { GraphHostMessage } from '@turbo-console/webview-ui';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { showTaskGraph } from './show-task-graph.ts';
 import type { Coordinator, Roots } from '../../roots/common/coordinator.type.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
@@ -16,6 +15,7 @@ import type { GraphOpener, OpenGraphPanel, RootPickPorts } from '../common/graph
 import { SCRIPTS_HIDDEN_TEXT } from '../common/graph.const.ts';
 import { GRAPH_ATOM_MODEL_STUB } from '../test/stubs/graph-atom-model.stub.ts';
 import { GRAPH_LOADED_STUB, GRAPH_MODEL_STUB, SCRIPT_MODEL_STUB, SCRIPT_ONLY_MODEL_STUB } from '../test/stubs/graph-model.stub.ts';
+import { showTaskGraph } from './show-task-graph.ts';
 
 const OTHER_FOLDER = { root: '/other', name: 'other' };
 const OPEN_FAILED_TEXT = 'Could not open the Package Graph. See Output.';

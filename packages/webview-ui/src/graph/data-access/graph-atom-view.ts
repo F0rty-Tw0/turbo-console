@@ -1,7 +1,5 @@
 import type { Core, ElementDefinition, EventObjectNode, NodeSingular } from 'cytoscape';
 
-import { atomBoxOf } from './graph-atom-box.ts';
-import { reframeBox, unframeBox } from './graph-task-frames.ts';
 import type { GraphAtomCounts, GraphAtomOutcome } from '../../bridge/common/graph-atoms-message.type.ts';
 import type { GraphAtomFile, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { atomCountsText } from '../../bridge/utils/atom-counts-text.util.ts';
@@ -20,6 +18,8 @@ import { TASK_CARD_CLASS } from '../common/graph-card.const.ts';
 import { TASK_NODE_CLASS } from '../common/graph-task.const.ts';
 import type { AtomCanvas } from '../common/task-canvas.type.ts';
 import { moreIdOf } from '../utils/atom-spec.util.ts';
+import { atomBoxOf } from './graph-atom-box.ts';
+import { reframeBox, unframeBox } from './graph-task-frames.ts';
 
 const OUTCOME_CLASSES = Object.values(ATOM_OUTCOME_CLASSES).join(' ');
 

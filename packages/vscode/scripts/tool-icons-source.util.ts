@@ -5,10 +5,10 @@ import { fileURLToPath } from 'node:url';
 import { en } from 'zod/locales';
 import { prettifyError } from 'zod/mini';
 
+import type { ToolGlyph, ToolSpec } from '../src/tool/common/tool.type.ts';
 import { ALLOWED_LICENSES, ATTRIBUTION_LICENSES, ICON_VIEW_BOX } from './common/tool-icons.const.ts';
 import { iconSchema, listedIconsSchema, manifestSchema } from './common/tool-icons.schema.ts';
 import type { GlyphSource, IconData, ListedIcon } from './common/tool-icons.type.ts';
-import type { ToolGlyph, ToolSpec } from '../src/tool/common/tool.type.ts';
 
 const PATH_TAG = /<path/g;
 

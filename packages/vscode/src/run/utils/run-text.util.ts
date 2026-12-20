@@ -1,10 +1,10 @@
 import type { PackageManager } from '@turbo-console/core';
 
-import { sourceText } from './source-text.util.ts';
 import { LABEL_MAX } from '../../shared/common/text.const.ts';
 import { toastText } from '../../shared/utils/link-safe.util.ts';
 import { logTextOf } from '../../shared/utils/log-text.util.ts';
 import { START_TIMEOUT_MS } from '../common/run.const.ts';
+import { sourceText } from './source-text.util.ts';
 
 const SECONDS = START_TIMEOUT_MS / 1000;
 

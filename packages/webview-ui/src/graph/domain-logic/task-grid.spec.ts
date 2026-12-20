@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { TaskGrid } from './task-grid.ts';
 import type { TaskNaming } from '../common/graph-task.type.ts';
 import type { TaskGridFacts } from '../common/task-grid.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
@@ -9,6 +8,7 @@ import { taskGridBuildMock } from '../test/mocks/task-grid-build.mock.ts';
 import { GRID_NAMING_STUB, GRID_TASKS_STUB, TASK_GRID_FACTS_STUB } from '../test/stubs/task-grid.stub.ts';
 import { pressKey } from '../test/utils/key-events.spec.util.ts';
 import { checkAt, nameAt, tick } from '../test/utils/task-grid-cells.spec.util.ts';
+import { TaskGrid } from './task-grid.ts';
 
 type GridRig = {
   readonly list: HTMLElement;

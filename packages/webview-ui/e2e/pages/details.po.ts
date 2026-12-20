@@ -1,13 +1,13 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { PageDiagnostics } from './page-diagnostics.po.ts';
-import { ShellNavigation } from './shell-navigation.po.ts';
-import { TaskCardSection } from './task-card.po.ts';
 import type { HostMessage, WebviewMessage } from '../../src/bridge/common/details-message.type.ts';
 import type { DetailsState, RunView } from '../../src/bridge/common/details-state.type.ts';
 import { CODICON_LOADED, HOST_API_STUB, SHELL_ORIGIN } from '../common/shell.const.ts';
 import { detailsDistMock } from '../test/mocks/details-dist.mock.ts';
+import { PageDiagnostics } from './page-diagnostics.po.ts';
+import { ShellNavigation } from './shell-navigation.po.ts';
+import { TaskCardSection } from './task-card.po.ts';
 
 const postToPage = (message: HostMessage): void => window.postMessage(message, '*');
 

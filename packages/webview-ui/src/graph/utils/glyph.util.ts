@@ -1,9 +1,9 @@
-import { predictionClassOf } from './prediction-class.util.ts';
 import { RUN_STATES } from '../../bridge/common/graph-message.const.ts';
 import type { GraphRunState } from '../../bridge/common/graph-state.type.ts';
 import { ATOM_OUTCOME_CLASSES } from '../common/graph-atom.const.ts';
 import { GLYPH_CODE_POINTS } from '../common/graph-glyph.const.ts';
 import { LIVE_RUN_STATES, RUN_CLASS_PREFIX, RUN_STATE_ICONS } from '../common/graph-task.const.ts';
+import { predictionClassOf } from './prediction-class.util.ts';
 
 const runStateOf = (classes: string[], states: GraphRunState[]): GraphRunState | undefined => {
   const state = states.find((candidate) => classes.includes(`${RUN_CLASS_PREFIX}${candidate}`));

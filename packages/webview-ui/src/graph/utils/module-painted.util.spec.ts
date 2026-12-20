@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { heldOf, keepsSelection, paintTargetOf } from './module-painted.util.ts';
-import { moduleSceneOf } from './module-scene.util.ts';
-import { moduleTreeOf } from './module-tree.util.ts';
 import type { ModuleSelection } from '../../bridge/common/graph-view-state.type.ts';
 import type { ModuleBox, ModuleDirLeaf, ModuleScene, ModuleShown } from '../common/module-scene.type.ts';
 import { ALL_SHOWN_STUB, MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
 import { link, node } from '../test/utils/module-selections.spec.util.ts';
+import { heldOf, keepsSelection, paintTargetOf } from './module-painted.util.ts';
+import { moduleSceneOf } from './module-scene.util.ts';
+import { moduleTreeOf } from './module-tree.util.ts';
 
 /** Whether the choice is kept, and what it paints. */
 type KeptAndTarget = [boolean, ModuleSelection | null];

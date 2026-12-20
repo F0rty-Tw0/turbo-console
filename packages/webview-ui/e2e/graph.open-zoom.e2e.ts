@@ -1,12 +1,12 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { FIT_PADDING_PX, OPEN_ZOOM_FLOOR } from '../src/graph/common/graph-layout.const.ts';
+import { FIT_LABEL, RELAYOUT_LABEL } from '../src/graph/common/graph.const.ts';
 import type { ViewportSize } from './common/playwright.type.ts';
 import { test } from './graph-open-zoom.fixture.ts';
 import { FLAT_SAVED_STUB } from './test/stubs/graph-saved.stub.ts';
 import { largeState } from './test/utils/graph-large.spec.util.ts';
 import { targetLikeState } from './test/utils/graph-target-like.spec.util.ts';
 import { taskCanvasShotSetup } from './test/utils/graph-task-canvas.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { FIT_PADDING_PX, OPEN_ZOOM_FLOOR } from '../src/graph/common/graph-layout.const.ts';
-import { FIT_LABEL, RELAYOUT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const U6E = { description: 'U6e D10 AC2 AC5', type: 'requirement' };
 

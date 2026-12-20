@@ -2,13 +2,13 @@ import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { registerWatchers } from './register-watchers.ts';
 import type { LoadDeps, RootFolder, SessionPorts } from '../../roots/common/root.type.ts';
 import { RootsSession } from '../../roots/domain-logic/roots-session.ts';
 import { WORKSPACE_MODEL_STUB } from '../../roots/test/stubs/root.stub.ts';
 import { sessionPortsWith } from '../../roots/test/utils/session-ports.spec.util.ts';
 import { DEBOUNCE_MS } from '../common/watch.const.ts';
 import type { RootWatchers, WatchPorts, WatchRoot } from '../common/watch.type.ts';
+import { registerWatchers } from './register-watchers.ts';
 
 const A_FOLDER: RootFolder = { root: '/a', name: 'a' };
 

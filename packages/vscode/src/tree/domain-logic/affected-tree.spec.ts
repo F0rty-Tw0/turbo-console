@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { AffectedTree } from './affected-tree.ts';
 import type { RootChange } from '../../roots/common/coordinator.type.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
@@ -10,6 +9,7 @@ import type { TreeNode, TreePorts } from '../common/tree-node.type.ts';
 import type { SharedAffectedFake } from '../test/common/shared-affected-fake.type.ts';
 import { sharedAffectedMock } from '../test/mocks/shared-affected.mock.ts';
 import { ROOT_FOLDER_STUB } from '../test/stubs/root-state.stub.ts';
+import { AffectedTree } from './affected-tree.ts';
 
 const ROOT_B: RootFolder = { root: '/other', name: 'other' };
 

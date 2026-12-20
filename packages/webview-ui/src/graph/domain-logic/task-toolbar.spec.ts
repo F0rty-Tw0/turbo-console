@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { TaskToolbar } from './task-toolbar.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { TaskDetailsModel } from '../common/task-details.type.ts';
 import type { TaskToolbarElements } from '../common/task-toolbar.type.ts';
@@ -12,6 +11,7 @@ import { TASK_DETAILS_STUB } from '../test/stubs/task-details.stub.ts';
 import { accessLogOf } from '../test/utils/access-log.spec.util.ts';
 import { isShownButton, taskButtonsOf } from '../test/utils/node-toolbar.spec.util.ts';
 import { latestOf, stopsOf, taskToolbarRigOf } from '../test/utils/task-toolbar.spec.util.ts';
+import { TaskToolbar } from './task-toolbar.ts';
 
 type CountCase = {
   readonly title: string;

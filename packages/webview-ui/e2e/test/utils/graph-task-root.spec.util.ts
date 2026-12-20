@@ -1,6 +1,6 @@
+import type { GraphPackage, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
 import { packageOf } from './graph-package.spec.util.ts';
 import { taskOf } from './graph-task-of.spec.util.ts';
-import type { GraphPackage, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
 
 const APP_RECORD = packageOf('@org/app', 'packages/app', [], 1);
 

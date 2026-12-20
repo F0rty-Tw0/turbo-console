@@ -1,6 +1,6 @@
+import type { LayoutGrouping } from '../../../bridge/common/graph-message.type.ts';
 import type { StraightLines } from './straight-lines.type.ts';
 import type { U0PackageView } from './u0-workspace.type.ts';
-import type { LayoutGrouping } from '../../../bridge/common/graph-message.type.ts';
 
 const PKG_FLAT_BASELINE: StraightLines = { crossings: 17, width: 649.9954376220703 };
 

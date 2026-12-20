@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { filteredCandidatesOf, firstCandidateOf, litCandidatesOf } from './candidate-filter.util.ts';
 import type { GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { TraceCandidate, TraceCandidates } from '../common/trace.type.ts';
+import { filteredCandidatesOf, firstCandidateOf, litCandidatesOf } from './candidate-filter.util.ts';
 
 const candidateOf = (label: string): TraceCandidate => {
   const [name = '', steps = ''] = label.split(':');

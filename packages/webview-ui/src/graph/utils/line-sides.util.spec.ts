@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { leafLayoutOf } from './leaf-layout.util.ts';
-import { fanSidesOf, lineSidesOf } from './line-sides.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { COLUMN_GRAPH_STUB, COLUMN_POSITIONS_STUB, ROW_POSITIONS_STUB } from '../test/stubs/clear-lines.stub.ts';
 import { fanOf } from '../test/utils/clear-lines-graph.spec.util.ts';
+import { leafLayoutOf } from './leaf-layout.util.ts';
+import { fanSidesOf, lineSidesOf } from './line-sides.util.ts';
 
 /** Leaf index of m1 in `fanOf(4)`: t, m0, b0, m1. */
 const FAN_MIDDLE = 3;

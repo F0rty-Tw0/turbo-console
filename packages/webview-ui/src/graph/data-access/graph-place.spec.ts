@@ -1,11 +1,11 @@
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { setBoxes } from './graph-boxes.ts';
-import { centresOf, moveNodes, placeNodes } from './graph-place.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { boxedCyMock } from '../test/mocks/folder-boxes.mock.ts';
 import { BOX_GROUPS_STUB } from '../test/stubs/folder-boxes.stub.ts';
+import { setBoxes } from './graph-boxes.ts';
+import { centresOf, moveNodes, placeNodes } from './graph-place.ts';
 
 const A_AT: Position = { x: 10, y: 20 };
 

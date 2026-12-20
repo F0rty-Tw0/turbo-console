@@ -3,7 +3,6 @@ import { basename } from 'node:path';
 import type { RunTasksMatch } from '@turbo-console/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RunSession } from './run-session.ts';
 import type { RootChange } from '../../roots/common/coordinator.type.ts';
 import { flush } from '../../tree/test/utils/atom-load.spec.util.ts';
 import type { RunLogPorts } from '../common/run-log-tail.type.ts';
@@ -22,6 +21,7 @@ import {
 import { TURBO_ARGS_STUB } from '../test/stubs/run.stub.ts';
 import { endChangeWindow, fakeChangeWindows } from '../test/utils/run-log-change-window.spec.util.ts';
 import { LIVE_DIR, LIVE_FILE, liveSessionOf } from '../test/utils/run-session-live.spec.util.ts';
+import { RunSession } from './run-session.ts';
 
 const PARTS: LiveParts = { sessionOf: (ports) => new RunSession(ports, []), tailsOf: (ports) => new RunLogTails(ports) };
 

@@ -1,11 +1,11 @@
+import type { ProbeFolder, ProbeFolderLink } from '../../../src/graph/common/graph-probe.type.ts';
+import type { FolderLinkCounts, LinkAndLine, LinkEndOnFolder, LinkRead } from '../../common/graph-folder-links.type.ts';
+import type { LinkEnds } from '../../common/playwright.type.ts';
 import { isInside, pointBoxOf } from './element-rect.spec.util.ts';
 import { boxRectOf } from './graph-folders.spec.util.ts';
 import { foreignBoxHitsOf } from './graph-foreign-boxes.spec.util.ts';
 import { lineSegmentsOf } from './graph-geometry.spec.util.ts';
 import { crossesBox, shrunkBy, throughNodeCountOf } from './graph-lines.spec.util.ts';
-import type { ProbeFolder, ProbeFolderLink } from '../../../src/graph/common/graph-probe.type.ts';
-import type { FolderLinkCounts, LinkAndLine, LinkEndOnFolder, LinkRead } from '../../common/graph-folder-links.type.ts';
-import type { LinkEnds } from '../../common/playwright.type.ts';
 
 /** How far inside a node's box a link must reach to count as passing through it, in page px. */
 const THROUGH_INSET_PX = 2;

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { predictionTasksOf } from './prediction-tasks.util.ts';
 import { dryStateOf } from '../test/utils/atom-load.spec.util.ts';
 import { uncachedStateOf } from '../test/utils/prediction-model.spec.util.ts';
+import { predictionTasksOf } from './prediction-tasks.util.ts';
 
 const REQUESTED = new Map([
   ['@fx/a#build', '@fx/a'],

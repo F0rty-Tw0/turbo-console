@@ -1,8 +1,6 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
-import { elkGraphOf } from './elk-graph.util.ts';
-import { packComponentsOf } from './elk-pack.util.ts';
 import { LAYERING_DEFAULT } from '../common/graph-layout.const.ts';
 import { optionValuesOf, sizeOf } from '../test/utils/elk-options.spec.util.ts';
 import {
@@ -18,6 +16,8 @@ import {
   wrapperMemberIdsOf
 } from '../test/utils/elk-pack.spec.util.ts';
 import { childrenOf, idsOf } from '../test/utils/folder-boards.spec.util.ts';
+import { elkGraphOf } from './elk-graph.util.ts';
+import { packComponentsOf } from './elk-pack.util.ts';
 
 const firstCodePointOf = (id: string): number | undefined => id.codePointAt(0);
 

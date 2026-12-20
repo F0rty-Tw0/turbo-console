@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
-import { packageStates } from './details-posted.spec.util.ts';
-import { lastGraphState, pooledIdsOf, postedShowPackages, postedShowTasks } from './graph-posted.spec.util.ts';
-import { step, waitFor } from './suite-env.spec.util.ts';
 import type { GraphPanelInfo, TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import { OPEN_COMMAND } from '../common/details.const.ts';
 import { ALL_TASKS_COMMAND, FOCUS_COMMAND, TASK_ID } from '../common/graph.const.ts';
 import type { GraphScene } from '../common/graph.type.ts';
+import { packageStates } from './details-posted.spec.util.ts';
+import { lastGraphState, pooledIdsOf, postedShowPackages, postedShowTasks } from './graph-posted.spec.util.ts';
+import { step, waitFor } from './suite-env.spec.util.ts';
 
 const showTasksCountOf = (api: TurboConsoleApi, root: string): number => {
   const posted = api.graph.posted(root);

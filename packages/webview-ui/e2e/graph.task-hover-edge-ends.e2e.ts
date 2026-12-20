@@ -1,3 +1,4 @@
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { dirtyEdgeEndsNow } from './test/utils/graph-edge-ends.spec.util.ts';
 import {
@@ -5,7 +6,6 @@ import {
   targetLikeHubSavedState,
   targetLikeTasksState
 } from './test/utils/graph-target-like-tasks.spec.util.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const HOVER_FLOW = { description: 'M4-5a spec 6.8', type: 'requirement' };
 

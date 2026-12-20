@@ -1,3 +1,9 @@
+import type { UnknownRecord } from '../../bridge/common/bridge.type.ts';
+import { TASK_COUNT_MAX } from '../../bridge/common/graph-message.const.ts';
+import type { GraphHostMessage } from '../../bridge/common/graph-message.type.ts';
+import { isCount } from '../../bridge/utils/number.util.ts';
+import { isRecord } from '../../bridge/utils/record.util.ts';
+import { isString } from '../../bridge/utils/string.util.ts';
 import { isEdgeExplained } from './edge-explained.util.ts';
 import { isEdgeImports } from './edge-imports.util.ts';
 import {
@@ -11,12 +17,6 @@ import {
 } from './graph-task-shape.util.ts';
 import { isModuleSitesMessage } from './module-sites.util.ts';
 import { isPackageModules } from './package-modules.util.ts';
-import type { UnknownRecord } from '../../bridge/common/bridge.type.ts';
-import { TASK_COUNT_MAX } from '../../bridge/common/graph-message.const.ts';
-import type { GraphHostMessage } from '../../bridge/common/graph-message.type.ts';
-import { isCount } from '../../bridge/utils/number.util.ts';
-import { isRecord } from '../../bridge/utils/record.util.ts';
-import { isString } from '../../bridge/utils/string.util.ts';
 
 const isEdge = (value: unknown): boolean => {
   if (!isRecord(value)) return false;

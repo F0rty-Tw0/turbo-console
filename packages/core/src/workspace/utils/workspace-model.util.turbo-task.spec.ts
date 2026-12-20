@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildWorkspaceModel } from './workspace-model.util.ts';
 import type { GraphPackage } from '../../shared/turbo/common/turbo.type.ts';
 import type { TaskPresence, TurboConfigFile, TurboConfigOk } from '../common/turbo-config.type.ts';
 import type { ModelSource, TaskNode, WorkspaceModel } from '../common/workspace-model.type.ts';
@@ -8,6 +7,7 @@ import { MODEL_SOURCE_STUB } from '../test/stubs/model-source.stub.ts';
 import { configError } from '../test/utils/config-error.spec.util.ts';
 import { graphPackage, graphTask, packageGraph } from '../test/utils/graph.spec.util.ts';
 import { taskOf } from '../test/utils/model-task.spec.util.ts';
+import { buildWorkspaceModel } from './workspace-model.util.ts';
 
 const COMMAND = 'node -e 0';
 

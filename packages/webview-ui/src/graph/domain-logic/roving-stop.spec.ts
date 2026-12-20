@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { followFocus, moveStopOnKey, writeStops } from './roving-stop.ts';
 import type { RovingButtons, RovingEntry } from '../common/widget.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { pressKey } from '../test/utils/key-events.spec.util.ts';
+import { followFocus, moveStopOnKey, writeStops } from './roving-stop.ts';
 
 type Kind = 'first' | 'second' | 'third' | 'missing';
 

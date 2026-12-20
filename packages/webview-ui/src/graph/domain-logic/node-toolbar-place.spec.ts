@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { placeToolbarRoot, releaseFocusOf, removeToolbarRoot } from './node-toolbar-place.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { widgetRowViewsMock } from '../test/mocks/widget-row-views.mock.ts';
 import { rectOf } from '../test/utils/rect.spec.util.ts';
+import { placeToolbarRoot, releaseFocusOf, removeToolbarRoot } from './node-toolbar-place.ts';
 
 describe('FEATURE: node toolbar place', () => {
   beforeEach((): void => {

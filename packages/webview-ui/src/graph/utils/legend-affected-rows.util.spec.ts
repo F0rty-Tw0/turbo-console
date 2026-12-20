@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { affectedLegendRowsOf } from './legend-affected-rows.util.ts';
 import { TASK_SWATCH } from '../common/legend-task.const.ts';
 import type { LegendHalo, LegendSwatch } from '../common/legend.type.ts';
+import { affectedLegendRowsOf } from './legend-affected-rows.util.ts';
 
 const CHANGED_HALO: LegendHalo = { colour: 'affected', opacity: 0.4 };
 

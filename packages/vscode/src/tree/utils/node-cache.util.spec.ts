@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { nodeFor, nodesOf, pruneNodes } from './node-cache.util.ts';
 import type { TreeNode } from '../common/tree-node.type.ts';
 import type { TreeRow } from '../common/tree-row.type.ts';
 import { TREE_ROW_STUB } from '../test/stubs/tree-row.stub.ts';
+import { nodeFor, nodesOf, pruneNodes } from './node-cache.util.ts';
 
 const OTHER_ROW: TreeRow = { ...TREE_ROW_STUB, id: 'pkg:/ws\0b', key: 'b', packageName: 'b', label: 'b' };
 

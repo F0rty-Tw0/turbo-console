@@ -1,9 +1,9 @@
 import type { PackageNode } from '@turbo-console/core';
 
-import { clockOf } from './clock-text.util.ts';
 import { AFFECTED_LEVELS, AFFECTED_WORDS } from '../common/affected.const.ts';
 import type { AffectedEntry, AffectedView } from '../common/affected.type.ts';
 import type { RowAffected } from '../common/row-affected.type.ts';
+import { clockOf } from './clock-text.util.ts';
 
 const isChanged = (entry: AffectedEntry): boolean => entry.mark === 'changed';
 

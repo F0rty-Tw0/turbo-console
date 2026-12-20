@@ -1,10 +1,10 @@
 import { resolve } from 'node:path';
 
+import { PATHS_SKIPPED } from '../common/import-scan.const.ts';
+import type { ModuleBucket, ModuleResolveContext, ModuleTarget } from '../common/module-graph.type.ts';
 import { aliasTargetsOf, isCatchAllOf } from './alias-targets.util.ts';
 import { placeOf } from './module-place.util.ts';
 import { isNameOf } from './specifier-name.util.ts';
-import { PATHS_SKIPPED } from '../common/import-scan.const.ts';
-import type { ModuleBucket, ModuleResolveContext, ModuleTarget } from '../common/module-graph.type.ts';
 
 const isPlacedTarget = (target: ModuleTarget): boolean => target.kind === 'file' || target.kind === 'stub';
 

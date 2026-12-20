@@ -1,12 +1,12 @@
 import type { RunMatch, RunTasksMatch } from '@turbo-console/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RunSession } from './run-session.ts';
 import { ALREADY_RUNNING_TEXT } from '../common/run.const.ts';
 import type { RunDefinition, RunEvent, RunPorts, Terminable } from '../common/run.type.ts';
 import { LOG_ENV_STUB, RUN_REQUEST_STUB, TURBO_ARGS_STUB } from '../test/stubs/run.stub.ts';
 import { fakeRunPorts } from '../test/utils/fake-run-ports.spec.util.ts';
 import { logEnvOf } from '../test/utils/run-log-env.spec.util.ts';
+import { RunSession } from './run-session.ts';
 
 const RUN: RunDefinition = { root: '/ws', id: 'build' };
 

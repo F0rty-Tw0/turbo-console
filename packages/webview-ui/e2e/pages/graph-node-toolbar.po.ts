@@ -1,7 +1,6 @@
 import type { Locator } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphWidgetsPage } from './graph-widgets.po.ts';
 import { focusLabelOf, packageToolbarLabelOf } from '../../src/graph/utils/controls-text.util.ts';
 import { isNodeToolbarCompact } from '../../src/graph/utils/widget-geometry.util.ts';
 import type { NodeToolbarSide } from '../common/graph-folders.type.ts';
@@ -10,6 +9,7 @@ import type { ElementRect, GraphView } from '../common/playwright.type.ts';
 import { isInside, overlaps, readRect } from '../test/utils/element-rect.spec.util.ts';
 import { firstPackageClearOf, isPackageClearOf } from '../test/utils/graph-toolbar-pan.spec.util.ts';
 import { nodeToolbarFaultsOf, rectOf } from '../test/utils/graph-widgets.spec.util.ts';
+import { GraphWidgetsPage } from './graph-widgets.po.ts';
 
 /** The keep-clear margin left of the overlay, less a pixel of rounding. */
 const CLEAR_MARGIN_PX = 15;

@@ -1,5 +1,5 @@
-import type { ShownManifest, ShownPackage, SpawnCounter, SuiteEnv } from './launch.type.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import type { ShownManifest, ShownPackage, SpawnCounter, SuiteEnv } from './launch.type.ts';
 
 export type AffectedMarkKind = 'changed' | 'dependency';
 

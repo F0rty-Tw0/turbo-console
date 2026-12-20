@@ -1,8 +1,8 @@
 import type { Page } from '@playwright/test';
 
+import type { ElementRect, GrabSearch, ViewportPoint } from '../../common/playwright.type.ts';
 import { freeSpotsOf } from './graph-geometry.spec.util.ts';
 import { readEdgeLines } from './graph-lines.spec.util.ts';
-import type { ElementRect, GrabSearch, ViewportPoint } from '../../common/playwright.type.ts';
 
 /**
  * Runs in the page through `evaluate`, so it reads only its argument: what lies on top at `point` when that is not a

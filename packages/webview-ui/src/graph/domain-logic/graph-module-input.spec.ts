@@ -1,9 +1,6 @@
 import type { Mocked } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { moduleInputOf } from './graph-module-input.ts';
-import { GraphModuleMode } from './graph-module-mode.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphPackageModulesMessage } from '../../bridge/common/graph-modules.type.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ViewStateSaver } from '../common/graph-page.type.ts';
@@ -14,6 +11,9 @@ import { moduleCanvasMock } from '../test/mocks/module-canvas.mock.ts';
 import { MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
 import { REPLY_AT, RIG_CAMERA, WEB_LISTED, moduleModeRigOf } from '../test/utils/graph-module-mode.spec.util.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
+import { moduleInputOf } from './graph-module-input.ts';
+import { GraphModuleMode } from './graph-module-mode.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const FOUND: GraphPackageModulesMessage = { type: 'packageModules', packageName: 'web', result: MODULES_FOUND_STUB };
 

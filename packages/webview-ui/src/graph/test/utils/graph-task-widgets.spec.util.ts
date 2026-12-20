@@ -1,7 +1,6 @@
 import { vi } from 'vitest';
 import type { Mocked } from 'vitest';
 
-import { setBox } from './element-box.spec.util.ts';
 import type { Bridge } from '../../../bridge/common/bridge.type.ts';
 import type { TaskWidgetsDeps } from '../../common/task-details.type.ts';
 import type { RectPx, WidgetRects } from '../../common/widget.type.ts';
@@ -13,6 +12,7 @@ import { switchableMediaQueryMock } from '../mocks/media-query.mock.ts';
 import { taskWidgetViewsMock } from '../mocks/task-widget-views.mock.ts';
 import { tickObserverMock } from '../mocks/tick-observer.mock.ts';
 import { HOME_CAMERA_STUB } from '../stubs/layout.stub.ts';
+import { setBox } from './element-box.spec.util.ts';
 
 /** `a#build` drawn left of the panel: its toolbar clear of it. */
 const LEFT_RECT: RectPx = { x1: 100, y1: 50, x2: 180, y2: 80 };

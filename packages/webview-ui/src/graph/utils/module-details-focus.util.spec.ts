@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { focusKeyOf, focusTargetOf, isFocusedOf, isSelectionOf, moduleRefocusOf, twinOf } from './module-details-focus.util.ts';
 import type { ImportGroupModel, ImportRowModel, ImportsViewModel } from '../common/details-imports.type.ts';
 import type { ImportsDetails } from '../common/details-view.type.ts';
 import type {
@@ -18,6 +17,7 @@ import {
   LINK_A_B_VIEW_STUB,
   STUB_X_VIEW_STUB
 } from '../test/stubs/module-details.stub.ts';
+import { focusKeyOf, focusTargetOf, isFocusedOf, isSelectionOf, moduleRefocusOf, twinOf } from './module-details-focus.util.ts';
 
 const rowAt = (index: number): ImportRowModel => {
   const row: ImportRowModel = { ...B_LINE_4_ROW_STUB, key: `src/b.ts:${index}`, line: index };

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PanelTitle } from './panel-title.ts';
 import { A_PACKAGE_STUB, DETAILS_MODEL_STUB } from '../test/stubs/details-model.stub.ts';
+import { PanelTitle } from './panel-title.ts';
 
 const LABELLED_PACKAGE = { ...A_PACKAGE_STUB, label: 'single-app' };
 const LABELLED = { ...DETAILS_MODEL_STUB, packages: [LABELLED_PACKAGE] };

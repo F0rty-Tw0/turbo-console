@@ -1,7 +1,7 @@
-import { hexChannelsOf } from './colour-parse.util.ts';
-import { dimmedOpacityOf, opaqueColourOf } from './contrast.util.ts';
 import { FALLBACK_COLORS } from '../common/graph.const.ts';
 import type { CssVariableReader, SelectionColors, ThemeColors } from '../common/theme-colors.type.ts';
+import { hexChannelsOf } from './colour-parse.util.ts';
+import { dimmedOpacityOf, opaqueColourOf } from './contrast.util.ts';
 
 /** `#rgba` or `#rrggbbaa`: a hex colour with alpha, which Cytoscape rejects. */
 const ALPHA_HEX = /^#(?:[\da-f]{4}|[\da-f]{8})$/iu;

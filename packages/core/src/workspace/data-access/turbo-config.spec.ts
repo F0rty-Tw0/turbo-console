@@ -5,8 +5,8 @@ import { dirname, join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { readTurboConfig, readTurboConfigs } from './turbo-config.ts';
 import type { TaskPresence, TurboConfigError, TurboConfigOk } from '../common/turbo-config.type.ts';
+import { readTurboConfig, readTurboConfigs } from './turbo-config.ts';
 
 /** chmod has no effect on Windows, and root reads any file. */
 const CAN_DENY_READ = process.platform !== 'win32' && process.getuid?.() !== 0;

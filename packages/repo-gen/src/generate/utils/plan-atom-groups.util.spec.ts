@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { atomPackages, planAtomGroups } from './plan-atom-groups.util.ts';
-import { planPackages } from './plan-packages.util.ts';
-import { createPrng } from './prng.util.ts';
 import { PRESETS } from '../common/fixture.const.ts';
 import type { AtomGroupPlan, FixtureSpec, ManifestPackage, PackagePlan, PresetName } from '../common/fixture.type.ts';
 import { ATOM_GROUP_PLAN_STUB, FIXTURE_SPEC_STUB } from '../test/stubs/fixture.stub.ts';
+import { atomPackages, planAtomGroups } from './plan-atom-groups.util.ts';
+import { planPackages } from './plan-packages.util.ts';
+import { createPrng } from './prng.util.ts';
 
 type PlannedFixture = {
   readonly packages: PackagePlan[];

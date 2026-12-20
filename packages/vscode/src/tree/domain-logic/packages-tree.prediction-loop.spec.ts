@@ -1,7 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { PackagesTree } from './packages-tree.ts';
-import { sharedPredictionOf } from './shared-prediction.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
@@ -16,6 +14,8 @@ import { dryStateOf, flush } from '../test/utils/atom-load.spec.util.ts';
 import { predictionHarness } from '../test/utils/prediction-load.spec.util.ts';
 import { loadedWith, packageNamed } from '../test/utils/tree-model.spec.util.ts';
 import { SCRIPTS_HIDDEN_PORTS } from '../test/utils/tree-ports.spec.util.ts';
+import { PackagesTree } from './packages-tree.ts';
+import { sharedPredictionOf } from './shared-prediction.ts';
 
 /** How a spec settles a dry run; settling one twice does nothing. */
 type DryRunOutcome = (run: DeferredDryRun) => void;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { rootFoldersOf } from './root-folders.util.ts';
 import type { EditorFolder } from '../common/root.type.ts';
+import { rootFoldersOf } from './root-folders.util.ts';
 
 const LOCAL_URI: EditorFolder['uri'] = { scheme: 'file', fsPath: '/ws' };
 

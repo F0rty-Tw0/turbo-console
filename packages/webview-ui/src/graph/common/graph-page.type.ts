@@ -1,5 +1,8 @@
 import type { Core } from 'cytoscape';
 
+import type { Bridge } from '../../bridge/common/bridge.type.ts';
+import type { GraphEdge, GraphPackage, GraphRunState, Position, Positions } from '../../bridge/common/graph-state.type.ts';
+import type { GraphViewState, PackageViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { CardClockPorts } from './card-clock.type.ts';
 import type { ControlsElements } from './controls-elements.type.ts';
 import type { DetailsViews } from './details.type.ts';
@@ -11,6 +14,7 @@ import type { GraphImage } from './graph-image.type.ts';
 import type { ProbeFacts } from './graph-probe.type.ts';
 import type { AnchorBox } from './keep-clear.type.ts';
 import type { LayoutRunner } from './layout.type.ts';
+import type { WatchedMediaQuery } from './media-query.type.ts';
 import type { ModuleCanvas } from './module-canvas.type.ts';
 import type { ModulePanelViews } from './module-panels.type.ts';
 import type { NodeSize } from './node-size.type.ts';
@@ -22,9 +26,6 @@ import type { TaskControlsViews } from './task-controls.type.ts';
 import type { TaskDetailsViews } from './task-details.type.ts';
 import type { ThemeColors } from './theme-colors.type.ts';
 import type { RowPlan, WidgetRects, WidgetViews } from './widget.type.ts';
-import type { Bridge } from '../../bridge/common/bridge.type.ts';
-import type { GraphEdge, GraphPackage, GraphRunState, Position, Positions } from '../../bridge/common/graph-state.type.ts';
-import type { GraphViewState, PackageViewState } from '../../bridge/common/graph-view-state.type.ts';
 
 /** The controls fields of the saved view state: `GraphControls` keeps all but `collapsed`, which `GraphFiltering` adds; the selection's saves carry them along. */
 export type ControlsViewFields = Pick<
@@ -210,7 +211,7 @@ type GraphControllerOwnDeps = {
   /** The module panel builders, handed in for the same reason. */
   readonly moduleViews: ModulePanelViews;
   /** `window.matchMedia(OVERLAY_MEDIA_QUERY)`: while it matches, the details panel overlays the canvas. */
-  readonly overlay: MediaQueryList;
+  readonly overlay: WatchedMediaQuery;
   /** The computed `--vscode-editor-background` of `body`, read at each export. */
   readonly background: () => string;
 };

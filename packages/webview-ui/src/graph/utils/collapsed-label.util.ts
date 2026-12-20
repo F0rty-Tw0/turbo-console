@@ -1,5 +1,5 @@
-import { pluralOf } from './plural.util.ts';
 import { COLLAPSED_LABEL_MAX_PX } from '../common/graph.const.ts';
+import { pluralOf } from './plural.util.ts';
 
 const ELLIPSIS = '…';
 
@@ -11,7 +11,7 @@ const shortTitleOf = (title: string, measure: (text: string) => number): string 
 
   if (titleFits) return title;
 
-  const points = [...title];
+  const points = Array.from(title);
 
   for (let length = points.length - 1; length > 0; length -= 1) {
     const prefix = points.slice(0, length).join('');

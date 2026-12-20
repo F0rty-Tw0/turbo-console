@@ -8,10 +8,10 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { hashKeyedFiles } from './keyed-files.ts';
 import type { OpenArgs } from '../../shared/fs/test/common/open-args.type.ts';
 import type { KeyedFile } from '../common/cache.type.ts';
 import { growOnce } from '../test/utils/file-growth.spec.util.ts';
+import { hashKeyedFiles } from './keyed-files.ts';
 
 const reads = vi.hoisted(() => {
   const proceed = async (): Promise<void> => Promise.resolve();

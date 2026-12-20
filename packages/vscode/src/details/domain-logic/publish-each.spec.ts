@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { publishEach } from './publish-each.ts';
 import { viewMock } from '../../shared/test/mocks/panel-view.mock.ts';
 import type { PanelKey } from '../common/details.type.ts';
 import type { OpenPanel } from '../common/panel.type.ts';
+import { publishEach } from './publish-each.ts';
 
 const KEY: PanelKey = { root: '/ws', packageName: 'a' };
 

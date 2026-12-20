@@ -1,6 +1,6 @@
-import { clockOf } from './clock-text.util.ts';
 import { PREDICTION_PHRASES, PREDICTION_WORDS } from '../common/prediction.const.ts';
 import type { PredictionCache } from '../common/prediction.type.ts';
+import { clockOf } from './clock-text.util.ts';
 
 export const predictionWordOf = (cache: PredictionCache): string => PREDICTION_WORDS[cache];
 

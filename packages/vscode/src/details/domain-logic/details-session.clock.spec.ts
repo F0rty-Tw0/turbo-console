@@ -2,7 +2,6 @@ import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core'
 import type { DetailsState, HostMessage, RunStateMessage, RunView, TaskCard } from '@turbo-console/webview-ui';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { DetailsSession } from './details-session.ts';
 import type { LoadedModel } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -20,6 +19,7 @@ import {
   PANEL_KEY_STUB
 } from '../test/stubs/details-model.stub.ts';
 import { postedOf, postedStatesOf } from '../test/utils/deferred-dry-runs.spec.util.ts';
+import { DetailsSession } from './details-session.ts';
 
 const NOW = 1_000_000;
 

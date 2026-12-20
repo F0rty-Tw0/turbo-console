@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
-import { loadsOf, waitFor } from './suite-env.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import { MESSAGE_ICONS, MESSAGE_TEXTS, SHOW_OUTPUT_COMMAND } from '../../src/tree/common/message.const.ts';
 import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
 import type { MessageKind } from '../../src/tree/common/tree-row.type.ts';
+import { loadsOf, waitFor } from './suite-env.spec.util.ts';
 
 /**
  * Reveals the Turbo Console container, then waits until each root's first load settled and its loads went idle. For

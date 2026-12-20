@@ -1,11 +1,11 @@
 import type * as vscode from 'vscode';
 
-import type { PanelsDeps } from './common/panel.type.ts';
-import { editorPanelHost } from './data-access/details-ports.ts';
-import { DetailsPanels } from './domain-logic/details-panels.ts';
 import type { PanelRoots } from '../roots/common/panel-roots.type.ts';
 import { rootOf } from '../run/feature/register-pickers.ts';
 import type { Output } from '../shared/common/output.type.ts';
+import type { PanelsDeps } from './common/panel.type.ts';
+import { editorPanelHost } from './data-access/details-ports.ts';
+import { DetailsPanels } from './domain-logic/details-panels.ts';
 
 /**
  * The details panels over the root session; a panel reports its visibility to the session only through this closure.

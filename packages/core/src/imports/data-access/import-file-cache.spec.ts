@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { ImportFileCache } from './import-file-cache.ts';
 import type { CachedFile } from '../common/import-scan.type.ts';
 import { CACHED_FILE_STUB } from '../test/stubs/import-scan.stub.ts';
+import { ImportFileCache } from './import-file-cache.ts';
 
 const mapOf = (count: number, prefix: string): Map<string, CachedFile> => {
   const map = new Map<string, CachedFile>();

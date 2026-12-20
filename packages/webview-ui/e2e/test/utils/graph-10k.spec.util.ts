@@ -1,8 +1,8 @@
-import { indexesOf, largeState } from './graph-large.spec.util.ts';
-import { packageOf } from './graph-package.spec.util.ts';
 import type { GraphEdge, GraphPackage, GraphReady } from '../../../src/bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../../src/bridge/common/graph-view-state.type.ts';
 import { freshViewStateOf } from '../../../src/graph/utils/fresh-view-state.util.ts';
+import { indexesOf, largeState } from './graph-large.spec.util.ts';
+import { packageOf } from './graph-package.spec.util.ts';
 
 export const TEN_K_PACKAGE_COUNT = 10_000;
 

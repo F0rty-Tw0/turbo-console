@@ -2,12 +2,12 @@ import { TurboException } from '@turbo-console/core';
 import type { CachedWorkspace, WorkspaceModel } from '@turbo-console/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { loadRoot } from './load-root.ts';
 import { LOAD_DEADLINE_MS, LOAD_GRACE_MS } from '../common/roots.const.ts';
 import { loadDepsMock } from '../test/mocks/load-deps.mock.ts';
 import { STALE_CACHED_WORKSPACE_STUB, TURBO_BINARY_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/root.stub.ts';
 import { acquireUntilAborted } from '../test/utils/abortable-acquire.spec.util.ts';
 import { loadUntilAborted } from '../test/utils/abortable-load.spec.util.ts';
+import { loadRoot } from './load-root.ts';
 
 describe('FEATURE: abort, deadline and load slot of a root load', () => {
   afterEach(() => {

@@ -1,7 +1,7 @@
 import type { Core, NodeCollection, NodeSingular } from 'cytoscape';
 
-import { packageNodes } from './graph-boxes.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
+import { packageNodes } from './graph-boxes.ts';
 
 const ORIGIN: Position = { x: 0, y: 0 };
 

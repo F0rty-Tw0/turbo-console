@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
+import type { FolderCounts } from '../common/details.type.ts';
+import type { FolderScene } from '../common/folder-scene.type.ts';
+import { BOARDS_EDGES, BOARDS_INFOS, boardsSceneOf, sceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { folderTitleOf } from './controls-text.util.ts';
 import { collapsedIdOf } from './folder-id.util.ts';
 import {
@@ -11,10 +15,6 @@ import {
   folderStatusText,
   folderSummaryOf
 } from './folder-text.util.ts';
-import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
-import type { FolderCounts } from '../common/details.type.ts';
-import type { FolderScene } from '../common/folder-scene.type.ts';
-import { BOARDS_EDGES, BOARDS_INFOS, boardsSceneOf, sceneOf } from '../test/utils/folder-boards.spec.util.ts';
 
 type CountsRow = {
   readonly title: string;

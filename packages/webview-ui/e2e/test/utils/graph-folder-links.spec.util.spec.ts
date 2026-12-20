@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { countsOf, isReady, packageEndOf } from './graph-folder-links.spec.util.ts';
-import { folderAt } from './graph-foreign-boxes.spec.util.ts';
-import { nodeAt } from './graph-geometry.spec.util.ts';
-import { lineThrough } from './graph-lines.spec.util.ts';
 import type { ProbeRect } from '../../../src/graph/common/graph-probe-titles.type.ts';
 import type { ProbeEdgeLine, ProbeFolder, ProbeFolderLink, ProbeNode } from '../../../src/graph/common/graph-probe.type.ts';
 import type { LinkRead } from '../../common/graph-folder-links.type.ts';
 import type { ViewportPoint } from '../../common/playwright.type.ts';
+import { countsOf, isReady, packageEndOf } from './graph-folder-links.spec.util.ts';
+import { folderAt } from './graph-foreign-boxes.spec.util.ts';
+import { nodeAt } from './graph-geometry.spec.util.ts';
+import { lineThrough } from './graph-lines.spec.util.ts';
 
 /** The collapsed node of `apps`: x 70-130, y 84-116 at zoom 1, so its border ring runs from 3 px inside to 8 px outside. */
 const APPS_BOX: ProbeFolder = folderAt('apps', [], [100, 100], [60, 32]);

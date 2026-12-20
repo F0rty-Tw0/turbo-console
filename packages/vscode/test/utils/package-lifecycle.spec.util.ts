@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
+import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import { loadsOf, log, step } from './suite-env.spec.util.ts';
 import { walkTree } from './tree-walk.spec.util.ts';
 import { whenLoadedAfter, whenQuiet } from './watch-wait.spec.util.ts';
-import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 
 const ADDED_NAME = '@fx/zz-watch';
 

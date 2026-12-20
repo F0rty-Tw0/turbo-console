@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { ghostMarksOf } from './ghost-marks.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { GhostMarks } from '../common/ghost.type.ts';
 import type { TraceDirection, TraceResult } from '../common/trace.type.ts';
+import { ghostMarksOf } from './ghost-marks.util.ts';
 
 const pairOf = (path: string[], index: number): GraphEdge => {
   const edge: GraphEdge = { source: path[index] ?? '', target: path[index + 1] ?? '' };

@@ -2,13 +2,13 @@ import cytoscape from 'cytoscape';
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { createGraphProbe } from './graph-probe.ts';
-import { graphStyleOf } from './graph-style.ts';
 import type { GraphView, Viewport } from '../common/graph-page.type.ts';
 import type { GraphProbe, ProbeNode } from '../common/graph-probe.type.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { GRAPH_PROBE_STUB, PROBE_EXPORT_SOURCE_STUB } from '../test/stubs/graph-probe.stub.ts';
 import { CANVAS_COLORS, canvasNodeOf } from '../test/utils/canvas-elements.spec.util.ts';
+import { createGraphProbe } from './graph-probe.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 const nodeOf = (probe: GraphProbe, id: string): ProbeNode | undefined => {
   const isId = (node: ProbeNode): boolean => node.id === id;

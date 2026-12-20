@@ -2,8 +2,8 @@ import { isDeepStrictEqual } from 'node:util';
 
 import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 
-import { packageMapOf } from './package-map.util.ts';
 import type { ModelDiff } from '../common/model-diff.type.ts';
+import { packageMapOf } from './package-map.util.ts';
 
 /** Spec §4.3: structural when `before` is null, the name set differs or a `path` moved; else the names whose node differs. */
 export const diffModels = (before: WorkspaceModel | null, after: WorkspaceModel): ModelDiff => {

@@ -1,6 +1,5 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { folderIdOf } from './folder-id.util.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import {
   ROOT_TASK_PACKAGE,
@@ -13,6 +12,7 @@ import {
 import type { TaskNaming } from '../common/graph-task.type.ts';
 import { FOLDER_PADDING_PX, NODE_FONT_SIZE } from '../common/graph.const.ts';
 import type { ElkOptions } from '../common/layout.type.ts';
+import { folderIdOf } from './folder-id.util.ts';
 
 /** The compound id of a task's package; the root package `//` gives `pkg://`. */
 export const taskBoxIdOf = (packageName: string): string => `${TASK_BOX_PREFIX}${packageName}`;

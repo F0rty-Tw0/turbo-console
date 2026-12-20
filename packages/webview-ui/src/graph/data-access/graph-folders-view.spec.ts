@@ -1,9 +1,6 @@
 import type { Core, EventObject } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { createFoldersView } from './graph-folders-view.ts';
-import { setGhosts } from './graph-ghosts.ts';
-import { showOnly } from './graph-visibility.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { GhostMarks } from '../common/ghost.type.ts';
 import type { FoldersView } from '../common/graph-page.type.ts';
@@ -15,6 +12,9 @@ import { boardsSceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
 import { collapsedIdOf, folderIdOf, folderLinkIdOf } from '../utils/folder-id.util.ts';
 import { folderSceneOf } from '../utils/folder-scene.util.ts';
+import { createFoldersView } from './graph-folders-view.ts';
+import { setGhosts } from './graph-ghosts.ts';
+import { showOnly } from './graph-visibility.ts';
 
 const CONFIG = '@acme/config';
 

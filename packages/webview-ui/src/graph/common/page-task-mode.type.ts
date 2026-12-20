@@ -1,9 +1,9 @@
+import type { GraphAtomGroupState } from '../../bridge/common/graph-atoms-message.type.ts';
 import type { RevealTaskMode } from './graph-reveal.type.ts';
 import type { LocationTasks } from './location.type.ts';
 import type { FactTasks } from './probe-fact-parts.type.ts';
 import type { RoutedTaskMode } from './state-routing.type.ts';
 import type { TaskOwners, TaskRuns } from './task-details.type.ts';
-import type { GraphAtomGroupState } from '../../bridge/common/graph-atoms-message.type.ts';
 
 type HandledSelection = {
   readonly tapNode: (id: string) => void;

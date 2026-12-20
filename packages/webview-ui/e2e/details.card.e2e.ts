@@ -1,5 +1,6 @@
 import type { TaskDefinition } from '@turbo-console/core';
 
+import type { PackageDetails, TaskCard, ToolView } from '../src/bridge/common/details-state.type.ts';
 import { expect, test } from './details.fixture.ts';
 import { CONTINUOUS_CHIP, FULL_TERMS } from './test/common/details.const.ts';
 import {
@@ -9,7 +10,6 @@ import {
   TASK_CARD_STUB,
   TASK_DEFINITION_STUB
 } from './test/stubs/details-state.stub.ts';
-import type { PackageDetails, TaskCard, ToolView } from '../src/bridge/common/details-state.type.ts';
 
 const AC2 = { description: 'AC2', type: 'requirement' };
 const AC6 = { description: 'AC6', type: 'requirement' };
@@ -51,15 +51,19 @@ const DRY_RUN_ONLY_CARD: TaskCard = { ...TASK_CARD_STUB, persistent: false, defi
 const IDLE_CONTINUOUS_CARD: TaskCard = { ...TASK_CARD_STUB, taskId: 'web#dev', name: 'dev', persistent: true, run: RUN_VIEW_STUB };
 
 const CHIP_CASES: [string, TaskDefinition | null, string[]][] = [
-  ['only cache set', CACHE_ONLY, []],
-  ['only persistent set', PERSISTENT_ONLY, [CONTINUOUS_CHIP, 'Not cacheable']],
-  ['neither flag set', NO_FLAGS, ['Not cacheable']],
-  ['no definition yet', null, []]
+  ['GIVEN a task with only cache set, the card shows chips []', CACHE_ONLY, []],
+  [
+    'GIVEN a task with only persistent set, the card shows chips [Continuous · runs until stopped, Not cacheable]',
+    PERSISTENT_ONLY,
+    [CONTINUOUS_CHIP, 'Not cacheable']
+  ],
+  ['GIVEN a task with neither flag set, the card shows chips [Not cacheable]', NO_FLAGS, ['Not cacheable']],
+  ['GIVEN a task with no definition yet, the card shows chips []', null, []]
 ];
 
 const CONTINUOUS_SOURCE_CASES: [string, TaskCard][] = [
-  ['only the model says persistent', MODEL_ONLY_CARD],
-  ['only the dry run says persistent', DRY_RUN_ONLY_CARD]
+  ['GIVEN only the model says persistent, the card shows the Continuous chip', MODEL_ONLY_CARD],
+  ['GIVEN only the dry run says persistent, the card shows the Continuous chip', DRY_RUN_ONLY_CARD]
 ];
 
 const SCRIPT_CARD: TaskCard = {
@@ -86,8 +90,8 @@ const stateOf = (card: TaskCard): PackageDetails => {
 };
 
 test.describe('FEATURE: package details page, card structure', () => {
-  for (const [given, definition, chips] of CHIP_CASES) {
-    test(`GIVEN a task with ${given}, the card shows chips [${chips.join(', ')}]`, async ({ detailsPage }): Promise<void> => {
+  for (const [title, definition, chips] of CHIP_CASES) {
+    test(title, async ({ detailsPage }): Promise<void> => {
       const task: TaskCard = { ...TASK_CARD_STUB, definition };
       const state = stateOf(task);
 
@@ -183,8 +187,8 @@ test.describe('FEATURE: package details page, card structure', () => {
     await test.step('AND no CSP violation is recorded', async (): Promise<void> => detailsPage.expectNoViolations());
   });
 
-  for (const [given, task] of CONTINUOUS_SOURCE_CASES) {
-    test(`GIVEN ${given}, the card shows the Continuous chip`, { annotation: AC2 }, async ({ detailsPage }): Promise<void> => {
+  for (const [title, task] of CONTINUOUS_SOURCE_CASES) {
+    test(title, { annotation: AC2 }, async ({ detailsPage }): Promise<void> => {
       await test.step('WHEN the page shows the card', async (): Promise<void> => detailsPage.open(stateOf(task)));
 
       await test.step('THEN the one chip is Continuous · runs until stopped', async (): Promise<void> =>

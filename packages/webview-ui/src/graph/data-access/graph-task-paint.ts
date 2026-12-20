@@ -1,13 +1,13 @@
 import type { Core, EdgeCollection, EdgeSingular, NodeSingular } from 'cytoscape';
 
-import { setClassesAmong } from './graph-classes.ts';
-import { taskNodes } from './graph-task-marks.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { Closure } from '../common/closure.type.ts';
 import { NO_CLASSES } from '../common/graph-task.const.ts';
 import { BOX_STATE_CLASS_NAMES, DIMMED_BOX_CLASS, STATE_CLASS_NAMES } from '../common/graph.const.ts';
 import { closureOf } from '../utils/closure.util.ts';
 import { edgeStateOf, nodeStateOf } from '../utils/highlight.util.ts';
+import { setClassesAmong } from './graph-classes.ts';
+import { taskNodes } from './graph-task-marks.ts';
 
 const DIMMED_BOX_CLASSES: string[] = [DIMMED_BOX_CLASS];
 

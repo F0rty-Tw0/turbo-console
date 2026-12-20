@@ -3,7 +3,6 @@ import { join, relative, resolve, sep } from 'node:path';
 import ts from 'typescript';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { scanPackageImports } from './scan-package-imports.ts';
 import { PATHS_SKIPPED } from '../common/import-scan.const.ts';
 import type { PackageImportScan, ScannedFile } from '../common/import-scan.type.ts';
 import type { ModuleGraph, ModuleLink } from '../common/module-graph.type.ts';
@@ -11,6 +10,7 @@ import { ImportFileCache } from '../data-access/import-file-cache.ts';
 import { capsOf } from '../test/utils/scan-caps.spec.util.ts';
 import { inputOf } from '../test/utils/scan-input.spec.util.ts';
 import { moduleGraphOf } from '../utils/module-graph.util.ts';
+import { scanPackageImports } from './scan-package-imports.ts';
 
 type KnownGap = {
   readonly pair: string;

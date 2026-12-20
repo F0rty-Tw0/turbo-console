@@ -1,12 +1,12 @@
 import type { RunExtras } from '@turbo-console/core';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, assert, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { finishRun, runTask } from './run-flow.ts';
-import { RunStore } from './run-store.ts';
 import { TASK_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import type { RunPorts, RunRequest, Terminable } from '../common/run.type.ts';
 import { LOG_ENV_STUB, RUN_REQUEST_STUB } from '../test/stubs/run.stub.ts';
 import { fakeRunPorts } from '../test/utils/fake-run-ports.spec.util.ts';
+import { finishRun, runTask } from './run-flow.ts';
+import { RunStore } from './run-store.ts';
 
 const ARGS = ['--skip-infer', 'run', 'build', '--filter=a', '--summarize'];
 
@@ -99,7 +99,7 @@ describe('FEATURE: run flow, Run with Options', () => {
       await runTask(store, ports, withExtras(ONLY));
       const ended = store.processEnded({ root: '/ws', id: 'build' }, 0, 4000);
 
-      if (ended === null) throw new Error('the run was not running');
+      assert(ended, 'the run was not running');
 
       await finishRun(store, ports, ended);
 

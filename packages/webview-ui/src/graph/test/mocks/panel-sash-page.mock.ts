@@ -1,12 +1,12 @@
 import { vi } from 'vitest';
 
-import { fakeDocumentMock } from './fake-document.mock.ts';
-import { switchableMediaQueryMock } from './media-query.mock.ts';
-import { tickObserverMock } from './tick-observer.mock.ts';
 import type { PanelWidths } from '../../../bridge/common/graph-view-state.type.ts';
 import type { PanelSashDeps, PanelSashes } from '../../common/panel-sash.type.ts';
 import type { PanelSashPageMock } from '../common/panel-sash-page.type.ts';
 import type { TickRunner } from '../common/tick-observer.type.ts';
+import { fakeDocumentMock } from './fake-document.mock.ts';
+import { switchableMediaQueryMock } from './media-query.mock.ts';
+import { tickObserverMock } from './tick-observer.mock.ts';
 
 /**
  * Stubs `document`, `ResizeObserver` and `MutationObserver` and returns the sash page on fake elements, the body `width` px

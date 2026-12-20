@@ -1,8 +1,8 @@
 import type { PackageManager, RunExtras, RunMatch, RunTasksMatch, RunToMatch, TaskNode, TaskOutcome } from '@turbo-console/core';
 
+import type { RootChange } from '../../roots/common/coordinator.type.ts';
 import type { RunLogs } from './run-log-tail.type.ts';
 import type { DependenciesOf, ProgressPort } from './run-progress.type.ts';
-import type { RootChange } from '../../roots/common/coordinator.type.ts';
 
 export type RunState = 'running' | 'passed' | 'failed' | 'stopped' | 'failed-to-start';
 

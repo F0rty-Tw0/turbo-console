@@ -1,7 +1,7 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { isTitleSlotId } from './task-compound.util.ts';
 import type { BoxFrame, BoxFrames } from '../common/layout.type.ts';
+import { isTitleSlotId } from './task-compound.util.ts';
 
 type FrameEntry = [string, BoxFrame];
 

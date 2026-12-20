@@ -5,11 +5,11 @@ import { dirname, join } from 'node:path';
 import type { ImportSite } from '@turbo-console/webview-ui';
 import * as vscode from 'vscode';
 
+import { CLOSE_EDITOR_COMMAND } from '../common/graph.const.ts';
+import type { GraphFixtureLink, GraphScene } from '../common/graph.type.ts';
 import { fixtureLinkOf } from './graph-explain-cases.spec.util.ts';
 import { isImports, newestReplyFor } from './graph-posted.spec.util.ts';
 import { step, waitFor } from './suite-env.spec.util.ts';
-import { CLOSE_EDITOR_COMMAND } from '../common/graph.const.ts';
-import type { GraphFixtureLink, GraphScene } from '../common/graph.type.ts';
 
 const SOURCE_FILE = 'src/u8-imports.ts';
 

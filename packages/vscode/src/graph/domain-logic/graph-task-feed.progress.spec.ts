@@ -2,7 +2,6 @@ import type { GraphRunsMessage } from '@turbo-console/webview-ui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { GraphTaskFeed } from './graph-task-feed.ts';
 import type { ProgressOwner, ProgressRecord } from '../../run/common/run-progress.type.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
 import { recordOf } from '../../run/test/utils/run-progress.spec.util.ts';
@@ -13,6 +12,7 @@ import { GRAPH_STATE_STUB, GRAPH_TASKS_STUB } from '../test/stubs/graph-model.st
 import { RUN_A_BUILD_STUB } from '../test/stubs/graph-run.stub.ts';
 import { feedsOf, progressFake } from '../test/utils/graph-feeds.spec.util.ts';
 import { postedRunsMessagesOf } from '../test/utils/graph-session-runs.spec.util.ts';
+import { GraphTaskFeed } from './graph-task-feed.ts';
 
 type ProgressFeedFixture = {
   readonly feed: GraphTaskFeed;

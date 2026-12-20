@@ -5,7 +5,6 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { scanPackageImports } from './scan-package-imports.ts';
 import type { OpenArgs } from '../../shared/fs/test/common/open-args.type.ts';
 import type { ImportScanInput, PackageImportScan, SourceImport, TsconfigPaths } from '../common/import-scan.type.ts';
 import { ImportFileCache } from '../data-access/import-file-cache.ts';
@@ -15,6 +14,7 @@ import { onOpenOf } from '../test/utils/on-open.spec.util.ts';
 import { openedNamesOf } from '../test/utils/opened-names.spec.util.ts';
 import { capsOf } from '../test/utils/scan-caps.spec.util.ts';
 import { inputOf } from '../test/utils/scan-input.spec.util.ts';
+import { scanPackageImports } from './scan-package-imports.ts';
 
 const reads = vi.hoisted(() => {
   const proceed = async (): Promise<void> => Promise.resolve();

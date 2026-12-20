@@ -2,10 +2,6 @@ import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core'
 import { bench } from '@turbo-console/tools';
 import type { BenchDescriptor } from '@turbo-console/tools';
 
-import { SHARED_AFFECTED_STUB } from './stubs/shared-affected.stub.ts';
-import { readsOf } from './utils/affected-reads.spec.util.ts';
-import { benchStateOf, captureModel } from './utils/bench-model.spec.util.ts';
-import { withScripts } from './utils/scripts-model.spec.util.ts';
 import type { ToolLookup } from '../../tool/common/tool.type.ts';
 import { resolveTool } from '../../tool/utils/tool-of.util.ts';
 import type { AffectedEntry, AffectedMark, AffectedView } from '../common/affected.type.ts';
@@ -17,6 +13,10 @@ import { ModelViews } from '../domain-logic/model-views.ts';
 import { allRows } from '../utils/all-rows.util.ts';
 import { diffModels } from '../utils/model-diff.util.ts';
 import { staticAtomLookup } from '../utils/static-atoms.util.ts';
+import { SHARED_AFFECTED_STUB } from './stubs/shared-affected.stub.ts';
+import { readsOf } from './utils/affected-reads.spec.util.ts';
+import { benchStateOf, captureModel } from './utils/bench-model.spec.util.ts';
+import { withScripts } from './utils/scripts-model.spec.util.ts';
 
 const SETTLED_AT = 1_000_000_000;
 

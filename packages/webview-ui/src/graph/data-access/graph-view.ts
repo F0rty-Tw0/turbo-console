@@ -1,6 +1,18 @@
 import cytoscape from 'cytoscape';
 import type { Core } from 'cytoscape';
 
+import type { Positions } from '../../bridge/common/graph-state.type.ts';
+import type { FlowEdgeGeometry } from '../common/flow.type.ts';
+import type { FolderGroup } from '../common/folder-group.type.ts';
+import type { FolderScene } from '../common/folder-scene.type.ts';
+import type { GhostMarks } from '../common/ghost.type.ts';
+import type { GraphFonts } from '../common/graph-card.type.ts';
+import type { GraphImage } from '../common/graph-image.type.ts';
+import type { FoldersView, GraphView, GraphViewHandlers, PackageRuns, Viewport } from '../common/graph-page.type.ts';
+import type { AnchorBox } from '../common/keep-clear.type.ts';
+import type { Paint } from '../common/paint.type.ts';
+import type { ThemeColors } from '../common/theme-colors.type.ts';
+import type { RowPlan, WidgetRects } from '../common/widget.type.ts';
 import { createAtomCanvas } from './graph-atom-view.ts';
 import { setBoxes } from './graph-boxes.ts';
 import { anchorBoxOf, viewportOf } from './graph-camera.ts';
@@ -19,18 +31,6 @@ import { markPackageRuns } from './graph-run-marks.ts';
 import { graphStyleOf } from './graph-style.ts';
 import { createTaskCanvas } from './graph-task-view.ts';
 import { showOnly } from './graph-visibility.ts';
-import type { Positions } from '../../bridge/common/graph-state.type.ts';
-import type { FlowEdgeGeometry } from '../common/flow.type.ts';
-import type { FolderGroup } from '../common/folder-group.type.ts';
-import type { FolderScene } from '../common/folder-scene.type.ts';
-import type { GhostMarks } from '../common/ghost.type.ts';
-import type { GraphFonts } from '../common/graph-card.type.ts';
-import type { GraphImage } from '../common/graph-image.type.ts';
-import type { FoldersView, GraphView, GraphViewHandlers, PackageRuns, Viewport } from '../common/graph-page.type.ts';
-import type { AnchorBox } from '../common/keep-clear.type.ts';
-import type { Paint } from '../common/paint.type.ts';
-import type { ThemeColors } from '../common/theme-colors.type.ts';
-import type { RowPlan, WidgetRects } from '../common/widget.type.ts';
 
 /** Bounds for fit and wheel zoom, so a two-node graph is not fitted to a giant scale. */
 const MIN_ZOOM = 0.05;

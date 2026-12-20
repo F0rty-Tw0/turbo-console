@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { watchMemory } from './watch-memory.ts';
 import type { RssProbe } from '../common/turbo.type.ts';
+import { watchMemory } from './watch-memory.ts';
 
 const INTERVAL_MS = 1000;
 const MAX_RSS_BYTES = 200;

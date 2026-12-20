@@ -2,15 +2,15 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { probeTitlesOf } from './graph-probe-titles.ts';
-import { graphStyleOf } from './graph-style.ts';
-import { applyBoxFrames } from './graph-task-frames.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { ProbeRect, ProbeTitle } from '../common/graph-probe-titles.type.ts';
 import { BOX_FRAMED_CLASS, TASK_BOX_CLASS, TASK_FOLDER_CLASS, TASK_LINK_CLASS } from '../common/graph-task.const.ts';
 import type { BoxFrame, BoxFrames } from '../common/layout.type.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
+import { probeTitlesOf } from './graph-probe-titles.ts';
+import { graphStyleOf } from './graph-style.ts';
+import { applyBoxFrames } from './graph-task-frames.ts';
 
 const ORIGIN: Position = { x: 0, y: 0 };
 

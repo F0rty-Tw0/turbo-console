@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { folderLinesOf } from './folder-lines.util.ts';
 import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
+import { folderLinesOf } from './folder-lines.util.ts';
 
 const pkgOf = (name: string, path: string): GraphPackage => {
   const pkg: GraphPackage = { name, bareName: name, path, tags: [], taskCount: 0 };

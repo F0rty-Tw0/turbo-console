@@ -1,13 +1,6 @@
 import type { PackageManagerName, PackageNode, RunMatch, TaskNode } from '@turbo-console/core';
 import { durationText } from '@turbo-console/webview-ui';
 
-import { withAffectedWord } from './affected-word.util.ts';
-import { rowAffectedOf } from './row-affected.util.ts';
-import { rowIdOf } from './row-id.util.ts';
-import { rowPredictionOf } from './row-prediction.util.ts';
-import { runOptionsLineOf } from './run-options-line.util.ts';
-import { taskDisplay } from './task-display.util.ts';
-import { themeFilesOf, toolIcon } from './tool-icon.util.ts';
 import type { RunEntry } from '../../run/common/run.type.ts';
 import { settledMatchOf } from '../../run/utils/run-result.util.ts';
 import { scriptCommandOf } from '../../run/utils/script-name.util.ts';
@@ -18,6 +11,13 @@ import { toolTitleOf } from '../../tool/utils/package-scripts.util.ts';
 import { CONTINUOUS_KIND_LINES } from '../common/task-text.const.ts';
 import type { RowContext } from '../common/tree-node.type.ts';
 import type { RowScope, TreeRow } from '../common/tree-row.type.ts';
+import { withAffectedWord } from './affected-word.util.ts';
+import { rowAffectedOf } from './row-affected.util.ts';
+import { rowIdOf } from './row-id.util.ts';
+import { rowPredictionOf } from './row-prediction.util.ts';
+import { runOptionsLineOf } from './run-options-line.util.ts';
+import { taskDisplay } from './task-display.util.ts';
+import { themeFilesOf, toolIcon } from './tool-icon.util.ts';
 
 const NO_LINES: string[] = [];
 

@@ -1,12 +1,12 @@
 import type { Locator } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphMenusPage } from './graph-menus.po.ts';
 import { SEARCH_LABEL } from '../../src/graph/common/graph.const.ts';
 import { packageActionsLabelOf } from '../../src/graph/utils/controls-text.util.ts';
 import type { SyntheticMove, ViewportPoint } from '../common/playwright.type.ts';
 import { mouseDragAt, wheelLinesAt } from '../test/utils/graph-camera-events.spec.util.ts';
 import { ellipsisNameOf } from '../test/utils/graph-widgets.spec.util.ts';
+import { GraphMenusPage } from './graph-menus.po.ts';
 
 /** Wheel lines that zoom out by 2/3 in one Cytoscape step: `10^(−33 · (4/3) / 250)` ≈ 0.667. */
 const TWO_THIRDS_LINES = 4 / 3;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { isBoxFrame } from './box-frame.util.ts';
 import type { BoxFrame } from '../common/layout.type.ts';
+import { isBoxFrame } from './box-frame.util.ts';
 
 const FRAME: BoxFrame = { leafId: 'api#build', left: -75, right: 75, top: -57, bottom: 63, titleX: -35, titleY: -49 };
 

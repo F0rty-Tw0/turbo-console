@@ -4,10 +4,10 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { applyEdit, checkoutBranch, generateFixture, writeFixture } from './fixture-generation.ts';
 import { PRESETS } from '../common/fixture.const.ts';
 import { git } from '../data-access/git.ts';
 import { fileTree } from '../test/utils/file-tree.spec.util.ts';
+import { applyEdit, checkoutBranch, generateFixture, writeFixture } from './fixture-generation.ts';
 
 const TARGET_LIKE = PRESETS['target-like'];
 

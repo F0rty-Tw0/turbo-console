@@ -1,13 +1,13 @@
 import type { Locator } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphWidgetsLayout } from './graph-widgets-layout.po.ts';
 import { folderTitleOf } from '../../src/graph/utils/controls-text.util.ts';
 import type { ElementRect } from '../common/playwright.type.ts';
 import { isInside, overlaps } from '../test/utils/element-rect.spec.util.ts';
 import { collapsedLabelIn } from '../test/utils/graph-collapsed-label.spec.util.ts';
 import { bandFaultsOf } from '../test/utils/graph-widget-band.spec.util.ts';
 import { focusFolderNameOf, isCutText, isHitAtCentre, rectOf } from '../test/utils/graph-widgets.spec.util.ts';
+import { GraphWidgetsLayout } from './graph-widgets-layout.po.ts';
 
 /** How far inside a node's top-left corner `tapNodeCorner` clicks, in CSS px. */
 const CORNER_INSET_PX = 2;

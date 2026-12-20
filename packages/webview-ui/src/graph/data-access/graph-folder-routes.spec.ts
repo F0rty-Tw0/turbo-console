@@ -1,13 +1,13 @@
 import type { Core, EdgeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { setBoxes } from './graph-boxes.ts';
-import { emptyDrawnLinks, markFolderLinks } from './graph-folder-routes.ts';
-import { createFoldersView } from './graph-folders-view.ts';
 import type { FoldersView } from '../common/graph-page.type.ts';
 import { boardsCyMock } from '../test/mocks/folder-boards.mock.ts';
 import { boardsSceneOf, folderLinksByIdOf } from '../test/utils/folder-boards.spec.util.ts';
 import { collapsedIdOf, folderLinkIdOf } from '../utils/folder-id.util.ts';
+import { setBoxes } from './graph-boxes.ts';
+import { emptyDrawnLinks, markFolderLinks } from './graph-folder-routes.ts';
+import { createFoldersView } from './graph-folders-view.ts';
 
 const labelOf = (folder: string): string => folder;
 

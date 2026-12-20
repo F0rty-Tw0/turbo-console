@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { GraphFocus } from '../../bridge/common/graph-view-state.type.ts';
+import type { GraphFilters } from '../common/graph-filters.type.ts';
 import {
   depthOf,
   focusClearedOf,
@@ -16,8 +18,6 @@ import {
   toggleRow,
   withDepth
 } from './controls-rules.util.ts';
-import type { GraphFocus } from '../../bridge/common/graph-view-state.type.ts';
-import type { GraphFilters } from '../common/graph-filters.type.ts';
 
 const NONE: GraphFilters = { hidden: new Set(), focus: null, depth: 2, tags: new Set() };
 

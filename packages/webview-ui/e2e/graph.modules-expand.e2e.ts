@@ -1,5 +1,6 @@
 import { mergeTests } from '@playwright/test';
 
+import { OVERSIZE_NOTICE_TEXT, TIMEOUT_NOTICE_TEXT } from '../src/graph/common/graph.const.ts';
 import { ALL_OPEN_IDS, D9_IDS, EXPAND_ALL_LABEL, LAZIES_LABEL, RESET_VIEW_LABEL } from './common/graph-modules.const.ts';
 import { test as modulesTest } from './graph-modules.fixture.ts';
 import { test as svgTest } from './graph-svg.fixture.ts';
@@ -7,7 +8,6 @@ import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { THEME_DARK_STUB } from './test/stubs/graph-theme.stub.ts';
 import { attachShot } from './test/utils/attach-shot.spec.util.ts';
 import { loneFilesOf, modulesAtCapOf } from './test/utils/graph-modules.spec.util.ts';
-import { OVERSIZE_NOTICE_TEXT, TIMEOUT_NOTICE_TEXT } from '../src/graph/common/graph.const.ts';
 
 const test = mergeTests(modulesTest, svgTest);
 

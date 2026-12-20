@@ -1,11 +1,11 @@
 import type { Mocked } from 'vitest';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphPredictionPosts } from './graph-prediction-posts.ts';
 import type { Bridge } from '../../bridge/common/bridge.type.ts';
 import type { GraphShownTaskPackagesMessage } from '../../bridge/common/graph-message.type.ts';
 import { bridgeMock } from '../test/mocks/bridge.mock.ts';
 import { API_BUILD_STUB, TASK_CHAIN_STUB, WEB_BUILD_STUB } from '../test/stubs/graph-task.stub.ts';
+import { GraphPredictionPosts } from './graph-prediction-posts.ts';
 
 const NAMES: GraphShownTaskPackagesMessage = { type: 'shownTaskPackages', packageNames: ['api', 'web'] };
 

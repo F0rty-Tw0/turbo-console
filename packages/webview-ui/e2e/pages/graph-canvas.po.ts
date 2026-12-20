@@ -1,7 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { Position, Positions } from '../../src/bridge/common/graph-state.type.ts';
 import type { ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
 import { GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
@@ -16,6 +15,7 @@ import { lastPositionsPosted, readPosted } from '../test/utils/graph-posted.spec
 import { dragBy, dragPerFrame } from '../test/utils/graph-scripted-pan.spec.util.ts';
 import { cpuStepsOf } from '../test/utils/graph-thread-time.spec.util.ts';
 import { wheelUntil } from '../test/utils/graph-wheel-until.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 const WHEEL_NOTCH = 100;
 

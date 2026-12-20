@@ -1,10 +1,10 @@
 import { vi } from 'vitest';
 
-import { taskButtonsOf } from './node-toolbar.spec.util.ts';
 import type { TaskToolbarDeps } from '../../common/task-details.type.ts';
 import type { TaskToolbarElements } from '../../common/task-toolbar.type.ts';
 import type { TaskToolbarRig } from '../common/task-toolbar.type.ts';
 import { taskWidgetViewsMock } from '../mocks/task-widget-views.mock.ts';
+import { taskButtonsOf } from './node-toolbar.spec.util.ts';
 
 /** The real page and task toolbar builder, with every click a spy. */
 export const taskToolbarRigOf = (): TaskToolbarRig => {

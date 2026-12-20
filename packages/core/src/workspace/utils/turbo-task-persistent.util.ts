@@ -1,6 +1,6 @@
-import { ROOT_DIR, ROOT_NAME, dirOfName, rootKeyTaskOf } from './turbo-task-lookup.util.ts';
 import type { TurboConfigOk, TurboTaskFacts, TurboTaskLookup, TurboTaskTarget } from '../common/turbo-config.type.ts';
 import { NOT_PERSISTENT_FACTS, PERSISTENT_FACTS } from '../common/turbo-task.const.ts';
+import { ROOT_DIR, ROOT_NAME, dirOfName, rootKeyTaskOf } from './turbo-task-lookup.util.ts';
 
 /** What one entry, or a whole sequence of entries, does to the `persistent` value so far: `unset` means no value. */
 type FieldEffect = boolean | 'keep' | 'unset';

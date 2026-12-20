@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { editorGraphCommandPorts } from './graph-command-ports.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
 import { ROOT_FOLDER_STUB } from '../../tree/test/stubs/root-state.stub.ts';
 import type { RootPickPorts } from '../common/graph-panel.type.ts';
+import { editorGraphCommandPorts } from './graph-command-ports.ts';
 
 type PickItem = { readonly label: string; readonly description?: string };
 

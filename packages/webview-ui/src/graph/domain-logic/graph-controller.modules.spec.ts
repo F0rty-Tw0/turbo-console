@@ -1,7 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createGraphController } from './graph-controller.ts';
-import { GraphModuleMode } from './graph-module-mode.ts';
 import type { GraphModuleSitesMessage, ModuleEnd } from '../../bridge/common/graph-module-sites.type.ts';
 import type { GraphPackageModulesMessage } from '../../bridge/common/graph-modules.type.ts';
 import type { GraphReady, Position, Positions } from '../../bridge/common/graph-state.type.ts';
@@ -26,6 +24,8 @@ import { withClassIn } from '../test/utils/class-elements.spec.util.ts';
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { stubPackageSideGlobals } from '../test/utils/graph-package-side.spec.util.ts';
 import { freshModulesViewOf, freshViewStateOf } from '../utils/fresh-view-state.util.ts';
+import { createGraphController } from './graph-controller.ts';
+import { GraphModuleMode } from './graph-module-mode.ts';
 
 /** A found result whose test index points past its files, which the page's validator rejects. */
 const OUT_OF_RANGE = { ...MODULES_FOUND_STUB, tests: [99] };

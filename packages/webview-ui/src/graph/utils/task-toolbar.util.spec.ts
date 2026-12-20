@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { taskMenuOf } from './task-menu-model.util.ts';
-import { runActionOf, runSlotLabelOf, taskToolbarShownOf } from './task-toolbar.util.ts';
 import type { GraphRunState, GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { TaskMenuActions } from '../common/task-details.type.ts';
 import { GRAPH_TASK_STUB, ROOT_BUILD_STUB } from '../test/stubs/graph-task.stub.ts';
+import { taskMenuOf } from './task-menu-model.util.ts';
+import { runActionOf, runSlotLabelOf, taskToolbarShownOf } from './task-toolbar.util.ts';
 
 const NOT_RUNNABLE: GraphTask = { ...GRAPH_TASK_STUB, isRunnable: false };
 const ROOT_NOT_RUNNABLE: GraphTask = { ...ROOT_BUILD_STUB, isRunnable: false };

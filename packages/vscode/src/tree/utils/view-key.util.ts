@@ -1,7 +1,7 @@
 import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 
-import { hasVisibleTurboTask, isVisibleScript } from './script-task.util.ts';
 import { HIDDEN_KEY, KEY_SEPARATOR, SHOWN_KEY } from '../common/view-key.const.ts';
+import { hasVisibleTurboTask, isVisibleScript } from './script-task.util.ts';
 
 const scriptIdsOf = (pkg: PackageNode): string[] => {
   const isTurboPackage = hasVisibleTurboTask(pkg);

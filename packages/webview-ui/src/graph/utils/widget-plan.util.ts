@@ -1,3 +1,5 @@
+import { ROW_FOCUS_MIN_PX } from '../common/graph.const.ts';
+import type { FolderRect, RectPx, RowKind, RowPlan, WidgetPlan, WidgetPlanInput } from '../common/widget.type.ts';
 import {
   buttonRectsOf,
   isWidgetShown,
@@ -6,8 +8,6 @@ import {
   rowRectOf,
   shownNodeToolbarOf
 } from './widget-geometry.util.ts';
-import { ROW_FOCUS_MIN_PX } from '../common/graph.const.ts';
-import type { FolderRect, RectPx, RowKind, RowPlan, WidgetPlan, WidgetPlanInput } from '../common/widget.type.ts';
 
 /** The row of a box or collapsed node wide enough for one, with at least one button shown; else `null`. */
 const rowPlanOf = (folder: string, rect: FolderRect, kind: RowKind, input: WidgetPlanInput): RowPlan | null => {

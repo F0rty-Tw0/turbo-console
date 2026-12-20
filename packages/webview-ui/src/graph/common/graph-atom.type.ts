@@ -1,9 +1,9 @@
+import type { Bridge } from '../../bridge/common/bridge.type.ts';
+import type { GraphEdge, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { AtomChipsPort } from './atom-chips.type.ts';
 import type { TaskView } from './graph-task.type.ts';
 import type { LayoutResult } from './layout.type.ts';
 import type { NodeSize } from './node-size.type.ts';
-import type { Bridge } from '../../bridge/common/bridge.type.ts';
-import type { GraphEdge, Positions } from '../../bridge/common/graph-state.type.ts';
 
 /** The placed task layout's node centres the Atomizer groups expand from. */
 export type AtomLayout = Pick<LayoutResult, 'positions'>;

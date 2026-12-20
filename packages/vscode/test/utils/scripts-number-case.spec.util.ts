@@ -4,12 +4,6 @@ import { join } from 'node:path';
 
 import * as vscode from 'vscode';
 
-import { packageDirOf } from './package-edit.spec.util.ts';
-import { endedRun, startRun } from './run-wait.spec.util.ts';
-import { watchShell } from './scripts-shell.spec.util.ts';
-import { scriptNodeNamed } from './scripts-tree.spec.util.ts';
-import { log, step } from './suite-env.spec.util.ts';
-import { logExit } from './tree-polish-run.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
 import {
@@ -20,6 +14,12 @@ import {
   NUMBER_TASK_ID,
   SCRIPTS_PACKAGE
 } from '../common/scripts.const.ts';
+import { packageDirOf } from './package-edit.spec.util.ts';
+import { endedRun, startRun } from './run-wait.spec.util.ts';
+import { watchShell } from './scripts-shell.spec.util.ts';
+import { scriptNodeNamed } from './scripts-tree.spec.util.ts';
+import { log, step } from './suite-env.spec.util.ts';
+import { logExit } from './tree-polish-run.spec.util.ts';
 
 /** Copy Command on `node` puts `pnpm run 1kb` on the clipboard, bare, whatever the user's shell (`env.shell`). */
 const assertCopied = async (node: TreeNode): Promise<void> => {

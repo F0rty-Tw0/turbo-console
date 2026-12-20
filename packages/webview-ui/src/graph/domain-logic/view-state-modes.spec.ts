@@ -1,11 +1,11 @@
 import type { Mocked } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ViewStateModes } from './view-state-modes.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState, PackageViewState, PanelWidths, TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ViewStateSaver } from '../common/graph-page.type.ts';
 import { freshViewStateOf } from '../utils/fresh-view-state.util.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const PAN: Position = { x: 4, y: -2 };
 

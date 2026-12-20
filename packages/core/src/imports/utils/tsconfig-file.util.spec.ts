@@ -2,9 +2,9 @@ import { join, resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { extendedPathsOf, tsconfigFileOf } from './tsconfig-file.util.ts';
 import type { TsconfigFile } from '../common/tsconfig.type.ts';
 import { TSCONFIG_FILE_STUB } from '../test/stubs/tsconfig.stub.ts';
+import { extendedPathsOf, tsconfigFileOf } from './tsconfig-file.util.ts';
 
 type NullRow = {
   readonly label: string;

@@ -15,7 +15,7 @@
   "scripts": {
     "build": "node scripts/build.ts",
     "typecheck": "node ../../node_modules/typescript7/bin/tsc -p tsconfig.spec.json --noEmit",
-    "lint": "eslint . --max-warnings=0",
+    "lint": "eslint . --max-warnings=0 && stylelint \"src/**/*.css\" --max-warnings=0",
     "test": "vitest run",
     "e2e": "playwright test",
     "tripwires": "playwright test --project tripwire --no-deps",
@@ -32,8 +32,8 @@
     "@turbo-console/core": "workspace:*",
     "@vscode/codicons": "catalog:dev",
     "esbuild": "catalog:dev",
+    "eslint": "catalog:dev",
     "lint-suite": "catalog:dev",
-    "typescript-eslint": "catalog:dev",
     "vitest": "catalog:dev"
   }
 }

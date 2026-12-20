@@ -1,7 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { ProbeRect, ProbeTitle } from '../../src/graph/common/graph-probe-titles.type.ts';
 import type { ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
 import { FOLDER_PADDING_PX } from '../../src/graph/common/graph.const.ts';
@@ -9,6 +8,7 @@ import { overlaps } from '../test/utils/element-rect.spec.util.ts';
 import { nodeBoxOf } from '../test/utils/graph-geometry.spec.util.ts';
 import { readEdgeLines } from '../test/utils/graph-lines.spec.util.ts';
 import { readBoxTitles, titleCrossingsOf, unreadableTitlesOf } from '../test/utils/graph-title-crossings.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** How far, in model pixels, a framed box may be drawn from its ELK frame and its title from the placeholder (spec AC 2). */
 const FRAME_TOLERANCE_PX = 4;

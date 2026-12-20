@@ -4,9 +4,9 @@ import { dirname, join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { compareRunsDirs } from './bench-comparison.ts';
 import type { BenchResult, ComparisonRow } from '../common/bench.type.ts';
 import { FS_SPEC_TIMEOUT_MS } from '../test/common/bench.const.ts';
+import { compareRunsDirs } from './bench-comparison.ts';
 
 const writeRun = async (runsDir: string, run: string, medianNs: number): Promise<void> => {
   const file = join(runsDir, run, 'packages', 'core', 'results.json');

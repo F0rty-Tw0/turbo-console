@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { collapsedCentreOf } from './collapsed-centre.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
+import { collapsedCentreOf } from './collapsed-centre.util.ts';
 
 const ORIGIN: Position = { x: 0, y: 0 };
 

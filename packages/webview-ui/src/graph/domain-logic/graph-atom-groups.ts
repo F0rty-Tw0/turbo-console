@@ -1,7 +1,3 @@
-import { AtomChips } from './atom-chips.ts';
-import { GraphAtomExpansion } from './graph-atom-expansion.ts';
-import { GraphAtomTally } from './graph-atom-tally.ts';
-import { GraphAtomTiming } from './graph-atom-timing.ts';
 import type { GraphAtomCounts, GraphAtomGroupState, GraphAtomOutcome } from '../../bridge/common/graph-atoms-message.type.ts';
 import type { GraphAtomGroup, GraphTask } from '../../bridge/common/graph-state.type.ts';
 import { ATOM_BOX_PREFIX, ATOM_MORE_PREFIX } from '../common/graph-atom.const.ts';
@@ -10,6 +6,10 @@ import type { NodeSize } from '../common/node-size.type.ts';
 import { atomSpecOf, outcomesOf } from '../utils/atom-spec.util.ts';
 import { taskEdgesOf } from '../utils/elk-task-graph.util.ts';
 import { parentIdOf } from '../utils/task-compound.util.ts';
+import { AtomChips } from './atom-chips.ts';
+import { GraphAtomExpansion } from './graph-atom-expansion.ts';
+import { GraphAtomTally } from './graph-atom-tally.ts';
+import { GraphAtomTiming } from './graph-atom-timing.ts';
 
 const pkgBoxEntryOf = (task: GraphTask): [string, string] => [task.id, parentIdOf(task)];
 

@@ -1,3 +1,4 @@
+import type { ModuleSelection } from '../src/bridge/common/graph-view-state.type.ts';
 import {
   FOCUS_1_EDGES,
   FOCUS_1_IDS,
@@ -12,7 +13,6 @@ import { expect, test } from './graph-modules.fixture.ts';
 import { INDEX_ASK_STUB, INDEX_SITES_STUB } from './test/stubs/graph-module-sites.stub.ts';
 import { MODULES_APP_STUB } from './test/stubs/graph-modules.stub.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
-import type { ModuleSelection } from '../src/bridge/common/graph-view-state.type.ts';
 
 const FOCUS = { description: '2026-11-22-modules-panels spec 10.1', type: 'requirement' };
 

@@ -1,7 +1,6 @@
 import type { PackageNode, RunMatch, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { taskRowOf } from './task-rows.util.ts';
 import type { RunEntry } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import type { AffectedView } from '../common/affected.type.ts';
@@ -13,6 +12,7 @@ import { AFFECTED_SETTLED_STUB, AFFECTED_VIEW_STUB, CHANGED_LINE_STUB } from '..
 import { PACKAGE_NODE_STUB, ROW_SCOPE_STUB, TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { readsOf } from '../test/utils/affected-reads.spec.util.ts';
 import { ROW_NOW, rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { taskRowOf } from './task-rows.util.ts';
 
 const HIT_MATCH: RunMatch = { cache: 'HIT', durationMs: 3200, interrupted: false };
 const BUILD: TaskNode = { ...TASK_NODE_STUB, id: 'a#build', command: null };

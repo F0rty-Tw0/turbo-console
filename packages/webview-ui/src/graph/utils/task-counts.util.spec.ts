@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { taskCountsDiffer } from './task-counts.util.ts';
 import type { GraphPackage } from '../../bridge/common/graph-state.type.ts';
+import { taskCountsDiffer } from './task-counts.util.ts';
 
 const pkgOf = (name: string, taskCount: number, path = `packages/${name}`): GraphPackage => {
   const built: GraphPackage = { name, bareName: name, path, tags: [], taskCount };

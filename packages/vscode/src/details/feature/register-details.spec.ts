@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { registerDetails } from './register-details.ts';
 import type { CommandRegistry } from '../../run/common/run.type.ts';
 import type { PanelOpener } from '../common/panel.type.ts';
+import { registerDetails } from './register-details.ts';
 
 const COMMAND = 'turboConsole.openPackageDetails';
 const PACKAGE_ROW = { kind: 'pkg', root: '/ws', packageName: 'a', id: 'row-1' };

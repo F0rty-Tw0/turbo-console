@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { taskAnchorOf } from './task-anchor.util.ts';
-import { ellipsisSlotOf } from './widget-geometry.util.ts';
 import type { MenuTarget, RectPx } from '../common/widget.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { rectOf } from '../test/utils/rect.spec.util.ts';
+import { taskAnchorOf } from './task-anchor.util.ts';
+import { ellipsisSlotOf } from './widget-geometry.util.ts';
 
 const AT_BUILD: RectPx = rectOf(156, 22, 180, 46);
 

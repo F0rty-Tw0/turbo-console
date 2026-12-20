@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { scriptSelectionOf } from './script-selection.util.ts';
 import { selectionOnLine } from '../test/utils/text-selection.spec.util.ts';
+import { scriptSelectionOf } from './script-selection.util.ts';
 
 const MANIFEST_LINES = [
   '{',

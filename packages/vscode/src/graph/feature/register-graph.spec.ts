@@ -2,7 +2,6 @@ import type { GraphHostMessage } from '@turbo-console/webview-ui';
 import { describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { registerGraph } from './register-graph.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -11,6 +10,7 @@ import { viewMock } from '../../shared/test/mocks/panel-view.mock.ts';
 import { ROOT_FOLDER_STUB } from '../../tree/test/stubs/root-state.stub.ts';
 import type { GraphOpener, OpenGraphPanel, RootPickPorts } from '../common/graph-panel.type.ts';
 import { GRAPH_LOADED_STUB } from '../test/stubs/graph-model.stub.ts';
+import { registerGraph } from './register-graph.ts';
 
 const COMMAND = 'turboConsole.openPackageGraph';
 const TASK_COMMAND = 'turboConsole.showTaskGraph';

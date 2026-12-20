@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { recordingPost, wirePanel } from './panel-wiring.ts';
 import { POSTED_MAX } from '../common/panel.const.ts';
 import { viewMock } from '../test/mocks/panel-view.mock.ts';
 import { wiredSessionMock } from '../test/mocks/wired-session.mock.ts';
+import { recordingPost, wirePanel } from './panel-wiring.ts';
 
 const READY = { type: 'ready' };
 

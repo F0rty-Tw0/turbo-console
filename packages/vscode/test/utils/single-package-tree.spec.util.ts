@@ -2,9 +2,6 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
-import { scriptKeysOf } from './scripts-tree.spec.util.ts';
-import { step } from './suite-env.spec.util.ts';
-import { packageNodes, tooltipLinesOf } from './tree-polish-tree.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import { CONTINUOUS_KIND_LINES } from '../../src/tree/common/task-text.const.ts';
 import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
@@ -15,6 +12,9 @@ import {
   SINGLE_SCRIPT_IDS,
   SINGLE_TASK_IDS
 } from '../common/single-package.const.ts';
+import { scriptKeysOf } from './scripts-tree.spec.util.ts';
+import { step } from './suite-env.spec.util.ts';
+import { packageNodes, tooltipLinesOf } from './tree-polish-tree.spec.util.ts';
 
 const isTask = (node: TreeNode): boolean => node.kind === 'task';
 

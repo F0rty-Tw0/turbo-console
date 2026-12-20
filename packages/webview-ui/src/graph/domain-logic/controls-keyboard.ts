@@ -1,9 +1,9 @@
-import { cellAtOf, elementAt, gridLinesOf } from './controls-grid-lines.ts';
 import type { ControlsElements, ControlsRow } from '../common/controls-elements.type.ts';
 import type { GraphControlsDeps, KeyboardDeps } from '../common/graph-controls.type.ts';
 import type { CellAt, Column, GridLine } from '../common/roving.type.ts';
 import { enterActionOf, entryCellOf, firstSelectableOf } from '../utils/list-keys.util.ts';
 import { nextCell } from '../utils/roving.util.ts';
+import { cellAtOf, elementAt, gridLinesOf } from './controls-grid-lines.ts';
 
 const isActivation = (key: string): boolean => key === 'Enter' || key === ' ';
 

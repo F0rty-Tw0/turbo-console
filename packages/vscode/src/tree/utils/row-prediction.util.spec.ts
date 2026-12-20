@@ -1,11 +1,11 @@
 import type { TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { rowPredictionOf } from './row-prediction.util.ts';
 import type { RunEntry } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import type { PredictionCache, PredictionView } from '../common/prediction.type.ts';
 import { TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { rowPredictionOf } from './row-prediction.util.ts';
 
 const SETTLED = new Date(2026, 10, 9, 14, 5).getTime();
 const TASK: TaskNode = { ...TASK_NODE_STUB, id: 'a#build' };

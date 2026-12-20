@@ -2,14 +2,14 @@ import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import elkConstructor from 'elkjs/lib/elk.bundled.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { clearLinesOf } from './clear-lines.util.ts';
-import { nestedCentresOf } from './elk-centres.util.ts';
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { REAL_ELK_HOOK_TIMEOUT_MS, REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
 import { REPO_MODES } from '../test/common/straight-lines.const.ts';
 import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { repoInputOf, straightCrossingsOf } from '../test/utils/straight-lines.spec.util.ts';
+import { clearLinesOf } from './clear-lines.util.ts';
+import { nestedCentresOf } from './elk-centres.util.ts';
 
 /** A repo package layout as Tidy lines meets it: the ELK input graph, the laid-out graph and the cleared positions. */
 type RepoLayout = {

@@ -1,8 +1,8 @@
-import { groupedSavedState } from './graph-saved-state.spec.util.ts';
 import type { GraphEdge } from '../../../src/bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../../src/bridge/common/graph-view-state.type.ts';
 import { edgeIdOf } from '../../../src/graph/utils/edge-id.util.ts';
 import { U0_EDGES_STUB, U0_LIBS_UI_STUB, U0_STATE_STUB } from '../stubs/graph-u0.stub.ts';
+import { groupedSavedState } from './graph-saved-state.spec.util.ts';
 
 export const LIBS_UI = 'libs/ui';
 

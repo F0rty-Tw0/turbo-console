@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { sampleBench } from './bench-sampling.ts';
 import { NS_PER_MS } from '../common/bench.const.ts';
 import type { BenchDescriptor, Warmup } from '../common/bench.type.ts';
+import { sampleBench } from './bench-sampling.ts';
 
 const TWO_CALLS: Warmup = { calls: 2, ms: 0 };
 

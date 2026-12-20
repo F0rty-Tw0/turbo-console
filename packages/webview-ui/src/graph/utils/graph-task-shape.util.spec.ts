@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { TASK_COUNT_MAX } from '../../bridge/common/graph-message.const.ts';
 import {
   isAtomCounts,
   isAtomGroupList,
@@ -9,7 +10,6 @@ import {
   isRunsRecord,
   isTaskIdList
 } from './graph-task-shape.util.ts';
-import { TASK_COUNT_MAX } from '../../bridge/common/graph-message.const.ts';
 
 const TASK = {
   id: 'a#build',

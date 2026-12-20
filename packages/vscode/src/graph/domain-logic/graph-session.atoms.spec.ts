@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphSession } from './graph-session.ts';
 import type { LoadedModel } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -15,6 +14,7 @@ import { GRAPH_LOADED_STUB } from '../test/stubs/graph-model.stub.ts';
 import { atomsFake, feedsOf } from '../test/utils/graph-feeds.spec.util.ts';
 import { postedAtomsOf, postedTypesOf } from '../test/utils/graph-session-runs.spec.util.ts';
 import { portsWith } from '../test/utils/graph-session.spec.util.ts';
+import { GraphSession } from './graph-session.ts';
 
 const ATOM_LOADED: LoadedModel = { ...LOADED_MODEL_STUB, model: GRAPH_ATOM_MODEL_STUB };
 

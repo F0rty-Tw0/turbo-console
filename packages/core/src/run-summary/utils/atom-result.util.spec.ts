@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { atomResultOf, atomResultsOf } from './atom-result.util.ts';
 import type { RunSummaryTask } from '../../shared/turbo/common/turbo.type.ts';
 import type { AtomResult } from '../common/atom-result.type.ts';
 import { entryWith } from '../test/utils/atom-entry.spec.util.ts';
+import { atomResultOf, atomResultsOf } from './atom-result.util.ts';
 
 describe('FEATURE: atom result of a task entry', () => {
   describe('GIVEN a cache HIT that ran for 0 ms', () => {

@@ -4,7 +4,6 @@ import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { GraphWebviewMessage } from '../../src/bridge/common/graph-message.type.ts';
 import type { GraphState } from '../../src/bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../src/bridge/common/graph-view-state.type.ts';
@@ -21,6 +20,7 @@ import {
   readPosted
 } from '../test/utils/graph-posted.spec.util.ts';
 import { savedStateScript } from '../test/utils/graph-saved-state.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 type LayoutEngineName = LayoutDoneMessage['engine'];
 

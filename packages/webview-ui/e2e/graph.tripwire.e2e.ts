@@ -1,3 +1,5 @@
+import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import {
   FLAT_FIRST_FRAME_MS,
   GROUPED_PAN_STEP_MS,
@@ -15,8 +17,6 @@ import { largeState } from './test/utils/graph-large.spec.util.ts';
 import { groupedSavedState } from './test/utils/graph-saved-state.spec.util.ts';
 import { targetLikeState } from './test/utils/graph-target-like.spec.util.ts';
 import { groupedToolbarLabelsOf } from './test/utils/graph-toolbar-pan.spec.util.ts';
-import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const AC6 = { description: 'M4-2 AC6', type: 'requirement' };
 
@@ -372,7 +372,7 @@ test.describe('FEATURE: graph tripwires', () => {
       await test.step('THEN the fastest filter change was applied in under 50 ms', (): void =>
         graphSamples.expectFilterAppliedMinUnder(BUDGET_MS));
 
-      await test.step(`AND ${LAST_VISIBLE} of ${LARGE_PACKAGE_COUNT} packages are counted as visible`, async (): Promise<void> =>
+      await test.step('AND every package but the unchecked pkg-007 is counted as visible', async (): Promise<void> =>
         graphControls.expectCount(LAST_VISIBLE, LARGE_PACKAGE_COUNT));
     }
   );

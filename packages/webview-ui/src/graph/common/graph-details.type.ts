@@ -1,3 +1,5 @@
+import type { GraphEdgeImportsMessage } from '../../bridge/common/graph-imports.type.ts';
+import type { GraphEdgeExplainedMessage } from '../../bridge/common/graph-message.type.ts';
 import type {
   BundleDetails,
   EmptyDetails,
@@ -12,10 +14,9 @@ import type { DetailsViews, ExplainState } from './details.type.ts';
 import type { FolderScene } from './folder-scene.type.ts';
 import type { DrawnGraph } from './graph-page.type.ts';
 import type { Inspection, InspectionInput, PickingInspection, TraceInspection } from './inspection.type.ts';
+import type { WatchedMediaQuery } from './media-query.type.ts';
 import type { PageElements } from './page-elements.type.ts';
 import type { TraceCandidates, TraceResult } from './trace.type.ts';
-import type { GraphEdgeImportsMessage } from '../../bridge/common/graph-imports.type.ts';
-import type { GraphEdgeExplainedMessage } from '../../bridge/common/graph-message.type.ts';
 
 /** A host reply about one link: its manifest entry or its imports. */
 export type LookupReply = GraphEdgeExplainedMessage | GraphEdgeImportsMessage;
@@ -62,7 +63,7 @@ export type GraphDetailsDeps = {
   /** The view builders, handed in because `domain-logic` may not import `ui`. */
   readonly views: DetailsViews;
   /** `window.matchMedia(OVERLAY_MEDIA_QUERY)`: while it matches, the panel overlays the canvas. */
-  readonly overlay: MediaQueryList;
+  readonly overlay: WatchedMediaQuery;
   readonly onInput: (input: InspectionInput) => void;
   /** A link view was built or a same-hash state arrived: ask the host for the manifest entry behind it. */
   readonly onExplain: (source: string, target: string) => void;

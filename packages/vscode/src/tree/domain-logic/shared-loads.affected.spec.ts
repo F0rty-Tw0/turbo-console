@@ -1,7 +1,6 @@
 import type { AffectedResult, TurboBinary } from '@turbo-console/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { sharedLoadsOf } from './shared-loads.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { TURBO_BINARY_STUB } from '../../roots/test/stubs/root.stub.ts';
@@ -16,6 +15,7 @@ import type { ReadDryRun } from '../test/common/prediction-load.type.ts';
 import { ROOT_FOLDER_STUB } from '../test/stubs/root-state.stub.ts';
 import { loadedOf } from '../test/utils/atom-tree.spec.util.ts';
 import { buildModelOf } from '../test/utils/prediction-model.spec.util.ts';
+import { sharedLoadsOf } from './shared-loads.ts';
 
 type QueryOptions = { readonly signal?: AbortSignal | undefined };
 

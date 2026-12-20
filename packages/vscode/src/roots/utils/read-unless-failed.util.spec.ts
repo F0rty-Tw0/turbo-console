@@ -1,10 +1,10 @@
 import { TurboException } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { readUnlessFailed } from './read-unless-failed.util.ts';
 import type { Resolved } from '../common/root.type.ts';
 import { TURBO_BINARY_STUB } from '../test/stubs/root.stub.ts';
 import { loadFailureOf } from '../test/utils/load-failure.spec.util.ts';
+import { readUnlessFailed } from './read-unless-failed.util.ts';
 
 const FAILED: Resolved = loadFailureOf('binary', new TurboException('not-found', 'no turbo'));
 

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { focusSetOf } from './module-focus.util.ts';
 import type { ModulesShown } from '../../bridge/common/graph-view-state.type.ts';
 import type { ModuleFocus } from '../common/module-scene.type.ts';
 import { ALL_SHOWN_STUB, MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
+import { focusSetOf } from './module-focus.util.ts';
 
 type FocusRow = [files: number[], stubs: string[]];
 

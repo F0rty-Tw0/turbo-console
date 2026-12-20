@@ -1,10 +1,10 @@
 import type { PackageNode, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { packageAffectedOf } from './package-affected.util.ts';
 import type { AffectedEntry, AffectedMark, AffectedView } from '../common/affected.type.ts';
 import { AFFECTED_VIEW_STUB, CHANGED_LINE_STUB } from '../test/stubs/affected-view.stub.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { packageAffectedOf } from './package-affected.util.ts';
 
 const taskOf = (id: string): TaskNode => {
   const task: TaskNode = { ...TASK_NODE_STUB, id };

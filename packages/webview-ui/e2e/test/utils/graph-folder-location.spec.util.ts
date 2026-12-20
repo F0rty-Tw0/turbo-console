@@ -1,6 +1,6 @@
+import type { GraphEdge, GraphReady } from '../../../src/bridge/common/graph-state.type.ts';
 import { packageOf } from './graph-package.spec.util.ts';
 import { positionsOf } from './graph-positions.spec.util.ts';
-import type { GraphEdge, GraphReady } from '../../../src/bridge/common/graph-state.type.ts';
 
 const linkOf = (source: string, target: string): GraphEdge => {
   const edge: GraphEdge = { source, target };

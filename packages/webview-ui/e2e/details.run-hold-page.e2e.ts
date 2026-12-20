@@ -1,3 +1,5 @@
+import type { PackageDetails, RunView, TaskCard } from '../src/bridge/common/details-state.type.ts';
+import { RUN_SWAP_HOLD_MS } from '../src/details/common/run-view.const.ts';
 import { expect, test } from './details.fixture.ts';
 import {
   PACKAGE_DETAILS_STUB,
@@ -6,8 +8,6 @@ import {
   STOPPED_RUN_VIEW_STUB,
   TASK_CARD_STUB
 } from './test/stubs/details-state.stub.ts';
-import type { PackageDetails, RunView, TaskCard } from '../src/bridge/common/details-state.type.ts';
-import { RUN_SWAP_HOLD_MS } from '../src/details/common/run-view.const.ts';
 
 const AC6 = { description: 'AC6', type: 'requirement' };
 
@@ -75,7 +75,10 @@ const LONG_STOPPED_RUN_VIEW: RunView = {
 };
 
 /** Two columns of cards, and the narrowest panel. */
-const SWAP_PAGE_WIDTHS = [1100, 320];
+const SWAP_PAGE_CASES: [string, number][] = [
+  ['GIVEN a long status text at 1100 px, a Run → Stop → Run swap changes no card’s height or position', 1100],
+  ['GIVEN a long status text at 320 px, a Run → Stop → Run swap changes no card’s height or position', 320]
+];
 
 const SWAP_PAGE_HEIGHT = 800;
 
@@ -319,41 +322,37 @@ test.describe('FEATURE: a layout shift holds pointer clicks on every Run/Stop bu
     }
   );
 
-  for (const width of SWAP_PAGE_WIDTHS) {
-    test(
-      `GIVEN a long status text at ${String(width)} px, a Run → Stop → Run swap changes no card’s height or position`,
-      { annotation: AC6 },
-      async ({ detailsPage, pageLayout, pageViewport }): Promise<void> => {
-        await test.step('WHEN the page has the width under test', async (): Promise<void> =>
-          pageViewport.resize(width, SWAP_PAGE_HEIGHT));
+  for (const [title, width] of SWAP_PAGE_CASES) {
+    test(title, { annotation: AC6 }, async ({ detailsPage, pageLayout, pageViewport }): Promise<void> => {
+      await test.step('WHEN the page has the width under test', async (): Promise<void> =>
+        pageViewport.resize(width, SWAP_PAGE_HEIGHT));
 
-        await test.step('AND shows the cards one to four', async (): Promise<void> => detailsPage.open(FOUR_CARDS_STATE));
+      await test.step('AND shows the cards one to four', async (): Promise<void> => detailsPage.open(FOUR_CARDS_STATE));
 
-        await test.step('AND every card’s box is noted', async (): Promise<void> => pageLayout.rememberCardRects());
+      await test.step('AND every card’s box is noted', async (): Promise<void> => pageLayout.rememberCardRects());
 
-        await test.step('AND one starts running', async (): Promise<void> => detailsPage.sendRunState('b#one', RUNNING_RUN_VIEW_STUB));
+      await test.step('AND one starts running', async (): Promise<void> => detailsPage.sendRunState('b#one', RUNNING_RUN_VIEW_STUB));
 
-        await test.step('THEN one shows Stop', async (): Promise<void> =>
-          expect(detailsPage.card('one').runButton).toHaveAttribute('aria-label', 'Stop one'));
+      await test.step('THEN one shows Stop', async (): Promise<void> =>
+        expect(detailsPage.card('one').runButton).toHaveAttribute('aria-label', 'Stop one'));
 
-        await test.step('AND every card keeps its box', async (): Promise<void> => pageLayout.expectCardRectsKept());
+      await test.step('AND every card keeps its box', async (): Promise<void> => pageLayout.expectCardRectsKept());
 
-        await test.step('WHEN one ends stopped with a long status text', async (): Promise<void> =>
-          detailsPage.sendRunState('b#one', LONG_STOPPED_RUN_VIEW));
+      await test.step('WHEN one ends stopped with a long status text', async (): Promise<void> =>
+        detailsPage.sendRunState('b#one', LONG_STOPPED_RUN_VIEW));
 
-        await test.step('THEN one shows the long status text', async (): Promise<void> =>
-          detailsPage.card('one').expectRunTextTooltip(LONG_STOPPED_RUN_VIEW.text));
+      await test.step('THEN one shows the long status text', async (): Promise<void> =>
+        detailsPage.card('one').expectRunTextTooltip(LONG_STOPPED_RUN_VIEW.text));
 
-        await test.step('AND the run text is cut off instead of wrapping', async (): Promise<void> =>
-          pageLayout.card('one').expectRunTextTruncated());
+      await test.step('AND the run text is cut off instead of wrapping', async (): Promise<void> =>
+        pageLayout.card('one').expectRunTextTruncated());
 
-        await test.step('AND the status stays one line tall', async (): Promise<void> => pageLayout.card('one').expectStatusOneLine());
+      await test.step('AND the status stays one line tall', async (): Promise<void> => pageLayout.card('one').expectStatusOneLine());
 
-        await test.step('AND one shows Run', async (): Promise<void> =>
-          expect(detailsPage.card('one').runButton).toHaveAttribute('aria-label', 'Run one'));
+      await test.step('AND one shows Run', async (): Promise<void> =>
+        expect(detailsPage.card('one').runButton).toHaveAttribute('aria-label', 'Run one'));
 
-        await test.step('AND every card still keeps its box', async (): Promise<void> => pageLayout.expectCardRectsKept());
-      }
-    );
+      await test.step('AND every card still keeps its box', async (): Promise<void> => pageLayout.expectCardRectsKept());
+    });
   }
 });

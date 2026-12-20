@@ -2,9 +2,9 @@ import type { AtomResult } from '@turbo-console/core';
 import type { GraphAtomCounts } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { umbrellaCounts, umbrellaCountsOf } from './atom-text.util.ts';
 import type { AtomCache, AtomView } from '../common/atom-view.type.ts';
 import { ATOM_GROUP_STUB, ATOM_VIEW_STUB, A_FILE_STUB, LIVE_FILE_STUB, SPACED_FILE_STUB } from '../test/stubs/atom-view.stub.ts';
+import { umbrellaCounts, umbrellaCountsOf } from './atom-text.util.ts';
 
 const A_ID = A_FILE_STUB.task.id;
 const B_ID = SPACED_FILE_STUB.task.id;

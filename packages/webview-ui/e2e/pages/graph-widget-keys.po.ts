@@ -1,9 +1,9 @@
 import { expect } from '@playwright/test';
 import type { Locator } from '@playwright/test';
 
-import { GraphWidgetsPage } from './graph-widgets.po.ts';
 import { folderTitleOf } from '../../src/graph/utils/controls-text.util.ts';
 import { readRect } from '../test/utils/element-rect.spec.util.ts';
+import { GraphWidgetsPage } from './graph-widgets.po.ts';
 
 /** A folder row as a toolbar: its one Tab stop, and pans that hide its chevron. */
 export class GraphWidgetKeys extends GraphWidgetsPage {

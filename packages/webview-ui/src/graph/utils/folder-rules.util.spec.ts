@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { clearFolderFocusOf, excludeFolderOf, focusFolderOf, showFolderOf } from './folder-rules.util.ts';
 import type { GraphFocus } from '../../bridge/common/graph-view-state.type.ts';
 import type { GraphFilters } from '../common/graph-filters.type.ts';
 import { BOARDS_INFOS } from '../test/utils/folder-boards.spec.util.ts';
+import { clearFolderFocusOf, excludeFolderOf, focusFolderOf, showFolderOf } from './folder-rules.util.ts';
 
 const NONE: GraphFilters = { hidden: new Set(), focus: null, depth: 2, tags: new Set() };
 

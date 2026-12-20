@@ -1,10 +1,10 @@
 import type { TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { affectedMarkOf } from './affected-mark.util.ts';
 import { AFFECTED_REQUIRED_DETAIL } from '../common/affected.const.ts';
 import type { AffectedMark, AffectedPackageFlags } from '../common/affected.type.ts';
 import { turboTaskOf } from '../test/utils/prediction-model.spec.util.ts';
+import { affectedMarkOf } from './affected-mark.util.ts';
 
 const NONE: AffectedPackageFlags = { hasFileSibling: false, hasAffectedUpstream: false };
 const SIBLING: AffectedPackageFlags = { hasFileSibling: true, hasAffectedUpstream: false };

@@ -1,3 +1,4 @@
+import type { GraphOpenImportMessage } from '../src/bridge/common/graph-imports.type.ts';
 import {
   BACK_LABEL,
   D9_EDGES,
@@ -14,7 +15,6 @@ import {
 import { expect, test } from './graph-modules.fixture.ts';
 import { MODULES_APP_STUB } from './test/stubs/graph-modules.stub.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
-import type { GraphOpenImportMessage } from '../src/bridge/common/graph-imports.type.ts';
 
 const MODULES = { description: '2026-11-22-package-modules-graph spec 7, 9', type: 'requirement' };
 
@@ -28,7 +28,11 @@ type Toggle = {
   readonly label: string;
   /** Whether the box starts checked on a fresh view; the test flips it to the other state. */
   readonly isChecked: boolean;
-  readonly change: string;
+  readonly title: string;
+  readonly startStep: string;
+  readonly flipStep: string;
+  readonly changeStep: string;
+  readonly flipBackStep: string;
   readonly ids: string[];
   readonly edges: string[];
 };
@@ -42,15 +46,35 @@ const TOGGLES: Toggle[] = [
   {
     label: TYPES_LABEL,
     isChecked: true,
-    change: 'hides the type-only link',
+    title:
+      'GIVEN views expanded, flipping Type-only imports from checked hides the type-only link and leaves pan and zoom as they were',
+    startStep: 'THEN Type-only imports starts checked',
+    flipStep: 'WHEN Type-only imports is flipped',
+    changeStep: 'THEN it hides the type-only link',
+    flipBackStep: 'WHEN Type-only imports is flipped back',
     ids: VIEWS_IDS,
     edges: without(VIEWS_EDGES, [TYPE_EDGE])
   },
-  { label: TESTS_LABEL, isChecked: false, change: 'shows main.spec.ts and its link', ids: VIEWS_TESTS_IDS, edges: VIEWS_TESTS_EDGES },
+  {
+    label: TESTS_LABEL,
+    isChecked: false,
+    title:
+      'GIVEN views expanded, flipping Test files from unchecked shows main.spec.ts and its link and leaves pan and zoom as they were',
+    startStep: 'THEN Test files starts unchecked',
+    flipStep: 'WHEN Test files is flipped',
+    changeStep: 'THEN it shows main.spec.ts and its link',
+    flipBackStep: 'WHEN Test files is flipped back',
+    ids: VIEWS_TESTS_IDS,
+    edges: VIEWS_TESTS_EDGES
+  },
   {
     label: LAZIES_LABEL,
     isChecked: true,
-    change: 'hides the lazy link',
+    title: 'GIVEN views expanded, flipping Dynamic/require from checked hides the lazy link and leaves pan and zoom as they were',
+    startStep: 'THEN Dynamic/require starts checked',
+    flipStep: 'WHEN Dynamic/require is flipped',
+    changeStep: 'THEN it hides the lazy link',
+    flipBackStep: 'WHEN Dynamic/require is flipped back',
     ids: VIEWS_IDS,
     edges: without(VIEWS_EDGES, [LAZY_EDGE])
   }
@@ -187,40 +211,34 @@ test.describe('FEATURE: package modules view', () => {
     }
   );
 
-  for (const { label, isChecked, change, ids, edges } of TOGGLES) {
-    const start = isChecked ? 'checked' : 'unchecked';
+  for (const { label, isChecked, title, startStep, flipStep, changeStep, flipBackStep, ids, edges } of TOGGLES) {
+    test(title, { annotation: MODULES }, async ({ graphCanvas, graphModules, shownModules }): Promise<void> => {
+      await test.step('WHEN app is shown and views is expanded', async (): Promise<void> => {
+        await shownModules();
+        await graphCanvas.tapNode('dir:src/views');
+        await graphModules.expectEdges(VIEWS_EDGES);
+      });
 
-    test(
-      `GIVEN views expanded, flipping ${label} from ${start} ${change} and leaves pan and zoom as they were`,
-      { annotation: MODULES },
-      async ({ graphCanvas, graphModules, shownModules }): Promise<void> => {
-        await test.step('WHEN app is shown and views is expanded', async (): Promise<void> => {
-          await shownModules();
-          await graphCanvas.tapNode('dir:src/views');
-          await graphModules.expectEdges(VIEWS_EDGES);
-        });
+      await test.step(startStep, async (): Promise<void> => graphModules.expectChecked(label, isChecked));
 
-        await test.step(`THEN ${label} starts ${start}`, async (): Promise<void> => graphModules.expectChecked(label, isChecked));
+      const camera = await graphModules.camera();
 
-        const camera = await graphModules.camera();
+      await test.step(flipStep, async (): Promise<void> => graphModules.setShown(label, !isChecked));
 
-        await test.step(`WHEN ${label} is flipped`, async (): Promise<void> => graphModules.setShown(label, !isChecked));
+      await test.step(changeStep, async (): Promise<void> => {
+        await graphModules.expectIds(ids);
+        await graphModules.expectEdges(edges);
+      });
 
-        await test.step(`THEN it ${change}`, async (): Promise<void> => {
-          await graphModules.expectIds(ids);
-          await graphModules.expectEdges(edges);
-        });
+      await test.step('AND pan and zoom are as they were', async (): Promise<void> => graphModules.expectCamera(camera));
 
-        await test.step('AND pan and zoom are as they were', async (): Promise<void> => graphModules.expectCamera(camera));
+      await test.step(flipBackStep, async (): Promise<void> => graphModules.setShown(label, isChecked));
 
-        await test.step(`WHEN ${label} is flipped back`, async (): Promise<void> => graphModules.setShown(label, isChecked));
-
-        await test.step('THEN views is drawn as it opened', async (): Promise<void> => {
-          await graphModules.expectIds(VIEWS_IDS);
-          await graphModules.expectEdges(VIEWS_EDGES);
-        });
-      }
-    );
+      await test.step('THEN views is drawn as it opened', async (): Promise<void> => {
+        await graphModules.expectIds(VIEWS_IDS);
+        await graphModules.expectEdges(VIEWS_EDGES);
+      });
+    });
   }
 
   test(

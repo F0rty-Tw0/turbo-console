@@ -1,8 +1,8 @@
-import { codicon } from './page-elements.ts';
 import type { TaskCard, ToolView } from '../../bridge/common/details-state.type.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import { CONTINUOUS_CHIP_TEXT, NOT_CACHEABLE_CHIP_TEXT } from '../common/field-text.const.ts';
 import { safeToolIconId } from '../utils/run-view.util.ts';
+import { codicon } from './page-elements.ts';
 
 /** A labelled block holding `text` in one `pre`; the group role is what gives the label an accessible name. */
 export const commandBlock = (label: string, text: string): HTMLDivElement => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { packageMapOf } from './package-map.util.ts';
 import { WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { packageMapOf } from './package-map.util.ts';
 
 describe('FEATURE: package map', () => {
   describe('GIVEN the packages of the stub model', () => {

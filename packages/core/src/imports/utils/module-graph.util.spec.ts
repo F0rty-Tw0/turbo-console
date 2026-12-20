@@ -2,11 +2,11 @@ import { resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { moduleGraphOf } from './module-graph.util.ts';
 import type { PackageImportScan, SourceImport } from '../common/import-scan.type.ts';
 import type { ModuleGraphInput, WorkspaceTarget } from '../common/module-graph.type.ts';
 import { A_DIR, Y_DIR } from '../test/common/module-dirs.const.ts';
 import { importOf, moduleScanOf } from '../test/utils/module-scan.spec.util.ts';
+import { moduleGraphOf } from './module-graph.util.ts';
 
 const B_TARGET: WorkspaceTarget = { name: '@s/b', names: ['@s/b'], dir: Y_DIR };
 const Z_TARGET: WorkspaceTarget = { name: '@s/z', names: ['@s/z'], dir: resolve('/ws/z') };

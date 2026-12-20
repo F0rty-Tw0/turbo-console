@@ -1,6 +1,9 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
+import type { TaskNaming } from '../common/graph-task.type.ts';
+import type { ElkOptions } from '../common/layout.type.ts';
+import { scriptOf, taskOf } from '../test/utils/shown-set.spec.util.ts';
 import { folderIdOf } from './folder-id.util.ts';
 import {
   compoundOptionsOf,
@@ -19,9 +22,6 @@ import {
   titleTieIdOf,
   titledRowOf
 } from './task-compound.util.ts';
-import type { TaskNaming } from '../common/graph-task.type.ts';
-import type { ElkOptions } from '../common/layout.type.ts';
-import { scriptOf, taskOf } from '../test/utils/shown-set.spec.util.ts';
 
 const BASE: ElkOptions = { 'elk.layered.layering.strategy': 'LONGEST_PATH', 'elk.padding': '[top=32,left=32,bottom=32,right=32]' };
 

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { groupStateOf, isGroupLocked } from './controls-rules.util.ts';
-import { showFolderChecksOf, showFolderOf } from './show-folder.util.ts';
 import type { GraphFocus } from '../../bridge/common/graph-view-state.type.ts';
 import type { GroupState } from '../common/graph-controls.type.ts';
 import type { GraphFilters } from '../common/graph-filters.type.ts';
 import type { ShowFolderState } from '../common/widget.type.ts';
+import { groupStateOf, isGroupLocked } from './controls-rules.util.ts';
+import { showFolderChecksOf, showFolderOf } from './show-folder.util.ts';
 
 const focusOf = (name: string | null): GraphFocus | null => {
   if (name === null) return null;

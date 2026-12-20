@@ -2,9 +2,9 @@ import { ChildProcess } from 'node:child_process';
 import { subscribe, unsubscribe } from 'node:diagnostics_channel';
 import { basename } from 'node:path';
 
-import { idleMs } from './timing.spec.util.ts';
 import { AFFECTED_QUERY_MARK } from '../common/affected.const.ts';
 import type { DryRunClose, SpawnCounter, TurboRun } from '../common/launch.type.ts';
+import { idleMs } from './timing.spec.util.ts';
 
 const CHANNEL = 'child_process';
 

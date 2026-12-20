@@ -1,13 +1,13 @@
 import type { PackageNode, RunMatch, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { taskRowOf, taskRows } from './task-rows.util.ts';
 import type { RunEntry, RunLookup } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import { LABEL_MAX } from '../../shared/common/text.const.ts';
 import type { IconSpec } from '../common/tree-row.type.ts';
 import { PACKAGE_NODE_STUB, ROW_SCOPE_STUB, TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { ROW_NOW, rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { taskRowOf, taskRows } from './task-rows.util.ts';
 
 const BIDI = String.fromCodePoint(0x202e);
 

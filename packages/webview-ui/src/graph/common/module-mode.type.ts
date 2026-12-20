@@ -1,3 +1,8 @@
+import type { Bridge } from '../../bridge/common/bridge.type.ts';
+import type { GraphModuleSitesMessage } from '../../bridge/common/graph-module-sites.type.ts';
+import type { GraphPackageModulesMessage, GraphShowModulesMessage, ModulesFound } from '../../bridge/common/graph-modules.type.ts';
+import type { GraphReady } from '../../bridge/common/graph-state.type.ts';
+import type { GraphViewMode, ModuleSelection, ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { FrameClock } from './frame-clock.type.ts';
 import type { LayoutScreen } from './graph-layouts.type.ts';
 import type { GraphView, Viewport } from './graph-page.type.ts';
@@ -8,11 +13,6 @@ import type { ModulePanelHooks } from './module-panels.type.ts';
 import type { ModuleMeasures, ModuleScene } from './module-scene.type.ts';
 import type { PageElements } from './page-elements.type.ts';
 import type { PageTaskMode } from './page-task-mode.type.ts';
-import type { Bridge } from '../../bridge/common/bridge.type.ts';
-import type { GraphModuleSitesMessage } from '../../bridge/common/graph-module-sites.type.ts';
-import type { GraphPackageModulesMessage, GraphShowModulesMessage, ModulesFound } from '../../bridge/common/graph-modules.type.ts';
-import type { GraphReady } from '../../bridge/common/graph-state.type.ts';
-import type { GraphViewMode, ModuleSelection, ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 
 /** Where Back leaves to: tasks on a single-package repo, packages otherwise (spec §7.2 "Leave"). */
 export type ModuleExit = 'packages' | 'tasks';

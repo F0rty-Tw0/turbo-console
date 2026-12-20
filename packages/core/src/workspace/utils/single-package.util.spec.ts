@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { declaresWorkspaces, singlePackageGraphOf, withRootGraphOf } from './single-package.util.ts';
 import type { PackageManagerName } from '../common/workspace-model.type.ts';
 import { graphEdge, graphPackage, graphTask, packageGraph } from '../test/utils/graph.spec.util.ts';
+import { declaresWorkspaces, singlePackageGraphOf, withRootGraphOf } from './single-package.util.ts';
 
 type Row = {
   readonly title: string;

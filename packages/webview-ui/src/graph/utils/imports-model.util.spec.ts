@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { importsModelOf } from './imports-model.util.ts';
 import type { ImportSite } from '../../bridge/common/graph-imports.type.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { ImportRowModel, ImportsViewModel } from '../common/details-imports.type.ts';
 import type { ImportsState } from '../common/imports-state.type.ts';
 import { IMPORT_SITE_STUB } from '../test/stubs/graph-host-message.stub.ts';
 import { foundOf, noneOf, sitesOf } from '../test/utils/import-sites.spec.util.ts';
+import { importsModelOf } from './imports-model.util.ts';
 
 type StateTextRow = {
   readonly label: string;

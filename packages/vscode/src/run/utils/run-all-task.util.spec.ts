@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { runAllDefinitionOf, runAllKey, runAllKeyOf, runAllTaskDefinitionOf } from './run-all-task.util.ts';
 import type { RunAllDefinition, RunAllLaunch, RunAllTaskDefinition } from '../common/run-all.type.ts';
+import { runAllDefinitionOf, runAllKey, runAllKeyOf, runAllTaskDefinitionOf } from './run-all-task.util.ts';
 
 const LAUNCH: RunAllLaunch = { root: '/ws', binaryPath: '/bin/turbo', taskName: 'build', affected: true, singlePackage: false };
 

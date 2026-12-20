@@ -1,9 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { GraphFrames } from './graph-frames.ts';
-import { GraphPackageSide } from './graph-package-side.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphPackage, GraphReady, GraphState } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import { LAYOUT_FAILED_TEXT } from '../common/graph.const.ts';
@@ -19,6 +16,9 @@ import {
 } from '../test/stubs/graph-layouts.stub.ts';
 import { isGroupedGraph } from '../test/utils/graph-layouts.spec.util.ts';
 import { settled, stubPackageSideGlobals } from '../test/utils/graph-package-side.spec.util.ts';
+import { GraphFrames } from './graph-frames.ts';
+import { GraphPackageSide } from './graph-package-side.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 type PackageSideParts = {
   readonly side: GraphPackageSide;

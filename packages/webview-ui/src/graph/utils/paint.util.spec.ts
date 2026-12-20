@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { paintOf } from './paint.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { ProbeState } from '../common/graph-probe.type.ts';
 import { NO_INSPECTION } from '../common/inspection.const.ts';
 import type { Inspection } from '../common/inspection.type.ts';
 import type { Paint } from '../common/paint.type.ts';
 import type { TraceResult } from '../common/trace.type.ts';
+import { paintOf } from './paint.util.ts';
 
 type NodeRow = [string, ProbeState];
 
@@ -51,7 +51,7 @@ const DIRECT: TraceResult = { direction: 'forward', path: ['web', 'ui'], edges: 
 const STATES: Record<string, ProbeState> = { n: 'normal', s: 'selected', h: 'highlighted', d: 'dimmed' };
 
 const statesIn = (letters: string): ProbeState[] => {
-  const letterList = [...letters];
+  const letterList = Array.from(letters);
 
   return letterList.map((letter: string): ProbeState => STATES[letter] ?? 'normal');
 };

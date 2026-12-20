@@ -7,12 +7,12 @@ import type {
   ModuleEnd
 } from '@turbo-console/webview-ui';
 
-import { textOf } from './graph-read.ts';
-import { failedModulesOf, failedSitesOf, listedPackageOf, modulesResultOf, postModules, sitesResultOf } from './modules-reply.ts';
 import type { ExplainContext } from '../common/graph.type.ts';
 import type { AnsweredOutcome, ModuleAskPort, ModulesContext } from '../common/import-match.type.ts';
 import { manifestFilesOf } from '../utils/graph-package.util.ts';
 import { scanDirsOf } from '../utils/scan-dirs.util.ts';
+import { textOf } from './graph-read.ts';
+import { failedModulesOf, failedSitesOf, listedPackageOf, modulesResultOf, postModules, sitesResultOf } from './modules-reply.ts';
 
 /** A module ask its run answered: the scan's outcome and what the answer needs besides it. */
 type SettledAsk = {

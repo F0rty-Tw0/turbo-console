@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { compareBenches, reduceRuns } from './bench-compare.util.ts';
 import type { BenchResult, ComparisonRow, ReducedResult } from '../common/bench.type.ts';
+import { compareBenches, reduceRuns } from './bench-compare.util.ts';
 
 const THRESHOLD = 0.15;
 

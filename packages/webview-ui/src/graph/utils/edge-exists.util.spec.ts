@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { hasEdge } from './edge-exists.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
+import { hasEdge } from './edge-exists.util.ts';
 
 const E: GraphEdge[] = [
   { source: 'web', target: 'ui' },

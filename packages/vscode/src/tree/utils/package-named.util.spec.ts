@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { hasPackageNamed } from './package-named.util.ts';
 import { PKG_A, PKG_B } from '../test/common/prediction-load.const.ts';
 import { buildModelOf } from '../test/utils/prediction-model.spec.util.ts';
+import { hasPackageNamed } from './package-named.util.ts';
 
 describe('FEATURE: package named in a model', () => {
   describe('GIVEN a model holding one package', () => {

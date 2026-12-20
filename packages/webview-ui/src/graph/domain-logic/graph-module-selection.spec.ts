@@ -1,7 +1,6 @@
 import type { Mocked } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphModuleSelection } from './graph-module-selection.ts';
 import type { GraphScanModuleSitesMessage, ModuleEnd } from '../../bridge/common/graph-module-sites.type.ts';
 import type { ModulesFound } from '../../bridge/common/graph-modules.type.ts';
 import type { ModuleSelection, ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
@@ -20,6 +19,7 @@ import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
 import { detailsViewOf } from '../utils/module-details-view.util.ts';
 import { moduleSceneOf } from '../utils/module-scene.util.ts';
 import { moduleTreeOf } from '../utils/module-tree.util.ts';
+import { GraphModuleSelection } from './graph-module-selection.ts';
 
 const B_ID = 'file:src/lib/b.ts';
 

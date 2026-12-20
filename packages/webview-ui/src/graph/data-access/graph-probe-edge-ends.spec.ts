@@ -2,8 +2,8 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition } from 'cytoscape';
 import { describe, expect, it } from 'vitest';
 
-import { dirtyEdgeEndIdsOf } from './graph-probe-edge-ends.ts';
 import { canvasEdgeOf, canvasNodeOf } from '../test/utils/canvas-elements.spec.util.ts';
+import { dirtyEdgeEndIdsOf } from './graph-probe-edge-ends.ts';
 
 /** c comes before a, so the ids only read sorted when the probe sorts them. */
 const ELEMENTS: ElementDefinition[] = [canvasNodeOf('c'), canvasNodeOf('a'), canvasNodeOf('b'), canvasEdgeOf('a', 'b')];

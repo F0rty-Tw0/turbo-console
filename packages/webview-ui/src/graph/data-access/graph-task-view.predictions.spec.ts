@@ -3,9 +3,6 @@ import type { Core } from 'cytoscape';
 import type { MockInstance } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
-import { taskRulesOf } from './graph-task-style.ts';
-import { createTaskCanvas } from './graph-task-view.ts';
 import type { GraphPrediction } from '../../bridge/common/graph-message.type.ts';
 import type { GraphTask, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { BOX_FRAMED_CLASS, NO_PREDICTIONS } from '../common/graph-task.const.ts';
@@ -15,6 +12,9 @@ import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { NAMING_STUB } from '../test/stubs/graph-task.stub.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
 import { taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
+import { taskRulesOf } from './graph-task-style.ts';
+import { createTaskCanvas } from './graph-task-view.ts';
 
 const HISTORY = String.fromCodePoint(0xea82);
 

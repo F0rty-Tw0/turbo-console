@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildControls } from './controls-elements.ts';
 import type { DrawnGraph } from '../common/graph-page.type.ts';
 import { FOCUS_PACKAGE_TITLE, SCOPE_TOGGLE_LABEL } from '../common/graph.const.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
@@ -9,6 +8,7 @@ import { SWAPPED_ACTION_ICONS_STUB as SWAPPED } from '../test/stubs/action-icons
 import { BOARDS_GROUPS_STUB } from '../test/stubs/folder-boards.stub.ts';
 import { groupOf, iconClassOf, rowOf } from '../test/utils/controls-elements.spec.util.ts';
 import { BOARDS_DRAWN } from '../test/utils/folder-boards.spec.util.ts';
+import { buildControls } from './controls-elements.ts';
 
 const sectionsOf = (panel: HTMLElement): Element[] => Array.from(panel.children);
 

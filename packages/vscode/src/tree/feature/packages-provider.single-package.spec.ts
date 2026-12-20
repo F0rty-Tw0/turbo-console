@@ -2,7 +2,6 @@ import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { PackagesTreeProvider } from './packages-provider.ts';
 import type { LoadedModel, RootFolder } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -12,6 +11,7 @@ import { ROOT_FOLDER_STUB } from '../test/stubs/root-state.stub.ts';
 import { WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { providerDepsOf } from '../test/utils/provider-deps.spec.util.ts';
 import { loadedWith, packageNamed } from '../test/utils/tree-model.spec.util.ts';
+import { PackagesTreeProvider } from './packages-provider.ts';
 
 /** `vscode` exists only inside the editor, so the module is replaced here by what the provider and its items load with. */
 vi.mock('vscode', () => {

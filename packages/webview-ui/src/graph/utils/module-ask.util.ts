@@ -1,8 +1,8 @@
-import { endOf } from './module-end.util.ts';
 import type { ModuleEnd, ModuleSitesResult } from '../../bridge/common/graph-module-sites.type.ts';
 import type { ModuleSelection } from '../../bridge/common/graph-view-state.type.ts';
 import type { ModuleSitesState } from '../common/module-details.type.ts';
 import type { ModuleAsk, ModuleShownLookup } from '../common/module-selection.type.ts';
+import { endOf } from './module-end.util.ts';
 
 const FAILED: ModuleSitesState = { kind: 'failed' };
 

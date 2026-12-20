@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildMenu } from './widget-menu.ts';
 import type { MenuItem } from '../common/widget-menu.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { firstItemOf, iconColumnOf } from '../test/utils/built-menu.spec.util.ts';
+import { buildMenu } from './widget-menu.ts';
 
 const run = (): void => undefined;
 

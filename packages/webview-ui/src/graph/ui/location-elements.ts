@@ -1,8 +1,8 @@
-import { graphIcon } from './graph-icon.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import { LOCATION_MAX_LINES } from '../common/graph.const.ts';
 import { LOCATION_LABEL } from '../common/location.const.ts';
 import type { LocationBarElements, LocationCrumb, LocationPress } from '../common/location.type.ts';
+import { graphIcon } from './graph-icon.ts';
 
 /** The location bar, hidden until the graph view shows: the crumb list, then the folder focus info lines. */
 export const buildLocation = (): LocationBarElements => {

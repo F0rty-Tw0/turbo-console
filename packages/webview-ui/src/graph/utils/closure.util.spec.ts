@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { closureOf, drawableEdges } from './closure.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
+import { closureOf, drawableEdges } from './closure.util.ts';
 
 const DIAMOND: GraphEdge[] = [
   { source: 'app', target: 'lib-a' },

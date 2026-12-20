@@ -1,10 +1,10 @@
-import { dependsOnOf, endsLeadOf, explainButton, nameButton, viewBase } from './details-parts.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { BundleDetails } from '../common/details-view.type.ts';
 import { BUNDLE_HEADING_TEXT, BUNDLE_LEAD_ID } from '../common/details.const.ts';
 import type { BundleEndModel, BundleViewModel } from '../common/details.type.ts';
 import { explainLabelOf, folderEndLabelOf } from '../utils/details-text.util.ts';
+import { dependsOnOf, endsLeadOf, explainButton, nameButton, viewBase } from './details-parts.ts';
 
 /**
  * An end's name button; a folder end is named as a folder and carries no `data-name`, since a package can share its

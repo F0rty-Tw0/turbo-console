@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { packageView } from './details-package.ts';
 import { START_TRACE_TITLE } from '../common/details.const.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { graphIconConstMock } from '../test/mocks/graph-icon-const.mock.ts';
 import { SWAPPED_ACTION_ICONS_STUB as SWAPPED } from '../test/stubs/action-icons.stub.ts';
 import { FOCUSED_WEB_PACKAGE_STUB, WEB_PACKAGE_STUB } from '../test/stubs/package-view.stub.ts';
 import { faceOf, packageButtonsOf } from '../test/utils/button-face.spec.util.ts';
+import { packageView } from './details-package.ts';
 
 describe('FEATURE: packageView', () => {
   beforeEach((): void => {

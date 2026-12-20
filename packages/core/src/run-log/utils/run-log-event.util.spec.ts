@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { runLogEventOf } from './run-log-event.util.ts';
 import { fixtureEntryOf, fixtureEventPairs } from '../test/utils/run-log-event.spec.util.ts';
 import { runLogEntryWith } from '../test/utils/run-log-source.spec.util.ts';
+import { runLogEventOf } from './run-log-event.util.ts';
 
 describe('FEATURE: classifying a turbo log entry into a task event', () => {
   describe('GIVEN an entry copied from a captured fixture', () => {

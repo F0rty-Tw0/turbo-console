@@ -5,13 +5,13 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { scanFile } from './import-file-scan.ts';
 import type { OpenArgs } from '../../shared/fs/test/common/open-args.type.ts';
 import type { CachedFile, SourceImport } from '../common/import-scan.type.ts';
 import type { FileOutcome, WalkedFile } from '../common/import-walk.type.ts';
 import { DATE_LATER } from '../test/common/scan-dates.const.ts';
 import { CACHED_FILE_STUB } from '../test/stubs/import-scan.stub.ts';
 import { writeImportTree } from '../test/utils/import-tree.spec.util.ts';
+import { scanFile } from './import-file-scan.ts';
 
 /** Hook awaited before each real `open`; a row swaps `beforeOpen` to change the file first. */
 const reads = vi.hoisted(() => {

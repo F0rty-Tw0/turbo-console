@@ -1,7 +1,7 @@
-import { iconButton } from './icon-button.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { DetailsBarElements } from '../common/details-view.type.ts';
 import { CLEAR_LABEL, CLEAR_TITLE } from '../common/graph.const.ts';
+import { iconButton } from './icon-button.ts';
 
 /** The hidden Details bar: the selection summary, then the disabled icon-only Clear selection. */
 export const buildDetailsBar = (): DetailsBarElements => {

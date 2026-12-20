@@ -1,13 +1,13 @@
 import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { InspectionCanvas } from './inspection-canvas.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
 import type { CanvasFolders, CanvasShown } from '../common/graph-inspection.type.ts';
 import type { GraphView } from '../common/graph-page.type.ts';
 import type { ProbeState } from '../common/graph-probe.type.ts';
 import { BOARDS_DRAWN, BOARDS_NAMES, boardsSceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { pkg } from '../test/utils/inspections.spec.util.ts';
+import { InspectionCanvas } from './inspection-canvas.ts';
 
 const UI_SHOWN: CanvasShown = {
   inspection: pkg('@acme/ui'),

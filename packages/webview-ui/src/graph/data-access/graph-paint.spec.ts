@@ -2,8 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core, EdgeSingular, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { applyPaint } from './graph-paint.ts';
-import { graphStyleOf } from './graph-style.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { ProbeState } from '../common/graph-probe.type.ts';
 import { SELECTED_BORDER_PX } from '../common/graph.const.ts';
@@ -12,6 +10,8 @@ import type { Paint } from '../common/paint.type.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_COLORS, CANVAS_ELEMENTS } from '../test/utils/canvas-elements.spec.util.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
+import { applyPaint } from './graph-paint.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 const NODE_STATES = new Map<string, ProbeState>([
   ['a', 'selected'],

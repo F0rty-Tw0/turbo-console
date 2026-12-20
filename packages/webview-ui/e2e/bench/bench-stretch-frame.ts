@@ -1,3 +1,14 @@
+import type { Position } from '../../src/bridge/common/graph-state.type.ts';
+import type { ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
+import { FIT_LABEL } from '../../src/graph/common/graph.const.ts';
+import { ONE_FRAME } from '../common/graph.const.ts';
+import type { ElementRect, ViewportPoint } from '../common/playwright.type.ts';
+import { GraphAtoms } from '../pages/graph-atoms.po.ts';
+import { GraphFraming } from '../pages/graph-framing.po.ts';
+import { readRect } from '../test/utils/element-rect.spec.util.ts';
+import { freeSpotOf, nodeBoxOf } from '../test/utils/graph-geometry.spec.util.ts';
+import { readEdgeLines } from '../test/utils/graph-lines.spec.util.ts';
+import { stretchTasksState } from '../test/utils/graph-stretch.spec.util.ts';
 import { tappedUntil } from './bench-stretch-tap.ts';
 import { PAN_FRAMES, WARM_UP_FRAMES } from './common/bench.const.ts';
 import type { BenchSession, CanvasReading, StretchFit, StretchPan } from './common/bench.type.ts';
@@ -13,17 +24,6 @@ import {
   offsetToCentre,
   panStepOf
 } from './utils/stretch-view.util.ts';
-import type { Position } from '../../src/bridge/common/graph-state.type.ts';
-import type { ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
-import { FIT_LABEL } from '../../src/graph/common/graph.const.ts';
-import { ONE_FRAME } from '../common/graph.const.ts';
-import type { ElementRect, ViewportPoint } from '../common/playwright.type.ts';
-import { GraphAtoms } from '../pages/graph-atoms.po.ts';
-import { GraphFraming } from '../pages/graph-framing.po.ts';
-import { readRect } from '../test/utils/element-rect.spec.util.ts';
-import { freeSpotOf, nodeBoxOf } from '../test/utils/graph-geometry.spec.util.ts';
-import { readEdgeLines } from '../test/utils/graph-lines.spec.util.ts';
-import { stretchTasksState } from '../test/utils/graph-stretch.spec.util.ts';
 
 const MAX_ZOOM_ROUNDS = 15;
 

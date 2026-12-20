@@ -1,7 +1,7 @@
+import type { GraphEdge, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
 import { packageOf } from './graph-package.spec.util.ts';
 import { positionsOf } from './graph-positions.spec.util.ts';
 import { taskOf } from './graph-task-of.spec.util.ts';
-import type { GraphEdge, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
 
 const EDGES: GraphEdge[] = [
   { source: 'web', target: 'ui' },

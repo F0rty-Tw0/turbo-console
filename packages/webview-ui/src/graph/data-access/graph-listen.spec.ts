@@ -2,9 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setBoxes } from './graph-boxes.ts';
-import { createFoldersView } from './graph-folders-view.ts';
-import { listen } from './graph-listen.ts';
 import type { GraphViewHandlers } from '../common/graph-page.type.ts';
 import { GHOST_CLASS } from '../common/graph.const.ts';
 import { boardsCyMock } from '../test/mocks/folder-boards.mock.ts';
@@ -15,6 +12,9 @@ import { CANVAS_ELEMENTS } from '../test/utils/canvas-elements.spec.util.ts';
 import { boardsSceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
 import { collapsedIdOf, folderIdOf, folderLinkIdOf } from '../utils/folder-id.util.ts';
+import { setBoxes } from './graph-boxes.ts';
+import { createFoldersView } from './graph-folders-view.ts';
+import { listen } from './graph-listen.ts';
 
 const APPS_NODE = collapsedIdOf('apps');
 

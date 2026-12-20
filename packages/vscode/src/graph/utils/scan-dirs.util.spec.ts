@@ -2,9 +2,9 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { scanDirsOf } from './scan-dirs.util.ts';
 import { IMPORT_ROOT } from '../test/common/import-edge.const.ts';
 import { graphPackageOf } from '../test/utils/graph-model.spec.util.ts';
+import { scanDirsOf } from './scan-dirs.util.ts';
 
 const ROOT_PACKAGE = graphPackageOf('r', '');
 const A = graphPackageOf('a', 'packages/a');

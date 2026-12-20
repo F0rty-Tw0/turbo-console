@@ -2,10 +2,10 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
 import { SCRIPTS_BOX_CLASS, SCRIPTS_BOX_DASH_PX, TASK_BOX_CLASS, TASK_NODE_CLASS } from '../common/graph-task.const.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 /** `web`'s package box around its Scripts box, which holds the 80 px script `web#dev` under a 200 px title. */
 const PACKAGE_DATA = { id: 'pkg:web', title: 'web', minWidth: 30 };

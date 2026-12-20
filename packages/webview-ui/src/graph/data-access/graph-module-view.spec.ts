@@ -2,7 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { createModuleCanvas } from './graph-module-view.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { MODULE_LAZY_CLASS, MODULE_TYPE_CLASS } from '../common/graph-module.const.ts';
 import type { ModuleCanvas, ModuleDrawing } from '../common/module-canvas.type.ts';
@@ -12,6 +11,7 @@ import { link, node } from '../test/utils/module-selections.spec.util.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
 import { moduleSceneOf } from '../utils/module-scene.util.ts';
 import { moduleTreeOf } from '../utils/module-tree.util.ts';
+import { createModuleCanvas } from './graph-module-view.ts';
 
 const MODULE_STYLE_CLASSES = [MODULE_LAZY_CLASS, MODULE_TYPE_CLASS];
 

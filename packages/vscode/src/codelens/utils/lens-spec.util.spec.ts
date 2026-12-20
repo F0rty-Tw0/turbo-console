@@ -1,7 +1,6 @@
 import type { PackageNode, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { lensSpecOf } from './lens-spec.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { LoadFailure } from '../../roots/common/root.type.ts';
 import { LOAD_FAILURE_STUB } from '../../roots/test/stubs/root.stub.ts';
@@ -9,6 +8,7 @@ import { ROOT_STATE_STUB } from '../../tree/test/stubs/root-state.stub.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import { LENS_TEXT_MAX } from '../common/codelens.const.ts';
 import type { LensSpec } from '../common/codelens.type.ts';
+import { lensSpecOf } from './lens-spec.util.ts';
 
 const FILE = '/ws/packages/a/package.json';
 

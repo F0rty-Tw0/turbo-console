@@ -1,10 +1,10 @@
 import type { Page, Route, TestInfo } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { ShellNavigation } from './shell-navigation.po.ts';
 import type { RouteHandler } from '../common/playwright.type.ts';
 import { SHELL_URL } from '../common/shell.const.ts';
 import { detailsDistMock } from '../test/mocks/details-dist.mock.ts';
+import { ShellNavigation } from './shell-navigation.po.ts';
 
 /**
  * Bounds each try, short so a held try costs the spec three seconds rather than the real ten, yet well above a cold load

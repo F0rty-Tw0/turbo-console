@@ -1,8 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphCanvas } from './graph-canvas.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { Positions } from '../../src/bridge/common/graph-state.type.ts';
 import type { ProbeFolder, ProbeNode, ProbeState } from '../../src/graph/common/graph-probe.type.ts';
 import { GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
@@ -12,6 +10,8 @@ import { boxRectOf, findFolder, holdsCentre, membershipFaultsOf, overlapFaultsOf
 import { freeGrabbableSpotOn } from '../test/utils/graph-grab.spec.util.ts';
 import { sortedNames } from '../test/utils/graph-package.spec.util.ts';
 import { centresOf } from '../test/utils/graph-positions.spec.util.ts';
+import { GraphCanvas } from './graph-canvas.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 const ZOOM_IN_NOTCH = -100;
 

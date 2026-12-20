@@ -1,5 +1,5 @@
-import { cleanText } from './clean-text.util.ts';
 import { TOOLTIP_LINE_MAX } from '../common/text.const.ts';
+import { cleanText } from './clean-text.util.ts';
 
 /**
  * Every ASCII punctuation character. Markdown reads each one behind a backslash as itself, so escaping them all leaves

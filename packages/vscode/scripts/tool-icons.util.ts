@@ -6,11 +6,11 @@ import svg2ttf from 'svg2ttf';
 import { SVGIcons2SVGFontStream } from 'svgicons2svgfont';
 import type { SVGIconStream } from 'svgicons2svgfont';
 
+import type { ToolSpec } from '../src/tool/common/tool.type.ts';
 import { FONT_NAME, ICON_VIEW_BOX } from './common/tool-icons.const.ts';
 import type { GlyphSource, OutputFile } from './common/tool-icons.type.ts';
 import { glyphSourcesOf, iconsOf, packageRootOf, versionOf } from './tool-icons-source.util.ts';
 import { cssOf, noticeOf } from './tool-icons-text.util.ts';
-import type { ToolSpec } from '../src/tool/common/tool.type.ts';
 
 /**
  * Units added on every side of the 24-unit icon box. Simple Icons fill their whole box while codicons leave padding;

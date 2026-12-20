@@ -1,5 +1,11 @@
 import type { Page } from '@playwright/test';
 
+import { FIT_LABEL } from '../../src/graph/common/graph.const.ts';
+import { D9_IDS, VIEWS_EDGES, VIEWS_IDS } from '../common/graph-modules.const.ts';
+import type { ThemeStub } from '../common/graph-theme.type.ts';
+import { NEXT_FRAME } from '../common/graph.const.ts';
+import { MODULES_APP_STUB } from '../test/stubs/graph-modules.stub.ts';
+import { TASK_MODE_STATE_STUB } from '../test/stubs/graph-task-mode.stub.ts';
 import { GraphCanvas } from './graph-canvas.po.ts';
 import { GraphGroupingPage } from './graph-grouping.po.ts';
 import { GraphHost } from './graph-host.po.ts';
@@ -9,12 +15,6 @@ import { GraphModulesPage } from './graph-modules.po.ts';
 import { GraphPointer } from './graph-pointer.po.ts';
 import { GraphToolbar } from './graph-toolbar.po.ts';
 import { GraphPage } from './graph.po.ts';
-import { FIT_LABEL } from '../../src/graph/common/graph.const.ts';
-import { D9_IDS, VIEWS_EDGES, VIEWS_IDS } from '../common/graph-modules.const.ts';
-import type { ThemeStub } from '../common/graph-theme.type.ts';
-import { NEXT_FRAME } from '../common/graph.const.ts';
-import { MODULES_APP_STUB } from '../test/stubs/graph-modules.stub.ts';
-import { TASK_MODE_STATE_STUB } from '../test/stubs/graph-task-mode.stub.ts';
 
 /** The bottom-right pixel of the 1280 x 800 viewport, where no graph, box or button sits. */
 const PARKED_MOUSE = { x: 1279, y: 799 };

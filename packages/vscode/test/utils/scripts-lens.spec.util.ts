@@ -2,8 +2,8 @@ import { join } from 'node:path';
 
 import * as vscode from 'vscode';
 
-import { packageDirOf } from './package-edit.spec.util.ts';
 import { LENS_COMMAND_ID } from '../common/scripts.const.ts';
+import { packageDirOf } from './package-edit.spec.util.ts';
 
 const COUNT_IN_TITLE = /\((\d+)\)$/u;
 

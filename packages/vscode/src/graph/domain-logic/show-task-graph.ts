@@ -1,4 +1,3 @@
-import { graphRootOf } from './graph-root.ts';
 import { taskTargetOf } from '../../run/utils/run-target.util.ts';
 import { logTextOf } from '../../shared/utils/log-text.util.ts';
 import type { RootPickPorts, ShowTaskGraphDeps, TaskChoice, TaskGraphRequest } from '../common/graph-panel.type.ts';
@@ -6,6 +5,7 @@ import { GRAPH_OPEN_FAILED_TEXT, SCRIPTS_HIDDEN_TEXT, TASK_PICK_PLACEHOLDER } fr
 import { rootPackageLabelOf } from '../utils/graph-state.util.ts';
 import { taskGraphItemsOf } from '../utils/graph-task-items.util.ts';
 import { graphTasksOf, pooledTasksOf } from '../utils/graph-tasks.util.ts';
+import { graphRootOf } from './graph-root.ts';
 
 const rowRequestOf = (arg: unknown): TaskGraphRequest | null => {
   const target = taskTargetOf(arg);

@@ -1,17 +1,17 @@
 import type { PackageNode } from '@turbo-console/core';
 
-import { withAffectedWord } from './affected-word.util.ts';
-import { packagePathTextOf, packageTextOf, shownTextOf } from './model-view.util.ts';
-import { packageAffectedOf } from './package-affected.util.ts';
-import { rowIdOf } from './row-id.util.ts';
-import { withRunningSuffix } from './running-count.util.ts';
-import { lineOf } from './task-row.util.ts';
 import { DESCRIPTION_MAX, LABEL_MAX } from '../../shared/common/text.const.ts';
 import { cleanText } from '../../shared/utils/clean-text.util.ts';
 import type { FolderDir, FolderTree } from '../common/folder-tree.type.ts';
 import { FOLDER_ICON, PACKAGE_ICON } from '../common/icon.const.ts';
 import type { ModelView } from '../common/model-view.type.ts';
 import type { RowInputs, RunningCounts, TreeRow } from '../common/tree-row.type.ts';
+import { withAffectedWord } from './affected-word.util.ts';
+import { packagePathTextOf, packageTextOf, shownTextOf } from './model-view.util.ts';
+import { packageAffectedOf } from './package-affected.util.ts';
+import { rowIdOf } from './row-id.util.ts';
+import { withRunningSuffix } from './running-count.util.ts';
+import { lineOf } from './task-row.util.ts';
 
 /**
  * Spec §4.9: the tooltip holds the directory's root-relative path and the shown packages below it at any depth. UB5a §3.3:

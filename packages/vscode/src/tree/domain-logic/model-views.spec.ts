@@ -1,7 +1,6 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { ModelViews } from './model-views.ts';
 import type { ToolResolver } from '../../tool/common/tool.type.ts';
 import { seededNext } from '../../tool/test/utils/seeded-next.spec.util.ts';
 import { packageScriptsOf } from '../../tool/utils/package-scripts.util.ts';
@@ -9,6 +8,7 @@ import { resolveTool } from '../../tool/utils/tool-of.util.ts';
 import { toolResolverMock } from '../test/mocks/tool-lookup.mock.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { modelViewOf } from '../utils/model-view.util.ts';
+import { ModelViews } from './model-views.ts';
 
 const NO_LIVE: ReadonlySet<string> = new Set();
 

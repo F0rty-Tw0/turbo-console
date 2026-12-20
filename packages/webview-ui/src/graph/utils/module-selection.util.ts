@@ -1,6 +1,6 @@
-import { endOf } from './module-end.util.ts';
 import type { ModulesFound } from '../../bridge/common/graph-modules.type.ts';
 import type { ModuleSelection, ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
+import { endOf } from './module-end.util.ts';
 
 const isHeld = (id: string, found: ModulesFound): boolean => {
   const end = endOf(id);

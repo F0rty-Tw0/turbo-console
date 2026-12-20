@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { rootAffectedLineOf } from './root-affected.util.ts';
 import type { AffectedStatus, AffectedView } from '../common/affected.type.ts';
 import { AFFECTED_VIEW_STUB } from '../test/stubs/affected-view.stub.ts';
 import { readsOf } from '../test/utils/affected-reads.spec.util.ts';
+import { rootAffectedLineOf } from './root-affected.util.ts';
 
 const PACKAGE_VIEW: AffectedView = { ...AFFECTED_VIEW_STUB, mode: 'package' };
 

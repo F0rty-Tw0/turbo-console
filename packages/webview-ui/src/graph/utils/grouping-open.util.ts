@@ -1,6 +1,6 @@
-import { freshViewStateOf } from './fresh-view-state.util.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import { LARGE_GRAPH_PACKAGES } from '../common/graph.const.ts';
+import { freshViewStateOf } from './fresh-view-state.util.ts';
 
 /** The graph about to open: its hash, its folders, how many packages it has and whether a grouping choice is saved for it. */
 type OpeningGraph = {

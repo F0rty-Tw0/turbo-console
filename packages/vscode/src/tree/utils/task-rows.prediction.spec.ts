@@ -1,7 +1,6 @@
 import type { PackageNode, RunMatch, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { taskRowOf } from './task-rows.util.ts';
 import type { RunEntry } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import { PASSED_ICON } from '../common/icon.const.ts';
@@ -10,6 +9,7 @@ import type { RowContext } from '../common/tree-node.type.ts';
 import type { TreeRow } from '../common/tree-row.type.ts';
 import { PACKAGE_NODE_STUB, ROW_SCOPE_STUB, TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { taskRowOf } from './task-rows.util.ts';
 
 const SETTLED = new Date(2026, 10, 9, 14, 5).getTime();
 const HIT_MATCH: RunMatch = { cache: 'HIT', durationMs: 3200, interrupted: false };

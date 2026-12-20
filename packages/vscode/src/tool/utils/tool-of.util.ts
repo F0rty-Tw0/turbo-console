@@ -1,8 +1,8 @@
 import { TOOL_ICON_PREFIX } from '@turbo-console/webview-ui';
 
-import { binOf, delegationOf } from './delegation.util.ts';
 import { FALLBACK_TOOLS, FALLBACK_TOOL_BY_BIN, TOOL_BY_BIN } from '../common/tool.const.ts';
 import type { PackageScripts, ToolMatch, ToolResolver, ToolSpec } from '../common/tool.type.ts';
+import { binOf, delegationOf } from './delegation.util.ts';
 
 const SEGMENT_END = /&&|\||;/;
 const WHITESPACE = /\s+/;

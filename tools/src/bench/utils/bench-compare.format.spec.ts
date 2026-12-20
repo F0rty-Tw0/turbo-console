@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatComparison } from './bench-compare.util.ts';
 import type { BenchComparison, ComparisonRow } from '../common/bench.type.ts';
+import { formatComparison } from './bench-compare.util.ts';
 
 describe('FEATURE: bench comparison report', () => {
   describe('GIVEN a comparison with a failing row, an added bench and a removed bench', () => {

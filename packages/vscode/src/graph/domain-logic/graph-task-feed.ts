@@ -1,8 +1,5 @@
 import type { GraphRunsMessage, GraphShowRequest, GraphState } from '@turbo-console/webview-ui';
 
-import { Coalescer } from './coalescer.ts';
-import { GraphAffectedFeed } from './graph-affected-feed.ts';
-import { GraphAtomFeed } from './graph-atom-feed.ts';
 import type { ProgressRecord } from '../../run/common/run-progress.type.ts';
 import { logTextOf } from '../../shared/utils/log-text.util.ts';
 import { NO_GRAPH_PREDICTIONS, RUNS_COALESCE_MS } from '../common/graph.const.ts';
@@ -10,6 +7,9 @@ import type { GraphFeeds, GraphPorts, RunSources, TaskFeedGate } from '../common
 import { predictionsOf } from '../utils/graph-predictions.util.ts';
 import { runsTextOf } from '../utils/graph-run-clock.util.ts';
 import { clockedRunsOf, runIdsOf } from '../utils/graph-tasks.util.ts';
+import { Coalescer } from './coalescer.ts';
+import { GraphAffectedFeed } from './graph-affected-feed.ts';
+import { GraphAtomFeed } from './graph-atom-feed.ts';
 
 const isSinglePackageState = (state: GraphState): boolean => state.kind === 'graph' && state.singlePackage;
 

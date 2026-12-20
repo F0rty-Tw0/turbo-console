@@ -2,8 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core, NodeSingular } from 'cytoscape';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
-import { selectedCardRunRulesOf } from './graph-task-card-style.ts';
 import type { GraphRunState } from '../../bridge/common/graph-state.type.ts';
 import { TASK_CARD_CLASS } from '../common/graph-card.const.ts';
 import { TASK_NODE_CLASS } from '../common/graph-task.const.ts';
@@ -17,6 +15,8 @@ import {
   CANVAS_SELECTION_FILL_RGB
 } from '../test/utils/canvas-elements.spec.util.ts';
 import { classedNodeOf, outlineWidthOf } from '../test/utils/task-ring.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
+import { selectedCardRunRulesOf } from './graph-task-card-style.ts';
 
 const CARD_CLASSES = `${TASK_NODE_CLASS} ${TASK_CARD_CLASS}`;
 

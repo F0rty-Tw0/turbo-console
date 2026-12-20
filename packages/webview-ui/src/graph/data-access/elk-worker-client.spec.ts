@@ -2,10 +2,10 @@ import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createElkClient } from './elk-worker-client.ts';
 import type { ScriptUrlPolicy } from '../common/script-url-policy.type.ts';
 import type { WorkerDouble } from '../test/common/elk-mock.type.ts';
 import { workerConstructorMock, workerMock } from '../test/mocks/elk.mock.ts';
+import { createElkClient } from './elk-worker-client.ts';
 
 const POLICY: ScriptUrlPolicy = { urlFor: (url: string): string => url };
 
@@ -142,7 +142,7 @@ describe('FEATURE: createElkClient', () => {
     it('WHEN the client is created THEN the blob URL is revoked', () => {
       const create = (): unknown => createElkClient('WORKER_TEXT', POLICY);
 
-      expect(create).toThrow();
+      expect(create).toThrow('worker-src blocked');
       expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:test');
     });
   });

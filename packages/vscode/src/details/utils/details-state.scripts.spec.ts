@@ -3,7 +3,6 @@ import { hiddenScriptsText } from '@turbo-console/webview-ui';
 import type { DetailsState, PackageDetails, TaskCard } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { toDetailsState } from './details-state.util.ts';
 import type { RunEntry, RunLookup, RunState } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import { emptyTasksText } from '../../run/utils/picker-text.util.ts';
@@ -17,6 +16,7 @@ import {
   DETAILS_MODEL_STUB,
   DETAILS_ROOT_STATE_STUB
 } from '../test/stubs/details-model.stub.ts';
+import { toDetailsState } from './details-state.util.ts';
 
 const LINT_SCRIPT: TaskNode = { ...ADHOC_TASK_STUB, id: 'a#lint', name: 'lint', command: 'eslint .' };
 const REFUSED_SCRIPT: TaskNode = { ...ADHOC_TASK_STUB, id: 'a#bad name', name: 'bad name', command: 'echo bad' };

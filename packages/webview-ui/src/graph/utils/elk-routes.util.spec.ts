@@ -2,10 +2,6 @@ import type { ElkEdge, ElkEdgeSection, ElkNode } from 'elkjs/lib/elk-api.js';
 import elkConstructor from 'elkjs/lib/elk.bundled.js';
 import { describe, expect, it } from 'vitest';
 
-import { edgeIdOf } from './edge-id.util.ts';
-import { nestedCentresOf } from './elk-centres.util.ts';
-import { elkGraphOf } from './elk-graph.util.ts';
-import { postableRoutesOf, routesOf, withoutRoutes } from './elk-routes.util.ts';
 import type { EdgeRoute, GraphEdge, Position, Positions, Routes } from '../../bridge/common/graph-state.type.ts';
 import { ROUTE_BENDS_MAX } from '../common/graph-layout.const.ts';
 import { REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
@@ -14,6 +10,10 @@ import { ROUTED_ELK_STUB, ROUTES_STUB } from '../test/stubs/layout.stub.ts';
 import { BOARDS_EDGES, boardsSizeOf, layoutBoards } from '../test/utils/folder-boards.spec.util.ts';
 import { packedEdgeIds, packedTaskGraphOf, startGapsOf } from '../test/utils/packed-routes.spec.util.ts';
 import { routeWithBends } from '../test/utils/route-bends.spec.util.ts';
+import { edgeIdOf } from './edge-id.util.ts';
+import { nestedCentresOf } from './elk-centres.util.ts';
+import { elkGraphOf } from './elk-graph.util.ts';
+import { postableRoutesOf, routesOf, withoutRoutes } from './elk-routes.util.ts';
 
 const NOWHERE: Position = { x: NaN, y: NaN };
 const NO_ROUTE: EdgeRoute = { start: NOWHERE, bends: [], end: NOWHERE };

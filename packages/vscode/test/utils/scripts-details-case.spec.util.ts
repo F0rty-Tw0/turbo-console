@@ -2,11 +2,6 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
-import { openFromRow } from './details-cases.spec.util.ts';
-import { lastPackageState, packageStates } from './details-posted.spec.util.ts';
-import { endedRun } from './run-wait.spec.util.ts';
-import { scriptNodeNamed } from './scripts-tree.spec.util.ts';
-import { step, waitFor } from './suite-env.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import {
   ADDED_TASK_IDS,
@@ -16,6 +11,11 @@ import {
   OK_TASK_ID,
   SCRIPTS_PACKAGE
 } from '../common/scripts.const.ts';
+import { openFromRow } from './details-cases.spec.util.ts';
+import { lastPackageState, packageStates } from './details-posted.spec.util.ts';
+import { endedRun } from './run-wait.spec.util.ts';
+import { scriptNodeNamed } from './scripts-tree.spec.util.ts';
+import { step, waitFor } from './suite-env.spec.util.ts';
 
 /**
  * Case 7: with scripts shown, Package Details holds a script card for each added script, `zz-ok` with its run command,

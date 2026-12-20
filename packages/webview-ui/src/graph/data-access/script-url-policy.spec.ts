@@ -1,8 +1,8 @@
 import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { createScriptUrlPolicy } from './script-url-policy.ts';
 import { createPolicyMock } from '../test/mocks/elk.mock.ts';
+import { createScriptUrlPolicy } from './script-url-policy.ts';
 
 const ORIGIN = 'https://webview-ui.test';
 

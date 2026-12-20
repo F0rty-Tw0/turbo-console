@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { packageDirOf } from './package-edit.spec.util.ts';
-import { scriptTerminals } from './scripts-shell.spec.util.ts';
-import { waitFor } from './suite-env.spec.util.ts';
-import { awaitTerminals, isAlive, launchRun, pidIn, stopRun } from './tree-polish-live.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
 import { LONG_PID_PATH } from '../common/scripts.const.ts';
 import type { Launch, LiveRun } from '../common/tree-polish.type.ts';
+import { packageDirOf } from './package-edit.spec.util.ts';
+import { scriptTerminals } from './scripts-shell.spec.util.ts';
+import { waitFor } from './suite-env.spec.util.ts';
+import { awaitTerminals, isAlive, launchRun, pidIn, stopRun } from './tree-polish-live.spec.util.ts';
 
 const isRunning = (api: TurboConsoleApi, node: TreeNode): boolean => api.runs.get(node.root, node.key)?.state === 'running';
 

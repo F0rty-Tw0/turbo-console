@@ -1,10 +1,10 @@
 import type { PackageNode, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { packageScriptsOf, toolTitleOf } from './package-scripts.util.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import { TOOLS } from '../common/tool.const.ts';
 import type { ToolMatch } from '../common/tool.type.ts';
+import { packageScriptsOf, toolTitleOf } from './package-scripts.util.ts';
 
 const taskOf = (name: string, command: string | null): TaskNode => {
   const task: TaskNode = { ...TASK_NODE_STUB, id: `a#${name}`, name, command };

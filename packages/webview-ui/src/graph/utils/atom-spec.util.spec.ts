@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { atomSpecOf, moreIdOf, outcomesOf } from './atom-spec.util.ts';
 import type { GraphAtomOutcome } from '../../bridge/common/graph-atoms-message.type.ts';
 import type { GraphAtomFile, GraphAtomGroup } from '../../bridge/common/graph-state.type.ts';
 import type { AtomDrawSpec } from '../common/atom-layout.type.ts';
 import type { AtomPlacement } from '../common/graph-atom.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
 import { fileOf } from '../test/utils/atom-file.spec.util.ts';
+import { atomSpecOf, moreIdOf, outcomesOf } from './atom-spec.util.ts';
 
 const SIZE: NodeSize = { width: 200, height: 48 };
 

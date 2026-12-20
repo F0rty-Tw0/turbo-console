@@ -1,6 +1,6 @@
+import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { ControlsRowsHost } from './graph-controls.type.ts';
 import type { DrawnGraph, GraphView } from './graph-page.type.ts';
-import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 
 /** What a reveal asks of task mode: whether it owns the canvas, and the leave that hands it back. */
 export type RevealTaskMode = {

@@ -1,5 +1,5 @@
-import type { RunningTasks } from './tree-node.type.ts';
 import type { Runs } from '../../run/common/run.type.ts';
+import type { RunningTasks } from './tree-node.type.ts';
 
 /** The part of `Runs` the elapsed ticker reads: every change of a run entry. */
 export type RunChanges = Pick<Runs, 'onDidChange'>;

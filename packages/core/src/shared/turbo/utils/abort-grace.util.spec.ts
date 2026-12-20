@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { abortGraceMs } from './abort-grace.util.ts';
 import { MemoryLimitError } from '../common/memory-limit.exception.ts';
+import { abortGraceMs } from './abort-grace.util.ts';
 
 describe('FEATURE: kill grace for an aborted turbo child', () => {
   describe('GIVEN a memory-limit reason', () => {

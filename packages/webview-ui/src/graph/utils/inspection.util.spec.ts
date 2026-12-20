@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { nextInspection } from './inspection.util.ts';
 import { NO_INSPECTION } from '../common/inspection.const.ts';
 import type { Inspection } from '../common/inspection.type.ts';
 import {
@@ -17,6 +16,7 @@ import {
   selectFolder,
   tapLink
 } from '../test/utils/inspection-inputs.spec.util.ts';
+import { nextInspection } from './inspection.util.ts';
 
 const NONE: Inspection = NO_INSPECTION;
 

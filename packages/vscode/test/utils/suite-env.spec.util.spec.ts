@@ -5,8 +5,8 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { budget } from './suite-env.spec.util.ts';
 import type { SuiteEnv } from '../common/launch.type.ts';
+import { budget } from './suite-env.spec.util.ts';
 
 vi.mock('vscode', () => {
   const vscode = {};

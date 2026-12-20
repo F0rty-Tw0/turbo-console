@@ -1,8 +1,8 @@
-import { runStateOf } from './task-run.util.ts';
 import type { GraphRunState, GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { PackageRuns } from '../common/graph-page.type.ts';
 import { PACKAGE_RUN_CLASS, RUN_CLASS_PREFIX, RUN_PRECEDENCE } from '../common/graph-task.const.ts';
 import type { TaskRuns } from '../common/task-details.type.ts';
+import { runStateOf } from './task-run.util.ts';
 
 /** The class a node of this run state carries: `run-<state>`. */
 export const runClassOf = (state: GraphRunState): string => `${RUN_CLASS_PREFIX}${state}`;

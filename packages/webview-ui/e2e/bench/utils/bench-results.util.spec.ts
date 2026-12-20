@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { noteAnnotation, noteOf, resultsOf, sampleAnnotation, sampleOf } from './bench-results.util.ts';
 import type { BenchSample } from '../common/bench.type.ts';
 import { BENCH_SAMPLE_STUB } from '../test/stubs/bench.stub.ts';
+import { noteAnnotation, noteOf, resultsOf, sampleAnnotation, sampleOf } from './bench-results.util.ts';
 
 const GATED: BenchSample = { ...BENCH_SAMPLE_STUB, gate: true };
 
@@ -38,16 +38,16 @@ describe('FEATURE: bench results', () => {
 
   describe('GIVEN an invalid sample', () => {
     it.each([
-      ['a\nb', 1],
-      ['a+b', 1],
-      ['a', 0],
-      ['a', -1],
-      ['a', Number.NaN],
-      ['a', Number.POSITIVE_INFINITY]
-    ])('WHEN rows are built for (%s, %s) THEN it throws', (name, ms): void => {
+      ['a\nb', 1, 'bench row name is not allowed'],
+      ['a+b', 1, 'bench row name is not allowed'],
+      ['a', 0, 'not a positive number'],
+      ['a', -1, 'not a positive number'],
+      ['a', Number.NaN, 'not a positive number'],
+      ['a', Number.POSITIVE_INFINITY, 'not a positive number']
+    ])('WHEN rows are built for (%s, %s) THEN it throws', (name, ms, message): void => {
       const samples = [{ ...BENCH_SAMPLE_STUB, name, ms }];
 
-      expect(() => resultsOf(samples)).toThrow();
+      expect(() => resultsOf(samples)).toThrow(message);
     });
   });
 
@@ -94,11 +94,11 @@ describe('FEATURE: bench results', () => {
     });
 
     it('WHEN a bench-sample description is not a sample THEN it throws', () => {
-      expect(() => sampleOf({ type: 'bench-sample', description: '{"name":1}' })).toThrow();
+      expect(() => sampleOf({ type: 'bench-sample', description: '{"name":1}' })).toThrow('annotation is not a sample');
     });
 
     it('WHEN a bench-sample has no description THEN it throws', () => {
-      expect(() => sampleOf({ type: 'bench-sample' })).toThrow();
+      expect(() => sampleOf({ type: 'bench-sample' })).toThrow('JSON');
     });
   });
 

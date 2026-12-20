@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { neighboursOf } from './neighbours.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { Neighbours } from '../common/neighbours.type.ts';
+import { neighboursOf } from './neighbours.util.ts';
 
 const edgeOf = (label: string): GraphEdge => {
   const [source = '', target = ''] = label.split('>');

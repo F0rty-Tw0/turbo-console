@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { boxTitleSizerOf, labelSizer, packageTitleSizer, slotSizer, taskSizerOf } from './label-measure.ts';
 import { GLYPH_CODE_POINTS, PACKAGE_GLYPH } from '../common/graph-glyph.const.ts';
 import type { TextMeasure } from '../common/graph-page.type.ts';
 import { nodeSizeOf } from '../utils/node-size.util.ts';
+import { boxTitleSizerOf, labelSizer, packageTitleSizer, slotSizer, taskSizerOf } from './label-measure.ts';
 
 const MEASURED_WIDTH = 40;
 const GLYPH_MEASURED_WIDTH = 90;

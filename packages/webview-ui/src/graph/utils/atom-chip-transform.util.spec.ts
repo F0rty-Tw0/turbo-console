@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { chipRowTransformOf } from './atom-chip-transform.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
+import { chipRowTransformOf } from './atom-chip-transform.util.ts';
 
 describe('FEATURE: chipRowTransformOf', () => {
   describe('GIVEN an umbrella’s model centre, its width and the viewport', () => {

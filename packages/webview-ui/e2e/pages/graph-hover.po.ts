@@ -1,7 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { ProbeEdge, ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
 import { GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
 import { CPU_RUNS } from '../common/graph-tripwire.const.ts';
@@ -14,6 +13,7 @@ import { recordHoverCpu } from '../test/utils/graph-hover-cpu.spec.util.ts';
 import { emptySpotOn, lineMidpointOf, readEdgeLines } from '../test/utils/graph-lines.spec.util.ts';
 import { forcesRender, rendersSoFar } from '../test/utils/graph-quiet-canvas.spec.util.ts';
 import { cpuStepsOf } from '../test/utils/graph-thread-time.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** The span one step stands for when `hoverFlowCpu` sizes a run; a step takes about two frames, so it is not a frame. */
 const STEP_SPAN_MS = 16;

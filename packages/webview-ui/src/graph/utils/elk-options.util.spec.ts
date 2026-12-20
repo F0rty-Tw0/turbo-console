@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { groupedRootOptionsOf, layeredOptionsOf, paddedOptionsOf, taskLayeringOf, thoroughnessOf } from './elk-options.util.ts';
 import type { TaskNaming } from '../common/graph-task.type.ts';
 import { NAMING_STUB } from '../test/stubs/graph-task.stub.ts';
+import { groupedRootOptionsOf, layeredOptionsOf, paddedOptionsOf, taskLayeringOf, thoroughnessOf } from './elk-options.util.ts';
 
 const PADDING = '[top=32,left=32,bottom=32,right=32]';
 

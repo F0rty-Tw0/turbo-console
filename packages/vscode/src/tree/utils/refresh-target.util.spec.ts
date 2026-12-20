@@ -1,10 +1,10 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { refreshTarget } from './refresh-target.util.ts';
 import type { RootChange } from '../../roots/common/coordinator.type.ts';
 import type { LiveIds } from '../../run/common/run.type.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { refreshTarget } from './refresh-target.util.ts';
 
 const NOTHING_LIVE: LiveIds = () => new Set();
 

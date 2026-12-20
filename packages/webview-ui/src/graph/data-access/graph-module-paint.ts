@@ -1,6 +1,5 @@
 import type { Core, EdgeSingular, NodeSingular } from 'cytoscape';
 
-import { setClassesAmong } from './graph-classes.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { ModuleSelection } from '../../bridge/common/graph-view-state.type.ts';
 import type { Closure } from '../common/closure.type.ts';
@@ -16,6 +15,7 @@ import { NO_CLASSES } from '../common/graph-task.const.ts';
 import { BOX_STATE_CLASS_NAMES, DIMMED_BOX_CLASS, STATE_CLASS_NAMES } from '../common/graph.const.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
 import { edgeStateOf, nodeStateOf } from '../utils/highlight.util.ts';
+import { setClassesAmong } from './graph-classes.ts';
 
 const LEAVES_SELECTOR = `node.${MODULE_FILE_CLASS}, node.${MODULE_DIR_CLASS}, node.${MODULE_STUB_CLASS}`;
 

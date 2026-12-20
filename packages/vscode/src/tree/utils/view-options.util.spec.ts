@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { viewOptionsOf } from './view-options.util.ts';
 import type { ViewOption, ViewState } from '../common/view-options.type.ts';
+import { viewOptionsOf } from './view-options.util.ts';
 
 const ALL_OFF: ViewState = {
   mode: 'folders',

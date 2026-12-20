@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { readDryRun } from './read-dry-run.ts';
 import { TurboBinary } from '../../binary/common/turbo-binary.ts';
 import type { ExitStallCheck, RunTurboOptions, TurboResult } from '../../shared/turbo/common/turbo.type.ts';
 import type * as runTurboModule from '../../shared/turbo/data-access/run-turbo.ts';
 import { isJsonEnd, jsonExitCode } from '../../shared/turbo/utils/stalled-exit-code.util.ts';
+import { readDryRun } from './read-dry-run.ts';
 
 const runTurbo = vi.hoisted(() => vi.fn<typeof runTurboModule.runTurbo>());
 

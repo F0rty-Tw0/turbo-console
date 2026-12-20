@@ -1,7 +1,7 @@
 import { TurboException } from '@turbo-console/core';
 
-import { cleanLines } from './clean-text.util.ts';
 import { LOG_LINE_MAX } from '../common/text.const.ts';
+import { cleanLines } from './clean-text.util.ts';
 
 const UNPRINTABLE = 'unprintable error';
 

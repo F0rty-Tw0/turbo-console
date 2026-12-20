@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { askOf, isSameAsk, isSameSelection, lastStateOf, scanningStateOf, sitesStateOf } from './module-ask.util.ts';
 import type { ModuleEnd } from '../../bridge/common/graph-module-sites.type.ts';
 import type { ModuleSelection } from '../../bridge/common/graph-view-state.type.ts';
 import type { ModuleSitesState } from '../common/module-details.type.ts';
 import type { ModuleAsk, ModuleShownLookup } from '../common/module-selection.type.ts';
 import { MODULE_SITES_FOUND_STUB } from '../test/stubs/graph-host-message.stub.ts';
 import { link, node } from '../test/utils/module-selections.spec.util.ts';
+import { askOf, isSameAsk, isSameSelection, lastStateOf, scanningStateOf, sitesStateOf } from './module-ask.util.ts';
 
 const A_FILE: ModuleEnd = { kind: 'file', path: 'src/a.ts' };
 

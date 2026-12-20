@@ -1,6 +1,5 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { assert, beforeAll, describe, expect, it } from 'vitest';
 
-import { clearLinesOf } from './clear-lines.util.ts';
 import type { Cleared } from '../test/common/clear-lines.type.ts';
 import { REAL_ELK_HOOK_TIMEOUT_MS, REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
 import {
@@ -28,6 +27,7 @@ import { fanOf, pastCapOf, wideColumnOf } from '../test/utils/clear-lines-graph.
 import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { leafWidthOf, straightCrossingsOf } from '../test/utils/straight-lines.spec.util.ts';
 import { u0InputOf } from '../test/utils/u0-layout.spec.util.ts';
+import { clearLinesOf } from './clear-lines.util.ts';
 
 const LEAF_WIDTH = 100;
 
@@ -49,8 +49,11 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
 
       it('THEN b moved', () => {
         const result = clearLinesOf(COLUMN_GRAPH_STUB, COLUMN_POSITIONS_STUB, frozenNow);
+        const movedB = result['b'];
 
-        expect(result['b']?.x).not.toBe(50);
+        assert(movedB, 'b has no position');
+
+        expect(movedB.x).not.toBe(50);
       });
     });
 

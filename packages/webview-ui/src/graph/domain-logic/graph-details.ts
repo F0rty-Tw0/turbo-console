@@ -1,8 +1,3 @@
-import { LinkLookups } from './graph-details-lookups.ts';
-import { shownHintOf } from './graph-details-picking.ts';
-import { focusedNameOf, hadFocusOf, refocusList, updateView } from './graph-details-render.ts';
-import { emptyOf, wiredViewOf } from './graph-details-wire.ts';
-import { onPanelKey } from './graph-inspection-details.ts';
 import type {
   DetailsContext,
   DetailsEnv,
@@ -15,6 +10,11 @@ import type {
 } from '../common/graph-details.type.ts';
 import type { LinkInspection } from '../common/inspection.type.ts';
 import { detailsPlanOf } from '../utils/details-plan.util.ts';
+import { LinkLookups } from './graph-details-lookups.ts';
+import { shownHintOf } from './graph-details-picking.ts';
+import { focusedNameOf, hadFocusOf, refocusList, updateView } from './graph-details-render.ts';
+import { emptyOf, wiredViewOf } from './graph-details-wire.ts';
+import { onPanelKey } from './graph-inspection-details.ts';
 
 const NOTHING_SHOWN: ShownInspection = { kind: 'none' };
 

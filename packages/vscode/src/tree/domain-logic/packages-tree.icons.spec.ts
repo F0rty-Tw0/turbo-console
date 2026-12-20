@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PackagesTree } from './packages-tree.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import type { TreePorts } from '../common/tree-node.type.ts';
 import type { IconsState } from '../common/tree-row.type.ts';
 import { ICONS_STATE_STUB } from '../test/stubs/icons-state.stub.ts';
 import { SCRIPTS_HIDDEN_PORTS } from '../test/utils/tree-ports.spec.util.ts';
+import { PackagesTree } from './packages-tree.ts';
 
 const NAMES = new Set(['vitest.config.ts']);
 const THEME_STATE: IconsState = { mode: 'theme', fileNames: NAMES };

@@ -1,3 +1,4 @@
+import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
 import { test } from './graph-task.fixture.ts';
 import { GraphBoxTitles } from './pages/graph-box-titles.po.ts';
 import { GraphTaskCards } from './pages/graph-task-cards.po.ts';
@@ -5,7 +6,6 @@ import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { packageOf } from './test/utils/graph-package.spec.util.ts';
 import { taskOf } from './test/utils/graph-task-of.spec.util.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
 
 const AC4 = { description: 'G2-5a AC4, F5', type: 'requirement' };
 

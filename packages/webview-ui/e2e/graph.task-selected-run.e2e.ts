@@ -1,8 +1,8 @@
+import { GLYPH_CODE_POINTS } from '../src/graph/common/graph-glyph.const.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { GraphTaskCards } from './pages/graph-task-cards.po.ts';
 import { RUNNING_RGB, RUN_RING, SELECTED_BAR_INK, SELECTED_BORDER_INK } from './test/common/graph-run-colours.const.ts';
 import { THEME_DARK_STUB } from './test/stubs/graph-theme.stub.ts';
-import { GLYPH_CODE_POINTS } from '../src/graph/common/graph-glyph.const.ts';
 
 const UB5B = { description: 'UB5b spec 2.2, 4', type: 'requirement' };
 

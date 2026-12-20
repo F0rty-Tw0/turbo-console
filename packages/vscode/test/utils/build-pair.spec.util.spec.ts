@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildPair } from './build-pair.spec.util.ts';
 import type { ShownManifest, ShownTask } from '../common/launch.type.ts';
+import { buildPair } from './build-pair.spec.util.ts';
 
 const taskOf = (fullName: string, dependencies: string[], change: Partial<ShownTask> = {}): ShownTask => {
   const task: ShownTask = {

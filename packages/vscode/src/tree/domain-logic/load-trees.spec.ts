@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LoadTrees } from './load-trees.ts';
 import type { RootChange } from '../../roots/common/coordinator.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
@@ -10,6 +9,7 @@ import { SHARED_AFFECTED_STUB } from '../test/stubs/shared-affected.stub.ts';
 import { SHARED_ATOMS_STUB } from '../test/stubs/shared-atoms.stub.ts';
 import { SHARED_PREDICTION_STUB } from '../test/stubs/shared-prediction.stub.ts';
 import { TREE_NODE_STUB } from '../test/stubs/tree-node.stub.ts';
+import { LoadTrees } from './load-trees.ts';
 
 type Forwarded = 'childrenRequested' | 'runChanged' | 'modelChanged' | 'rootsChanged' | 'refreshAll' | 'dispose';
 

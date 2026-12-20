@@ -1,7 +1,7 @@
-import { accentBarPartOf } from './legend-accent.util.ts';
 import { NODE_BORDER_PX, NODE_HEIGHT } from '../common/graph.const.ts';
 import type { LegendColour, LegendSwatch, SvgPart } from '../common/legend.type.ts';
 import type { ThemeColors } from '../common/theme-colors.type.ts';
+import { accentBarPartOf } from './legend-accent.util.ts';
 
 type Attrs = Readonly<Record<string, string>>;
 

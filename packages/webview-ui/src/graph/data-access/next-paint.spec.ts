@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { nextPaint } from './next-paint.ts';
 import { settled } from '../test/utils/graph-package-side.spec.util.ts';
+import { nextPaint } from './next-paint.ts';
 
 describe('FEATURE: nextPaint', () => {
   let callbacks: FrameRequestCallback[];

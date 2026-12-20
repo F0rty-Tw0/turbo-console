@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { staticAtomLookup } from './static-atoms.util.ts';
 import { NO_ATOMS } from '../common/atom.const.ts';
 import { ATOM_GROUP_STUB, ATOM_MODEL_STUB, SMOKE_GROUP_STUB, TWO_GROUP_MODEL_STUB } from '../test/stubs/atom-view.stub.ts';
+import { staticAtomLookup } from './static-atoms.util.ts';
 
 describe('FEATURE: static atom lookup', () => {
   describe('GIVEN a model holding the group of package e2e', () => {

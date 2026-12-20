@@ -1,7 +1,6 @@
 import type { RunLogEvent, TaskOutcome } from '@turbo-console/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { RunProgress } from './run-progress.ts';
 import type { DependenciesOf, DisplayedRun, ProgressOwner } from '../common/run-progress.type.ts';
 import type { RunEntry } from '../common/run.type.ts';
 import { SEEN_UI } from '../test/common/run-progress.const.ts';
@@ -9,6 +8,7 @@ import { DEPENDENCIES_STUB, PROGRESS_OWNER_STUB } from '../test/stubs/run-progre
 import { RUN_ENTRY_STUB } from '../test/stubs/run.stub.ts';
 import { dependenciesOfMap } from '../test/utils/run-progress.spec.util.ts';
 import { displayRunOf } from '../utils/run-display.util.ts';
+import { RunProgress } from './run-progress.ts';
 
 const WEB: ProgressOwner = PROGRESS_OWNER_STUB;
 

@@ -5,12 +5,12 @@ import { join } from 'node:path';
 
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { readCacheFile, writeCacheFile } from './cache-file.ts';
 import { CACHE_FORMAT_VERSION } from '../common/cache.const.ts';
 import type * as cacheConst from '../common/cache.const.ts';
 import type { CacheEntry } from '../common/cache.type.ts';
 import { WORKSPACE_MODEL_STUB } from '../test/stubs/cache.stub.ts';
 import { cacheFileName } from '../utils/cache-key.util.ts';
+import { readCacheFile, writeCacheFile } from './cache-file.ts';
 
 const cap = vi.hoisted(() => {
   const state = { bytes: 4096 };
@@ -20,7 +20,7 @@ const cap = vi.hoisted(() => {
 
 vi.mock('../common/cache.const.ts', async (importOriginal) => {
   const real = await importOriginal<typeof cacheConst>();
-  // eslint-disable-next-line @typescript-eslint/naming-convention -- the mocked module's own constant name.
+
   const mocked = { ...real, MAX_CACHE_BYTES: cap.bytes };
 
   return mocked;

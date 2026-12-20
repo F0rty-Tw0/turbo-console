@@ -1,12 +1,13 @@
+import type { Bridge } from '../../bridge/common/bridge.type.ts';
 import type { DetailsViews } from './details.type.ts';
 import type { FolderScene } from './folder-scene.type.ts';
 import type { DetailsContext, ShownInspection } from './graph-details.type.ts';
 import type { ControlsViewFields, DrawnGraph, GraphView, PackageSaver } from './graph-page.type.ts';
 import type { Inspection, InspectionInput, LinkInspection } from './inspection.type.ts';
 import type { AnchorBox } from './keep-clear.type.ts';
+import type { WatchedMediaQuery } from './media-query.type.ts';
 import type { PageElements } from './page-elements.type.ts';
 import type { TraceCandidates, TraceResult } from './trace.type.ts';
-import type { Bridge } from '../../bridge/common/bridge.type.ts';
 
 /** What a same-hash state does: relabel the shown package in place, and ask again for the shown link's entry (`null`: none). */
 export type SameHashPlan = {
@@ -66,7 +67,7 @@ export type GraphInspectionDeps = {
   /** The details view builders, handed in because `domain-logic` may not import `ui`. */
   readonly views: DetailsViews;
   /** `window.matchMedia(OVERLAY_MEDIA_QUERY)`: while it matches, the details panel overlays the canvas. */
-  readonly overlay: MediaQueryList;
+  readonly overlay: WatchedMediaQuery;
   /** The graph shown or being laid out; `null` while the page shows no graph. */
   readonly drawn: () => DrawnGraph | null;
   /** The package names the controls leave visible. */

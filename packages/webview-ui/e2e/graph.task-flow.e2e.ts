@@ -1,3 +1,5 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { FIT_LABEL, VIEW_STATE_DEBOUNCE_MS } from '../src/graph/common/graph.const.ts';
 import type { ElementRect } from './common/playwright.type.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { CONTROLS_CACHED_STUB } from './test/stubs/graph-controls.stub.ts';
@@ -10,8 +12,6 @@ import {
   targetLikeTasksState
 } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { FIT_LABEL, VIEW_STATE_DEBOUNCE_MS } from '../src/graph/common/graph.const.ts';
 
 const FLOW = { description: 'M4-5a AC7, spec 3.5', type: 'requirement' };
 

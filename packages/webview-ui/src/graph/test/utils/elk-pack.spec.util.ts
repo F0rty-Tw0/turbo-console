@@ -1,12 +1,12 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { sizeOf } from './elk-options.spec.util.ts';
-import { childrenOf, idsOf } from './folder-boards.spec.util.ts';
 import { LAYERING_DEFAULT } from '../../common/graph-layout.const.ts';
 import { WRAPPER_ID_PREFIX } from '../../common/graph.const.ts';
 import type { ElkLayering, ElkOptions } from '../../common/layout.type.ts';
 import { elkEdgeOf } from '../../utils/elk-grouped-graph.util.ts';
 import { groupedRootOptionsOf } from '../../utils/elk-options.util.ts';
+import { sizeOf } from './elk-options.spec.util.ts';
+import { childrenOf, idsOf } from './folder-boards.spec.util.ts';
 
 /** The leaf count the pack specs build their root options for. */
 export const PACK_LEAF_COUNT = 5;

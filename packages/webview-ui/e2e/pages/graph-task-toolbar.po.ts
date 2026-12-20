@@ -1,8 +1,8 @@
 import type { Locator } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphNodeToolbar } from './graph-node-toolbar.po.ts';
 import { taskToolbarLabelOf } from '../../src/graph/utils/controls-text.util.ts';
+import { GraphNodeToolbar } from './graph-node-toolbar.po.ts';
 
 /** The selected task's node toolbar: the package toolbar's expectations, read from the task toolbar's root. */
 export class GraphTaskToolbar extends GraphNodeToolbar {

@@ -1,10 +1,10 @@
-import { descriptionIfAny, packageOfTask } from './prediction-scene.spec.util.ts';
-import { WAIT_LIMIT_MS, sleep } from './suite-env.spec.util.ts';
-import { manifestTree, packageNodeNamed } from './tree-walk.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import { WORD_CHANGED, WORD_DEPENDENCY } from '../common/affected.const.ts';
 import type { AffectedMarkKind, AffectedScene } from '../common/affected.type.ts';
 import type { ShownTask } from '../common/launch.type.ts';
+import { descriptionIfAny, packageOfTask } from './prediction-scene.spec.util.ts';
+import { WAIT_LIMIT_MS, sleep } from './suite-env.spec.util.ts';
+import { manifestTree, packageNodeNamed } from './tree-walk.spec.util.ts';
 
 type ExpectedMarks = Map<string, AffectedMarkKind>;
 

@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { PackagesTree } from './packages-tree.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import type { RunEntry } from '../../run/common/run.type.ts';
@@ -10,6 +9,7 @@ import { ICONS_STATE_STUB } from '../test/stubs/icons-state.stub.ts';
 import { ROOT_FOLDER_STUB } from '../test/stubs/root-state.stub.ts';
 import { loadedWith, packageNamed } from '../test/utils/tree-model.spec.util.ts';
 import { SCRIPTS_HIDDEN_PORTS } from '../test/utils/tree-ports.spec.util.ts';
+import { PackagesTree } from './packages-tree.ts';
 
 const WALL_NOW = 1_000_000;
 

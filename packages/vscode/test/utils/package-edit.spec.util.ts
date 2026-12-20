@@ -3,8 +3,8 @@ import { dirname } from 'node:path';
 
 import * as vscode from 'vscode';
 
-import { manifestTree } from './tree-walk.spec.util.ts';
 import type { ShownManifest } from '../common/launch.type.ts';
+import { manifestTree } from './tree-walk.spec.util.ts';
 
 type JsonObject = Record<string, unknown>;
 

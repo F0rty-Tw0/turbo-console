@@ -1,13 +1,19 @@
 import { expect } from '@playwright/test';
 
+import type { ProbeFolderLink } from '../src/graph/common/graph-probe.type.ts';
 import { test as base } from './graph-routes.fixture.ts';
 import { GraphFolderLinks } from './pages/graph-folder-links.po.ts';
 import { U0_STATE_STUB } from './test/stubs/graph-u0.stub.ts';
 import { GROUPED_SAVED, LIBS_UI } from './test/utils/graph-u0-routes.spec.util.ts';
-import type { ProbeFolderLink } from '../src/graph/common/graph-probe.type.ts';
 
 type FolderLinksFixtures = {
   readonly graphFolderLinks: GraphFolderLinks;
+};
+
+type CollapsedFolderCase = {
+  readonly folder: string;
+  readonly title: string;
+  readonly collapseStep: string;
 };
 
 /** The routes fixtures plus the folder links the page draws. */
@@ -20,7 +26,44 @@ const test = base.extend<FolderLinksFixtures>({
 const U0 = U0_STATE_STUB;
 
 /** The folders of the U0 workspace, by their stub paths. */
-const U0_FOLDERS = ['apps', 'packages', 'libs/data', 'libs/ui', 'tools', 'services'];
+const U0_FOLDERS: CollapsedFolderCase[] = [
+  {
+    folder: 'apps',
+    title:
+      'GIVEN the U0 workspace grouped WHEN apps alone is collapsed THEN its folder link labels sit off their lines and their collapsed ends on the node borders (d2)',
+    collapseStep: 'AND apps is collapsed from the list'
+  },
+  {
+    folder: 'packages',
+    title:
+      'GIVEN the U0 workspace grouped WHEN packages alone is collapsed THEN its folder link labels sit off their lines and their collapsed ends on the node borders (d2)',
+    collapseStep: 'AND packages is collapsed from the list'
+  },
+  {
+    folder: 'libs/data',
+    title:
+      'GIVEN the U0 workspace grouped WHEN libs/data alone is collapsed THEN its folder link labels sit off their lines and their collapsed ends on the node borders (d2)',
+    collapseStep: 'AND libs/data is collapsed from the list'
+  },
+  {
+    folder: 'libs/ui',
+    title:
+      'GIVEN the U0 workspace grouped WHEN libs/ui alone is collapsed THEN its folder link labels sit off their lines and their collapsed ends on the node borders (d2)',
+    collapseStep: 'AND libs/ui is collapsed from the list'
+  },
+  {
+    folder: 'tools',
+    title:
+      'GIVEN the U0 workspace grouped WHEN tools alone is collapsed THEN its folder link labels sit off their lines and their collapsed ends on the node borders (d2)',
+    collapseStep: 'AND tools is collapsed from the list'
+  },
+  {
+    folder: 'services',
+    title:
+      'GIVEN the U0 workspace grouped WHEN services alone is collapsed THEN its folder link labels sit off their lines and their collapsed ends on the node borders (d2)',
+    collapseStep: 'AND services is collapsed from the list'
+  }
+];
 
 const APPS = 'apps';
 
@@ -34,15 +77,8 @@ const pairKeyOf = (first: string, second: string): string => {
 const joinsAppsAndLibsUi = (link: ProbeFolderLink): boolean => pairKeyOf(link.source, link.target) === pairKeyOf(APPS, LIBS_UI);
 
 test.describe('FEATURE: folder links keep their labels off their lines and their ends on the node borders', () => {
-  for (const folder of U0_FOLDERS)
-    test(`GIVEN the U0 workspace grouped WHEN ${folder} alone is collapsed THEN its folder link labels sit off their lines and their collapsed ends on the node borders (d2)`, async ({
-      graphFolderLinks,
-      graphFolders,
-      graphHost,
-      graphCanvas,
-      graphPage,
-      graphProbe
-    }): Promise<void> => {
+  for (const { folder, title, collapseStep } of U0_FOLDERS)
+    test(title, async ({ graphFolderLinks, graphFolders, graphHost, graphCanvas, graphPage, graphProbe }): Promise<void> => {
       await test.step('WHEN the page is opened grouped and the U0 state is sent', async (): Promise<void> => {
         await graphPage.open({ savedState: GROUPED_SAVED });
         await graphHost.sendState(U0);
@@ -54,7 +90,7 @@ test.describe('FEATURE: folder links keep their labels off their lines and their
         await graphCanvas.expectAllNodesInView();
       });
 
-      await test.step(`AND ${folder} is collapsed from the list`, async (): Promise<void> => {
+      await test.step(collapseStep, async (): Promise<void> => {
         await graphFolders.toggleInList(folder, true);
         await graphFolderLinks.expectDrawn();
       });

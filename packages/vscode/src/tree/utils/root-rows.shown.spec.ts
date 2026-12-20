@@ -1,7 +1,6 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { rootNodeRow, rootRowOf, rootRows } from './root-rows.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { LoadFailure } from '../../roots/common/root.type.ts';
 import { LOAD_FAILURE_STUB } from '../../roots/test/stubs/root.stub.ts';
@@ -9,6 +8,7 @@ import type { IconSpec, RowCommand, TreeMode, TreeRow } from '../common/tree-row
 import { ROOT_FOLDER_STUB, ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { modelViewWith, rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { rootNodeRow, rootRowOf, rootRows } from './root-rows.util.ts';
 
 const INFO_ICON: IconSpec = { id: 'info', color: 'editorInfo.foreground' };
 const SHOW_OUTPUT: RowCommand = { command: 'turboConsole.showOutput', args: [] };

@@ -1,7 +1,7 @@
-import { writeStops } from './roving-stop.ts';
-import { setHidden, translateOf, writeStyle } from './widget-row-place.ts';
 import type { RectPx, RovingEntry } from '../common/widget.type.ts';
 import { kindIn } from '../utils/roving-stop.util.ts';
+import { writeStops } from './roving-stop.ts';
+import { setHidden, translateOf, writeStyle } from './widget-row-place.ts';
 
 /** Hands the focus to `container` when it is inside `root`, since the browser would drop it on the body once `root` goes. */
 export const releaseFocusOf = (root: HTMLElement, container: HTMLElement): void => {

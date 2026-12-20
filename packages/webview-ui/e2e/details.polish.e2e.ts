@@ -1,3 +1,4 @@
+import type { CacheStatus, PackageDetails, RunView, TaskCard } from '../src/bridge/common/details-state.type.ts';
 import { expect, test } from './details.fixture.ts';
 import { CONTINUOUS_CHIP, RUNNING_ICON_COLOR, SCRIPT_TERMS } from './test/common/details.const.ts';
 import {
@@ -10,7 +11,6 @@ import {
   STOPPED_RUN_VIEW_STUB,
   TASK_CARD_STUB
 } from './test/stubs/details-state.stub.ts';
-import type { CacheStatus, PackageDetails, RunView, TaskCard } from '../src/bridge/common/details-state.type.ts';
 
 const AC1 = { description: 'AC1', type: 'requirement' };
 const AC2 = { description: 'AC2', type: 'requirement' };
@@ -68,10 +68,14 @@ const FAILED_ICON_COLOR = 'var(--vscode-testing-iconFailed)';
 
 const SPINNING_ICON = 'codicon codicon-sync codicon-modifier-spin';
 
-const CACHE_CASES: [CacheStatus, string][] = [
-  ['HIT', 'cached: will replay'],
-  ['MISS', 'not cached: will run'],
-  ['deferred', 'unknown: decided at run time']
+const CACHE_CASES: [string, CacheStatus, string][] = [
+  ['GIVEN a dry-run cache status HIT, the Cache fact reads cached: will replay', 'HIT', 'cached: will replay'],
+  ['GIVEN a dry-run cache status MISS, the Cache fact reads not cached: will run', 'MISS', 'not cached: will run'],
+  [
+    'GIVEN a dry-run cache status deferred, the Cache fact reads unknown: decided at run time',
+    'deferred',
+    'unknown: decided at run time'
+  ]
 ];
 
 test.describe('FEATURE: package details page, run clock and task kinds', () => {
@@ -400,20 +404,16 @@ test.describe('FEATURE: package details page, run clock and task kinds', () => {
     }
   );
 
-  for (const [cacheStatus, cacheText] of CACHE_CASES) {
-    test(
-      `GIVEN a dry-run cache status ${cacheStatus}, the Cache fact reads ${cacheText}`,
-      { annotation: AC7 },
-      async ({ detailsPage }): Promise<void> => {
-        const task: TaskCard = { ...TASK_CARD_STUB, cacheStatus };
-        const state: PackageDetails = { ...PACKAGE_DETAILS_STUB, tasks: [task] };
+  for (const [title, cacheStatus, cacheText] of CACHE_CASES) {
+    test(title, { annotation: AC7 }, async ({ detailsPage }): Promise<void> => {
+      const task: TaskCard = { ...TASK_CARD_STUB, cacheStatus };
+      const state: PackageDetails = { ...PACKAGE_DETAILS_STUB, tasks: [task] };
 
-        await test.step('WHEN the page shows the state', async (): Promise<void> => detailsPage.open(state));
+      await test.step('WHEN the page shows the state', async (): Promise<void> => detailsPage.open(state));
 
-        await test.step('THEN the Cache fact reads the new text', async (): Promise<void> =>
-          detailsPage.card('build').expectFact('Cache', 'plain', cacheText));
-      }
-    );
+      await test.step('THEN the Cache fact reads the new text', async (): Promise<void> =>
+        detailsPage.card('build').expectFact('Cache', 'plain', cacheText));
+    });
   }
 
   test(

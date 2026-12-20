@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { RULE_PATTERN, bodyOf, css, declarationsOf, rawCss, ruleStartOf, selectorOf } from './test/utils/graph-css-rules.spec.util.ts';
 import { OVERLAY_MEDIA_QUERY } from '../graph/common/graph.const.ts';
+import { RULE_PATTERN, bodyOf, css, declarationsOf, rawCss, ruleStartOf, selectorOf } from './test/utils/graph-css-rules.spec.util.ts';
 
 const COLOUR_LITERAL_PATTERN = /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i;
 

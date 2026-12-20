@@ -1,5 +1,5 @@
-import type { ElementRect, ViewportPoint } from './playwright.type.ts';
 import type { ProbeEdgeLine, ProbeFolder, ProbeFolderLink, ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
+import type { ElementRect, ViewportPoint } from './playwright.type.ts';
 
 /** One probe read of the folder links, their lines, the folders they end on and the nodes they must clear. */
 export type LinkRead = {
@@ -28,6 +28,7 @@ export type FolderLinksShown = 'some' | 'none';
 /** A folder state the plain-edge checks run in: the folders collapsed from the list, and whether folder links show. */
 export type PlainEdgeState = {
   readonly name: string;
+  readonly title: string;
   readonly collapsed: string[];
   readonly shown: FolderLinksShown;
 };

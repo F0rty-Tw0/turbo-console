@@ -2,10 +2,6 @@ import cytoscape from 'cytoscape';
 import type { CollectionReturnValue, Core, EdgeSingular, ElementDefinition, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setBoxes } from './graph-boxes.ts';
-import { createFoldersView } from './graph-folders-view.ts';
-import { graphStyleOf } from './graph-style.ts';
-import { centreOnNode, fitVisible, framedOf, openViewportOf, showOnly } from './graph-visibility.ts';
 import type { GraphPackage, Position } from '../../bridge/common/graph-state.type.ts';
 import type { FolderGroup } from '../common/folder-group.type.ts';
 import type { ThemeColors } from '../common/theme-colors.type.ts';
@@ -17,6 +13,10 @@ import { CANVAS_RUN_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
 import { boardsSceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { styleTextOf } from '../test/utils/folder-boxes.spec.util.ts';
 import { folderIdOf } from '../utils/folder-id.util.ts';
+import { setBoxes } from './graph-boxes.ts';
+import { createFoldersView } from './graph-folders-view.ts';
+import { graphStyleOf } from './graph-style.ts';
+import { centreOnNode, fitVisible, framedOf, openViewportOf, showOnly } from './graph-visibility.ts';
 
 const COLORS: ThemeColors = {
   background: '#111',

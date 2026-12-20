@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { sourceTokensOf } from './source-tokens.util.ts';
 import { GENERATED_BLOCK_KEYWORDS } from '../test/common/generated-source.const.ts';
 import { ONE_MIB } from '../test/common/source-size.const.ts';
 import { generatedBlocksOf, generatedSourceOf } from '../test/utils/generated-source.spec.util.ts';
 import { isKeywordToken, labelsOf } from '../test/utils/source-token-labels.spec.util.ts';
+import { sourceTokensOf } from './source-tokens.util.ts';
 
 const BOM = String.fromCodePoint(0xfeff);
 

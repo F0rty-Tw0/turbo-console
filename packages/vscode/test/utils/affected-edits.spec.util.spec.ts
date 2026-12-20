@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { affectedEditsOf } from './affected-edits.spec.util.ts';
 import type { ShownManifest, ShownPackage, ShownTask } from '../common/launch.type.ts';
+import { affectedEditsOf } from './affected-edits.spec.util.ts';
 
 const packageOf = (name: string, dependencies: string[], change: Partial<ShownPackage> = {}): ShownPackage => {
   const pkg: ShownPackage = { name, path: `packages/${name}`, role: 'regular', dependencies, tags: [], ...change };

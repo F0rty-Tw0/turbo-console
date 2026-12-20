@@ -1,7 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { CandidateKey } from '../../src/graph/common/details.type.ts';
 import { DETAILS_LABEL, GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
 import type { TraceFacts } from '../common/graph.type.ts';
@@ -10,6 +9,7 @@ import { nodeBoxOf } from '../test/utils/graph-geometry.spec.util.ts';
 import { ghostProblemsOf, leftoverGhostOf } from '../test/utils/graph-ghost.spec.util.ts';
 import { anchorBoxOf, isClearOf } from '../test/utils/graph-narrow.spec.util.ts';
 import { expectTraceStep } from '../test/utils/graph-trace-step.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 const PICKING_LEAD = 'Select the package to trace to, here or on the graph.';
 

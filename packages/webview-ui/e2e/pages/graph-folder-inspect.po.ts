@@ -1,9 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphHost } from './graph-host.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
-import { GraphPage } from './graph.po.ts';
 import type { GraphReady } from '../../src/bridge/common/graph-state.type.ts';
 import type { ProbeFolder, ProbeFolderLink, ProbeState } from '../../src/graph/common/graph-probe.type.ts';
 import { DETAILS_LABEL } from '../../src/graph/common/graph.const.ts';
@@ -15,6 +12,9 @@ import { readRect } from '../test/utils/element-rect.spec.util.ts';
 import { folderPadTapOf } from '../test/utils/graph-folder-points.spec.util.ts';
 import { boxRectOf, findFolder, folderKeyed } from '../test/utils/graph-folders.spec.util.ts';
 import { isClearOf } from '../test/utils/graph-narrow.spec.util.ts';
+import { GraphHost } from './graph-host.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
+import { GraphPage } from './graph.po.ts';
 
 const ariaLabelsOf = (buttons: Element[]): (string | null)[] =>
   buttons.map((button): string | null => button.getAttribute('aria-label'));

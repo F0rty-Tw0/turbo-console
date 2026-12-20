@@ -1,11 +1,11 @@
+import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import { DOCKED_WIDTH_PX, OVERLAY_WIDTH_PX, WIDGET_MIN_BOX_PX } from './common/graph.const.ts';
 import { test } from './graph-task.fixture.ts';
 import { LONG_FOLDER, ghostFolderState, longTitleState, placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { packageOf } from './test/utils/graph-package.spec.util.ts';
 import { savedWith } from './test/utils/graph-saved-state.spec.util.ts';
-import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const C9 = { description: 'M4-4 C9', type: 'requirement' };
 

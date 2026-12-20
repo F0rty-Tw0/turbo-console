@@ -2,13 +2,13 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { markFolderRuns, markPackageRuns } from './graph-run-marks.ts';
 import type { GraphRunState } from '../../bridge/common/graph-state.type.ts';
 import type { PackageRuns } from '../common/graph-page.type.ts';
 import { FOLDER_NODE_CLASS } from '../common/graph.const.ts';
 import { classesOf } from '../test/utils/run-marks.spec.util.ts';
 import { styleEventsDuring } from '../test/utils/style-events.spec.util.ts';
 import { collapsedIdOf, folderIdOf } from '../utils/folder-id.util.ts';
+import { markFolderRuns, markPackageRuns } from './graph-run-marks.ts';
 
 const APPS_NODE = collapsedIdOf('apps');
 

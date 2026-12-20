@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildDetailsBar } from './details-bar.ts';
 import { CLEAR_LABEL, CLEAR_TITLE } from '../common/graph.const.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
+import { buildDetailsBar } from './details-bar.ts';
 
 describe('FEATURE: buildDetailsBar', () => {
   beforeEach(() => {

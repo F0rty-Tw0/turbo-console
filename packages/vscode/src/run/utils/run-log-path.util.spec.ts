@@ -2,8 +2,8 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { runLogPathOf } from './run-log-path.util.ts';
 import { RUN_LOG_FILE_PATTERN } from '../common/run-log-tail.const.ts';
+import { runLogPathOf } from './run-log-path.util.ts';
 
 describe('FEATURE: the log path of one run (spec D1, D16)', () => {
   describe('GIVEN root /ws and a run launched at 1700000000000 with id ab12cd34', () => {

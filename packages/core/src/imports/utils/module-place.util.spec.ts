@@ -2,10 +2,10 @@ import { join, resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { placeOf } from './module-place.util.ts';
 import type { ModuleResolveContext, ModuleTarget, WorkspaceTarget } from '../common/module-graph.type.ts';
 import { A_DIR, B_DIR, C_DIR, Y_DIR } from '../test/common/module-dirs.const.ts';
 import { contextOf, targetOf } from '../test/utils/module-context.spec.util.ts';
+import { placeOf } from './module-place.util.ts';
 
 type PlaceRow = {
   readonly label: string;

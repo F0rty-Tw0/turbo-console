@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { linkView } from './details-link.ts';
 import type { LinkDetails } from '../common/details-view.type.ts';
 import type { LinkViewModel } from '../common/details.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { namesIn, textsOf } from '../test/utils/details-names.spec.util.ts';
+import { linkView } from './details-link.ts';
 
 const MODEL: LinkViewModel = { source: '@acme/web', target: '@acme/ui', file: 'apps/web/package.json' };
 

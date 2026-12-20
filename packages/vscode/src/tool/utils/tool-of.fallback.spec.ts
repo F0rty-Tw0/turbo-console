@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveTool } from './tool-of.util.ts';
 import type { PackageScripts } from '../common/tool.type.ts';
+import { resolveTool } from './tool-of.util.ts';
 
 type Outcome = [string | null, string[]];
 const NO_OUTCOME: Outcome = [null, []];

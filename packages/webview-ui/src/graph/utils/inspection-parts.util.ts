@@ -1,10 +1,10 @@
-import { filteredCandidatesOf, litCandidatesOf } from './candidate-filter.util.ts';
-import { candidatesOf } from './trace-candidates.util.ts';
-import { traceOf } from './trace.util.ts';
 import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { ShownInspection } from '../common/graph-details.type.ts';
 import type { Inspection } from '../common/inspection.type.ts';
 import type { TraceCandidates } from '../common/trace.type.ts';
+import { filteredCandidatesOf, litCandidatesOf } from './candidate-filter.util.ts';
+import { candidatesOf } from './trace-candidates.util.ts';
+import { traceOf } from './trace.util.ts';
 
 /** The inspected package: a `package` inspection's name, `null` in every other kind. */
 export const selectedOf = (inspection: Inspection): string | null => {

@@ -1,14 +1,5 @@
 import type { Core, EdgeSingular, NodeSingular } from 'cytoscape';
 
-import { packageEdges, packageNodes } from './graph-boxes.ts';
-import { dirtyEdgeEndIdsOf } from './graph-probe-edge-ends.ts';
-import { probeExportOf } from './graph-probe-export.ts';
-import { probeFolderLinksOf, probeFoldersOf } from './graph-probe-folders.ts';
-import { labelFitOf } from './graph-probe-label.ts';
-import { drawWithoutLayers } from './graph-probe-layers.ts';
-import { edgeLinesOf, folderLinkLinesOf } from './graph-probe-lines.ts';
-import { accentColorOf, probeStateOf, styleNumber, styleText } from './graph-probe-state.ts';
-import { probeTitlesOf } from './graph-probe-titles.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { GraphView } from '../common/graph-page.type.ts';
 import type { ProbeLabelFit } from '../common/graph-probe-label.type.ts';
@@ -24,6 +15,15 @@ import type {
   ProbeNode
 } from '../common/graph-probe.type.ts';
 import { BOX_COLLAPSED_CLASS, GHOST_CLASS } from '../common/graph.const.ts';
+import { packageEdges, packageNodes } from './graph-boxes.ts';
+import { dirtyEdgeEndIdsOf } from './graph-probe-edge-ends.ts';
+import { probeExportOf } from './graph-probe-export.ts';
+import { probeFolderLinksOf, probeFoldersOf } from './graph-probe-folders.ts';
+import { labelFitOf } from './graph-probe-label.ts';
+import { drawWithoutLayers } from './graph-probe-layers.ts';
+import { edgeLinesOf, folderLinkLinesOf } from './graph-probe-lines.ts';
+import { accentColorOf, probeStateOf, styleNumber, styleText } from './graph-probe-state.ts';
+import { probeTitlesOf } from './graph-probe-titles.ts';
 
 type ProbeView = Pick<GraphView, 'cy' | 'viewport'>;
 

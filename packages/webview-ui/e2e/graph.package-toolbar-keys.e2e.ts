@@ -1,8 +1,8 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 import { IS_SHIFT_F10_SILENT, SHIFT_F10_SILENT_REASON } from './common/graph.const.ts';
 import { test } from './graph-task.fixture.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { groupedSavedState } from './test/utils/graph-saved-state.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 
 const D9 = { description: 'U4 D9', type: 'requirement' };
 

@@ -1,9 +1,9 @@
+import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import { LARGE_PACKAGE_COUNT } from './common/graph.const.ts';
 import { test } from './graph.fixture.ts';
 import { bothCachedBoardsState } from './test/utils/graph-boards.spec.util.ts';
 import { largeState } from './test/utils/graph-large.spec.util.ts';
-import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const C4 = { description: 'M4-4 C4', type: 'requirement' };
 

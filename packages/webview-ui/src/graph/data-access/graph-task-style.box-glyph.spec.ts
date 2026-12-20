@@ -2,13 +2,13 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
 import { PACKAGE_GLYPH } from '../common/graph-glyph.const.ts';
 import { SCRIPTS_BOX_CLASS, SCRIPTS_BOX_TITLE, TASK_BOX_CLASS, TASK_FOLDER_CLASS } from '../common/graph-task.const.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
 import { folderIdOf } from '../utils/folder-id.util.ts';
 import { scriptsBoxIdOf } from '../utils/task-compound.util.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 const boxOf = (id: string, title: string, className: string, parent?: string): ElementDefinition => {
   const bare = { id, title };

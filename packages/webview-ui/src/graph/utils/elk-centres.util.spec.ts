@@ -1,8 +1,8 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
-import { nestedCentresOf } from './elk-centres.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
+import { nestedCentresOf } from './elk-centres.util.ts';
 
 describe('FEATURE: nestedCentresOf', () => {
   describe('GIVEN one laid-out child', () => {

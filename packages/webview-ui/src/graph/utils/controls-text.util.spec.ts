@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import type { MenuTarget } from '../common/widget.type.ts';
 import {
   actionsLabelOf,
   controlsLabelOf,
@@ -23,7 +24,6 @@ import {
   taskToolbarLabelOf
 } from './controls-text.util.ts';
 import { labelIn } from './package-label.util.ts';
-import type { MenuTarget } from '../common/widget.type.ts';
 
 describe('FEATURE: controls text', () => {
   describe('GIVEN a menu target', () => {

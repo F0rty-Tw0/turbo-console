@@ -1,8 +1,8 @@
+import type { Position } from '../src/bridge/common/graph-state.type.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { deepFolderState } from './test/utils/graph-folder-states-deep.spec.util.ts';
 import { placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { savedWith } from './test/utils/graph-saved-state.spec.util.ts';
-import type { Position } from '../src/bridge/common/graph-state.type.ts';
 
 const U4B = { description: 'U4b D7 Focus folder', type: 'requirement' };
 
@@ -58,12 +58,12 @@ test.describe('FEATURE: the folder row Focus folder button', () => {
     async ({ graphFolderInspect, graphWidgetInput, graphWidgets }): Promise<void> => {
       await test.step('WHEN the grouped boards open', async (): Promise<void> => graphFolderInspect.open(BOARDS_SAVED, BOARDS));
 
-      await test.step(`AND the theme sets inputOption-activeBackground ${PRESSED_FILL} and editor-background ${EDITOR_BASE}`, async (): Promise<void> =>
+      await test.step('AND the theme sets inputOption-activeBackground rgb(1, 2, 3) and editor-background rgb(10, 20, 30)', async (): Promise<void> =>
         graphWidgets.setThemeVars(PRESSED_THEME_VARS));
 
       await test.step('AND the apps Focus folder is clicked', async (): Promise<void> => graphWidgetInput.clickFocusFolder('apps'));
 
-      await test.step(`THEN it fills ${PRESSED_FILL} over ${EDITOR_BASE}`, async (): Promise<void> =>
+      await test.step('THEN it fills rgb(1, 2, 3) over rgb(10, 20, 30)', async (): Promise<void> =>
         graphWidgetInput.expectFocusFolderFill('apps', PRESSED_FILL, EDITOR_BASE));
     }
   );

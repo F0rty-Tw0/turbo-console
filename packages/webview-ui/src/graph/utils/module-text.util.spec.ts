@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ModuleLeaf } from '../common/module-scene.type.ts';
 import {
   moduleFocusTextOf,
   moduleGoneTextOf,
@@ -8,7 +9,6 @@ import {
   openingTextOf,
   scanningTextOf
 } from './module-text.util.ts';
-import type { ModuleLeaf } from '../common/module-scene.type.ts';
 
 const DIR_LEAF: ModuleLeaf = { kind: 'dir', id: 'dir:src/lib', path: 'src/lib', label: 'lib/', fileCount: 2, parent: 'dir:src' };
 

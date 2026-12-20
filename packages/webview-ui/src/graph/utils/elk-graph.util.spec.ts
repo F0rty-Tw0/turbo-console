@@ -1,15 +1,15 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
+import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
+import type { NodeSize } from '../common/node-size.type.ts';
+import { STATE_STUB } from '../test/stubs/graph-layouts.stub.ts';
+import { lengthSizeOf } from '../test/utils/length-size.spec.util.ts';
 import { drawnGraphOf } from './drawn-graph.util.ts';
 import { edgeIdOf } from './edge-id.util.ts';
 import { elkGraphOf, layoutGraphOf } from './elk-graph.util.ts';
 import { groupedElkGraphOf } from './elk-grouped-graph.util.ts';
 import { folderGroupsOf } from './folder-group.util.ts';
-import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
-import type { NodeSize } from '../common/node-size.type.ts';
-import { STATE_STUB } from '../test/stubs/graph-layouts.stub.ts';
-import { lengthSizeOf } from '../test/utils/length-size.spec.util.ts';
 
 const SIZE: NodeSize = { width: 100, height: 32 };
 

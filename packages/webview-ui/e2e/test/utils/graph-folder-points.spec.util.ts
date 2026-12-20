@@ -1,8 +1,8 @@
-import { boxGrabOf, boxRectOf } from './graph-folders.spec.util.ts';
 import type { Position, Positions } from '../../../src/bridge/common/graph-state.type.ts';
 import type { ProbeFolder, ProbeNode } from '../../../src/graph/common/graph-probe.type.ts';
 import type { BoxDragRecord } from '../../common/graph-folders.type.ts';
 import type { ViewportPoint } from '../../common/playwright.type.ts';
+import { boxGrabOf, boxRectOf } from './graph-folders.spec.util.ts';
 
 /** How far in from a box's top left corner a tap lands: inside its 32 px padding, clear of every package. */
 const CORNER_INSET_PX = 6;

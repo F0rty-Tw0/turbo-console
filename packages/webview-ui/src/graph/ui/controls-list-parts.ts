@@ -1,7 +1,7 @@
-import { checkbox } from './controls-fields.ts';
-import { iconButton } from './icon-button.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { GraphIconId } from '../common/graph-icon.type.ts';
+import { checkbox } from './controls-fields.ts';
+import { iconButton } from './icon-button.ts';
 
 /** A checked list checkbox, out of the Tab order: the list is one Tab stop with a roving focus. */
 export const listCheck = (label: string): HTMLInputElement => {

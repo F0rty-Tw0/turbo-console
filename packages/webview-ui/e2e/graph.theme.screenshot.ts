@@ -1,3 +1,4 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 import type { ShotSetup } from './common/graph-shots.type.ts';
 import { expect, test } from './graph.fixture.ts';
 import { GraphShots } from './pages/graph-shots.po.ts';
@@ -13,7 +14,6 @@ import { TARGET_LIKE_UMBRELLA } from './test/utils/graph-target-like-tasks.spec.
 import { targetLikeState } from './test/utils/graph-target-like.spec.util.ts';
 import { taskCanvasShotSetup } from './test/utils/graph-task-canvas.spec.util.ts';
 import { taskShotSetup } from './test/utils/graph-task-shot.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 
 const THEMES = [
   { name: 'dark', theme: THEME_DARK_STUB },

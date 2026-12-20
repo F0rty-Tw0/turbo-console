@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { chipRowWidthOf, umbrellaSizeOf } from './atom-size.util.ts';
 import {
   ATOM_CHIP_FONT_PX,
   ATOM_CHIP_GAP_PX,
@@ -12,6 +11,7 @@ import {
 import type { NodeSizer, TextMeasure } from '../common/graph-page.type.ts';
 import { NODE_FONT_SIZE } from '../common/graph.const.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
+import { chipRowWidthOf, umbrellaSizeOf } from './atom-size.util.ts';
 
 const sizer: NodeSizer = (text) => {
   const size: NodeSize = { width: text.length * 10, height: 32 };

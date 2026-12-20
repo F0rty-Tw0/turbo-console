@@ -1,3 +1,5 @@
+import { FLOW_IDLE_MS } from '../src/graph/common/flow.const.ts';
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import { PAN_CPU_TEST_TIMEOUT_MS } from './common/graph-tripwire.const.ts';
 import { IS_MAC_RUNNER } from './common/graph.const.ts';
 import type { QuietWindow } from './common/graph.type.ts';
@@ -9,8 +11,6 @@ import {
   targetLikeTasksState
 } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import { waitInPage } from './test/utils/page-wait.spec.util.ts';
-import { FLOW_IDLE_MS } from '../src/graph/common/flow.const.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const HOVER_FLOW = { description: 'M4-5a spec 6.8', type: 'requirement' };
 
@@ -118,7 +118,7 @@ test.describe('FEATURE: task graph hover-flow tripwire', () => {
         warmUpRenders = (await page.evaluate(rendersSoFar)) - rendersBeforeWarmUp;
       });
 
-      await test.step(`THEN the forced redraw and the layer redraws it queued made at least ${HOVER_WARM_RENDERS_MIN} renders, so the lit layers were built before the measure`, (): void => {
+      await test.step('THEN the forced redraw and the layer redraws it queued made the fewest renders a warm-up needs, so the lit layers were built before the measure', (): void => {
         expect(warmUpRenders).toBeGreaterThanOrEqual(HOVER_WARM_RENDERS_MIN);
       });
 
@@ -131,7 +131,7 @@ test.describe('FEATURE: task graph hover-flow tripwire', () => {
       await test.step('AND the median run stayed under the CPU and step budgets', (): void =>
         graphHover.expectHoverCpuUnder(HOVER_FLOW_MS, HOVER_STEP_MS));
 
-      await test.step(`AND Cytoscape rendered at most ${RENDER_LIMIT} times in each run, so the flow stayed on its overlay`, (): void =>
+      await test.step('AND Cytoscape stayed within its render limit in each run, so the flow stayed on its overlay', (): void =>
         graphHover.expectHoverRendersAtMost(RENDER_LIMIT));
     }
   );

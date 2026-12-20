@@ -1,12 +1,12 @@
 import type { Browser } from '@playwright/test';
 
-import { withSession } from './bench-session.ts';
-import { PAN_FRAMES, WARM_UP_FRAMES } from './common/bench.const.ts';
-import type { BenchSession } from './common/bench.type.ts';
 import { FIT_LABEL } from '../../src/graph/common/graph.const.ts';
 import type { GraphOptions } from '../common/graph.type.ts';
 import { largeState } from '../test/utils/graph-large.spec.util.ts';
 import { groupedSavedState } from '../test/utils/graph-saved-state.spec.util.ts';
+import { withSession } from './bench-session.ts';
+import { PAN_FRAMES, WARM_UP_FRAMES } from './common/bench.const.ts';
+import type { BenchSession } from './common/bench.type.ts';
 
 const GROUP_COUNT = 30;
 const BOX_WIDTH_PX = 120;

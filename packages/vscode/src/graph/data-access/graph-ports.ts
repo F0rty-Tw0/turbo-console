@@ -4,7 +4,6 @@ import { readSmallFile, scanPackageImports } from '@turbo-console/core';
 import type { GraphHostMessage, LayoutGrouping } from '@turbo-console/webview-ui';
 import * as vscode from 'vscode';
 
-import { pickSaveUri, showError, showInfo, writeBytes } from './graph-save-ports.ts';
 import type { Output } from '../../shared/common/output.type.ts';
 import type { EditorPanelView } from '../../shared/common/panel-view.type.ts';
 import { setPanelHtml } from '../../shared/data-access/panel-html.ts';
@@ -16,6 +15,7 @@ import type { GraphHost, GraphStore } from '../common/graph-panel.type.ts';
 import { GRAPH_ASSET_DIR, GRAPH_VIEW_TYPE } from '../common/graph.const.ts';
 import { cacheKeyOf, layoutEntryOf } from '../utils/graph-cache.util.ts';
 import { graphHtml } from '../utils/graph-webview.util.ts';
+import { pickSaveUri, showError, showInfo, writeBytes } from './graph-save-ports.ts';
 
 /** The editor effects of the Package Graph: panels over `createWebviewPanel`, the layout cache in `workspaceState`, manifest reads and opens, import scans, and the output channel. */
 export const editorGraphHost = (extensionUri: vscode.Uri, output: Output, state: GraphStore): GraphHost => {

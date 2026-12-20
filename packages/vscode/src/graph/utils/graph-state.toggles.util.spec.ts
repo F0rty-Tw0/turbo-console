@@ -2,7 +2,6 @@ import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core'
 import type { GraphState } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { graphStateOf, graphStateOfRoot, shownOf } from './graph-state.util.ts';
 import { ROOT_STATE_STUB } from '../../tree/test/stubs/root-state.stub.ts';
 import { TASK_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import type { GraphShown } from '../common/graph.type.ts';
@@ -15,6 +14,7 @@ import {
   SCRIPT_TASK_STUB
 } from '../test/stubs/graph-model.stub.ts';
 import { togglesOf } from '../test/utils/graph-feeds.spec.util.ts';
+import { graphStateOf, graphStateOfRoot, shownOf } from './graph-state.util.ts';
 
 const MIXED_NODE: PackageNode = { ...SCRIPT_PACKAGE_STUB, tasks: [TASK_NODE_STUB, SCRIPT_TASK_STUB] };
 const MIXED_MODEL: WorkspaceModel = { ...SCRIPT_ONLY_MODEL_STUB, packages: [MIXED_NODE] };

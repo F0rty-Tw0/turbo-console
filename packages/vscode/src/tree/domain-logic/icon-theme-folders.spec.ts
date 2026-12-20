@@ -3,9 +3,9 @@ import { resolve } from 'node:path';
 import type { Mock } from 'vitest';
 import { describe, expect, it, vi } from 'vitest';
 
-import { IconThemeFolders } from './icon-theme-folders.ts';
 import { ICON_THEME_BYTES_MAX } from '../common/icon-theme.const.ts';
 import type { IconThemePorts, ThemeExtension } from '../common/icon-theme.type.ts';
+import { IconThemeFolders } from './icon-theme-folders.ts';
 
 const EXTENSION = '/ext/theme';
 const THEME_FILE = resolve(EXTENSION, 'icons/theme.json');

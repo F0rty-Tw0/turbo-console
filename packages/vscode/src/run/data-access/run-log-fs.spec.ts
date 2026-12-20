@@ -4,8 +4,8 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { editorRunLogPorts } from './run-log-fs.ts';
 import { textOf } from '../test/utils/run-log-bytes.spec.util.ts';
+import { editorRunLogPorts } from './run-log-fs.ts';
 
 const MTIME_S = 1_700_000_000;
 
@@ -125,7 +125,7 @@ describe("FEATURE: the log tails' file ports (spec D5)", () => {
     it('WHEN made THEN it rejects', async () => {
       const made = ports.makeDir(join(root, 'plain-file'));
 
-      await expect(made).rejects.toThrow();
+      await expect(made).rejects.toThrow('EEXIST');
     });
   });
 });

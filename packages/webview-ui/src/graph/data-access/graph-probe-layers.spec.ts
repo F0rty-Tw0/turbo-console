@@ -1,8 +1,8 @@
 import cytoscape from 'cytoscape';
 import { describe, expect, it, vi } from 'vitest';
 
-import { drawWithoutLayers } from './graph-probe-layers.ts';
 import type { ProbeLayerSource } from '../common/graph-probe-layers.type.ts';
+import { drawWithoutLayers } from './graph-probe-layers.ts';
 
 const LAYERS = ['layer'];
 

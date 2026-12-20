@@ -1,7 +1,5 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { clearLinesOf } from './clear-lines.util.ts';
-import { clearNestedLinesOf } from './clear-nested-lines.util.ts';
 import type { Positions } from '../../bridge/common/graph-state.type.ts';
 import type { NestedPlacement, NestedSceneName } from '../test/common/nested-scenes.type.ts';
 import { REAL_ELK_HOOK_TIMEOUT_MS, REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
@@ -10,6 +8,8 @@ import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { droppedOf, laidSceneOf, linesNearCardsOf, newClashesOf } from '../test/utils/nested-scenes.spec.util.ts';
 import { seededRandomOf } from '../test/utils/seeded-random.spec.util.ts';
 import { leafWidthOf } from '../test/utils/straight-lines.spec.util.ts';
+import { clearLinesOf } from './clear-lines.util.ts';
+import { clearNestedLinesOf } from './clear-nested-lines.util.ts';
 
 type ClearedDrop = {
   readonly dropped: NestedPlacement;

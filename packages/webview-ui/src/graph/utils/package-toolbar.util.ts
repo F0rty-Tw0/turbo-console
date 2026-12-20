@@ -1,5 +1,5 @@
-import { stopOf } from './roving-stop.util.ts';
 import type { PackageMenuState, PackageToolbarKind, PackageToolbarShown } from '../common/widget.type.ts';
+import { stopOf } from './roving-stop.util.ts';
 
 /** The buttons the package toolbar shows besides the "…", which always shows: none while compact. */
 export const packageToolbarShownOf = (state: PackageMenuState, hasFolder: boolean, isCompact: boolean): PackageToolbarShown => {

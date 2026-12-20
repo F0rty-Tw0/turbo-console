@@ -1,12 +1,12 @@
 import type { Mocked } from 'vitest';
 import { vi } from 'vitest';
 
-import { moduleCanvasMock } from './module-canvas.mock.ts';
 import type { Positions } from '../../../bridge/common/graph-state.type.ts';
 import type { GraphImage } from '../../common/graph-image.type.ts';
 import type { GraphView, Viewport } from '../../common/graph-page.type.ts';
 import type { AtomCanvas, TaskCanvas } from '../../common/task-canvas.type.ts';
 import type { WidgetRects } from '../../common/widget.type.ts';
+import { moduleCanvasMock } from './module-canvas.mock.ts';
 
 const EMPTY_IMAGE: GraphImage = { format: 'png', png: '' };
 

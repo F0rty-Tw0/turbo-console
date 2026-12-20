@@ -3,11 +3,11 @@ import { join } from 'node:path';
 import type { GraphState } from '@turbo-console/webview-ui';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { openImport } from './graph-import-open.ts';
 import type { ExplainContext, GraphPorts } from '../common/graph.type.ts';
 import { IMPORT_ROOT } from '../test/common/import-edge.const.ts';
 import { graphPortsMock } from '../test/mocks/graph-ports.mock.ts';
 import { GRAPH_STATE_STUB } from '../test/stubs/graph-model.stub.ts';
+import { openImport } from './graph-import-open.ts';
 
 const LOADING: GraphState = { kind: 'loading' };
 

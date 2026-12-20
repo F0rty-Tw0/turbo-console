@@ -1,8 +1,8 @@
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import { test } from './graph.fixture.ts';
 import { CONTROLS_CACHED_STUB } from './test/stubs/graph-controls.stub.ts';
 import { largeState } from './test/utils/graph-large.spec.util.ts';
 import { stateNamesOf } from './test/utils/graph-package.spec.util.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const AC1 = { description: 'M4-2 AC1', type: 'requirement' };
 

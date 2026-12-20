@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { renderTurboJson } from './render-turbo-json.util.ts';
 import type { FixturePlan, FixtureSpec } from '../common/fixture.type.ts';
 import { FIXTURE_SPEC_STUB } from '../test/stubs/fixture.stub.ts';
+import { renderTurboJson } from './render-turbo-json.util.ts';
 
 describe('FEATURE: root turbo.json rendering', () => {
   describe('GIVEN the stub spec with six tasks, no atom groups and affectedUsingTaskInputs on', () => {

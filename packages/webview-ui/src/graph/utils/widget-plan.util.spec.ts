@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { widgetPlanOf } from './widget-plan.util.ts';
 import type { FolderRect, LayerBounds, RowPlan, WidgetPlanInput, WidgetRects } from '../common/widget.type.ts';
 import { rectOf } from '../test/utils/rect.spec.util.ts';
+import { widgetPlanOf } from './widget-plan.util.ts';
 
 /** A drawn folder at `{x1, y1, x2, y2}`, its plain-border width its rect's. */
 const folderOf = (x1: number, y1: number, x2: number, y2: number): FolderRect => {

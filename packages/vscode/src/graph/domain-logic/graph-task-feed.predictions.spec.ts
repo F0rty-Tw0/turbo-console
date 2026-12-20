@@ -1,7 +1,6 @@
 import type { GraphRunsMessage } from '@turbo-console/webview-ui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphTaskFeed } from './graph-task-feed.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
 import type { PredictionLookup } from '../../tree/common/prediction.type.ts';
 import { RUNS_COALESCE_MS } from '../common/graph.const.ts';
@@ -13,6 +12,7 @@ import { A_BUILD_DEFINITION_STUB, RUN_A_BUILD_STUB } from '../test/stubs/graph-r
 import { feedsOf, predictionFake, togglesOf } from '../test/utils/graph-feeds.spec.util.ts';
 import { postedRunsMessagesOf } from '../test/utils/graph-session-runs.spec.util.ts';
 import { predictionViewOf } from '../test/utils/prediction-view.spec.util.ts';
+import { GraphTaskFeed } from './graph-task-feed.ts';
 
 type AnswersBox = { current: PredictionLookup };
 

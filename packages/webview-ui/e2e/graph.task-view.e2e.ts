@@ -1,3 +1,6 @@
+import type { GraphSetViewToggleMessage } from '../src/bridge/common/graph-message.type.ts';
+import { PACKAGE_GLYPH } from '../src/graph/common/graph-glyph.const.ts';
+import { folderTitleOf } from '../src/graph/utils/controls-text.util.ts';
 import { expect, test } from './graph-task-view.fixture.ts';
 import { SINGLE_PACKAGE_TASKS_STUB } from './test/stubs/graph-single-package.stub.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
@@ -6,9 +9,6 @@ import { groupedSavedState } from './test/utils/graph-saved-state.spec.util.ts';
 import { scriptsTasksState } from './test/utils/graph-scripts.spec.util.ts';
 import { TASK_CANVAS_TASK_IDS, taskCanvasState } from './test/utils/graph-task-canvas.spec.util.ts';
 import { APP_TASK_NAME, ROOT_TASK_NAME, taskRootState } from './test/utils/graph-task-root.spec.util.ts';
-import type { GraphSetViewToggleMessage } from '../src/bridge/common/graph-message.type.ts';
-import { PACKAGE_GLYPH } from '../src/graph/common/graph-glyph.const.ts';
-import { folderTitleOf } from '../src/graph/utils/controls-text.util.ts';
 
 const TASK_VIEW = { description: 'U5 spec D13 (View), §5 row 19', type: 'requirement' };
 

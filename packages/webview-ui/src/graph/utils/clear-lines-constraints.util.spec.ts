@@ -1,13 +1,13 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
-import { addLineSlots, constraintsOf, packedOf } from './clear-lines-constraints.util.ts';
-import { leafLayoutOf } from './leaf-layout.util.ts';
-import { lineSidesOf } from './line-sides.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { ConstraintList, LeafConstraints } from '../common/clear-lines.type.ts';
 import { COLUMN_GRAPH_STUB, COLUMN_POSITIONS_STUB } from '../test/stubs/clear-lines.stub.ts';
 import { idsOf, leafOf } from '../test/utils/clear-lines-graph.spec.util.ts';
+import { addLineSlots, constraintsOf, packedOf } from './clear-lines-constraints.util.ts';
+import { leafLayoutOf } from './leaf-layout.util.ts';
+import { lineSidesOf } from './line-sides.util.ts';
 
 type Placed = {
   readonly graph: ElkNode;

@@ -1,6 +1,6 @@
-import { writeStops } from './roving-stop.ts';
 import type { RowEntry, RowPlan } from '../common/widget.type.ts';
 import { ROW_ORDER, rowStopOf, shownKindsOf } from '../utils/row-stop.util.ts';
+import { writeStops } from './roving-stop.ts';
 
 type StyleKey = 'transform' | 'width';
 

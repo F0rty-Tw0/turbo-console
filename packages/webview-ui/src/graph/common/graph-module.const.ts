@@ -1,5 +1,5 @@
-import type { ModuleRedraw } from './module-mode.type.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
+import type { ModuleRedraw } from './module-mode.type.ts';
 
 /** The kinds a modules view with nothing saved shows: every kind but test files. */
 export const FRESH_MODULES_SHOWN: ModulesViewState['shown'] = { types: true, tests: false, lazies: true };

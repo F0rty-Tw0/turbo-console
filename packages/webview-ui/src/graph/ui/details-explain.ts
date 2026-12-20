@@ -1,5 +1,3 @@
-import { actionButton, lineOf } from './details-parts.ts';
-import { graphIcon } from './graph-icon.ts';
 import type { ManifestEntry } from '../../bridge/common/graph-message.type.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { ExcerptRowElements, ExplainDetails, ExplainEntry } from '../common/details-view.type.ts';
@@ -22,6 +20,8 @@ import {
   unreadableTextOf
 } from '../utils/details-text.util.ts';
 import { excerptRowsOf } from '../utils/excerpt.util.ts';
+import { actionButton, lineOf } from './details-parts.ts';
+import { graphIcon } from './graph-icon.ts';
 
 /** A status is a coloured icon and a word, never a coloured border (D18). */
 export const statusOf = (id: StatusIcon, word: string): HTMLElement => {

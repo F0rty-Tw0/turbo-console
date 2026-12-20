@@ -1,8 +1,8 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
-import { movedEdgeIdsOf } from './moved-edges.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
+import { movedEdgeIdsOf } from './moved-edges.util.ts';
 
 const A_TO_B: ElkEdge = { id: 'a-b', sources: ['a'], targets: ['b'] };
 

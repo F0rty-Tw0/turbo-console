@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { cpuRunsOf } from './graph-thread-time.spec.util.ts';
 import type { CpuSteps } from '../../common/graph.type.ts';
+import { cpuRunsOf } from './graph-thread-time.spec.util.ts';
 
 const CALM: CpuSteps = { totalMs: 508.6, minStepMs: 1, maxStepMs: 6.2 };
 

@@ -1,10 +1,10 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import { GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
 import { readRect } from '../test/utils/element-rect.spec.util.ts';
 import { insideFlagsOf } from '../test/utils/graph-geometry.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /**
  * One read after a Fit of a 10k graph waits out the first frame that draws every element (1.7 s flat, 2.7 + 4.5 s for

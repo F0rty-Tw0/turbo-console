@@ -1,8 +1,8 @@
 import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { packageForManifest, relativePathOf } from './package-lookup.util.ts';
 import { PACKAGE_NODE_STUB, WORKSPACE_MODEL_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
+import { packageForManifest, relativePathOf } from './package-lookup.util.ts';
 
 const packageAt = (name: string, path: string): PackageNode => {
   const pkg: PackageNode = { ...PACKAGE_NODE_STUB, name, path };

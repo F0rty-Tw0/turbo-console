@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { edgeLineOf } from './graph-probe-lines.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { ProbeLineEnd, ProbeLineSource } from '../common/graph-probe-line-source.type.ts';
 import type { ProbeEdgeLine } from '../common/graph-probe.type.ts';
+import { edgeLineOf } from './graph-probe-lines.ts';
 
 const START: Position = { x: 10, y: 20 };
 

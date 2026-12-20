@@ -3,9 +3,9 @@ import type { ModuleSiteRow, ModuleSitesQuery, PackageImportScan } from '@turbo-
 import { IMPORT_SITES_MAX, MANIFEST_FILE_MAX, MANIFEST_LINE_MAX, MODULE_STUB_NAME_MAX } from '@turbo-console/webview-ui';
 import type { ImportKind, ModuleSite, ModuleSitesFound, ModuleSitesResult } from '@turbo-console/webview-ui';
 
+import type { ModulesContext } from '../common/import-match.type.ts';
 import { cutEntryText } from './entry-text.util.ts';
 import { moduleInputOf } from './modules-answer.util.ts';
-import type { ModulesContext } from '../common/import-match.type.ts';
 
 const isTargetSendable = (row: ModuleSiteRow): boolean => {
   const { target } = row;

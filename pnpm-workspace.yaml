@@ -20,24 +20,19 @@ catalogs:
     '@vscode/test-electron': '3.1.0'
     '@vscode/vsce': '4.1.1'
     esbuild: '0.28.2'
-    eslint: '10.15.0'
+    eslint: '10.17.0'
     jiti: '2.7.0'
-    lint-suite: '3.0.2'
+    lint-suite: '4.0.0'
     ovsx: '1.4.0'
-    prettier: '3.10.1'
+    prettier: '3.10.3'
     simple-icons: '16.37.0'
+    stylelint: '18.2.0'
     svg2ttf: '6.1.0'
     svgicons2svgfont: '16.0.0'
-    # Root-only pin for debug's optional supports-color peer. chalk 4 brings 7.2.0 and stylelint's supports-hyperlinks
-    # brings 10.2.2, so without it the root and the packages resolved different peers and eslint, typescript-eslint,
-    # lint-suite and stylelint installed twice. Peers resolve from the workspace root first, so one variant installs.
-    supports-color: '10.2.2'
     turbo: '2.11.13'
     # TS 6 stays for typescript-eslint and editors; TS 7 runs typecheck and declaration emit.
     typescript: '6.0.3'
     typescript7: 'npm:typescript@7.0.2'
-    # Matches lint-suite 3.0.2's own pin, so one copy is installed.
-    typescript-eslint: '8.71.1'
     vitest: '5.1.0'
 
 catalogMode: strict
@@ -65,3 +60,32 @@ patchedDependencies:
   # 3.35.1 fixed #3600 (rendered style flush queue) and #3601 (boundingBox label bounds), so those hunks are gone.
   # Drop the patch once a cytoscape release fixes all four; a version bump fails install until then.
   cytoscape@3.35.1: patches/cytoscape@3.35.1.patch
+
+minimumReleaseAgeExclude:
+  - '@lint-suite/eslint-arrow-fits-line@2.0.0'
+  - '@lint-suite/eslint-bem-class-pattern@1.0.0'
+  - '@lint-suite/eslint-chain-fits-line@2.0.0'
+  - '@lint-suite/eslint-chain-receiver-name@2.0.0'
+  - '@lint-suite/eslint-explicit-accessibility@2.0.0'
+  - '@lint-suite/eslint-max-condition-operands@2.0.0'
+  - '@lint-suite/eslint-modular-boundaries@2.0.0'
+  - '@lint-suite/eslint-no-call-in-condition@2.0.0'
+  - '@lint-suite/eslint-no-grouped-condition@2.0.0'
+  - '@lint-suite/eslint-no-inline-object-types@2.0.0'
+  - '@lint-suite/eslint-no-inline-return-object@2.0.0'
+  - '@lint-suite/eslint-no-modifier-without-base@1.0.0'
+  - '@lint-suite/eslint-no-nested-object-value@2.0.0'
+  - '@lint-suite/eslint-no-spread-expression@2.0.0'
+  - '@lint-suite/eslint-no-unstyled-classes@2.0.0'
+  - '@lint-suite/eslint-no-unused-angular-fields@2.0.0'
+  - '@lint-suite/eslint-no-unused-exports@2.0.0'
+  - '@lint-suite/eslint-no-weak-optional-expect@1.0.0'
+  - '@lint-suite/eslint-one-line-guard@2.0.0'
+  - '@lint-suite/eslint-readonly-type-properties@2.0.0'
+  - '@lint-suite/eslint-ternary-branch-shape@2.0.0'
+  - '@lint-suite/eslint-test-file-shape@2.0.0'
+  - '@lint-suite/eslint-type-placement@2.0.0'
+  - '@lint-suite/eslint-util-purity@2.0.0'
+  - '@lint-suite/stylelint-bem-pattern@1.0.0'
+  - '@lint-suite/stylelint-no-unused-classes@3.0.0'
+  - lint-suite@4.0.0

@@ -1,7 +1,7 @@
-import { test } from './graph-atom-chips.fixture.ts';
-import { TARGET_LIKE_UMBRELLA } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import type { GraphAtomCounts, GraphAtomGroupState } from '../src/bridge/common/graph-atoms-message.type.ts';
 import { GLYPH_CODE_POINTS } from '../src/graph/common/graph-glyph.const.ts';
+import { test } from './graph-atom-chips.fixture.ts';
+import { TARGET_LIKE_UMBRELLA } from './test/utils/graph-target-like-tasks.spec.util.ts';
 
 const AC5 = { description: 'G2-3b AC5', type: 'requirement' };
 

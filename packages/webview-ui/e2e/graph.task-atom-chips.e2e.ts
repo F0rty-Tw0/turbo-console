@@ -1,7 +1,7 @@
-import { test } from './graph-atom-chips.fixture.ts';
-import { TARGET_LIKE_UMBRELLA } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import type { GraphAtomCounts, GraphAtomGroupState } from '../src/bridge/common/graph-atoms-message.type.ts';
 import { GLYPH_CODE_POINTS } from '../src/graph/common/graph-glyph.const.ts';
+import { test } from './graph-atom-chips.fixture.ts';
+import { TARGET_LIKE_UMBRELLA } from './test/utils/graph-target-like-tasks.spec.util.ts';
 
 const AC1 = { description: 'G2-3b AC1', type: 'requirement' };
 
@@ -19,13 +19,25 @@ const STRING_COUNTS_MESSAGE = { type: 'atoms', groups: STRING_COUNTS_GROUPS };
 
 const NAME_ONLY = `${GLYPH_CODE_POINTS.blank} e2e-ci`;
 
-type CountsCase = [GraphAtomCounts, string[]];
+type CountsCase = [string, GraphAtomCounts, string[]];
 
 /** The chips `atomCountsText` words: the files chip always, cached once the dry run settled, failed only above 0. */
 const COUNTS_CASES: CountsCase[] = [
-  [{ files: 9, cached: null, failed: null }, ['9 files']],
-  [{ files: 10, cached: 9, failed: 0 }, ['10 files', '9 cached']],
-  [{ files: 10, cached: null, failed: 2 }, ['10 files', '2 failed']]
+  [
+    'GIVEN counts {"files":9,"cached":null,"failed":null} sent, the chips read ["9 files"]',
+    { files: 9, cached: null, failed: null },
+    ['9 files']
+  ],
+  [
+    'GIVEN counts {"files":10,"cached":9,"failed":0} sent, the chips read ["10 files","9 cached"]',
+    { files: 10, cached: 9, failed: 0 },
+    ['10 files', '9 cached']
+  ],
+  [
+    'GIVEN counts {"files":10,"cached":null,"failed":2} sent, the chips read ["10 files","2 failed"]',
+    { files: 10, cached: null, failed: 2 },
+    ['10 files', '2 failed']
+  ]
 ];
 
 test.describe('FEATURE: graph task umbrella count chips', () => {
@@ -63,23 +75,19 @@ test.describe('FEATURE: graph task umbrella count chips', () => {
     }
   );
 
-  for (const [counts, texts] of COUNTS_CASES) {
-    test(
-      `GIVEN counts ${JSON.stringify(counts)} sent, the chips read ${JSON.stringify(texts)}`,
-      { annotation: AC1 },
-      async ({ openUmbrella, graphTaskHost, graphAtomChips }): Promise<void> => {
-        await test.step('WHEN the umbrella is chosen and the counts are sent', async (): Promise<void> => {
-          await openUmbrella();
-          const group: GraphAtomGroupState = { counts, files: {} };
-          const groups = { [TARGET_LIKE_UMBRELLA]: group };
+  for (const [title, counts, texts] of COUNTS_CASES) {
+    test(title, { annotation: AC1 }, async ({ openUmbrella, graphTaskHost, graphAtomChips }): Promise<void> => {
+      await test.step('WHEN the umbrella is chosen and the counts are sent', async (): Promise<void> => {
+        await openUmbrella();
+        const group: GraphAtomGroupState = { counts, files: {} };
+        const groups = { [TARGET_LIKE_UMBRELLA]: group };
 
-          await graphTaskHost.sendAtoms(groups);
-        });
+        await graphTaskHost.sendAtoms(groups);
+      });
 
-        await test.step('THEN the chips read in order', async (): Promise<void> =>
-          graphAtomChips.expectTexts(TARGET_LIKE_UMBRELLA, texts));
-      }
-    );
+      await test.step('THEN the chips read in order', async (): Promise<void> =>
+        graphAtomChips.expectTexts(TARGET_LIKE_UMBRELLA, texts));
+    });
   }
 
   test(

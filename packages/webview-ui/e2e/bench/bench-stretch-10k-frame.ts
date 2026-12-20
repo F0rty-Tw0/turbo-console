@@ -1,15 +1,15 @@
 import { expect } from '@playwright/test';
 
-import { PAN_FRAMES, WARM_UP_FRAMES } from './common/bench.const.ts';
-import type { BenchSession, StretchPan, TenKOpen } from './common/bench.type.ts';
-import { TEN_K_SETTLE_MS } from './common/stretch-10k.const.ts';
-import { stretchPanOf } from './utils/pan-trace.util.ts';
-import { hasPanMoved } from './utils/stretch-view.util.ts';
 import type { GraphState } from '../../src/bridge/common/graph-state.type.ts';
 import type { LayoutEngine } from '../../src/graph/common/graph-probe.type.ts';
 import { FIT_LABEL } from '../../src/graph/common/graph.const.ts';
 import { NEXT_FRAME } from '../common/graph.const.ts';
 import type { ViewportPoint } from '../common/playwright.type.ts';
+import { PAN_FRAMES, WARM_UP_FRAMES } from './common/bench.const.ts';
+import type { BenchSession, StretchPan, TenKOpen } from './common/bench.type.ts';
+import { TEN_K_SETTLE_MS } from './common/stretch-10k.const.ts';
+import { stretchPanOf } from './utils/pan-trace.util.ts';
+import { hasPanMoved } from './utils/stretch-view.util.ts';
 
 /** Polls `read` for up to `TEN_K_SETTLE_MS` until it is not `null`, then returns it; a 10k layout can take minutes. */
 export const settledOf = async <T>(read: () => Promise<T | null>, fact: string): Promise<T> => {

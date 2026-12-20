@@ -1,7 +1,6 @@
 import type { GraphShowRequest } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { GraphSession } from './graph-session.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
@@ -11,6 +10,7 @@ import { GRAPH_LOADED_STUB } from '../test/stubs/graph-model.stub.ts';
 import { feedsOf } from '../test/utils/graph-feeds.spec.util.ts';
 import { postedShowTasksOf, postedShowsOf, postedTypesOf } from '../test/utils/graph-session-runs.spec.util.ts';
 import { portsWith, postedOf } from '../test/utils/graph-session.spec.util.ts';
+import { GraphSession } from './graph-session.ts';
 
 type ShownSession = {
   readonly session: GraphSession;

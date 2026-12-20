@@ -1,17 +1,17 @@
 import type { Browser } from '@playwright/test';
 
-import { withSession } from './bench-session.ts';
-import { fitted, pannedFrom, settledOf, tenKOpened } from './bench-stretch-10k-frame.ts';
-import { panned } from './bench-stretch-frame.ts';
-import { PAN_FRAMES, WARM_UP_FRAMES } from './common/bench.const.ts';
-import type { BenchSession, TenKOpen, TenKPan } from './common/bench.type.ts';
-import { stretchPanOf } from './utils/pan-trace.util.ts';
 import type { GraphReady } from '../../src/bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../src/bridge/common/graph-view-state.type.ts';
 import { ONE_FRAME } from '../common/graph.const.ts';
 import { readRect } from '../test/utils/element-rect.spec.util.ts';
 import { TEN_K_FOLDERS, tenKGroupedSavedState, tenKPackagesState } from '../test/utils/graph-10k.spec.util.ts';
 import { median } from '../test/utils/stats.spec.util.ts';
+import { withSession } from './bench-session.ts';
+import { fitted, pannedFrom, settledOf, tenKOpened } from './bench-stretch-10k-frame.ts';
+import { panned } from './bench-stretch-frame.ts';
+import { PAN_FRAMES, WARM_UP_FRAMES } from './common/bench.const.ts';
+import type { BenchSession, TenKOpen, TenKPan } from './common/bench.type.ts';
+import { stretchPanOf } from './utils/pan-trace.util.ts';
 
 const ZOOM_IN_NOTCH = -100;
 

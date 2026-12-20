@@ -1,10 +1,10 @@
-import { isFile, isLimit, isWordOf } from './edge-imports.util.ts';
 import type { UnknownRecord } from '../../bridge/common/bridge.type.ts';
 import { ENTRY_TEXT_MAX, IMPORT_KINDS, IMPORT_SITES_MAX, MODULE_STUB_NAME_MAX } from '../../bridge/common/graph-message.const.ts';
 import type { GraphModuleSitesMessage } from '../../bridge/common/graph-module-sites.type.ts';
 import { isCount, isManifestLine } from '../../bridge/utils/number.util.ts';
 import { isRecord } from '../../bridge/utils/record.util.ts';
 import { isShortString, isString } from '../../bridge/utils/string.util.ts';
+import { isFile, isLimit, isWordOf } from './edge-imports.util.ts';
 
 const isEnd = (end: unknown): boolean => {
   if (!isRecord(end)) return false;

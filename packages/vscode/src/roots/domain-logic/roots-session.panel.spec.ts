@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RootsSession } from './roots-session.ts';
 import type { LoadDeps, RootFolder } from '../common/root.type.ts';
 import { sessionPortsWith } from '../test/utils/session-ports.spec.util.ts';
+import { RootsSession } from './roots-session.ts';
 
 const A_FOLDER: RootFolder = { root: '/a', name: 'a' };
 

@@ -5,10 +5,10 @@ import { setTimeout } from 'node:timers/promises';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { runTurbo } from './run-turbo.ts';
 import { toTurboException } from '../../errors/utils/turbo-error.util.ts';
 import type { RunTurboOptions, TurboResult } from '../common/turbo.type.ts';
 import { isAlive } from '../test/utils/process.spec.util.ts';
+import { runTurbo } from './run-turbo.ts';
 
 type StubName = 'slow-term' | 'ignore-term' | 'quick-term' | 'output-term' | 'exit-3';
 

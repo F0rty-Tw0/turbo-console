@@ -1,7 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { collapsedIdOf } from './folder-id.util.ts';
-import { folderMenuOf, folderMenuStateOf, menuTargetOf, packageMenuOf, packageMenuStateOf } from './widget-menu-model.util.ts';
 import type { GraphFocus } from '../../bridge/common/graph-view-state.type.ts';
 import { START_TRACE_LABEL, START_TRACE_TITLE } from '../common/details.const.ts';
 import { NO_INSPECTION } from '../common/inspection.const.ts';
@@ -21,6 +19,8 @@ import {
   menuFiltersOf,
   packageStateOf
 } from '../test/utils/widget-menu.spec.util.ts';
+import { collapsedIdOf } from './folder-id.util.ts';
+import { folderMenuOf, folderMenuStateOf, menuTargetOf, packageMenuOf, packageMenuStateOf } from './widget-menu-model.util.ts';
 
 const APPS_FOCUS: GraphFocus = { kind: 'folder', folder: 'apps' };
 

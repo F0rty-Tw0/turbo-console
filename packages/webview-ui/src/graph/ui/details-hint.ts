@@ -1,7 +1,7 @@
-import { graphIcon } from './graph-icon.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import { ESC_KEY_TEXT, HINT_CANCEL_TEXT } from '../common/details.const.ts';
 import { hintTextOf } from '../utils/details-text.util.ts';
+import { graphIcon } from './graph-icon.ts';
 
 const hintIcon = (isNudged: boolean): HTMLElement => {
   if (!isNudged) return graphIcon('git-commit');

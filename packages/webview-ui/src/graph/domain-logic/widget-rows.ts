@@ -1,6 +1,3 @@
-import { setFocusToggle } from './button-title.ts';
-import { moveStopOnKey } from './roving-stop.ts';
-import { placeRow } from './widget-row-place.ts';
 import { FOCUS_FOLDER_LABEL } from '../common/details.const.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
 import type { WidgetRowsDeps } from '../common/graph-widgets.type.ts';
@@ -8,6 +5,9 @@ import type { FolderRowElements, MenuTarget, RowButtonKind, RowEntry, RowKind, R
 import { folderTitleOf } from '../utils/controls-text.util.ts';
 import { ROW_ORDER, kindOf, rowStopOf } from '../utils/row-stop.util.ts';
 import { sameOrder } from '../utils/same-order.util.ts';
+import { setFocusToggle } from './button-title.ts';
+import { moveStopOnKey } from './roving-stop.ts';
+import { placeRow } from './widget-row-place.ts';
 
 /** The row button to give focus back to once the pass placed its row. */
 type RowFocus = {

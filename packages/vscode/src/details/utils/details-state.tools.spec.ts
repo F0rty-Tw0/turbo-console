@@ -2,7 +2,6 @@ import type { PackageNode, TaskNode } from '@turbo-console/core';
 import type { DetailsState, PackageDetails, TaskCard } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { toDetailsState } from './details-state.util.ts';
 import type { RunEntry, RunLookup, RunState } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import type { DetailsInput } from '../common/details.type.ts';
@@ -13,6 +12,7 @@ import {
   DETAILS_MODEL_STUB,
   DETAILS_ROOT_STATE_STUB
 } from '../test/stubs/details-model.stub.ts';
+import { toDetailsState } from './details-state.util.ts';
 
 const TASK_ID = 'a#build';
 

@@ -1,9 +1,9 @@
 import type { Page } from '@playwright/test';
 
-import { isInside, pointBoxOf } from './element-rect.spec.util.ts';
-import { emptySpotOf, lineSegmentsOf, nodeBoxOf } from './graph-geometry.spec.util.ts';
 import type { ProbeEdgeLine, ProbeNode } from '../../../src/graph/common/graph-probe.type.ts';
 import type { ElementRect, LinkEnds, ViewportPoint } from '../../common/playwright.type.ts';
+import { isInside, pointBoxOf } from './element-rect.spec.util.ts';
+import { emptySpotOf, lineSegmentsOf, nodeBoxOf } from './graph-geometry.spec.util.ts';
 
 /** Where Liang-Barsky has clipped a segment so far: the share of it inside the box runs from `enter` to `leave`. */
 type Clip = {

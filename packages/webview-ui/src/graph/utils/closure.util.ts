@@ -1,6 +1,6 @@
-import { edgeIdOf } from './edge-id.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { Closure } from '../common/closure.type.ts';
+import { edgeIdOf } from './edge-id.util.ts';
 
 type EndOf = (edge: GraphEdge) => string;
 

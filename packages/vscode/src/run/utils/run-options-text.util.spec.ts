@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { argsErrorText, pickerPlaceholderOf, scriptArgsPromptOf, turboArgsPromptOf } from './run-options-text.util.ts';
 import { ARGS_PLACEHOLDER, CONCURRENCY_MESSAGE, CONCURRENCY_PLACEHOLDER, CONCURRENCY_PROMPT } from '../common/run-options.const.ts';
+import { argsErrorText, pickerPlaceholderOf, scriptArgsPromptOf, turboArgsPromptOf } from './run-options-text.util.ts';
 
 describe('FEATURE: Run with Options texts', () => {
   describe('GIVEN a task and a package', () => {

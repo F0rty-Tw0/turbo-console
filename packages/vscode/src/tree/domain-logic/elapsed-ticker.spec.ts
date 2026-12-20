@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ElapsedTicker } from './elapsed-ticker.ts';
 import type { RunEntry, RunState } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import type { RunningTasks } from '../common/tree-node.type.ts';
 import { tickerPortsOf } from '../data-access/ticker-ports.ts';
 import type { RunChangesFake, VisibleViewFake } from '../test/common/ticker-fakes.type.ts';
 import { runChangesFake, taskKeysOf, visibleViewFake } from '../test/utils/ticker-fakes.spec.util.ts';
+import { ElapsedTicker } from './elapsed-ticker.ts';
 
 const SECOND = 1000;
 

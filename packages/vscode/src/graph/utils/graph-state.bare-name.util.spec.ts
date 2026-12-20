@@ -2,11 +2,11 @@ import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core'
 import type { GraphState } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { graphStateOf } from './graph-state.util.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import { modelViewOf } from '../../tree/utils/model-view.util.ts';
 import type { GraphShown } from '../common/graph.type.ts';
 import { GRAPH_HASH_STUB, GRAPH_MODEL_STUB, GRAPH_SHOWN_STUB, NO_LAYOUT_CACHES_STUB } from '../test/stubs/graph-model.stub.ts';
+import { graphStateOf } from './graph-state.util.ts';
 
 const ROOT_TASK: TaskNode = { ...TASK_NODE_STUB, id: '//#build', name: 'build' };
 const ROOT_NODE: PackageNode = { ...PACKAGE_NODE_STUB, name: '//', path: '', label: 'single-app', tasks: [ROOT_TASK] };

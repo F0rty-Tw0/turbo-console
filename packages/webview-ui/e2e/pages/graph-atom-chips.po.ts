@@ -1,14 +1,14 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { GraphCanvas } from './graph-canvas.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { ProbeRect } from '../../src/graph/common/graph-probe-titles.type.ts';
 import type { ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
 import type { ElementRect, ViewportPoint } from '../common/playwright.type.ts';
 import { isInside, readRect, readRects, unionOf } from '../test/utils/element-rect.spec.util.ts';
 import { chipRowMarginsOf } from '../test/utils/graph-atom-chips.spec.util.ts';
 import { nodeBoxOf } from '../test/utils/graph-geometry.spec.util.ts';
+import { GraphCanvas } from './graph-canvas.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** How far, in page px, the row or its chips may poke out of the umbrella (spec AC3): its left edge and width match the body exactly. */
 const INSIDE_TOLERANCE_PX = 1;

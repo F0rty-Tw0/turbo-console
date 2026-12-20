@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphAtomGroups } from './graph-atom-groups.ts';
 import type { GraphAtomCounts, GraphAtomGroupState, GraphAtomOutcome } from '../../bridge/common/graph-atoms-message.type.ts';
 import type { GraphAtomFile, GraphAtomGroup } from '../../bridge/common/graph-state.type.ts';
 import type { AtomDrawSpec } from '../common/atom-layout.type.ts';
 import type { AtomRig } from '../test/common/graph-atom-groups.type.ts';
 import { BASE, SIZES, TASKS, atomRigOf, groupOf, layoutOf } from '../test/utils/graph-atom-groups.spec.util.ts';
+import { GraphAtomGroups } from './graph-atom-groups.ts';
 
 const UMBRELLA = 'app#e2e-ci';
 

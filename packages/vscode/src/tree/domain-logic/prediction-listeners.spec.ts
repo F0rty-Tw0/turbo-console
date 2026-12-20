@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { predictionListenersOf } from './prediction-listeners.ts';
 import type { PredictionListener } from '../common/prediction.type.ts';
 import { ROOT } from '../test/common/atom-load.const.ts';
+import { predictionListenersOf } from './prediction-listeners.ts';
 
 const NAMES: ReadonlySet<string> = new Set(['a']);
 

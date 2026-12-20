@@ -1,9 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphFoldersPage } from './graph-folders.po.ts';
-import { GraphGroupingPage } from './graph-grouping.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { Positions } from '../../src/bridge/common/graph-state.type.ts';
 import type { ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
 import type { BoxDragRecord, PackageFlags } from '../common/graph-folders.type.ts';
@@ -11,6 +8,9 @@ import type { ViewportPoint } from '../common/playwright.type.ts';
 import { shrinkByOnePixel } from '../test/utils/graph-container-shrink.spec.util.ts';
 import { gapBetween, hullCentreOf, moveFaultsOf } from '../test/utils/graph-folder-points.spec.util.ts';
 import { findFolder } from '../test/utils/graph-folders.spec.util.ts';
+import { GraphFoldersPage } from './graph-folders.po.ts';
+import { GraphGroupingPage } from './graph-grouping.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** The opacity of a dimmed package, drawn once however many dimmed folders hold it. */
 const DIMMED_OPACITY = 0.25;

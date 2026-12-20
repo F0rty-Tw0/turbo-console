@@ -1,10 +1,10 @@
 import type { PackageNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { hasOtherPackagesOf, rootSizeNameOf } from './root-prefix.util.ts';
 import { LABEL_MAX } from '../../shared/common/text.const.ts';
 import { ROOT_PREFIX } from '../common/root-prefix.const.ts';
 import { PACKAGE_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { hasOtherPackagesOf, rootSizeNameOf } from './root-prefix.util.ts';
 
 const ROOT: PackageNode = { ...PACKAGE_NODE_STUB, name: '//', path: '' };
 const WEB: PackageNode = { ...PACKAGE_NODE_STUB, name: 'web', path: 'apps/web' };

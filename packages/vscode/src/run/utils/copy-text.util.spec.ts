@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { scriptCopiedText } from './copy-text.util.ts';
 import { DESCRIPTION_MAX } from '../../shared/common/text.const.ts';
+import { scriptCopiedText } from './copy-text.util.ts';
 
 describe('FEATURE: script copied text', () => {
   describe('GIVEN a package path', () => {

@@ -1,3 +1,8 @@
+import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
+import { HINT_NUDGE_TEXT } from '../common/details.const.ts';
+import type { FolderScene } from '../common/folder-scene.type.ts';
+import type { BundleInspection, Inspection, TraceInspection } from '../common/inspection.type.ts';
+import type { TraceResult } from '../common/trace.type.ts';
 import { closureOf } from './closure.util.ts';
 import { folderTitleOf } from './controls-text.util.ts';
 import { folderLinkOf } from './folder-links.util.ts';
@@ -5,11 +10,6 @@ import { bundleSummaryOf, folderStatusText } from './folder-text.util.ts';
 import { neighboursOf } from './neighbours.util.ts';
 import { pluralOf } from './plural.util.ts';
 import { selectionText } from './selection-text.util.ts';
-import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
-import { HINT_NUDGE_TEXT } from '../common/details.const.ts';
-import type { FolderScene } from '../common/folder-scene.type.ts';
-import type { BundleInspection, Inspection, TraceInspection } from '../common/inspection.type.ts';
-import type { TraceResult } from '../common/trace.type.ts';
 
 /** What the status line reads of the graph on screen: every link, the walked trace, the visible packages and the folder scene. */
 type StatusContext = {

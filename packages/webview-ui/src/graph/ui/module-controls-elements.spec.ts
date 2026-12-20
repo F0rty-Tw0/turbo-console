@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildModuleControls } from './module-controls-elements.ts';
 import type { ModuleControlsElements } from '../common/module-controls.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
+import { buildModuleControls } from './module-controls-elements.ts';
 
 const headingOf = (section: Element): string | undefined => section.children[0]?.textContent;
 

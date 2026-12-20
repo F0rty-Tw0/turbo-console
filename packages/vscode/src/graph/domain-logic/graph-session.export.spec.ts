@@ -2,12 +2,12 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { GraphSession } from './graph-session.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
 import { PNG_STUB, SVG_STUB } from '../test/stubs/graph-image.stub.ts';
 import { feedsOf } from '../test/utils/graph-feeds.spec.util.ts';
 import { portsWith } from '../test/utils/graph-session.spec.util.ts';
+import { GraphSession } from './graph-session.ts';
 
 describe('FEATURE: graph session image export', () => {
   describe('GIVEN a session on /ws', () => {

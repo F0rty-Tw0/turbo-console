@@ -1,12 +1,12 @@
 import type { AtomResult, DryRunRequest, DryRunState, TurboBinary, WorkspaceModel } from '@turbo-console/core';
 import { vi } from 'vitest';
 
-import { atomModelOf } from './atom-model.spec.util.ts';
 import { TURBO_BINARY_STUB } from '../../../roots/test/stubs/root.stub.ts';
 import type { AtomLoadPorts } from '../../common/atom-load.type.ts';
 import { BASE_SPEC_PATHS, FILE_A, PKG, ROOT } from '../common/atom-load.const.ts';
 import type { ChildrenRequester, DeferredDryRun, DeferredScan, LoadsHarness } from '../common/atom-load.type.ts';
 import { ATOM_RESULT_STUB, DRY_RUN_STATE_STUB } from '../stubs/atom-load.stub.ts';
+import { atomModelOf } from './atom-model.spec.util.ts';
 
 /** A dry-run state of task `id` with cache state `cache`. */
 export const dryStateOf = (id: string, cache: DryRunState['cache']): DryRunState => {

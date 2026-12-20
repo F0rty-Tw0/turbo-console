@@ -1,10 +1,10 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { ModelViews } from './model-views.ts';
 import { resolveTool } from '../../tool/utils/tool-of.util.ts';
 import type { ModelView } from '../common/model-view.type.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { ModelViews } from './model-views.ts';
 
 const SCRIPT_ONE: TaskNode = { ...TASK_NODE_STUB, id: 's1#lint', name: 'lint', isTurboTask: false };
 

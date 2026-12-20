@@ -1,6 +1,6 @@
-import { valueAt } from './typed-array.util.ts';
 import { CLEAR_LEVEL_PX, CLEAR_MARGIN_PX } from '../common/clear-lines.const.ts';
 import type { LeafLayout } from '../common/clear-lines.type.ts';
+import { valueAt } from './typed-array.util.ts';
 
 /** The x where edge `link`'s straight line meets the height of leaf `r`'s centre, with the input x's. */
 const lineXOf = (layout: LeafLayout, link: number, r: number): number => {

@@ -1,8 +1,8 @@
 import type { TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { predictionBatchOf } from './prediction-request.util.ts';
 import { buildModelOf, predictionModelOf, turboTaskOf } from '../test/utils/prediction-model.spec.util.ts';
+import { predictionBatchOf } from './prediction-request.util.ts';
 
 describe('FEATURE: predictionBatchOf', () => {
   describe('GIVEN requested tasks', () => {

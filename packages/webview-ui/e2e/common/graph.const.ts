@@ -1,9 +1,5 @@
 import { join } from 'node:path';
 
-import type { WorkerStub } from './graph.type.ts';
-import { HELD_WORKER } from './held-worker.const.ts';
-import type { ViewportSize } from './playwright.type.ts';
-import { COUNTERS } from './worker-counters.const.ts';
 import { PACKAGES_MODE_LABEL, TASKS_MODE_LABEL } from '../../src/graph/common/graph-task.const.ts';
 import {
   CONTROLS_LABEL,
@@ -14,6 +10,10 @@ import {
   RELAYOUT_LABEL
 } from '../../src/graph/common/graph.const.ts';
 import { LEGEND_LABEL } from '../../src/graph/common/legend.const.ts';
+import type { WorkerStub } from './graph.type.ts';
+import { HELD_WORKER } from './held-worker.const.ts';
+import type { ViewportSize } from './playwright.type.ts';
+import { COUNTERS } from './worker-counters.const.ts';
 
 export const GRAPH_DIST_DIR = join(import.meta.dirname, '../../dist/graph');
 

@@ -5,12 +5,12 @@ import { MANIFEST_FILE_MAX, MANIFEST_LINE_MAX } from '@turbo-console/webview-ui'
 import type { ModuleEnd, ModuleSite, ModuleSitesFound } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { answerModuleSites } from './module-sites-answer.util.ts';
 import type { ModulesContext } from '../common/import-match.type.ts';
 import { IMPORT_ROOT } from '../test/common/import-edge.const.ts';
 import { GRAPH_INFOS_STUB } from '../test/stubs/graph-model.stub.ts';
 import { graphPackageOf } from '../test/utils/graph-model.spec.util.ts';
 import { frozenScanOf, importScanOf, scannedFileOf, sourceImportOf } from '../test/utils/import-scan.spec.util.ts';
+import { answerModuleSites } from './module-sites-answer.util.ts';
 
 type FileOnly = {
   readonly file: string;

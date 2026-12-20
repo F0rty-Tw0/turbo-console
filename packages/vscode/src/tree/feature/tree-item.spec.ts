@@ -3,11 +3,11 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 
-import { toTreeItem } from './tree-item.ts';
 import { CONTINUOUS_RUNNING_ICON, PASSED_ICON, RUNNING_ICON } from '../common/icon.const.ts';
 import type { IconSpec, IconsState, RowKind, TreeRow } from '../common/tree-row.type.ts';
 import { ICONS_STATE_STUB } from '../test/stubs/icons-state.stub.ts';
 import { TREE_ROW_STUB } from '../test/stubs/tree-row.stub.ts';
+import { toTreeItem } from './tree-item.ts';
 
 /** `vscode` exists only inside the editor, so the module is replaced here by the classes `tree-item.ts` builds. */
 vi.mock('vscode', () => {

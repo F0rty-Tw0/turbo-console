@@ -3,10 +3,10 @@ import { join } from 'node:path';
 
 import * as vscode from 'vscode';
 
-import { log, step, waitFor } from './suite-env.spec.util.ts';
-import { busiestPackage, packageNodeNamed } from './tree-walk.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import type { ShownManifest } from '../common/launch.type.ts';
+import { log, step, waitFor } from './suite-env.spec.util.ts';
+import { busiestPackage, packageNodeNamed } from './tree-walk.spec.util.ts';
 
 const iconIdOf = (item: vscode.TreeItem): string | undefined => {
   const icon = item.iconPath;

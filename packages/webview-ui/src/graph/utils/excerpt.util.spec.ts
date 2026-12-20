@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { excerptRowsOf } from './excerpt.util.ts';
 import type { ManifestContext, ManifestEntry } from '../../bridge/common/graph-message.type.ts';
 import type { ExcerptRow } from '../common/details.type.ts';
 import { MANIFEST_ENTRY_STUB } from '../test/stubs/manifest-entry.stub.ts';
+import { excerptRowsOf } from './excerpt.util.ts';
 
 const ENTRY_TEXT = '"ui": "^1.0.0"';
 

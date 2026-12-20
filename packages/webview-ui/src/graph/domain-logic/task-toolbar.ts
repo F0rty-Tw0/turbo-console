@@ -1,6 +1,3 @@
-import { setButtonIcon, setButtonLabel } from './button-title.ts';
-import { placeToolbarRoot, removeToolbarRoot, writeShown } from './node-toolbar-place.ts';
-import { followFocus, moveStopOnKey } from './roving-stop.ts';
 import { ACTION_ICONS } from '../common/graph-icon.const.ts';
 import type { TaskDetailsModel, TaskToolbarDeps, TaskToolbarEntry } from '../common/task-details.type.ts';
 import type { TaskToolbarKind } from '../common/task-toolbar.type.ts';
@@ -8,6 +5,9 @@ import type { RectPx } from '../common/widget.type.ts';
 import { stopOf } from '../utils/roving-stop.util.ts';
 import { TASK_TOOLBAR_ORDER, runActionOf, runSlotLabelOf, taskToolbarShownOf } from '../utils/task-toolbar.util.ts';
 import { isNodeToolbarCompact } from '../utils/widget-geometry.util.ts';
+import { setButtonIcon, setButtonLabel } from './button-title.ts';
+import { placeToolbarRoot, removeToolbarRoot, writeShown } from './node-toolbar-place.ts';
+import { followFocus, moveStopOnKey } from './roving-stop.ts';
 
 /** Draws the Run/Stop slot for the task's state and run owner now, on the same element so focus stays on it; a slot already drawn with that label is not written. */
 const syncRun = (entry: TaskToolbarEntry): void => {

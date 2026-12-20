@@ -7,11 +7,11 @@ import { promisify } from 'node:util';
 import type { FixtureFile } from '@turbo-console/repo-gen';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { hasPnpmWorkspacePackages } from './data-access/pnpm-workspace.ts';
-import { declaresWorkspaces } from './utils/single-package.util.ts';
 import { devTurboPath } from '../shared/turbo/test/utils/dev-turbo.spec.util.ts';
 import { writeUncommittedRepo } from '../shared/turbo/test/utils/uncommitted-repo.spec.util.ts';
 import { turboEnv } from '../shared/turbo/utils/turbo-env.util.ts';
+import { hasPnpmWorkspacePackages } from './data-access/pnpm-workspace.ts';
+import { declaresWorkspaces } from './utils/single-package.util.ts';
 
 const run = promisify(execFile);
 

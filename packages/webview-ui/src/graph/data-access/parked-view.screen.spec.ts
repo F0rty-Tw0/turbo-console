@@ -1,10 +1,10 @@
 import type { Mocked } from 'vitest';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { parkedScreenOf } from './parked-view.ts';
 import type { LayoutScreen } from '../common/graph-layouts.type.ts';
 import { FALLBACK_NOTICE } from '../common/graph.const.ts';
 import { layoutScreenMock } from '../test/mocks/graph-layouts.mock.ts';
+import { parkedScreenOf } from './parked-view.ts';
 
 type ScreenCall = (screen: LayoutScreen) => void;
 

@@ -1,8 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { RunProgressJoin } from './run-progress-join.ts';
-import { RunProgress } from './run-progress.ts';
-import { RunStore } from './run-store.ts';
 import type { JoinHarness } from '../test/common/run-progress-join-harness.type.ts';
 import {
   B_PASSED_STUB,
@@ -14,6 +11,9 @@ import {
 } from '../test/stubs/run-progress-join.stub.ts';
 import { fakeRunLogTail } from '../test/utils/run-log-tail-fake.spec.util.ts';
 import { joinHarnessOf } from '../test/utils/run-progress-join.spec.util.ts';
+import { RunProgressJoin } from './run-progress-join.ts';
+import { RunProgress } from './run-progress.ts';
+import { RunStore } from './run-store.ts';
 
 describe('FEATURE: settle a run once its log is drained and its summary is matched (spec D10)', () => {
   let h: JoinHarness;

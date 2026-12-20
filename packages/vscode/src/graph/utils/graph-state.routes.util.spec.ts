@@ -1,7 +1,6 @@
 import type { Position, Positions, Routes } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { graphStateOf } from './graph-state.util.ts';
 import type { GraphLayoutCacheEntry, GraphLayoutCaches } from '../common/graph-cache.type.ts';
 import {
   EDGE_ROUTE_STUB,
@@ -12,6 +11,7 @@ import {
   POSITIONS_STUB,
   ROUTES_STUB
 } from '../test/stubs/graph-model.stub.ts';
+import { graphStateOf } from './graph-state.util.ts';
 
 type Layout = {
   readonly positions: Positions | null;

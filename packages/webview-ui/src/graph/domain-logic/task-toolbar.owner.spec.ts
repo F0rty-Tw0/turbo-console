@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { TaskToolbar } from './task-toolbar.ts';
 import type { TaskDetailsModel } from '../common/task-details.type.ts';
 import type { TaskToolbarRig } from '../test/common/task-toolbar.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { TASK_DETAILS_STUB } from '../test/stubs/task-details.stub.ts';
 import { latestOf, taskToolbarRigOf } from '../test/utils/task-toolbar.spec.util.ts';
+import { TaskToolbar } from './task-toolbar.ts';
 
 const RUNNING: TaskDetailsModel = { ...TASK_DETAILS_STUB, state: 'running' };
 

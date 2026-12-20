@@ -1,8 +1,8 @@
-import { drawableEdges } from './closure.util.ts';
-import { folderOf } from './folder-group.util.ts';
 import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { GraphFocus } from '../../bridge/common/graph-view-state.type.ts';
 import type { GraphFilters } from '../common/graph-filters.type.ts';
+import { drawableEdges } from './closure.util.ts';
+import { folderOf } from './folder-group.util.ts';
 
 type EndOf = (edge: GraphEdge) => string;
 

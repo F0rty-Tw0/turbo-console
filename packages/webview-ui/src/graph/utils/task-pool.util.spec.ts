@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { taskPoolOf } from './task-pool.util.ts';
 import { scriptOf, taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { taskPoolOf } from './task-pool.util.ts';
 
 const TURBO = taskOf('app#build', []);
 

@@ -1,11 +1,11 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
+import { LAYERING_DEFAULT } from '../common/graph-layout.const.ts';
+import type { ModuleBox, ModuleLeaf, ModuleMeasures, ModuleScene } from '../common/module-scene.type.ts';
 import { elkEdgeOf } from './elk-grouped-graph.util.ts';
 import { groupedRootOptionsOf, paddedOptionsOf } from './elk-options.util.ts';
 import { packComponentsOf } from './elk-pack.util.ts';
 import { compoundOptionsOf } from './task-compound.util.ts';
-import { LAYERING_DEFAULT } from '../common/graph-layout.const.ts';
-import type { ModuleBox, ModuleLeaf, ModuleMeasures, ModuleScene } from '../common/module-scene.type.ts';
 
 const parentOf = (node: ModuleBox | ModuleLeaf): string | null => node.parent;
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { affectedModeOf, descriptionOf, okConfigsByDir, rootDescriptionOf } from './task-description.util.ts';
 import type { TurboConfigError, TurboConfigFile, TurboConfigOk } from '../common/turbo-config.type.ts';
+import { affectedModeOf, descriptionOf, okConfigsByDir, rootDescriptionOf } from './task-description.util.ts';
 
 const PACKAGE_DESCRIPTIONS = { build: 'from the package' };
 

@@ -2,9 +2,6 @@ import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import elkConstructor from 'elkjs/lib/elk.bundled.js';
 import { describe, expect, it } from 'vitest';
 
-import { paddedOptionsOf } from './elk-options.util.ts';
-import { elkTaskGraphOf, taskLayoutKeyOf } from './elk-task-graph.util.ts';
-import { titleSlotIdOf } from './task-compound.util.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import { LAYERING_DEFAULT } from '../common/graph-layout.const.ts';
 import { FOLDER_PADDING_PX } from '../common/graph.const.ts';
@@ -12,6 +9,9 @@ import type { NodeSize } from '../common/node-size.type.ts';
 import { REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
 import { NAMING_STUB } from '../test/stubs/graph-task.stub.ts';
 import { scriptOf, taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { paddedOptionsOf } from './elk-options.util.ts';
+import { elkTaskGraphOf, taskLayoutKeyOf } from './elk-task-graph.util.ts';
+import { titleSlotIdOf } from './task-compound.util.ts';
 
 const NODE_SIZE: NodeSize = { width: 80, height: 32 };
 

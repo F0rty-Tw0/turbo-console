@@ -1,6 +1,6 @@
-import { pluralOf } from './plural.util.ts';
 import type { ImportSite } from '../../bridge/common/graph-imports.type.ts';
 import { KIND_TAGS, TYPE_TAG, VIA_TAGS } from '../common/details-imports.const.ts';
+import { pluralOf } from './plural.util.ts';
 
 const isTag = (tag: string | null): tag is string => tag !== null;
 

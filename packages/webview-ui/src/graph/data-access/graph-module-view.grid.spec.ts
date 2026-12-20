@@ -2,14 +2,14 @@ import cytoscape from 'cytoscape';
 import type { BoundingBox12, Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { createModuleCanvas } from './graph-module-view.ts';
-import { graphStyleOf } from './graph-style.ts';
 import type { ModuleBox, ModuleLeaf, ModuleScene } from '../common/module-scene.type.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { MODULE_MEASURES_STUB } from '../test/stubs/module-scene.stub.ts';
 import { frameLineOf } from '../test/utils/box-frame.spec.util.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
 import { folderGridOf } from '../utils/folder-grid.util.ts';
+import { createModuleCanvas } from './graph-module-view.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 const DEPTH = 10;
 

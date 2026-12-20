@@ -1,6 +1,3 @@
-import { explainButton, lineOf, markOf, nameButton, sectionOf, viewBase } from './details-parts.ts';
-import { graphIcon } from './graph-icon.ts';
-import { iconTextButton } from './icon-button.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { NeighbourItem, PackageDetails } from '../common/details-view.type.ts';
 import { EXCLUDE_LABEL, NONE_TEXT, NO_TAGS_TEXT, START_TRACE_LABEL, START_TRACE_TITLE } from '../common/details.const.ts';
@@ -17,6 +14,9 @@ import {
   openDetailsLabelOf,
   pathTextOf
 } from '../utils/details-text.util.ts';
+import { explainButton, lineOf, markOf, nameButton, sectionOf, viewBase } from './details-parts.ts';
+import { graphIcon } from './graph-icon.ts';
+import { iconTextButton } from './icon-button.ts';
 
 /** The accessible name of a neighbour's Explain button, its link named dependent first. */
 type ExplainLabelOf = (neighbour: string) => string;

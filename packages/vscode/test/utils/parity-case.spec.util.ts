@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
+import type { RunEntry } from '../../src/run/common/run.type.ts';
+import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import type { ShownManifest, ShownPackage, SuiteEnv } from '../common/launch.type.ts';
+import { BUILD_TASK } from '../common/parity.const.ts';
+import type { ParityScene, PickStep } from '../common/parity.type.ts';
 import { leafPair } from './parity-affected.spec.util.ts';
 import { affectedCase, everywhereCase } from './parity-all.spec.util.ts';
 import { buildId, buildStepOf, packagesWith, runPicked, taskNamesOf } from './parity-pick.spec.util.ts';
@@ -19,11 +24,6 @@ import {
 import { taskNodeNamed } from './run-wait.spec.util.ts';
 import { log, step, waitFor } from './suite-env.spec.util.ts';
 import { packageNodeNamed } from './tree-walk.spec.util.ts';
-import type { RunEntry } from '../../src/run/common/run.type.ts';
-import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
-import type { ShownManifest, ShownPackage, SuiteEnv } from '../common/launch.type.ts';
-import { BUILD_TASK } from '../common/parity.const.ts';
-import type { ParityScene, PickStep } from '../common/parity.type.ts';
 
 const OPEN_LIMIT_MS = 10_000;
 

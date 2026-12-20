@@ -140,7 +140,7 @@ const readEach = async (root: string, dirs: string[], signal: AbortSignal | unde
  * directories with none are left out, and the root is read once. Rejects with the first read failure, or with
  * `signal`'s reason when it aborts first.
  */
-export const readTurboConfigs = async (root: string, dirs: string[], signal?: AbortSignal | undefined): Promise<TurboConfigFile[]> => {
+export const readTurboConfigs = async (root: string, dirs: string[], signal?: AbortSignal): Promise<TurboConfigFile[]> => {
   const packageDirs = packageConfigDirs(dirs);
   const allDirs = ['', ...packageDirs];
   const found = await readEach(root, allDirs, signal);

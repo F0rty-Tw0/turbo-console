@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ElementRect } from '../../common/playwright.type.ts';
+import { insideFlagsOf, nodeAt } from '../../test/utils/graph-geometry.spec.util.ts';
+import type { StretchExtent, StretchFit } from '../common/bench.type.ts';
 import {
   dragRegionOf,
   extentOf,
@@ -11,9 +14,6 @@ import {
   offsetToCentre,
   panStepOf
 } from './stretch-view.util.ts';
-import type { ElementRect } from '../../common/playwright.type.ts';
-import { insideFlagsOf, nodeAt } from '../../test/utils/graph-geometry.spec.util.ts';
-import type { StretchExtent, StretchFit } from '../common/bench.type.ts';
 
 const CONTAINER: ElementRect = { left: 0, top: 0, width: 1280, height: 720 };
 

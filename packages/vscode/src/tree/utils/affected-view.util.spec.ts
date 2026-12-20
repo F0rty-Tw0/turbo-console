@@ -1,11 +1,11 @@
 import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { affectedViewOf } from './affected-view.util.ts';
 import type { AffectedMark, AffectedView } from '../common/affected.type.ts';
 import { affectedResultOf } from '../test/utils/affected-result.spec.util.ts';
 import { atomModelOf } from '../test/utils/atom-model.spec.util.ts';
 import { predictionModelOf, turboTaskOf } from '../test/utils/prediction-model.spec.util.ts';
+import { affectedViewOf } from './affected-view.util.ts';
 
 const NOW = new Date(2026, 10, 11, 14, 5).getTime();
 

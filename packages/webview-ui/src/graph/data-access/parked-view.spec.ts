@@ -1,13 +1,13 @@
 import type { Mocked } from 'vitest';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { parkedViewOf } from './parked-view.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { GraphView, Viewport } from '../common/graph-page.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
 import { NORMAL_FOLDER_PAINT } from '../common/paint.const.ts';
 import type { Paint } from '../common/paint.type.ts';
 import { graphViewMock } from '../test/mocks/graph-view.mock.ts';
+import { parkedViewOf } from './parked-view.ts';
 
 type Mutator = keyof GraphView;
 

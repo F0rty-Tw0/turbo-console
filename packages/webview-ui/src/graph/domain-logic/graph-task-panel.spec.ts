@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mocked } from 'vitest';
 
-import { taskPanelOf } from './graph-task-panel.ts';
 import { NOTICE_TEXT_DELAY_MS, PACKAGE_NOTICE_MS, UNKNOWN_TASKS_TEXT } from '../common/graph-task.const.ts';
 import type { TaskPanel, TaskPanelActions, TaskPanelAsides, TaskScreenElements } from '../common/graph-task.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { droppedTasksText, showEveryTextOf, tasksHiddenText } from '../utils/task-text.util.ts';
+import { taskPanelOf } from './graph-task-panel.ts';
 
 type PanelRig = {
   readonly panel: TaskPanel;

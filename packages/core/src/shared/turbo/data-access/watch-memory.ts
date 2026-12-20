@@ -1,5 +1,5 @@
-import { rssOf } from './rss-probe.ts';
 import type { RssProbe, WatchMemoryOptions } from '../common/turbo.type.ts';
+import { rssOf } from './rss-probe.ts';
 
 /** `probe`'s sample, with a rejection read as `null`: `rssOf` never rejects, a custom probe might. */
 const sampleOf = async (probe: RssProbe, pid: number): Promise<number | null> => {

@@ -1,8 +1,8 @@
 import { TurboException } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { logTextOf } from './log-text.util.ts';
 import { LOG_LINE_MAX } from '../common/text.const.ts';
+import { logTextOf } from './log-text.util.ts';
 
 describe('FEATURE: log text of an error', () => {
   describe('GIVEN a TurboException with a cause', () => {

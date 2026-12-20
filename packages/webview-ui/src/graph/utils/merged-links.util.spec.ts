@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { mergedLinksOf } from './merged-links.util.ts';
 import type { DrawnEnds } from '../common/merged-links.type.ts';
+import { mergedLinksOf } from './merged-links.util.ts';
 
 type Item = { readonly from: string; readonly to: string; readonly weight: number };
 

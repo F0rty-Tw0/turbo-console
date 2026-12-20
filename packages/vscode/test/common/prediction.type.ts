@@ -1,5 +1,5 @@
-import type { ShownManifest, SpawnCounter, SuiteEnv } from './launch.type.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import type { ShownManifest, SpawnCounter, SuiteEnv } from './launch.type.ts';
 
 /**
  * Three packages of the fixture with no Atomizer umbrella, so their dry runs are all predictions: `a` has a `build` that

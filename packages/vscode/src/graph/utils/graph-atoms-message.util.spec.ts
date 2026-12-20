@@ -1,8 +1,6 @@
 import type { GraphAtomGroup, GraphReady, GraphState, GraphTask } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { atomsMessageOf } from './graph-atoms-message.util.ts';
-import { graphStateOf } from './graph-state.util.ts';
 import type { AtomLookup } from '../../tree/common/atom-view.type.ts';
 import { NO_ATOMS } from '../../tree/common/atom.const.ts';
 import { umbrellaCountsOf } from '../../tree/utils/atom-text.util.ts';
@@ -17,6 +15,8 @@ import {
   GRAPH_ATOM_VIEW_STUB
 } from '../test/stubs/graph-atom-model.stub.ts';
 import { GRAPH_SHOWN_STUB, GRAPH_STATE_STUB, NO_LAYOUT_CACHES_STUB } from '../test/stubs/graph-model.stub.ts';
+import { atomsMessageOf } from './graph-atoms-message.util.ts';
+import { graphStateOf } from './graph-state.util.ts';
 
 const ROOT = '/ws';
 const UMBRELLA_ID = ATOM_UMBRELLA_TASK_STUB.id;

@@ -4,6 +4,10 @@ import { join } from 'node:path';
 
 import * as vscode from 'vscode';
 
+import { LABEL_TASK, SHOW_AFFECTED_COMMAND, SOURCE_FILE, UNCOMMITTED_LINE, WORD_CHANGED } from '../common/affected.const.ts';
+import type { AffectedScene } from '../common/affected.type.ts';
+import { ALL_TASKS_COMMAND, GRAPH_COMMAND } from '../common/graph.const.ts';
+import { QUIET_WINDOW_MS, REFRESH_COMMAND } from '../common/prediction.const.ts';
 import { allEditsOf } from './affected-edit-set.spec.util.ts';
 import { expectedAffected } from './affected-oracle.spec.util.ts';
 import { expandEdited, flipTreeMode } from './affected-redraw.spec.util.ts';
@@ -11,10 +15,6 @@ import { queriesOf, settleRows, taskWordsOf, waitForDescription } from './affect
 import { lastGraphState } from './graph-posted.spec.util.ts';
 import { closeGraph } from './prediction-spawn-cases.spec.util.ts';
 import { sleep, step, waitFor } from './suite-env.spec.util.ts';
-import { LABEL_TASK, SHOW_AFFECTED_COMMAND, SOURCE_FILE, UNCOMMITTED_LINE, WORD_CHANGED } from '../common/affected.const.ts';
-import type { AffectedScene } from '../common/affected.type.ts';
-import { ALL_TASKS_COMMAND, GRAPH_COMMAND } from '../common/graph.const.ts';
-import { QUIET_WINDOW_MS, REFRESH_COMMAND } from '../common/prediction.const.ts';
 
 /**
  * A1: the toggle defaults off, so the reveal, a tree expand and a graph in task mode spawn no affected query, and the view

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { leafLayoutOf } from './leaf-layout.util.ts';
-import { crossingsByLeafOf, crossingsOf } from './line-crossings.util.ts';
 import { COLUMN_POSITIONS_STUB, MARGIN_CLEAR_POSITIONS_STUB } from '../test/stubs/clear-lines.stub.ts';
 import { COLUMN_GONE_GRAPH_STUB } from '../test/stubs/leaf-layout.stub.ts';
+import { leafLayoutOf } from './leaf-layout.util.ts';
+import { crossingsByLeafOf, crossingsOf } from './line-crossings.util.ts';
 
 describe('FEATURE: straight lines through leaf boxes, by leaf index', () => {
   describe('GIVEN three leaves in a column a, b, c, an edge a→c and an edge to a leaf with no box', () => {

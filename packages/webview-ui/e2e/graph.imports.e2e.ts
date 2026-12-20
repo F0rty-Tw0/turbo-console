@@ -1,10 +1,10 @@
+import type { GraphOpenImportMessage, ImportLimit } from '../src/bridge/common/graph-imports.type.ts';
 import type { ImportGroupFacts, ImportRowFacts } from './common/graph-imports.type.ts';
 import { test } from './graph-imports.fixture.ts';
 import { DETAILS_STUB } from './test/stubs/graph-details.stub.ts';
 import { FAILED_STUB, FOUND_WEB_UI_STUB, LIMIT_FOUND_STUB, NONE_SKIPPED_STUB, NONE_STUB } from './test/stubs/graph-imports.stub.ts';
 import { foundOf } from './test/utils/graph-imports.spec.util.ts';
 import { linkInspection } from './test/utils/graph-inspection.spec.util.ts';
-import type { GraphOpenImportMessage, ImportLimit } from '../src/bridge/common/graph-imports.type.ts';
 
 const A_FIRST_ROW: ImportRowFacts = { number: 4, text: "import { Button } from 'ui';", tags: [] };
 
@@ -30,7 +30,11 @@ const LIMIT_NOTES: Record<ImportLimit, string> = {
   time: 'Stopped after 10 s; there may be more.'
 };
 
-const LIMITS: ImportLimit[] = ['files', 'entries', 'time'];
+const LIMIT_CASES: [string, ImportLimit][] = [
+  ['GIVEN a scan stopped at the files cap, the block notes it', 'files'],
+  ['GIVEN a scan stopped at the entries cap, the block notes it', 'entries'],
+  ['GIVEN a scan stopped at the time cap, the block notes it', 'time']
+];
 
 test.describe('FEATURE: graph link imports block', () => {
   test('GIVEN a link with no reply yet, the block says it is looking and Scan again is disabled', async ({
@@ -124,12 +128,8 @@ test.describe('FEATURE: graph link imports block', () => {
     await test.step('AND the block is looking again', async (): Promise<void> => detailsImports.expectScanning('web', 'ui'));
   });
 
-  for (const limit of LIMITS) {
-    test(`GIVEN a scan stopped at the ${limit} cap, the block notes it`, async ({
-      detailsImports,
-      graphImports,
-      shownLink
-    }): Promise<void> => {
+  for (const [title, limit] of LIMIT_CASES) {
+    test(title, async ({ detailsImports, graphImports, shownLink }): Promise<void> => {
       await test.step('WHEN the web to ui link is shown', async (): Promise<void> => shownLink('web', 'ui'));
 
       await test.step('AND the host answers with that cap', async (): Promise<void> =>

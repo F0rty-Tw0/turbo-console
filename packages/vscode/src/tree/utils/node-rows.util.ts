@@ -1,12 +1,5 @@
 import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 
-import { dirRow, dirRows, packageRow } from './dir-rows.util.ts';
-import { liveOf } from './live-of.util.ts';
-import { rootRowOf, rootRows, shownModelOf } from './root-rows.util.ts';
-import { rowScopeOf } from './row-scope.util.ts';
-import { rowInputsOf, runningCountsOf } from './running-count.util.ts';
-import { groupRowOf, scriptRows } from './script-rows.util.ts';
-import { taskChildRows, taskRowOf, taskRows } from './task-rows.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import { LABEL_MAX } from '../../shared/common/text.const.ts';
 import { cleanText } from '../../shared/utils/clean-text.util.ts';
@@ -15,6 +8,13 @@ import { LOADING_ICON } from '../common/icon.const.ts';
 import type { ModelView } from '../common/model-view.type.ts';
 import type { RowContext, TreeNode } from '../common/tree-node.type.ts';
 import type { TreeRow } from '../common/tree-row.type.ts';
+import { dirRow, dirRows, packageRow } from './dir-rows.util.ts';
+import { liveOf } from './live-of.util.ts';
+import { rootRowOf, rootRows, shownModelOf } from './root-rows.util.ts';
+import { rowScopeOf } from './row-scope.util.ts';
+import { rowInputsOf, runningCountsOf } from './running-count.util.ts';
+import { groupRowOf, scriptRows } from './script-rows.util.ts';
+import { taskChildRows, taskRowOf, taskRows } from './task-rows.util.ts';
 
 /** A hidden package has no row (spec §4.7), so its stale node reads as gone. */
 const packageOf = (view: ModelView, name: string | null): PackageNode | undefined => {

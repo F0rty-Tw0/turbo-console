@@ -1,9 +1,3 @@
-import { GraphFiltering } from './graph-filtering.ts';
-import { GraphLayouts } from './graph-layouts.ts';
-import { refreshedDrawn, relabel, restoreAfterDraw } from './graph-package-draw.ts';
-import { GraphPackageRuns } from './graph-package-runs.ts';
-import { layoutScreenOf, showFailure, showStateMessage } from './graph-page-states.ts';
-import { PackageModeFocus } from './package-mode-focus.ts';
 import type { GraphReady, GraphState } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { FrameClock } from '../common/frame-clock.type.ts';
@@ -15,6 +9,12 @@ import { drawnGraphOf } from '../utils/drawn-graph.util.ts';
 import { folderKeysOf } from '../utils/folder-group.util.ts';
 import { openingStateOf } from '../utils/grouping-open.util.ts';
 import { groupingOf } from '../utils/layout-plan.util.ts';
+import { GraphFiltering } from './graph-filtering.ts';
+import { GraphLayouts } from './graph-layouts.ts';
+import { refreshedDrawn, relabel, restoreAfterDraw } from './graph-package-draw.ts';
+import { GraphPackageRuns } from './graph-package-runs.ts';
+import { layoutScreenOf, showFailure, showStateMessage } from './graph-page-states.ts';
+import { PackageModeFocus } from './package-mode-focus.ts';
 
 /**
  * The package graph: shows the host's states, hands a graph state to the layouts, which draw it and post its layout back.
@@ -159,7 +159,7 @@ export class GraphPackageSide {
 
     const shown = this.drawn;
 
-    if (shown !== null && state.hash === shown.hash) {
+    if (shown?.hash === state.hash) {
       const refreshed = refreshedDrawn(shown, state);
       const isChanged = refreshed !== shown;
       const isRelabelled = refreshed.labels !== shown.labels;

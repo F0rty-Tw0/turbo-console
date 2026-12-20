@@ -1,7 +1,6 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
-import { clearNestedLinesOf } from './clear-nested-lines.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { NestedPlacement } from '../test/common/nested-scenes.type.ts';
 import { REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
@@ -12,6 +11,7 @@ import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { cardOf, placeOf } from '../test/utils/nested-graph.spec.util.ts';
 import { linesNearCardsOf, newClashesOf } from '../test/utils/nested-scenes.spec.util.ts';
 import { leafWidthOf } from '../test/utils/straight-lines.spec.util.ts';
+import { clearNestedLinesOf } from './clear-nested-lines.util.ts';
 
 type TitledCase = [string, ReadonlyMap<string, number>];
 

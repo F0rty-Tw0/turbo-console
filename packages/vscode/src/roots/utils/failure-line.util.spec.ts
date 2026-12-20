@@ -1,10 +1,10 @@
 import { TurboException } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { newFailureLineOf } from './failure-line.util.ts';
 import type { LoadFailure } from '../common/root.type.ts';
 import { LOADED_MODEL_STUB, LOAD_FAILURE_STUB } from '../test/stubs/root.stub.ts';
 import { loadFailureOf } from '../test/utils/load-failure.spec.util.ts';
+import { newFailureLineOf } from './failure-line.util.ts';
 
 const UNSUPPORTED: LoadFailure = loadFailureOf('binary', new TurboException('version-unsupported', 'turbo 2.10.4'));
 

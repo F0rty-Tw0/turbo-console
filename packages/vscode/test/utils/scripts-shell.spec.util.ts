@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 
-import { log, waitFor } from './suite-env.spec.util.ts';
 import type { ShellFacts, ShellWatch } from '../common/scripts.type.ts';
+import { log, waitFor } from './suite-env.spec.util.ts';
 
 type Quoted = string | vscode.ShellQuotedString;
 

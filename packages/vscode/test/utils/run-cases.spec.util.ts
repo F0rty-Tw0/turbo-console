@@ -3,6 +3,10 @@ import { existsSync } from 'node:fs';
 import { readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
+import type { RunEntry } from '../../src/run/common/run.type.ts';
+import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import type { TreeNode, TreeRefresh } from '../../src/tree/common/tree-node.type.ts';
+import type { ShownManifest, ShownTask, SuiteEnv } from '../common/launch.type.ts';
 import { buildPair } from './build-pair.spec.util.ts';
 import { logMissedFail } from './missed-fail.spec.util.ts';
 import { overlapCase } from './overlap-case.spec.util.ts';
@@ -15,10 +19,6 @@ import { budget, log, step, waitFor } from './suite-env.spec.util.ts';
 import { awaitTerminals } from './tree-polish-live.spec.util.ts';
 import { descriptionOf } from './tree-polish-tree.spec.util.ts';
 import { whenQuiet } from './watch-wait.spec.util.ts';
-import type { RunEntry } from '../../src/run/common/run.type.ts';
-import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
-import type { TreeNode, TreeRefresh } from '../../src/tree/common/tree-node.type.ts';
-import type { ShownManifest, ShownTask, SuiteEnv } from '../common/launch.type.ts';
 
 const BUILD_TASK = 'build';
 

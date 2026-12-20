@@ -1,8 +1,8 @@
 import type { DryRunState, PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 
-import { dryStateOf } from './atom-load.spec.util.ts';
 import { TASK_DEFINITION_STUB } from '../stubs/atom-load.stub.ts';
 import { TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../stubs/workspace-model.stub.ts';
+import { dryStateOf } from './atom-load.spec.util.ts';
 
 /** A turbo task `name` of package `packageName`, with id `<packageName>#<name>`. */
 export const turboTaskOf = (packageName: string, name: string, patch: Partial<TaskNode> = {}): TaskNode => {

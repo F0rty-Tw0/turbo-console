@@ -1,7 +1,7 @@
-import { lineSegmentsOf } from './graph-geometry.spec.util.ts';
 import type { ProbeEdgeLine } from '../../../src/graph/common/graph-probe.type.ts';
 import type { ChipSpot, Rgb } from '../../common/graph-title-chip.type.ts';
 import type { ElementRect, LinkEnds } from '../../common/playwright.type.ts';
+import { lineSegmentsOf } from './graph-geometry.spec.util.ts';
 
 /** How far a crossing keeps from both sides of the text, so the spot lies on the text and not on its edge. */
 const SIDE_CLEAR_PX = 2;

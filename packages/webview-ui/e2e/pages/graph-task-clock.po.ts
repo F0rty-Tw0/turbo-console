@@ -1,10 +1,10 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { GraphRunsMessage } from '../../src/bridge/common/graph-message.type.ts';
 import type { TaskRuns } from '../../src/graph/common/task-details.type.ts';
 import { postReply } from '../test/utils/graph-host-state.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** Shadows both visibility getters on the document itself, so `document.hidden` reads true, then tells the page. */
 const HIDE_PAGE = `

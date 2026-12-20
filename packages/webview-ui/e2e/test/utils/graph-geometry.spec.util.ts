@@ -1,7 +1,7 @@
-import { isInside } from './element-rect.spec.util.ts';
 import type { ProbeEdgeLine, ProbeNode } from '../../../src/graph/common/graph-probe.type.ts';
 import { EDGE_CLEARANCE_PX } from '../../common/graph.const.ts';
 import type { ElementRect, LinkEnds, ViewportPoint } from '../../common/playwright.type.ts';
+import { isInside } from './element-rect.spec.util.ts';
 
 const CORNER_INSET = 12;
 

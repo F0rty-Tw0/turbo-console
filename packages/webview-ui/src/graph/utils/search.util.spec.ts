@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { matchesSearch } from './search.util.ts';
 import type { GraphPackage } from '../../bridge/common/graph-state.type.ts';
+import { matchesSearch } from './search.util.ts';
 
 const WEB_APP: GraphPackage = { name: 'Web-App', bareName: 'Web-App', path: 'apps/Web', tags: [], taskCount: 0 };
 

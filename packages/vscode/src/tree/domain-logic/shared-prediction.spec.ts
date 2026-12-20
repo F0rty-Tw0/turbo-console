@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { sharedPredictionOf } from './shared-prediction.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import type { PredictionListener, SharedPrediction } from '../common/prediction.type.ts';
@@ -13,6 +12,7 @@ import { dryRunAt, dryStateOf, flush } from '../test/utils/atom-load.spec.util.t
 import { loadedOf } from '../test/utils/atom-tree.spec.util.ts';
 import { changeOf, predictionHarness } from '../test/utils/prediction-load.spec.util.ts';
 import { buildModelOf } from '../test/utils/prediction-model.spec.util.ts';
+import { sharedPredictionOf } from './shared-prediction.ts';
 
 describe('FEATURE: shared cache prediction', () => {
   let h: PredictionHarness;

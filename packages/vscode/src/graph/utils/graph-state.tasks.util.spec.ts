@@ -1,10 +1,10 @@
 import type { GraphTask } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { graphStateOfRoot, tasksOfRoot } from './graph-state.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import { ROOT_STATE_STUB } from '../../tree/test/stubs/root-state.stub.ts';
 import { GRAPH_MODEL_STUB, GRAPH_SHOWN_STUB, NO_LAYOUT_CACHES_STUB } from '../test/stubs/graph-model.stub.ts';
+import { graphStateOfRoot, tasksOfRoot } from './graph-state.util.ts';
 
 const NO_TASKS: GraphTask[] = [];
 

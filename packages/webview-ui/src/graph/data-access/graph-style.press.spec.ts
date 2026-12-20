@@ -2,12 +2,12 @@ import cytoscape from 'cytoscape';
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_COLORS, CANVAS_ELEMENTS } from '../test/utils/canvas-elements.spec.util.ts';
 import { coreStyleOf } from '../test/utils/graph-stylesheet.spec.util.ts';
 import { press } from '../test/utils/press.spec.util.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 const AB = edgeIdOf({ source: 'a', target: 'b' });
 

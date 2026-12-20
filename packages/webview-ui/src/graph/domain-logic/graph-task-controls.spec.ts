@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mocked } from 'vitest';
 
-import { GraphTaskControls } from './graph-task-controls.ts';
 import { TASK_CONTROLS_ID } from '../common/graph-task.const.ts';
 import { CONTROLS_ID } from '../common/graph.const.ts';
 import type { TaskControlsActions, TaskControlsDeps, TaskControlsElements, TaskViewChecks } from '../common/task-controls.type.ts';
@@ -11,6 +10,7 @@ import { taskControlsViewsMock } from '../test/mocks/task-controls-views.mock.ts
 import { TASK_VIEW_STUB } from '../test/stubs/graph-task.stub.ts';
 import { TASK_GRID_FACTS_STUB } from '../test/stubs/task-grid.stub.ts';
 import { checkAt, nameAt, tick } from '../test/utils/task-grid-cells.spec.util.ts';
+import { GraphTaskControls } from './graph-task-controls.ts';
 
 type ControlsRig = {
   readonly deps: TaskControlsDeps;

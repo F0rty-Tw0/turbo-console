@@ -2,9 +2,9 @@ import type { PackageNode, TaskNode } from '@turbo-console/core';
 import { hiddenScriptsText } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { emptyTasksText } from './picker-text.util.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import { NO_PACKAGE_TASKS_TEXT } from '../common/picker.const.ts';
+import { emptyTasksText } from './picker-text.util.ts';
 
 const scriptNamed = (name: string, command: string | null = TASK_NODE_STUB.command): TaskNode => {
   const task: TaskNode = { ...TASK_NODE_STUB, id: `p#${name}`, name, command, isTurboTask: false };

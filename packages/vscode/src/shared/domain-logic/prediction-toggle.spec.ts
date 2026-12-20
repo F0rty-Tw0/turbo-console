@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { PredictionToggle } from './prediction-toggle.ts';
 import { togglePortsMock } from '../test/mocks/toggle-ports.mock.ts';
+import { PredictionToggle } from './prediction-toggle.ts';
 
 const KEY = 'turboConsole.predictionShown';
 

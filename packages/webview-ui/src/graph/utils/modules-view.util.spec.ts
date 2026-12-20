@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
+import { MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
 import { freshModulesViewOf } from './fresh-view-state.util.ts';
 import { defaultExpandedOf } from './module-expand.util.ts';
 import { moduleTreeOf } from './module-tree.util.ts';
 import { enteredModulesViewOf, shownModulesViewOf } from './modules-view.util.ts';
-import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
-import { MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
 
 const FRESH_WEB: ModulesViewState = freshModulesViewOf('web');
 

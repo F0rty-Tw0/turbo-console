@@ -1,8 +1,6 @@
 import type { DetailsState } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { cardTaskIdsOf } from './details-message.util.ts';
-import { toDetailsState } from './details-state.util.ts';
 import {
   ADHOC_TASK_STUB,
   A_PACKAGE_STUB,
@@ -11,6 +9,8 @@ import {
   DETAILS_MODEL_STUB,
   DETAILS_ROOT_STATE_STUB
 } from '../test/stubs/details-model.stub.ts';
+import { cardTaskIdsOf } from './details-message.util.ts';
+import { toDetailsState } from './details-state.util.ts';
 
 describe('FEATURE: panel task ids', () => {
   describe('GIVEN a package state', () => {

@@ -3,7 +3,6 @@ import type { DryRunState, PackageNode, TaskNode, WorkspaceModel } from '@turbo-
 import type { DetailsState, DryRunPhase, PackageDetails, TaskCard } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { toDetailsState } from './details-state.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { LoadFailure } from '../../roots/common/root.type.ts';
 import { loadFailureOf } from '../../roots/test/utils/load-failure.spec.util.ts';
@@ -21,6 +20,7 @@ import {
   TASK_DEFINITION_STUB,
   TEST_TASK_STUB
 } from '../test/stubs/details-model.stub.ts';
+import { toDetailsState } from './details-state.util.ts';
 
 const inputWith = (overrides: Partial<DetailsInput>): DetailsInput => {
   const input: DetailsInput = { ...DETAILS_INPUT_STUB, ...overrides };

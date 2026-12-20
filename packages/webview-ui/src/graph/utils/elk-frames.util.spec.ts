@@ -1,10 +1,10 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
+import type { BoxFrame } from '../common/layout.type.ts';
 import { boxFramesOf } from './elk-frames.util.ts';
 import { folderIdOf } from './folder-id.util.ts';
 import { titleSlotIdOf } from './task-compound.util.ts';
-import type { BoxFrame } from '../common/layout.type.ts';
 
 const SLOT: ElkNode = { id: titleSlotIdOf('api'), x: 40, y: 8, width: 60, height: 13 };
 

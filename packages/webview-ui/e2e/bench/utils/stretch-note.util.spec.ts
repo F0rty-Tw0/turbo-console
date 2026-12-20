@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { heapNoteOf, panNoteOf, tapNoteOf } from './stretch-note.util.ts';
 import type { StretchPan } from '../common/bench.type.ts';
+import { heapNoteOf, panNoteOf, tapNoteOf } from './stretch-note.util.ts';
 
 describe('FEATURE: stretch notes', () => {
   describe('GIVEN a pan', () => {

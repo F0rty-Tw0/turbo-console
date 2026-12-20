@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
+import { PRESETS } from '../common/fixture.const.ts';
+import type { FixturePlan, ManifestAtom, ManifestTask, PackagePlan, TaskKind } from '../common/fixture.type.ts';
+import { ATOM_GROUP_PLAN_STUB, FIXTURE_SPEC_STUB, PACKAGE_PLAN_STUB } from '../test/stubs/fixture.stub.ts';
 import { buildManifest } from './build-manifest.util.ts';
 import { planAtomGroups } from './plan-atom-groups.util.ts';
 import { planPackages } from './plan-packages.util.ts';
 import { planTasks } from './plan-tasks.util.ts';
 import { createPrng } from './prng.util.ts';
-import { PRESETS } from '../common/fixture.const.ts';
-import type { FixturePlan, ManifestAtom, ManifestTask, PackagePlan, TaskKind } from '../common/fixture.type.ts';
-import { ATOM_GROUP_PLAN_STUB, FIXTURE_SPEC_STUB, PACKAGE_PLAN_STUB } from '../test/stubs/fixture.stub.ts';
 
 const kindCounts = (tasks: ManifestTask[]): Partial<Record<TaskKind, number>> => {
   const counts: Partial<Record<TaskKind, number>> = {};

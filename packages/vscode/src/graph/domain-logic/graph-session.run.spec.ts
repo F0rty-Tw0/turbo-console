@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { GraphSession } from './graph-session.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
@@ -9,6 +8,7 @@ import type { GraphPorts } from '../common/graph.type.ts';
 import { GRAPH_LOADED_STUB } from '../test/stubs/graph-model.stub.ts';
 import { feedsOf } from '../test/utils/graph-feeds.spec.util.ts';
 import { portsWith } from '../test/utils/graph-session.spec.util.ts';
+import { GraphSession } from './graph-session.ts';
 
 type ReadySession = {
   readonly session: GraphSession;

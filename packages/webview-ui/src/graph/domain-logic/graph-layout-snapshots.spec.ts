@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphLayoutSnapshots } from './graph-layout-snapshots.ts';
 import type { EdgeRoute, Routes } from '../../bridge/common/graph-state.type.ts';
 import { DRAGGED_POSITIONS_STUB, FLAT_POSITIONS_STUB, GROUPED_POSITIONS_STUB } from '../test/stubs/graph-layouts.stub.ts';
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { routeWithBends } from '../test/utils/route-bends.spec.util.ts';
+import { GraphLayoutSnapshots } from './graph-layout-snapshots.ts';
 
 const AB_ROUTE: EdgeRoute = routeWithBends(1);
 

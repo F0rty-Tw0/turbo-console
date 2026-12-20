@@ -1,3 +1,4 @@
+import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
 import { LARGE_PACKAGE_COUNT } from './common/graph.const.ts';
 import { test } from './graph.fixture.ts';
 import {
@@ -11,7 +12,6 @@ import {
 import { largeState } from './test/utils/graph-large.spec.util.ts';
 import { stateNamesOf } from './test/utils/graph-package.spec.util.ts';
 import { targetLikeState } from './test/utils/graph-target-like.spec.util.ts';
-import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
 
 const C1 = { description: 'M4-4 C1', type: 'requirement' };
 

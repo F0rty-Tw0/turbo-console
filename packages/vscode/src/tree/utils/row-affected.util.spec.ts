@@ -1,11 +1,11 @@
 import type { TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { rowAffectedOf } from './row-affected.util.ts';
 import type { RunEntry, RunState } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import { AFFECTED_VIEW_STUB, CHANGED_LINE_STUB, DEP_LINE_STUB } from '../test/stubs/affected-view.stub.ts';
 import { TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { rowAffectedOf } from './row-affected.util.ts';
 
 const taskOf = (id: string, persistent = false): TaskNode => {
   const task: TaskNode = { ...TASK_NODE_STUB, id, persistent };

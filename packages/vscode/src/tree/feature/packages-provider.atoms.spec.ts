@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PackagesTreeProvider } from './packages-provider.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import type { AtomHostPorts } from '../common/atom-load.type.ts';
@@ -14,6 +13,7 @@ import { dryRunAt, dryStateOf, flush, loadsHarness, scanAt } from '../test/utils
 import { atomModelOf } from '../test/utils/atom-model.spec.util.ts';
 import { loadedOf, umbrellaNodeOf } from '../test/utils/atom-tree.spec.util.ts';
 import { providerDepsOf } from '../test/utils/provider-deps.spec.util.ts';
+import { PackagesTreeProvider } from './packages-provider.ts';
 
 /** `vscode` exists only inside the editor, so the module is replaced here by what the provider and its items load with. */
 vi.mock('vscode', () => {

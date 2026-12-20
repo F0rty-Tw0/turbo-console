@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { ScopeToggle } from './scope-toggle.ts';
 import { togglePortsMock } from '../test/mocks/toggle-ports.mock.ts';
+import { ScopeToggle } from './scope-toggle.ts';
 
 const KEY = 'turboConsole.scopeShown';
 

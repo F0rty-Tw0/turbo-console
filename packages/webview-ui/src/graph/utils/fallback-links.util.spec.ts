@@ -1,9 +1,9 @@
 import type { ElkEdge } from 'elkjs/lib/elk-api.js';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { fallbackLinksOf } from './fallback-links.util.ts';
 import type { FallbackLinks } from '../common/fallback-links.type.ts';
 import { edgeOf, fallbackGraphOf } from '../test/utils/fallback-graph.spec.util.ts';
+import { fallbackLinksOf } from './fallback-links.util.ts';
 
 const SOURCELESS: ElkEdge = { id: '>a', sources: [], targets: ['a'] };
 

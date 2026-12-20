@@ -1,12 +1,12 @@
 import type { GraphWebviewMessage, Routes } from '@turbo-console/webview-ui';
 
-import { parsePositions, parseRoutes } from './graph-cache.util.ts';
-import { isRecord } from './record.util.ts';
 import { UNPRINTABLE_MESSAGE } from '../../shared/common/panel.const.ts';
 import { droppedMessageText } from '../../shared/utils/dropped-message.util.ts';
 import { graphMessageSchema } from '../common/graph-message.schema.ts';
 import { POSITIONS_MAX } from '../common/graph.const.ts';
 import type { SchemaGraphMessage } from '../common/graph.type.ts';
+import { parsePositions, parseRoutes } from './graph-cache.util.ts';
+import { isRecord } from './record.util.ts';
 
 type SizedField = 'positions' | 'routes';
 

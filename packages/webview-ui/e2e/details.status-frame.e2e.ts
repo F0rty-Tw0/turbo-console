@@ -1,3 +1,4 @@
+import type { RunView } from '../src/bridge/common/details-state.type.ts';
 import { expect, test } from './details.fixture.ts';
 import {
   FAILED_RUN_VIEW_STUB,
@@ -7,7 +8,17 @@ import {
   RUN_VIEW_STUB,
   STOPPED_RUN_VIEW_STUB
 } from './test/stubs/details-state.stub.ts';
-import type { RunView } from '../src/bridge/common/details-state.type.ts';
+
+type RunStateCase = {
+  readonly title: string;
+  readonly runStep: string;
+  /** The run the host sends. */
+  readonly run: RunView;
+  /** The status line it shows. */
+  readonly statusText: string | RegExp;
+  /** Its status icon colour under `STATUS_THEME`. */
+  readonly iconColor: string;
+};
 
 const FRAME_COLOR = 'rgb(68, 68, 68)';
 
@@ -35,22 +46,60 @@ const CONTINUOUS_RUN: RunView = { ...RUNNING_RUN_VIEW_STUB, iconId: 'pulse', tex
 
 const CACHED_RUN: RunView = { ...PASSED_RUN_VIEW_STUB, text: '3.2s · cached' };
 
-/** [run state, the run the host sends, the status line it shows, its status icon colour under `STATUS_THEME`]. */
-const RUN_STATES: [string, RunView, string | RegExp, string][] = [
-  ['running', RUNNING_RUN_VIEW_STUB, /^running · \d+s$/u, RUNNING_COLOR],
-  ['continuous-running', CONTINUOUS_RUN, /^continuous · \d+s$/u, RUNNING_COLOR],
-  ['failed', FAILED_RUN_VIEW_STUB, 'failed', FAILED_COLOR],
-  ['passed', PASSED_RUN_VIEW_STUB, 'passed', PASSED_COLOR],
-  ['cached', CACHED_RUN, '3.2s · cached', PASSED_COLOR],
-  ['stopped', STOPPED_RUN_VIEW_STUB, 'stopped · 3.0s', STOPPED_COLOR]
+const RUN_STATES: RunStateCase[] = [
+  {
+    title:
+      'GIVEN a themed card whose run is running, its status icon takes the status colour and the card frame stays the frame colour',
+    runStep: 'AND the run is running',
+    run: RUNNING_RUN_VIEW_STUB,
+    statusText: /^running · \d+s$/u,
+    iconColor: RUNNING_COLOR
+  },
+  {
+    title:
+      'GIVEN a themed card whose run is continuous-running, its status icon takes the status colour and the card frame stays the frame colour',
+    runStep: 'AND the run is continuous-running',
+    run: CONTINUOUS_RUN,
+    statusText: /^continuous · \d+s$/u,
+    iconColor: RUNNING_COLOR
+  },
+  {
+    title:
+      'GIVEN a themed card whose run is failed, its status icon takes the status colour and the card frame stays the frame colour',
+    runStep: 'AND the run is failed',
+    run: FAILED_RUN_VIEW_STUB,
+    statusText: 'failed',
+    iconColor: FAILED_COLOR
+  },
+  {
+    title:
+      'GIVEN a themed card whose run is passed, its status icon takes the status colour and the card frame stays the frame colour',
+    runStep: 'AND the run is passed',
+    run: PASSED_RUN_VIEW_STUB,
+    statusText: 'passed',
+    iconColor: PASSED_COLOR
+  },
+  {
+    title:
+      'GIVEN a themed card whose run is cached, its status icon takes the status colour and the card frame stays the frame colour',
+    runStep: 'AND the run is cached',
+    run: CACHED_RUN,
+    statusText: '3.2s · cached',
+    iconColor: PASSED_COLOR
+  },
+  {
+    title:
+      'GIVEN a themed card whose run is stopped, its status icon takes the status colour and the card frame stays the frame colour',
+    runStep: 'AND the run is stopped',
+    run: STOPPED_RUN_VIEW_STUB,
+    statusText: 'stopped · 3.0s',
+    iconColor: STOPPED_COLOR
+  }
 ];
 
 test.describe('FEATURE: package details page, a themed card frame in every run state', () => {
-  for (const [state, run, statusText, iconColor] of RUN_STATES) {
-    test(`GIVEN a themed card whose run is ${state}, its status icon takes the status colour and the card frame stays the frame colour`, async ({
-      detailsPage,
-      pageLayout
-    }): Promise<void> => {
+  for (const { title, runStep, run, statusText, iconColor } of RUN_STATES) {
+    test(title, async ({ detailsPage, pageLayout }): Promise<void> => {
       const card = pageLayout.card('build');
 
       await test.step('WHEN the page shows the idle card', async (): Promise<void> => detailsPage.open(PACKAGE_DETAILS_STUB));
@@ -58,7 +107,7 @@ test.describe('FEATURE: package details page, a themed card frame in every run s
       await test.step('AND the theme sets a frame colour and one colour per status', async (): Promise<void> =>
         pageLayout.setThemeVars(STATUS_THEME));
 
-      await test.step(`AND the run is ${state}`, async (): Promise<void> => detailsPage.sendRunState('web#build', run));
+      await test.step(runStep, async (): Promise<void> => detailsPage.sendRunState('web#build', run));
 
       await test.step('THEN the status line shows the run', async (): Promise<void> =>
         expect(detailsPage.card('build').status).toHaveText(statusText));

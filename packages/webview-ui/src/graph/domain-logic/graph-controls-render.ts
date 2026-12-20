@@ -1,4 +1,3 @@
-import { setButtonIcon, setButtonLabel, setButtonText, setFocusToggle } from './button-title.ts';
 import type { GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { ControlsElements, ControlsGroup, ControlsRow } from '../common/controls-elements.type.ts';
 import { FOCUS_FOLDER_LABEL } from '../common/details.const.ts';
@@ -18,6 +17,7 @@ import {
 import { focusFolderOf } from '../utils/folder-rules.util.ts';
 import { labelIn } from '../utils/package-label.util.ts';
 import { matchesSearch } from '../utils/search.util.ts';
+import { setButtonIcon, setButtonLabel, setButtonText, setFocusToggle } from './button-title.ts';
 
 const setDisabled = (element: HTMLElement, isDisabled: boolean): void => {
   element.setAttribute('aria-disabled', String(isDisabled));

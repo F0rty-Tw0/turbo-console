@@ -1,13 +1,13 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import { CLOSE_DETAILS_LABEL } from '../../src/graph/common/details.const.ts';
 import { DETAILS_LABEL, GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
 import { DETAILS_WIDTH_PX } from '../common/graph.const.ts';
 import { readRect } from '../test/utils/element-rect.spec.util.ts';
 import { anchorBoxOf, isClearOf, setViewportWidth } from '../test/utils/graph-narrow.spec.util.ts';
 import { hasSideScroll, isDocked, isOverlaid, readBodyRight } from '../test/utils/graph-overlay.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** The details panel in a narrow editor: the viewport width, the overlay and docked layouts, and Close details. */
 export class GraphNarrow {

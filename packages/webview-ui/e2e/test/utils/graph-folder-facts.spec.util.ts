@@ -1,6 +1,6 @@
-import { sortedNames } from './graph-package.spec.util.ts';
 import type { ProbeFolder, ProbeFolderLink, ProbeState } from '../../../src/graph/common/graph-probe.type.ts';
 import type { FolderFacts, FolderLinkFacts } from '../../common/graph-folders.type.ts';
+import { sortedNames } from './graph-package.spec.util.ts';
 
 const linkKey = (link: FolderLinkFacts): string => `${link.source}\u0000${link.target}`;
 

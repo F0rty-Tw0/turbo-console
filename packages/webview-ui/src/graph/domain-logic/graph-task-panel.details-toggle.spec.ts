@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { saveDetailsToggle } from './graph-task-panel.ts';
 import { taskWidgetsMock } from '../test/mocks/graph-task-mode.mock.ts';
+import { saveDetailsToggle } from './graph-task-panel.ts';
 
 describe('FEATURE: saveDetailsToggle', () => {
   it.each([

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveTool } from './tool-of.util.ts';
 import type { PackageScripts } from '../common/tool.type.ts';
+import { resolveTool } from './tool-of.util.ts';
 
 const UNREADABLE: PackageScripts = {
   get bodies(): ReadonlyMap<string, string> {

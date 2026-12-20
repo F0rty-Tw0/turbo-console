@@ -1,5 +1,5 @@
-import { byCodeUnit } from './folder-group.util.ts';
 import type { ModuleDir, ModuleDirDraft, ModuleTree } from '../common/module-tree.type.ts';
+import { byCodeUnit } from './folder-group.util.ts';
 
 const draftOf = (path: string, name: string): ModuleDirDraft => {
   const draft: ModuleDirDraft = { path, name, dirs: new Map(), files: [] };

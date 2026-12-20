@@ -2,9 +2,9 @@ import cytoscape from 'cytoscape';
 import type { Core, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { applyFocusTarget } from './graph-paint.ts';
 import { FOCUS_TARGET_CLASS } from '../common/graph.const.ts';
 import { CANVAS_ELEMENTS } from '../test/utils/canvas-elements.spec.util.ts';
+import { applyFocusTarget } from './graph-paint.ts';
 
 describe('FEATURE: applyFocusTarget', () => {
   let cy: Core;

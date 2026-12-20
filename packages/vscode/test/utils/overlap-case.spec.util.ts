@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import type { RunEntry } from '../../src/run/common/run.type.ts';
+import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import type { ShownTask } from '../common/launch.type.ts';
 import { packageDirOf, setScript, writeEdited } from './package-edit.spec.util.ts';
 import { endedRun, startRun, summaryMatch, summaryNames, taskNodeNamed } from './run-wait.spec.util.ts';
 import { log, step } from './suite-env.spec.util.ts';
 import { whenQuiet } from './watch-wait.spec.util.ts';
-import type { RunEntry } from '../../src/run/common/run.type.ts';
-import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
-import type { ShownTask } from '../common/launch.type.ts';
 
 const BUILD_TASK = 'build';
 

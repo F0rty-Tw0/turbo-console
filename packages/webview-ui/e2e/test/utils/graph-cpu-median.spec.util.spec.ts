@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { medianCpuOf } from './graph-cpu-median.spec.util.ts';
 import type { CpuSteps } from '../../common/graph.type.ts';
+import { medianCpuOf } from './graph-cpu-median.spec.util.ts';
 
 const CALM: CpuSteps = { totalMs: 600, minStepMs: 2, maxStepMs: 20 };
 

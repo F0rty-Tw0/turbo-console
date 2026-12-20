@@ -3,8 +3,8 @@ import { ROOT_TASKS_TITLE, ROOT_TASK_PACKAGE } from '@turbo-console/webview-ui';
 import type { GraphTask } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { taskGraphItemsOf } from './graph-task-items.util.ts';
 import { GRAPH_TASKS_STUB } from '../test/stubs/graph-model.stub.ts';
+import { taskGraphItemsOf } from './graph-task-items.util.ts';
 
 describe('FEATURE: the Show Task Graph picker items', () => {
   describe('GIVEN the tasks of a workspace', () => {

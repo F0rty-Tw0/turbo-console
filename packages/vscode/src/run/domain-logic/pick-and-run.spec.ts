@@ -4,7 +4,6 @@ import { TurboException } from '@turbo-console/core';
 import type { TaskNode } from '@turbo-console/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { pickAndRun } from './pick-and-run.ts';
 import type { LoadFailure, RootFolder } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -17,6 +16,7 @@ import type { RunRequest } from '../common/run.type.ts';
 import type { PickerFakes } from '../test/common/picker-fakes.type.ts';
 import { RUN_REQUEST_STUB } from '../test/stubs/run.stub.ts';
 import { pickerFakes } from '../test/utils/picker-ports.spec.util.ts';
+import { pickAndRun } from './pick-and-run.ts';
 
 const ONE: RootFolder = { root: '/one', name: 'one' };
 const TWO: RootFolder = { root: '/two', name: 'two' };

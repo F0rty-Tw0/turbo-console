@@ -2,12 +2,12 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { probeFoldersOf } from './graph-probe-folders.ts';
-import { graphStyleOf } from './graph-style.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { ProbeFolder } from '../common/graph-probe.type.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
+import { probeFoldersOf } from './graph-probe-folders.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 const ORIGIN: Position = { x: 0, y: 0 };
 

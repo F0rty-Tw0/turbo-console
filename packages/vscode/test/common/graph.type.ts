@@ -1,7 +1,7 @@
 import type { ManifestContext } from '@turbo-console/webview-ui';
 
-import type { ShownManifest, ShownTask } from './launch.type.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import type { ShownManifest, ShownTask } from './launch.type.ts';
 
 /** What L13's cases share: the window's api, the first root and the fixture manifest. */
 export type GraphScene = {

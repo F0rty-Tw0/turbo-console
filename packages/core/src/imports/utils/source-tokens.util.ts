@@ -1,7 +1,7 @@
-import { bodyStartOf } from './source-lines.util.ts';
-import { blockCommentEndOf, isSpaceCode, lineEndOf, quotedEndOf, regexEndOf, templateChunkOf, wordEndOf } from './source-scan.util.ts';
 import { BACKTICK_CODE, OPEN_BRACE_CODE, REGEX_AFTER_WORDS, SLASH_CODE } from '../common/source-text.const.ts';
 import type { SourceToken, TemplateChunk } from '../common/source-token.type.ts';
+import { bodyStartOf } from './source-lines.util.ts';
+import { blockCommentEndOf, isSpaceCode, lineEndOf, quotedEndOf, regexEndOf, templateChunkOf, wordEndOf } from './source-scan.util.ts';
 
 /* eslint-disable local/readonly-type-properties -- every step advances one shared cursor and previous-token slot in place */
 type LexState = {

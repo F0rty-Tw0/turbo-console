@@ -1,7 +1,6 @@
 import type { RunExtras } from '@turbo-console/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { runWithOptions } from './run-with-options.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { ROOT_FOLDER_STUB } from '../../tree/test/stubs/root-state.stub.ts';
@@ -15,6 +14,7 @@ import { ONLY_EXTRAS, PLAIN_REQUEST } from '../test/common/run-options.const.ts'
 import { runOptionsFakes } from '../test/utils/run-options-fakes.spec.util.ts';
 import { optionItemsOf } from '../utils/option-items.util.ts';
 import { argsErrorText, pickerPlaceholderOf, turboArgsPromptOf } from '../utils/run-options-text.util.ts';
+import { runWithOptions } from './run-with-options.ts';
 
 const FORCED: RunRequest = { ...PLAIN_REQUEST, force: true };
 

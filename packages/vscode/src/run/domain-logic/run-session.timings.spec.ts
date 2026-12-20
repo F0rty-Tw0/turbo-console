@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RunSession } from './run-session.ts';
 import type { RunTiming } from '../../shared/common/api.type.ts';
 import { RUN_TIMINGS_MAX } from '../common/run.const.ts';
 import type { RunDefinition, RunEvent } from '../common/run.type.ts';
 import { RUN_REQUEST_STUB } from '../test/stubs/run.stub.ts';
 import { fakeRunPorts } from '../test/utils/fake-run-ports.spec.util.ts';
+import { RunSession } from './run-session.ts';
 
 const RUN: RunDefinition = { root: '/ws', id: 'build' };
 

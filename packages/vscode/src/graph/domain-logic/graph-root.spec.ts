@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { graphRootOf } from './graph-root.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { ROOT_FOLDER_STUB } from '../../tree/test/stubs/root-state.stub.ts';
 import type { RootPickPorts } from '../common/graph-panel.type.ts';
 import { GRAPH_LOADED_STUB } from '../test/stubs/graph-model.stub.ts';
+import { graphRootOf } from './graph-root.ts';
 
 const OTHER_FOLDER = { root: '/other', name: 'other' };
 const NO_ROOT_TEXT = 'Turbo Console: no Turborepo workspace found';

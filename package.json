@@ -15,10 +15,9 @@
     "jiti": "catalog:dev",
     "lint-suite": "catalog:dev",
     "prettier": "catalog:dev",
-    "supports-color": "catalog:dev",
+    "stylelint": "catalog:dev",
     "turbo": "catalog:dev",
     "typescript": "catalog:dev",
-    "typescript-eslint": "catalog:dev",
     "typescript7": "catalog:dev",
     "vitest": "catalog:dev"
   },

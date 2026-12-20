@@ -1,6 +1,6 @@
-import { walkFrom } from './walk.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { TraceCandidate, TraceCandidates } from '../common/trace.type.ts';
+import { walkFrom } from './walk.util.ts';
 
 const byLinks = (a: TraceCandidate, b: TraceCandidate): number => a.steps - b.steps;
 

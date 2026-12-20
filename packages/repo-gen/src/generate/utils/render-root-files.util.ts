@@ -1,9 +1,9 @@
+import { FIXTURE_PACKAGE_MANAGER } from '../common/fixture.const.ts';
+import type { FixtureFile, FixturePlan, FixtureSpec } from '../common/fixture.type.ts';
 import { toJsonFile } from './json-file.util.ts';
 import { atomPackages } from './plan-atom-groups.util.ts';
 import { renderLockfile } from './render-lockfile.util.ts';
 import { renderTurboJson } from './render-turbo-json.util.ts';
-import { FIXTURE_PACKAGE_MANAGER } from '../common/fixture.const.ts';
-import type { FixtureFile, FixturePlan, FixtureSpec } from '../common/fixture.type.ts';
 
 type RootPackageJson = {
   readonly name: string;

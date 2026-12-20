@@ -1,9 +1,9 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { isElkLeaf } from './elk-flat-graph.util.ts';
-import { valueAt } from './typed-array.util.ts';
 import type { FrameRect, LeafLayout, NestedNode } from '../common/clear-lines.type.ts';
 import { FOLDER_PADDING_PX, WRAPPER_ID_PREFIX } from '../common/graph.const.ts';
+import { isElkLeaf } from './elk-flat-graph.util.ts';
+import { valueAt } from './typed-array.util.ts';
 
 /** The nodes under `parent`, a wrapper's children in its place. */
 const nodesUnder = (

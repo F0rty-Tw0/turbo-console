@@ -5,8 +5,8 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { runTurbo } from './run-turbo.ts';
 import { toTurboException } from '../../errors/utils/turbo-error.util.ts';
+import { runTurbo } from './run-turbo.ts';
 
 type Spawn = { readonly file: unknown; readonly options: unknown };
 

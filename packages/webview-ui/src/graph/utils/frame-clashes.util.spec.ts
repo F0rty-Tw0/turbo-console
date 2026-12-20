@@ -1,12 +1,12 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
-import { clashesOf } from './frame-clashes.util.ts';
-import { leafLayoutOf } from './leaf-layout.util.ts';
-import { nestedNodesOf } from './nested-frames.util.ts';
 import type { Positions } from '../../bridge/common/graph-state.type.ts';
 import { compoundNodeOf } from '../test/utils/elk-pack.spec.util.ts';
 import { cardOf, placeOf } from '../test/utils/nested-graph.spec.util.ts';
+import { clashesOf } from './frame-clashes.util.ts';
+import { leafLayoutOf } from './leaf-layout.util.ts';
+import { nestedNodesOf } from './nested-frames.util.ts';
 
 const NO_TITLES: ReadonlyMap<string, number> = new Map();
 

@@ -1,7 +1,3 @@
-import { GraphTaskLayout } from './graph-task-layout.ts';
-import { GraphTaskMemory } from './graph-task-memory.ts';
-import { controlsActionsOf, layoutDepsOf, selectionDepsOf, umbrellaFactsOf } from './graph-task-mode-deps.ts';
-import { GraphTaskSelection } from './graph-task-selection.ts';
 import type { GraphReady } from '../../bridge/common/graph-state.type.ts';
 import type { TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import { UNKNOWN_TASKS_TEXT } from '../common/graph-task.const.ts';
@@ -9,6 +5,10 @@ import type { TaskModeDeps, TaskPanel } from '../common/graph-task.type.ts';
 import type { LocationFacts } from '../common/location.type.ts';
 import type { TaskControls } from '../common/task-controls.type.ts';
 import { choiceOf, droppedNoticeOf, entryTaskIdsOf, packageTaskIdsOf, requestOf, taskIdsOf } from '../utils/task-choice.util.ts';
+import { GraphTaskLayout } from './graph-task-layout.ts';
+import { GraphTaskMemory } from './graph-task-memory.ts';
+import { controlsActionsOf, layoutDepsOf, selectionDepsOf, umbrellaFactsOf } from './graph-task-mode-deps.ts';
+import { GraphTaskSelection } from './graph-task-selection.ts';
 
 /**
  * Task mode's routing: whether it is active and what the user does in it. Its tasks, hash and saved view live in

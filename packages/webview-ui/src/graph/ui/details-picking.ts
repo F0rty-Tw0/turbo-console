@@ -1,9 +1,9 @@
-import { actionButton, leadOf, lineOf, nameButton, sectionOf, viewBase } from './details-parts.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { PickingDetails, PickingGroup } from '../common/details-view.type.ts';
 import { CANCEL_LABEL, FILTER_LABEL, NONE_TEXT, NO_MATCH_TEXT, PICKING_LEAD_TEXT } from '../common/details.const.ts';
 import type { CandidateGroupModel, CandidateKey, CandidateModel, PickingViewModel } from '../common/details.type.ts';
 import { candidateTitleOf, pickingTitleOf, stepsTextOf } from '../utils/details-text.util.ts';
+import { actionButton, leadOf, lineOf, nameButton, sectionOf, viewBase } from './details-parts.ts';
 
 type GroupSection = {
   readonly section: HTMLElement;

@@ -1,12 +1,12 @@
 import type { MockInstance } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphLayouts } from './graph-layouts.ts';
 import type { GraphReady } from '../../bridge/common/graph-state.type.ts';
 import type { LayoutRunner } from '../common/layout.type.ts';
 import type { LayoutsRig } from '../test/common/graph-layouts.type.ts';
 import { GROUPED_POSITIONS_STUB, STATE_STUB } from '../test/stubs/graph-layouts.stub.ts';
 import { layoutsRigOf, resultOf } from '../test/utils/graph-layouts.spec.util.ts';
+import { GraphLayouts } from './graph-layouts.ts';
 
 const UNCACHED: GraphReady = { ...STATE_STUB, positions: null };
 

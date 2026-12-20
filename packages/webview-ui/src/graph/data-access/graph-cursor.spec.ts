@@ -2,11 +2,11 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { listenCursor } from './graph-cursor.ts';
 import { GHOST_CLASS } from '../common/graph.const.ts';
 import { CANVAS_ELEMENTS } from '../test/utils/canvas-elements.spec.util.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
 import { folderLinkIdOf } from '../utils/folder-id.util.ts';
+import { listenCursor } from './graph-cursor.ts';
 
 const AB = edgeIdOf({ source: 'a', target: 'b' });
 

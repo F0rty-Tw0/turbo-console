@@ -1,7 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphTaskMode } from './graph-task-mode.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphReady } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewMode, TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ViewStateSaver } from '../common/graph-page.type.ts';
@@ -10,6 +8,8 @@ import type { TaskModeRig } from '../test/common/graph-task-mode.type.ts';
 import { GROUPED_NAMING_STUB, SINGLE_TASK_STATE_STUB, TASK_STATE_STUB, WEB_BUILD_STUB } from '../test/stubs/graph-task.stub.ts';
 import { taskModeRigOf, taskSavedOf } from '../test/utils/graph-task-mode.spec.util.ts';
 import { scriptOf, taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { GraphTaskMode } from './graph-task-mode.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const checksOf = (target: TaskModeRig): TaskControlsActions | undefined => target.controlsOf.mock.lastCall?.[0];
 

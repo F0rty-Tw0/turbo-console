@@ -1,11 +1,11 @@
+import { PACKAGES_MODE_LABEL, UNKNOWN_TASKS_TEXT } from '../src/graph/common/graph-task.const.ts';
+import { CONTROLS_LABEL, GRAPH_LABEL, RELAYOUT_LABEL, TIMEOUT_NOTICE_TEXT } from '../src/graph/common/graph.const.ts';
 import type { FocusStep } from './common/graph.type.ts';
 import { expect, test } from './graph-task-projects.fixture.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { tabStopsOf } from './test/utils/graph-focus-steps.spec.util.ts';
 import { OVER_CAP_ROOT_TASK, overCapTaskIds, overCapTasksState } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import { PACKAGES_MODE_LABEL, UNKNOWN_TASKS_TEXT } from '../src/graph/common/graph-task.const.ts';
-import { CONTROLS_LABEL, GRAPH_LABEL, RELAYOUT_LABEL, TIMEOUT_NOTICE_TEXT } from '../src/graph/common/graph.const.ts';
 
 const TOGGLE = { description: 'M4-5a spec 3.2, 3.6', type: 'requirement' };
 

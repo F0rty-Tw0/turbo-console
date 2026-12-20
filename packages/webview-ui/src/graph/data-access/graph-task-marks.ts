@@ -1,6 +1,5 @@
 import type { Core, NodeCollection, NodeSingular } from 'cytoscape';
 
-import { setClassesAmong } from './graph-classes.ts';
 import { AFFECTED_MARKS, PREDICTION_WORDS, RUN_STATES } from '../../bridge/common/graph-message.const.ts';
 import type { GraphRunState } from '../../bridge/common/graph-state.type.ts';
 import { ATOM_FILE_CLASS } from '../common/graph-atom.const.ts';
@@ -12,6 +11,7 @@ import { affectedClassOf } from '../utils/affected-class.util.ts';
 import { runClassOf } from '../utils/package-run.util.ts';
 import { predictionClassOf } from '../utils/prediction-class.util.ts';
 import { runStateOf } from '../utils/task-run.util.ts';
+import { setClassesAmong } from './graph-classes.ts';
 
 const RUN_CLASS_NAMES: string[] = RUN_STATES.map(runClassOf);
 

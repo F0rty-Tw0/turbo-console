@@ -1,12 +1,12 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { scriptOf, taskOf } from './shown-set.spec.util.ts';
 import type { GraphEdge, GraphPackage, GraphTask } from '../../../bridge/common/graph-state.type.ts';
 import type { FolderGroup } from '../../common/folder-group.type.ts';
 import type { NodeSize } from '../../common/node-size.type.ts';
 import { elkTaskGraphOf } from '../../utils/elk-task-graph.util.ts';
 import { NAMING_STUB } from '../stubs/graph-task.stub.ts';
 import { NODE_SIZE_STUB } from '../stubs/node-size.stub.ts';
+import { scriptOf, taskOf } from './shown-set.spec.util.ts';
 
 const FOLDERS = ['a', 'b', 'c'];
 

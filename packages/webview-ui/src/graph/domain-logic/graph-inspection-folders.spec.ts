@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { GraphInspectionFolders } from './graph-inspection-folders.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
 import type { InspectionFolders } from '../common/graph-inspection.type.ts';
 import { NO_INSPECTION } from '../common/inspection.const.ts';
 import type { TraceResult } from '../common/trace.type.ts';
 import { BOARDS_EDGES, BOARDS_INFOS, THREE, THREE_EDGES, sceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { folderInspection, pick, pkg, trace } from '../test/utils/inspections.spec.util.ts';
+import { GraphInspectionFolders } from './graph-inspection-folders.ts';
 
 type Expand = InspectionFolders['expand'];
 

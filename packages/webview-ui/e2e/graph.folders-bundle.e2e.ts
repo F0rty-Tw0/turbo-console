@@ -1,9 +1,9 @@
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
+import { collapsedIdOf } from '../src/graph/utils/folder-id.util.ts';
 import type { BundleViewFacts, FolderLinkFacts } from './common/graph-folders.type.ts';
 import { test } from './graph-imports.fixture.ts';
 import { collapsedSavedState, placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { bundleInspection, folderInspection, linkInspection } from './test/utils/graph-inspection.spec.util.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
-import { collapsedIdOf } from '../src/graph/utils/folder-id.util.ts';
 
 const BOARDS = placedBoardsState();
 

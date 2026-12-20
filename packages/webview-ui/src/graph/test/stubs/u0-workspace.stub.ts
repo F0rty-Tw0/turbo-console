@@ -1,6 +1,6 @@
-import u0Json from './u0-workspace.stub.json' with { type: 'json' };
 import type { GraphEdge, GraphPackage } from '../../../bridge/common/graph-state.type.ts';
 import type { U0Canvas, U0PackageRecord, U0Workspace } from '../common/u0-workspace.type.ts';
+import u0Json from './u0-workspace.stub.json' with { type: 'json' };
 
 /**
  * The U0 workspace (`~/.cache/tc-u0-fixture`) re-captured in VS Code on the U5 builders (U6c Task 3.1): measured package

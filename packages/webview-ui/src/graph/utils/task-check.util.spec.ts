@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { checkStateOf, chosenAfter } from './task-check.util.ts';
 import type { GroupState } from '../common/graph-controls.type.ts';
+import { checkStateOf, chosenAfter } from './task-check.util.ts';
 
 describe('FEATURE: task check state', () => {
   describe('GIVEN a group of two task ids', () => {

@@ -2,9 +2,9 @@ import cytoscape from 'cytoscape';
 import type { Core, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { labelFitOf } from './graph-probe-label.ts';
 import type { ProbeLabelFit } from '../common/graph-probe-label.type.ts';
 import { canvasNodeOf } from '../test/utils/canvas-elements.spec.util.ts';
+import { labelFitOf } from './graph-probe-label.ts';
 
 type LabelRow = {
   readonly name: string;

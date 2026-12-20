@@ -1,5 +1,5 @@
-import { isCode, jobsOf, stepsOf } from './workflow-lines.spec.util.ts';
 import type { Job } from '../common/workflow.type.ts';
+import { isCode, jobsOf, stepsOf } from './workflow-lines.spec.util.ts';
 
 const PACKAGE_JOB = 'package';
 const NO_JOB: Job = { name: '', lines: [] };

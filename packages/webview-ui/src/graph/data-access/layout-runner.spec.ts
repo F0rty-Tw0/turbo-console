@@ -2,7 +2,6 @@ import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createLayoutRunner } from './layout-runner.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { FALLBACK_TIMEOUT_MS } from '../common/graph.const.ts';
 import type { BoxFrame, ElkLike, FallbackCause, LayoutResult, LayoutRunner, LayoutRunnerDeps } from '../common/layout.type.ts';
@@ -21,6 +20,7 @@ import { boardsGraphOf } from '../test/utils/folder-boards.spec.util.ts';
 import { runnerDepsOf } from '../test/utils/layout-runner.spec.util.ts';
 import { flatElkGraphOf } from '../utils/elk-flat-graph.util.ts';
 import { isTitleSlotId, titledRowOf } from '../utils/task-compound.util.ts';
+import { createLayoutRunner } from './layout-runner.ts';
 
 type FailureCase = [string, FallbackCause, (elk: ElkMock) => void];
 

@@ -1,7 +1,6 @@
 import type { RunLogEvent } from '@turbo-console/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RunLogFileTail } from './run-log-file-tail.ts';
 import { flush } from '../../tree/test/utils/atom-load.spec.util.ts';
 import {
   CACHE_HIT_A,
@@ -20,6 +19,7 @@ import { ENTRY_A, ENTRY_B, INVALID_OBJECT } from '../test/common/run-log-step.co
 import { byteLengthOf, bytesOf, entryLinesOf, openObjectOf, turboLogTextOf } from '../test/utils/run-log-bytes.spec.util.ts';
 import { endChangeWindow, fakeChangeWindows } from '../test/utils/run-log-change-window.spec.util.ts';
 import { bytesReadOf, fakeLogFs } from '../test/utils/run-log-fs.spec.util.ts';
+import { RunLogFileTail } from './run-log-file-tail.ts';
 
 describe('FEATURE: tail one turbo log file (spec D5)', () => {
   let fs: FakeLogFs;

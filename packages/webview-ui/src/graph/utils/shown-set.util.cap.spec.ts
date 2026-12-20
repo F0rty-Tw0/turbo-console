@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { shownSetOf } from './shown-set.util.ts';
 import { chainOf, depsAndDependentsOf, depsOf, fanOf, inputOf, taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { shownSetOf } from './shown-set.util.ts';
 
 describe('FEATURE: shownSetOf cap order (D9)', () => {
   describe('GIVEN dependents and two dependency levels past the cap', () => {

@@ -1,8 +1,8 @@
+import { LEGEND_TITLE } from '../src/graph/common/legend.const.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { DETAILS_STUB } from './test/stubs/graph-details.stub.ts';
 import { LOADING_STUB } from './test/stubs/graph-state.stub.ts';
 import { THEME_LIGHT_STUB } from './test/stubs/graph-theme.stub.ts';
-import { LEGEND_TITLE } from '../src/graph/common/legend.const.ts';
 
 const D9 = { description: '2026-10-27-u3-controls-nav D9', type: 'requirement' };
 

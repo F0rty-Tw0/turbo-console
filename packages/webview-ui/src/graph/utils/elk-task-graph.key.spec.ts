@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { taskLayoutKeyOf } from './elk-task-graph.util.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import { LAYOUT_VERSION, TASK_LAYOUT_VERSION } from '../common/graph-layout.const.ts';
 import type { TaskNaming } from '../common/graph-task.type.ts';
 import { taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { taskLayoutKeyOf } from './elk-task-graph.util.ts';
 
 const TASKS: GraphTask[] = [taskOf('web#build', ['ui#build']), taskOf('ui#build', [])];
 

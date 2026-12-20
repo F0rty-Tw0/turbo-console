@@ -1,13 +1,13 @@
 import { TurboException } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PanelDryRun } from './panel-dry-run.ts';
 import { flushSettles, settledFlag } from '../../roots/test/utils/deferred-ports.spec.util.ts';
 import type { DetailsPorts } from '../common/details.type.ts';
 import type { DeferredDryRun } from '../test/common/details.type.ts';
 import { detailsPortsMock } from '../test/mocks/details-ports.mock.ts';
 import { A_PACKAGE_STUB, CHECK_TASK_STUB, DETAILS_MODEL_STUB, DRY_RUN_STATE_STUB } from '../test/stubs/details-model.stub.ts';
 import { deferDryRuns, dryRunAt } from '../test/utils/deferred-dry-runs.spec.util.ts';
+import { PanelDryRun } from './panel-dry-run.ts';
 
 const FAILED = new TurboException('failed', 'turbo exited 1');
 const ABORTED = new TurboException('failed', 'This operation was aborted');

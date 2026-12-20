@@ -1,8 +1,5 @@
 import type { WorkspaceModel } from '@turbo-console/core';
 
-import { PredictionBatches } from './prediction-batches.ts';
-import { PredictionLaunch } from './prediction-launch.ts';
-import { PredictionWaits } from './prediction-waits.ts';
 import type { RootChange } from '../../roots/common/coordinator.type.ts';
 import type {
   PredictionEntry,
@@ -13,6 +10,9 @@ import type {
 } from '../common/prediction.type.ts';
 import { hasPackageNamed } from '../utils/package-named.util.ts';
 import { predictionKeyOf } from '../utils/prediction-key.util.ts';
+import { PredictionBatches } from './prediction-batches.ts';
+import { PredictionLaunch } from './prediction-launch.ts';
+import { PredictionWaits } from './prediction-waits.ts';
 
 const hasView = (entry: PredictionEntry): boolean => entry.view !== null;
 

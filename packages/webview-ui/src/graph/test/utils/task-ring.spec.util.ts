@@ -1,7 +1,7 @@
 import type { ElementDefinition, NodeSingular } from 'cytoscape';
 
-import { CANVAS_SELECTED_RGB } from './canvas-elements.spec.util.ts';
 import { SELECTED_BORDER_PX } from '../../common/graph.const.ts';
+import { CANVAS_SELECTED_RGB } from './canvas-elements.spec.util.ts';
 
 /** The node `id` with `label` and `classes`, as the task graph adds it. */
 export const classedNodeOf = (id: string, label: string, classes: string): ElementDefinition => {

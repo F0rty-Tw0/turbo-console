@@ -1,10 +1,14 @@
+import { ELK_THOROUGH_MAX_LEAVES } from '../src/graph/common/graph-layout.const.ts';
 import { IS_WINDOWS_RUNNER } from './common/graph.const.ts';
 import { test } from './graph-task.fixture.ts';
 import { uncachedLargeState } from './test/utils/graph-large.spec.util.ts';
-import { ELK_THOROUGH_MAX_LEAVES } from '../src/graph/common/graph-layout.const.ts';
+
+const FRAME_2_S = { ms: 2000, step: 'AND the first frame came in under 2000 ms' };
+
+const FRAME_3_S = { ms: 3000, step: 'AND the first frame came in under 3000 ms' };
 
 /** Mostly the ELK run at thoroughness 7; Windows gets 3 s like the grouped 300 cold open (see `IS_WINDOWS_RUNNER`). */
-const THOROUGH_FIRST_FRAME_MS = IS_WINDOWS_RUNNER ? 3000 : 2000;
+const THOROUGH_FIRST_FRAME = IS_WINDOWS_RUNNER ? FRAME_3_S : FRAME_2_S;
 
 // Tracing snapshots the DOM on the page's main thread, and that CPU lands inside the measured first frame.
 test.use({ trace: 'off' });
@@ -24,7 +28,6 @@ test.describe('FEATURE: flat graph tripwires', () => {
 
     await test.step('THEN ELK laid it out', async (): Promise<void> => graphProbe.expectLayoutEngine('elk'));
 
-    await test.step(`AND the first frame came in under ${THOROUGH_FIRST_FRAME_MS} ms`, async (): Promise<void> =>
-      graphLook.expectFirstFrameUnder(THOROUGH_FIRST_FRAME_MS));
+    await test.step(THOROUGH_FIRST_FRAME.step, async (): Promise<void> => graphLook.expectFirstFrameUnder(THOROUGH_FIRST_FRAME.ms));
   });
 });

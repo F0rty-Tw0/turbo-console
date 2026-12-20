@@ -1,11 +1,11 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import { DETAILS_LABEL, GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
 import { isInside, readRect } from '../test/utils/element-rect.spec.util.ts';
 import { nodeBoxOf } from '../test/utils/graph-geometry.spec.util.ts';
 import { anchorBoxOf, isClearOf } from '../test/utils/graph-narrow.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 const ZOOM_DIGITS = 3;
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { nextCell } from './roving.util.ts';
 import type { CellAt, Column, ListLine } from '../common/roving.type.ts';
+import { nextCell } from './roving.util.ts';
 
 const HEADER_FLAT: ListLine = { kind: 'header', columns: ['check'] };
 

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { viewStateOf } from './inspection-view-state.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { GraphFocus, GraphLinkRef, GraphTraceRef, PackageViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { InspectionSave } from '../common/graph-inspection.type.ts';
@@ -8,6 +7,7 @@ import type { ControlsViewFields, Viewport } from '../common/graph-page.type.ts'
 import { NO_INSPECTION } from '../common/inspection.const.ts';
 import type { Inspection, InspectionFields } from '../common/inspection.type.ts';
 import { folderInspection, link, pick, pkg, trace } from '../test/utils/inspections.spec.util.ts';
+import { viewStateOf } from './inspection-view-state.util.ts';
 
 type ViewStateRow = {
   readonly title: string;

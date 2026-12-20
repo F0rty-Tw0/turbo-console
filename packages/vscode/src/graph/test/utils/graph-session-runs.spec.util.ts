@@ -6,8 +6,8 @@ import type {
   GraphShowTasksMessage
 } from '@turbo-console/webview-ui';
 
-import { postedOf } from './graph-session.spec.util.ts';
 import type { GraphPorts } from '../../common/graph.type.ts';
+import { postedOf } from './graph-session.spec.util.ts';
 
 const isRuns = (message: GraphHostMessage): message is GraphRunsMessage => message.type === 'runs';
 

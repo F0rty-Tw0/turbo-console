@@ -1,7 +1,7 @@
-import { expect, test } from './graph-task.fixture.ts';
-import { APP_TASK_NAME, ROOT_TASK_NAME, taskRootListedState, taskRootState } from './test/utils/graph-task-root.spec.util.ts';
 import { PACKAGE_GLYPH } from '../src/graph/common/graph-glyph.const.ts';
 import { ROOT_TASKS_TITLE } from '../src/graph/common/graph-task.const.ts';
+import { expect, test } from './graph-task.fixture.ts';
+import { APP_TASK_NAME, ROOT_TASK_NAME, taskRootListedState, taskRootState } from './test/utils/graph-task-root.spec.util.ts';
 
 const ROOT_TITLE = { description: 'U5 spec D7, D12, §5 row 15', type: 'requirement' };
 

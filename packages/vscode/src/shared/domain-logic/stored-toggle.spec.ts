@@ -1,8 +1,8 @@
 import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { StoredToggle } from './stored-toggle.ts';
 import type { ScriptsTogglePorts, ToggleStore } from '../common/scripts-toggle.type.ts';
+import { StoredToggle } from './stored-toggle.ts';
 
 const KEY = 'turboConsole.testShown';
 

@@ -2,8 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
-import { createTaskCanvas } from './graph-task-view.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { CardMeasures } from '../common/graph-card.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
@@ -12,6 +10,8 @@ import { NAMING_STUB } from '../test/stubs/graph-task.stub.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
 import { taskOf } from '../test/utils/shown-set.spec.util.ts';
 import { restyledIdsDuring, styleEventsDuring } from '../test/utils/style-events.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
+import { createTaskCanvas } from './graph-task-view.ts';
 
 const NODE_SIZE: NodeSize = { width: 80, height: 32 };
 

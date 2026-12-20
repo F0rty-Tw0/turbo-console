@@ -1,10 +1,10 @@
 import type { Mock, Mocked } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { viewHandlersOf } from './graph-view-handlers.ts';
 import type { GraphViewHandlers } from '../common/graph-page.type.ts';
 import type { InspectionInput } from '../common/inspection.type.ts';
 import type { HandledModules } from '../common/module-canvas.type.ts';
+import { viewHandlersOf } from './graph-view-handlers.ts';
 
 describe('FEATURE: viewHandlersOf in modules mode', () => {
   describe('GIVEN handlers over fake targets with modules mode active', () => {

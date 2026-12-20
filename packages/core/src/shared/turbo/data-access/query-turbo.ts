@@ -2,10 +2,10 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { runTurbo } from './run-turbo.ts';
 import { SINGLE_PACKAGE } from '../common/turbo-args.const.ts';
 import type { ExitStallCheck, QueryTurboOptions, RunTurboOptions, TurboResult } from '../common/turbo.type.ts';
 import { isJsonEnd, queryExitCode } from '../utils/stalled-exit-code.util.ts';
+import { runTurbo } from './run-turbo.ts';
 
 const QUERY_STALL_CHECK: ExitStallCheck = { isEnd: isJsonEnd, exitCodeOf: queryExitCode };
 

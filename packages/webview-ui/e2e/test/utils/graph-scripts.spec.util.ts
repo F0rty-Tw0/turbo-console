@@ -1,7 +1,7 @@
-import { packagesOf } from './graph-package.spec.util.ts';
-import { taskOf } from './graph-task-of.spec.util.ts';
 import type { GraphEdge, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
 import { TASK_MODE_STATE_STUB } from '../stubs/graph-task-mode.stub.ts';
+import { packagesOf } from './graph-package.spec.util.ts';
+import { taskOf } from './graph-task-of.spec.util.ts';
 
 const SCRIPTS: GraphTask[] = [taskOf('app', 'dev', false), taskOf('lib', 'start', false)];
 

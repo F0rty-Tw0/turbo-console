@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildProjectLine } from './task-grid-rows.ts';
 import type { GroupState } from '../common/graph-controls.type.ts';
 import type { GroupLine, TaskLine } from '../common/task-grid.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { GRAPH_TASK_STUB } from '../test/stubs/graph-task.stub.ts';
 import { childAt } from '../test/utils/html-child.spec.util.ts';
+import { buildProjectLine } from './task-grid-rows.ts';
 
 const PROJECT: GroupLine = {
   kind: 'project',

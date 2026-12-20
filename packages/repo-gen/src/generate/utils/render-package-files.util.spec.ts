@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { renderPackageFiles } from './render-package-files.util.ts';
 import type { PackagePlan } from '../common/fixture.type.ts';
 import { PACKAGE_PLAN_STUB } from '../test/stubs/fixture.stub.ts';
+import { renderPackageFiles } from './render-package-files.util.ts';
 
 describe('FEATURE: package file rendering', () => {
   describe('GIVEN a regular package whose lint task is a phantom', () => {

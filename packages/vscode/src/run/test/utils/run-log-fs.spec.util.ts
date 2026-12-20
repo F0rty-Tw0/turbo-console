@@ -1,8 +1,8 @@
+import type { RunLogPorts, RunLogRead } from '../../common/run-log-tail.type.ts';
+import type { FakeLogFs, RunLogReadRecord } from '../common/run-log-fs.type.ts';
 import { bytesOf, turboLogOf } from './run-log-bytes.spec.util.ts';
 import { folderCallsOf } from './run-log-folder.spec.util.ts';
 import { fakeWatchers } from './run-log-watchers.spec.util.ts';
-import type { RunLogPorts, RunLogRead } from '../../common/run-log-tail.type.ts';
-import type { FakeLogFs, RunLogReadRecord } from '../common/run-log-fs.type.ts';
 
 const FAKE_NOW_MS = 1_800_000_000_000;
 

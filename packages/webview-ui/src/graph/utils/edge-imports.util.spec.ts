@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { isEdgeImports } from './edge-imports.util.ts';
 import type { UnknownRecord } from '../../bridge/common/bridge.type.ts';
 import {
   ENTRY_TEXT_MAX,
@@ -12,6 +11,7 @@ import {
   MANIFEST_LINE_MAX
 } from '../../bridge/common/graph-message.const.ts';
 import { IMPORT_SITE_STUB } from '../test/stubs/graph-host-message.stub.ts';
+import { isEdgeImports } from './edge-imports.util.ts';
 
 const siteOf = (over: object = {}): object => {
   const site = { ...IMPORT_SITE_STUB, ...over };

@@ -2,8 +2,8 @@ import * as nodePath from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { absolutePath, assertNoNulByte } from './input-path.util.ts';
 import { TurboException } from '../../errors/common/turbo.exception.ts';
+import { absolutePath, assertNoNulByte } from './input-path.util.ts';
 
 const { posix, win32 } = nodePath;
 

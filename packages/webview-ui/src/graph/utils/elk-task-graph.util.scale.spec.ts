@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { elkTaskGraphOf } from './elk-task-graph.util.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { TaskNaming } from '../common/graph-task.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
 import { sizeOf } from '../test/utils/elk-options.spec.util.ts';
 import { scriptOf, taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { elkTaskGraphOf } from './elk-task-graph.util.ts';
 
 const NAMING_UNGROUPED: TaskNaming = { grouped: false, scopeShown: true, labels: new Map(), folders: new Map() };
 

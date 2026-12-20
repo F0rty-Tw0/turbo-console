@@ -1,3 +1,6 @@
+import type { ModulesFound, ModulesResult } from '../src/bridge/common/graph-modules.type.ts';
+import type { ModulesViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { MODULE_SHOWN_CAP } from '../src/graph/common/graph-module.const.ts';
 import {
   BACK_LABEL,
   D9_IDS,
@@ -14,9 +17,6 @@ import { MODULES_APP_STUB, MODULES_EMPTY_STUB, MODULES_FAILED_STUB } from './tes
 import { SINGLE_PACKAGE_TASKS_STUB } from './test/stubs/graph-single-package.stub.ts';
 import { TASK_MODE_NEW_HASH_STUB, TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { flatModulesOf } from './test/utils/graph-modules.spec.util.ts';
-import type { ModulesFound, ModulesResult } from '../src/bridge/common/graph-modules.type.ts';
-import type { ModulesViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { MODULE_SHOWN_CAP } from '../src/graph/common/graph-module.const.ts';
 
 const MODULES = { description: '2026-11-22-package-modules-graph spec 7, 9', type: 'requirement' };
 
@@ -32,7 +32,8 @@ const ENTRIES_TEXT =
   'Partial: the scan stopped at the entry limit. Files past it are not shown, and imports of them count as unresolved.';
 
 type Banner = {
-  readonly name: string;
+  readonly title: string;
+  readonly replyStep: string;
   readonly result: ModulesResult;
   readonly text: string | null;
 };
@@ -47,12 +48,42 @@ const ENTRIES_DROPPED: ModulesFound = { ...MODULES_APP_STUB, limit: 'entries', d
 
 /** Each reply and the banner spec §7.4 gives it; `null`: no banner. */
 const BANNERS: Banner[] = [
-  { name: 'files limit', result: FILES_LIMIT, text: LIMIT_FILES_TEXT },
-  { name: 'time limit', result: TIME_LIMIT, text: LIMIT_TIME_TEXT },
-  { name: 'dropped only', result: DROPPED_ONLY, text: `Partial: ${DROPPED_TEXT}` },
-  { name: 'entries limit and dropped', result: ENTRIES_DROPPED, text: `${ENTRIES_TEXT} ${DROPPED_TEXT}` },
-  { name: 'empty', result: MODULES_EMPTY_STUB, text: 'No source files found.' },
-  { name: 'clean', result: MODULES_APP_STUB, text: null }
+  {
+    title: 'GIVEN a files limit reply, the banner reads its §7.4 text',
+    replyStep: 'AND the host answers with a files limit reply',
+    result: FILES_LIMIT,
+    text: LIMIT_FILES_TEXT
+  },
+  {
+    title: 'GIVEN a time limit reply, the banner reads its §7.4 text',
+    replyStep: 'AND the host answers with a time limit reply',
+    result: TIME_LIMIT,
+    text: LIMIT_TIME_TEXT
+  },
+  {
+    title: 'GIVEN a dropped only reply, the banner reads its §7.4 text',
+    replyStep: 'AND the host answers with a dropped only reply',
+    result: DROPPED_ONLY,
+    text: `Partial: ${DROPPED_TEXT}`
+  },
+  {
+    title: 'GIVEN a entries limit and dropped reply, the banner reads its §7.4 text',
+    replyStep: 'AND the host answers with a entries limit and dropped reply',
+    result: ENTRIES_DROPPED,
+    text: `${ENTRIES_TEXT} ${DROPPED_TEXT}`
+  },
+  {
+    title: 'GIVEN a empty reply, the banner reads its §7.4 text',
+    replyStep: 'AND the host answers with a empty reply',
+    result: MODULES_EMPTY_STUB,
+    text: 'No source files found.'
+  },
+  {
+    title: 'GIVEN a clean reply, the banner reads its §7.4 text',
+    replyStep: 'AND the host answers with a clean reply',
+    result: MODULES_APP_STUB,
+    text: null
+  }
 ];
 
 const ALL_SHOWN: ModulesViewState['shown'] = { types: true, tests: true, lazies: true };
@@ -101,25 +132,20 @@ test.describe('FEATURE: package modules view states', () => {
     }
   );
 
-  for (const { name, result, text } of BANNERS) {
-    test(
-      `GIVEN a ${name} reply, the banner reads its §7.4 text`,
-      { annotation: MODULES },
-      async ({ graphHost, graphModules, graphModulesHost, graphPage }): Promise<void> => {
-        await test.step('WHEN the package graph is drawn and the host sends showModules for app', async (): Promise<void> => {
-          await graphPage.open();
-          await graphHost.sendState(TASK_MODE_STATE_STUB);
-          await graphModulesHost.sendShowModules('app');
-        });
+  for (const { title, replyStep, result, text } of BANNERS) {
+    test(title, { annotation: MODULES }, async ({ graphHost, graphModules, graphModulesHost, graphPage }): Promise<void> => {
+      await test.step('WHEN the package graph is drawn and the host sends showModules for app', async (): Promise<void> => {
+        await graphPage.open();
+        await graphHost.sendState(TASK_MODE_STATE_STUB);
+        await graphModulesHost.sendShowModules('app');
+      });
 
-        await test.step(`AND the host answers with a ${name} reply`, async (): Promise<void> =>
-          graphModulesHost.answerModules(result));
+      await test.step(replyStep, async (): Promise<void> => graphModulesHost.answerModules(result));
 
-        await test.step('THEN the bar titles app', async (): Promise<void> => graphModules.expectBarText('Modules of app'));
+      await test.step('THEN the bar titles app', async (): Promise<void> => graphModules.expectBarText('Modules of app'));
 
-        await test.step('AND the banner reads its text', async (): Promise<void> => graphModules.expectBanner(text));
-      }
-    );
+      await test.step('AND the banner reads its text', async (): Promise<void> => graphModules.expectBanner(text));
+    });
   }
 
   test(
@@ -152,7 +178,7 @@ test.describe('FEATURE: package modules view states', () => {
   );
 
   test(
-    `GIVEN ${MODULE_SHOWN_CAP + 1} root files, the slow notice shows, and at ${MODULE_SHOWN_CAP} it does not`,
+    'GIVEN 301 root files, the slow notice shows, and at 300 it does not',
     { annotation: MODULES },
     async ({ graphHost, graphModules, graphModulesHost, graphPage, graphProbe }): Promise<void> => {
       await test.step('WHEN the package graph is drawn and the host sends showModules for app', async (): Promise<void> => {
@@ -161,7 +187,7 @@ test.describe('FEATURE: package modules view states', () => {
         await graphModulesHost.sendShowModules('app');
       });
 
-      await test.step(`AND the host answers with ${MODULE_SHOWN_CAP + 1} root files`, async (): Promise<void> =>
+      await test.step('AND the host answers with 301 root files', async (): Promise<void> =>
         graphModulesHost.answerModules(flatModulesOf(MODULE_SHOWN_CAP + 1)));
 
       await test.step('THEN the root box and every file are drawn', async (): Promise<void> =>
@@ -171,7 +197,7 @@ test.describe('FEATURE: package modules view states', () => {
 
       await test.step('WHEN Refresh is pressed', async (): Promise<void> => graphModules.pressBar(REFRESH_LABEL));
 
-      await test.step(`AND the host answers with ${MODULE_SHOWN_CAP} root files`, async (): Promise<void> =>
+      await test.step('AND the host answers with 300 root files', async (): Promise<void> =>
         graphModulesHost.answerModules(flatModulesOf(MODULE_SHOWN_CAP), 2));
 
       await test.step('THEN the root box and every file are drawn', async (): Promise<void> =>

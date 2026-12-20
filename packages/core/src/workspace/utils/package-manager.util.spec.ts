@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { devEnginesManagerOf, fieldManagerOf, packageManagerOf } from './package-manager.util.ts';
 import type { ManifestFields } from '../common/manifest-fields.type.ts';
 import type { LockfileName, PackageManager, PackageManagerName, PackageManagerSource } from '../common/workspace-model.type.ts';
+import { devEnginesManagerOf, fieldManagerOf, packageManagerOf } from './package-manager.util.ts';
 
 const FIELD_CASES: [unknown, PackageManagerName][] = [
   ['pnpm@9.1.0+sha512.x', 'pnpm'],

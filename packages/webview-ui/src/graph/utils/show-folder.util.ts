@@ -1,7 +1,7 @@
-import { groupStateOf, isGroupLocked } from './controls-rules.util.ts';
 import type { GroupState } from '../common/graph-controls.type.ts';
 import type { GraphFilters } from '../common/graph-filters.type.ts';
 import type { ShowFolderState } from '../common/widget.type.ts';
+import { groupStateOf, isGroupLocked } from './controls-rules.util.ts';
 
 const CHECKED_OF: Record<GroupState, ShowFolderState['checked']> = {
   checked: 'true',

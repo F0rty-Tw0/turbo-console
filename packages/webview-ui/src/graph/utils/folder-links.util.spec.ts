@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { folderOf } from './folder-group.util.ts';
-import { folderLinkOf, folderLinksOf } from './folder-links.util.ts';
 import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import { BOARDS_EDGES, BOARDS_INFOS, boardsSceneOf } from '../test/utils/folder-boards.spec.util.ts';
+import { folderOf } from './folder-group.util.ts';
+import { folderLinkOf, folderLinksOf } from './folder-links.util.ts';
 
 const A = '\u0002apps';
 const P = '\u0002packages';

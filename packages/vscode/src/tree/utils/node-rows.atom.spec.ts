@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { childRowsOf, currentRowOf } from './node-rows.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { RowContext, TreeNode } from '../common/tree-node.type.ts';
 import { ATOM_MODEL_STUB, ATOM_VIEW_STUB, A_FILE_STUB } from '../test/stubs/atom-view.stub.ts';
 import { ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
 import { atomContextOf } from '../test/utils/atom-context.spec.util.ts';
 import { rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { childRowsOf, currentRowOf } from './node-rows.util.ts';
 
 const STATE: RootState = { ...ROOT_STATE_STUB, model: ATOM_MODEL_STUB };
 

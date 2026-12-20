@@ -1,6 +1,6 @@
-import { SvgPath } from './svg-path.ts';
 import type { Matrix, PaintProperties, SvgGradient } from '../common/svg-context.type.ts';
 import { IDENTITY_MATRIX, composed, sweepOf } from '../utils/svg-geometry.util.ts';
+import { SvgPath } from './svg-path.ts';
 
 type CubicCall = readonly [x1: number, y1: number, x2: number, y2: number, x: number, y: number];
 

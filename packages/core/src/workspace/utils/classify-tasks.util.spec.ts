@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { classifyPackages } from './classify-tasks.util.ts';
 import type { GraphTask } from '../../shared/turbo/common/turbo.type.ts';
 import type { ClassifiedTask, ClassifyResult, TaskAtom, TaskNodeKind } from '../common/workspace-model.type.ts';
 import { graphPackage, graphTask } from '../test/utils/graph.spec.util.ts';
+import { classifyPackages } from './classify-tasks.util.ts';
 
 type TaskRow = [string, TaskNodeKind, TaskAtom | null];
 

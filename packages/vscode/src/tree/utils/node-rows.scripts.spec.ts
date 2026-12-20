@@ -1,9 +1,6 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { allRows } from './all-rows.util.ts';
-import { childRowsOf, currentRowOf } from './node-rows.util.ts';
-import { rootRowOf, rootRows } from './root-rows.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
 import { LOADING_ICON } from '../common/icon.const.ts';
@@ -13,6 +10,9 @@ import { ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { liveIdsOf } from '../test/utils/live-ids.spec.util.ts';
 import { rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { allRows } from './all-rows.util.ts';
+import { childRowsOf, currentRowOf } from './node-rows.util.ts';
+import { rootRowOf, rootRows } from './root-rows.util.ts';
 
 const SCRIPT: TaskNode = { ...TASK_NODE_STUB, id: 's#lint', name: 'lint', isTurboTask: false };
 

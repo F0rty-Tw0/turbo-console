@@ -1,8 +1,3 @@
-import { LoadCoordinator } from './load-coordinator.ts';
-import { loadRoot } from './load-root.ts';
-import { LoadSlots } from './load-slots.ts';
-import { RootStore } from './root-store.ts';
-import { VisiblePanels } from './visible-panels.ts';
 import { LOG_LINE_MAX } from '../../shared/common/text.const.ts';
 import { cleanText } from '../../shared/utils/clean-text.util.ts';
 import { logTextOf } from '../../shared/utils/log-text.util.ts';
@@ -13,6 +8,11 @@ import type { LoadDeps, LoadResult, RootFolder, SessionPorts } from '../common/r
 import { MAX_CONCURRENT_LOADS } from '../common/roots.const.ts';
 import { findRoots } from '../data-access/find-roots.ts';
 import { newFailureLineOf } from '../utils/failure-line.util.ts';
+import { LoadCoordinator } from './load-coordinator.ts';
+import { loadRoot } from './load-root.ts';
+import { LoadSlots } from './load-slots.ts';
+import { RootStore } from './root-store.ts';
+import { VisiblePanels } from './visible-panels.ts';
 
 /**
  * The roots of the window: the store, one coordinator per root over its own `LoadDeps`, one set of load slots shared

@@ -1,7 +1,7 @@
+import type { GraphSetViewToggleMessage } from '../src/bridge/common/graph-message.type.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { BARE_TEXTS_STUB, FULL_TEXTS_STUB } from './test/stubs/graph-scope-names.stub.ts';
 import { scopedNamesState, textsOf } from './test/utils/graph-scope-names.spec.util.ts';
-import type { GraphSetViewToggleMessage } from '../src/bridge/common/graph-message.type.ts';
 
 const SCOPE_TOGGLE = { description: 'U5 spec D13, §5 rows 20-21', type: 'requirement' };
 

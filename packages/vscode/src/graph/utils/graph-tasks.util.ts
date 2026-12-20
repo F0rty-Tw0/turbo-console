@@ -1,14 +1,14 @@
 import type { AtomFile, AtomGroup, PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import type { GraphAtomFile, GraphAtomGroup, GraphRunState, GraphRunsMessage, GraphState, GraphTask } from '@turbo-console/webview-ui';
 
-import { atomFoldOf } from './graph-atoms.util.ts';
-import { withElapsedOf } from './graph-run-clock.util.ts';
 import type { DisplayedRun } from '../../run/common/run-progress.type.ts';
 import type { RunEntry } from '../../run/common/run.type.ts';
 import { displayRunOf } from '../../run/utils/run-display.util.ts';
 import { isRunnableTask, isVisibleTask } from '../../tree/utils/task-filter.util.ts';
 import type { AtomFold, GraphListing } from '../common/graph-atom.type.ts';
 import type { ClockedRuns, RunSources } from '../common/graph.type.ts';
+import { atomFoldOf } from './graph-atoms.util.ts';
+import { withElapsedOf } from './graph-run-clock.util.ts';
 
 type VisibleTask = { readonly packageName: string; readonly task: TaskNode };
 

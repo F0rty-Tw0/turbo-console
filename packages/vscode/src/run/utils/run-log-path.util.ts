@@ -1,8 +1,8 @@
 import { join } from 'node:path';
 
-import { runLogDirOf } from './run-log-dir.util.ts';
 import { RUN_LOG_DIR_PARTS } from '../common/run-log-tail.const.ts';
 import type { RunLogPath } from '../common/run-log-tail.type.ts';
+import { runLogDirOf } from './run-log-dir.util.ts';
 
 /** The log path of the run of `root` launched at `launchedAt`; `id` tells apart two windows launching in one millisecond. */
 export const runLogPathOf = (root: string, launchedAt: number, id: string): RunLogPath => {

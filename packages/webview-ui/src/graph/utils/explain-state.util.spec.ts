@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { explainPlanOf, explainStateOf, isReplyFor } from './explain-state.util.ts';
 import type { EdgeImportsResult, GraphEdgeImportsMessage } from '../../bridge/common/graph-imports.type.ts';
 import type {
   EdgeExplainResult,
@@ -13,6 +12,7 @@ import type { ExplainPlan } from '../common/graph-details.type.ts';
 import type { Inspection } from '../common/inspection.type.ts';
 import { MANIFEST_ENTRY_STUB } from '../test/stubs/manifest-entry.stub.ts';
 import { importsReplyOf } from '../test/utils/imports-reply.spec.util.ts';
+import { explainPlanOf, explainStateOf, isReplyFor } from './explain-state.util.ts';
 
 const FILE = 'a/package.json';
 

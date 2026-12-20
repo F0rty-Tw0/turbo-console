@@ -1,4 +1,3 @@
-import { actionButton, leadOf, markOf, nameButton, viewBase } from './details-parts.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { TraceDetails } from '../common/details-view.type.ts';
 import {
@@ -12,6 +11,7 @@ import {
 import type { TraceStepModel, TraceViewModel } from '../common/details.type.ts';
 import { showLabelOf } from '../utils/controls-text.util.ts';
 import { traceSummaryOf } from '../utils/details-text.util.ts';
+import { actionButton, leadOf, markOf, nameButton, viewBase } from './details-parts.ts';
 
 /** A ghost: the hidden package's name, its hidden mark, and Show when the filters can bring it back. */
 const ghostRow = (row: HTMLElement, step: TraceStepModel): void => {

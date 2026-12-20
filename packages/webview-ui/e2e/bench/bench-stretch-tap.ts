@@ -1,9 +1,9 @@
+import { GraphAtoms } from '../pages/graph-atoms.po.ts';
 import { recordNote } from './bench-record.ts';
 import type { BenchSession } from './common/bench.type.ts';
 import { MAX_TAP_ATTEMPTS, TAP_SETTLE_MS } from './common/stretch.const.ts';
 import { isPollTimeout } from './utils/poll-timeout.util.ts';
 import { tapNoteOf } from './utils/stretch-note.util.ts';
-import { GraphAtoms } from '../pages/graph-atoms.po.ts';
 
 /** The group's box is `isDrawn` within `TAP_SETTLE_MS`; any error other than that poll timing out is rethrown. */
 const hasSettledAs = async (atoms: GraphAtoms, id: string, isDrawn: boolean): Promise<boolean> => {

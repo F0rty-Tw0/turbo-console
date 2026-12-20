@@ -1,8 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphFrames } from './graph-frames.ts';
-import { GraphPackageSide } from './graph-package-side.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { PackageSideDepsMock } from '../test/common/graph-package-side.type.ts';
 import { packageSideDepsMock } from '../test/mocks/graph-package-side.mock.ts';
 import { SAVED_FLAT_STUB } from '../test/stubs/graph-layouts.stub.ts';
@@ -15,6 +12,9 @@ import {
   ROOT_SIZE_TEXTS_STUB
 } from '../test/stubs/scope-labels.stub.ts';
 import { settled, stubPackageSideGlobals } from '../test/utils/graph-package-side.spec.util.ts';
+import { GraphFrames } from './graph-frames.ts';
+import { GraphPackageSide } from './graph-package-side.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 type RelabelSide = {
   readonly side: GraphPackageSide;

@@ -1,14 +1,14 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphModulesPage } from './graph-modules.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { Position, Positions } from '../../src/bridge/common/graph-state.type.ts';
 import { NEXT_FRAME } from '../common/graph.const.ts';
 import type { Camera } from '../common/graph.type.ts';
 import { moduleOverlapsOf } from '../test/utils/graph-module-overlaps.spec.util.ts';
 import { centresOf } from '../test/utils/graph-positions.spec.util.ts';
 import { positionsPosted, readPosted } from '../test/utils/graph-posted.spec.util.ts';
+import { GraphModulesPage } from './graph-modules.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 const NO_PAN: Position = { x: 0, y: 0 };
 

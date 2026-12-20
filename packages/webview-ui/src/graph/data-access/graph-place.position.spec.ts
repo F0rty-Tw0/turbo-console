@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { positionOf } from './graph-place.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
+import { positionOf } from './graph-place.ts';
 
 const A_AT: Position = { x: 10, y: 20 };
 

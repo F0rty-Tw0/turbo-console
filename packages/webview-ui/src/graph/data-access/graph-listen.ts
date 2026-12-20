@@ -1,12 +1,12 @@
 import type { Core, EventObject, EventObjectEdge, EventObjectNode, NodeSingular } from 'cytoscape';
 
-import { packageNodes } from './graph-boxes.ts';
-import { containerPainterOf, listenCursor } from './graph-cursor.ts';
-import { centresOf } from './graph-place.ts';
 import type { GraphDrag, GraphViewHandlers } from '../common/graph-page.type.ts';
 import { FOLDER_LINK_ID_PREFIX, GHOST_CLASS } from '../common/graph.const.ts';
 import { folderOfElementId } from '../utils/folder-id.util.ts';
 import { tapPairOf } from '../utils/tap-pair.util.ts';
+import { packageNodes } from './graph-boxes.ts';
+import { containerPainterOf, listenCursor } from './graph-cursor.ts';
+import { centresOf } from './graph-place.ts';
 
 const nodeName = (event: EventObjectNode): string => event.target.id();
 

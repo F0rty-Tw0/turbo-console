@@ -1,13 +1,13 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { childRowsOf } from './node-rows.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { TreeNode } from '../common/tree-node.type.ts';
 import type { TreeRow } from '../common/tree-row.type.ts';
 import { ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { childRowsOf } from './node-rows.util.ts';
 
 const ROOT_PACKAGE_NODE: TreeNode = { kind: 'pkg', id: 'pkg:/ws\0//', root: '/ws', key: '//', packageName: '//' };
 

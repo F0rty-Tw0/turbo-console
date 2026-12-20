@@ -1,10 +1,24 @@
 import type { TaskDefinition } from '@turbo-console/core';
 
+import type { PackageDetails, TaskCard } from '../src/bridge/common/details-state.type.ts';
 import type { FactPlacement } from './common/playwright.type.ts';
 import { test } from './details.fixture.ts';
 import { PACKAGE_DETAILS_STUB, RUNNING_RUN_VIEW_STUB, TASK_CARD_STUB, TASK_DEFINITION_STUB } from './test/stubs/details-state.stub.ts';
 import { packageWithTasks, taskNames } from './test/utils/details-state.spec.util.ts';
-import type { PackageDetails, TaskCard } from '../src/bridge/common/details-state.type.ts';
+
+type IconButtonCase = {
+  readonly label: string;
+  readonly title: string;
+  readonly fontLoadingTitle: string;
+};
+
+type FactPlacementCase = {
+  readonly width: number;
+  readonly placement: FactPlacement;
+  readonly title: string;
+  readonly widthStep: string;
+  readonly placementStep: string;
+};
 
 const MONO_FONT = 'TC Mono Test';
 
@@ -20,13 +34,37 @@ const RED = 'rgb(255, 0, 0)';
 const GREEN = 'rgb(0, 255, 0)';
 
 /** Copy and Show in task graph sit beside Run on every card; Refresh, Open package.json, Focus on graph and Show modules sit in the page header. */
-const ICON_BUTTON_LABELS = [
-  'Copy command for build',
-  'Show in task graph: build',
-  'Refresh',
-  'Open package.json',
-  'Focus on graph',
-  'Show modules'
+const ICON_BUTTONS: IconButtonCase[] = [
+  {
+    label: 'Copy command for build',
+    title: 'GIVEN the Copy command for build icon button, its hit area is at least 24 × 24',
+    fontLoadingTitle: 'GIVEN the Copy command for build icon button while the codicon font loads, its hit area is at least 24 × 24'
+  },
+  {
+    label: 'Show in task graph: build',
+    title: 'GIVEN the Show in task graph: build icon button, its hit area is at least 24 × 24',
+    fontLoadingTitle: 'GIVEN the Show in task graph: build icon button while the codicon font loads, its hit area is at least 24 × 24'
+  },
+  {
+    label: 'Refresh',
+    title: 'GIVEN the Refresh icon button, its hit area is at least 24 × 24',
+    fontLoadingTitle: 'GIVEN the Refresh icon button while the codicon font loads, its hit area is at least 24 × 24'
+  },
+  {
+    label: 'Open package.json',
+    title: 'GIVEN the Open package.json icon button, its hit area is at least 24 × 24',
+    fontLoadingTitle: 'GIVEN the Open package.json icon button while the codicon font loads, its hit area is at least 24 × 24'
+  },
+  {
+    label: 'Focus on graph',
+    title: 'GIVEN the Focus on graph icon button, its hit area is at least 24 × 24',
+    fontLoadingTitle: 'GIVEN the Focus on graph icon button while the codicon font loads, its hit area is at least 24 × 24'
+  },
+  {
+    label: 'Show modules',
+    title: 'GIVEN the Show modules icon button, its hit area is at least 24 × 24',
+    fontLoadingTitle: 'GIVEN the Show modules icon button while the codicon font loads, its hit area is at least 24 × 24'
+  }
 ];
 
 const LONG_TITLE = 'a-thirty-character-task-name-x';
@@ -67,10 +105,22 @@ const CHIP_STATE: PackageDetails = { ...PACKAGE_DETAILS_STUB, tasks: [NOT_CACHEA
 
 const TWO_CARDS_STATE = packageWithTasks(taskNames(2));
 
-/** [viewport width, where a fact's value sits]: the facts go to one column below a 22em card. */
-const FACT_PLACEMENTS: [number, FactPlacement][] = [
-  [1100, 'beside'],
-  [320, 'below']
+/** Where a fact's value sits at a viewport width: the facts go to one column below a 22em card. */
+const FACT_PLACEMENTS: FactPlacementCase[] = [
+  {
+    width: 1100,
+    placement: 'beside',
+    title: "GIVEN a card at 1100 px, a fact's value sits beside its term",
+    widthStep: 'WHEN the page is 1100 px wide',
+    placementStep: 'THEN the Cache value sits beside its term'
+  },
+  {
+    width: 320,
+    placement: 'below',
+    title: "GIVEN a card at 320 px, a fact's value sits below its term",
+    widthStep: 'WHEN the page is 320 px wide',
+    placementStep: 'THEN the Cache value sits below its term'
+  }
 ];
 
 test.describe('FEATURE: package details page, layout and theme', () => {
@@ -94,18 +144,15 @@ test.describe('FEATURE: package details page, layout and theme', () => {
     await test.step('AND the body uses the UI font only', async (): Promise<void> => pageLayout.expectBodyFont(SANS_FONT, MONO_FONT));
   });
 
-  for (const label of ICON_BUTTON_LABELS) {
-    test(`GIVEN the ${label} icon button, its hit area is at least 24 × 24`, async ({ detailsPage, pageLayout }): Promise<void> => {
+  for (const { label, title, fontLoadingTitle } of ICON_BUTTONS) {
+    test(title, async ({ detailsPage, pageLayout }): Promise<void> => {
       await test.step('WHEN the page shows the state', async (): Promise<void> => detailsPage.open(PACKAGE_DETAILS_STUB));
 
       await test.step('THEN the button box is at least 24 px each way', async (): Promise<void> =>
         pageLayout.expectHitArea(label, 24));
     });
 
-    test(`GIVEN the ${label} icon button while the codicon font loads, its hit area is at least 24 × 24`, async ({
-      detailsPage,
-      pageLayout
-    }): Promise<void> => {
+    test(fontLoadingTitle, async ({ detailsPage, pageLayout }): Promise<void> => {
       await test.step('WHEN the codicon font never arrives', (): void => detailsPage.holdCodiconFont());
 
       await test.step('AND the page shows the state', async (): Promise<void> => detailsPage.open(PACKAGE_DETAILS_STUB));
@@ -132,17 +179,13 @@ test.describe('FEATURE: package details page, layout and theme', () => {
     await test.step('THEN each card has a row of its own', async (): Promise<void> => pageLayout.expectCardsStacked());
   });
 
-  for (const [width, placement] of FACT_PLACEMENTS) {
-    test(`GIVEN a card at ${width} px, a fact's value sits ${placement} its term`, async ({
-      detailsPage,
-      pageLayout
-    }): Promise<void> => {
-      await test.step(`WHEN the page is ${width} px wide`, async (): Promise<void> => detailsPage.narrow(width));
+  for (const { width, placement, title, widthStep, placementStep } of FACT_PLACEMENTS) {
+    test(title, async ({ detailsPage, pageLayout }): Promise<void> => {
+      await test.step(widthStep, async (): Promise<void> => detailsPage.narrow(width));
 
       await test.step('AND the page shows the state', async (): Promise<void> => detailsPage.open(PACKAGE_DETAILS_STUB));
 
-      await test.step(`THEN the Cache value sits ${placement} its term`, async (): Promise<void> =>
-        pageLayout.card('build').expectFactPlacement('Cache', placement));
+      await test.step(placementStep, async (): Promise<void> => pageLayout.card('build').expectFactPlacement('Cache', placement));
     });
   }
 

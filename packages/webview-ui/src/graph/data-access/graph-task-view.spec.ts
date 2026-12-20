@@ -2,8 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { probeStateOf } from './graph-probe-state.ts';
-import { createTaskCanvas } from './graph-task-view.ts';
 import type { GraphAtomCounts } from '../../bridge/common/graph-atoms-message.type.ts';
 import type { GraphTask, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { ROOT_TASKS_TITLE } from '../common/graph-task.const.ts';
@@ -13,6 +11,8 @@ import { NAMING_STUB } from '../test/stubs/graph-task.stub.ts';
 import { canvasNodeOf } from '../test/utils/canvas-elements.spec.util.ts';
 import { taskOf } from '../test/utils/shown-set.spec.util.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
+import { probeStateOf } from './graph-probe-state.ts';
+import { createTaskCanvas } from './graph-task-view.ts';
 
 const NODE_SIZE: NodeSize = { width: 80, height: 32 };
 

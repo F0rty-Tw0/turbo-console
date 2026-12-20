@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
-import { descriptionIfAny } from './prediction-scene.spec.util.ts';
-import { countTurboSpawns } from './spawn-counter.spec.util.ts';
-import { sleep, step, waitFor } from './suite-env.spec.util.ts';
-import { packageNodes } from './tree-polish-tree.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
 import { HIDE_PREDICTION_COMMAND, PREDICTION_WORD_SET, QUIET_WINDOW_MS, SHOW_PREDICTION_COMMAND } from '../common/prediction.const.ts';
 import { PERSISTENT_ROOT_ID, SINGLE_TASK_IDS } from '../common/single-package.const.ts';
+import { descriptionIfAny } from './prediction-scene.spec.util.ts';
+import { countTurboSpawns } from './spawn-counter.spec.util.ts';
+import { sleep, step, waitFor } from './suite-env.spec.util.ts';
+import { packageNodes } from './tree-polish-tree.spec.util.ts';
 
 const SINGLE_PACKAGE_ARG = '--single-package';
 

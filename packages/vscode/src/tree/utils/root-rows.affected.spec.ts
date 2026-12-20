@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { rootNodeRow, rootRowOf } from './root-rows.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
 import type { AffectedStatus, AffectedView, SharedAffected } from '../common/affected.type.ts';
@@ -8,6 +7,7 @@ import type { RowContext } from '../common/tree-node.type.ts';
 import { AFFECTED_VIEW_STUB } from '../test/stubs/affected-view.stub.ts';
 import { ROOT_FOLDER_STUB, ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
 import { modelViewWith, rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { rootNodeRow, rootRowOf } from './root-rows.util.ts';
 
 const OTHER_FOLDER: RootFolder = { root: '/other', name: 'other' };
 

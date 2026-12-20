@@ -6,6 +6,9 @@ import { setTimeout } from 'node:timers/promises';
 import { PRESETS } from '@turbo-console/repo-gen';
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
+import { turboRunArgs } from '../../run-args/utils/run-args.util.ts';
+import type { TaskNode } from '../../workspace/common/workspace-model.type.ts';
+import { errnoCode } from '../errors/utils/errno.util.ts';
 import { runSummarySchema } from './common/run-summary.schema.ts';
 import type { RunSummary, TurboResult } from './common/turbo.type.ts';
 import { runTurbo } from './data-access/run-turbo.ts';
@@ -14,9 +17,6 @@ import { fixtureHook } from './test/utils/fixture-hook.spec.util.ts';
 import { leafPackage } from './test/utils/manifest.spec.util.ts';
 import { isAlive } from './test/utils/process.spec.util.ts';
 import { optionalKeyPaths } from './test/utils/schema-strictness.spec.util.ts';
-import { turboRunArgs } from '../../run-args/utils/run-args.util.ts';
-import type { TaskNode } from '../../workspace/common/workspace-model.type.ts';
-import { errnoCode } from '../errors/utils/errno.util.ts';
 
 const TURBO = devTurboPath();
 
@@ -85,6 +85,15 @@ const waitForHangPid = async (packageDir: string): Promise<number | undefined> =
   }
 
   return pid;
+};
+
+/** Whether the hanging build still runs; a missing pid counts as stopped, with a warning. */
+const isHangStillAlive = (pid: number | undefined): boolean => {
+  if (pid !== undefined) return isAlive(pid);
+
+  console.warn(`hang test: no pid in ${HANG_PID_FILE} after ${HANG_PID_WAIT_MS} ms; the build never started or was stopped first`);
+
+  return false;
 };
 
 /** The JSON of the one run summary in `dir`; throws unless exactly one exists, so a stale summary cannot be read. */
@@ -220,13 +229,7 @@ describe('FEATURE: turbo run summary contract on generated fixtures', () => {
       const elapsedMs = performance.now() - startedAt;
       const hangPid = await waitForHangPid(leafDir);
       // runTurbo rejects only after turbo has exited, and turbo stops the build before it exits (W2).
-      const isHangAlive = hangPid !== undefined && isAlive(hangPid);
-
-      if (hangPid === undefined) {
-        console.warn(
-          `hang test: no pid in ${HANG_PID_FILE} after ${HANG_PID_WAIT_MS} ms; the build never started or was stopped first`
-        );
-      }
+      const isHangAlive = isHangStillAlive(hangPid);
 
       expect(isHangAlive).toBe(false);
       expect(elapsedMs).toBeLessThan(TIMEOUT_MS + 5000);

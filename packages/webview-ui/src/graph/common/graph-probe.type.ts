@@ -1,7 +1,7 @@
+import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { ProbeLabelFit } from './graph-probe-label.type.ts';
 import type { ProbeExport, ProbeRect, ProbeTitle } from './graph-probe-titles.type.ts';
 import type { Inspection } from './inspection.type.ts';
-import type { Position } from '../../bridge/common/graph-state.type.ts';
 
 export type ProbeState = 'selected' | 'highlighted' | 'dimmed' | 'normal';
 
@@ -111,9 +111,8 @@ export type ProbeFolderLink = {
 
 export type LayoutEngine = 'elk' | 'cache' | 'fallback';
 
-/** What the e2e tests read from the page; exposed only when `window.tcGraphProbeWanted === true` before `main.js` runs. */
-// eslint-disable-next-line local/no-inline-object-types -- `ProbeExport` joins the literal here because this file is at its line cap
-export type GraphProbe = {
+/** What the probe itself reads from the page; the export reads come from `ProbeExport`. */
+type PageReads = {
   readonly nodes: () => ProbeNode[];
   readonly edges: () => ProbeEdge[];
   /** Node `id`'s label against its box, `null` when there is no such node; the only read that runs `boundingBox()` on a task node; `nodes()` never does. */
@@ -176,7 +175,10 @@ export type GraphProbe = {
   readonly pickingBuiltMs: () => number | null;
   /** From a `trace` inspection being set, before its path is walked, to its view shown; `null` until one is. */
   readonly traceMs: () => number | null;
-} & ProbeExport;
+};
+
+/** What the e2e tests read from the page; exposed only when `window.tcGraphProbeWanted === true` before `main.js` runs. */
+export type GraphProbe = PageReads & ProbeExport;
 
 /** The probe facts only the page controller knows. */
 export type ProbeFacts = Pick<

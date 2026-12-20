@@ -1,10 +1,10 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { CardLayout } from './card-layout.po.ts';
 import type { ElementRect } from '../common/playwright.type.ts';
 import { CODICON_STATUS } from '../common/shell.const.ts';
 import { readRect } from '../test/utils/element-rect.spec.util.ts';
+import { CardLayout } from './card-layout.po.ts';
 
 type ThemeVars = Record<string, string>;
 

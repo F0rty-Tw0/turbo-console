@@ -2,11 +2,11 @@ import { isDeepStrictEqual } from 'node:util';
 
 import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 
-import { diffModels } from './model-diff.util.ts';
-import { isShownPackage } from './model-view.util.ts';
 import type { RootChange } from '../../roots/common/coordinator.type.ts';
 import type { LiveIds } from '../../run/common/run.type.ts';
 import type { RefreshTarget } from '../common/tree-node.type.ts';
+import { diffModels } from './model-diff.util.ts';
+import { isShownPackage } from './model-view.util.ts';
 
 const shownNamesOf = (model: WorkspaceModel, scriptsShown: boolean, liveOfRoot: ReadonlySet<string>): string[] => {
   const isShown = (pkg: PackageNode): boolean => isShownPackage(pkg, scriptsShown, liveOfRoot);

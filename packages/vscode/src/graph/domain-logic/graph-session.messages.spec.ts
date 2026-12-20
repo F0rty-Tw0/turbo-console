@@ -2,7 +2,6 @@ import { join } from 'node:path';
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { GraphSession } from './graph-session.ts';
 import type { LoadedModel } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -20,6 +19,7 @@ import {
 } from '../test/stubs/graph-model.stub.ts';
 import { feedsOf } from '../test/utils/graph-feeds.spec.util.ts';
 import { lastStateOf, portsWith, positionsOf, postedOf } from '../test/utils/graph-session.spec.util.ts';
+import { GraphSession } from './graph-session.ts';
 
 type ShownSession = {
   readonly session: GraphSession;

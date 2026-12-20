@@ -1,7 +1,6 @@
 import type { StylesheetJson } from 'cytoscape';
 import { describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
 import { RUN_STATES } from '../../bridge/common/graph-message.const.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import { FLOW_EDGE_LIMIT } from '../common/flow.const.ts';
@@ -13,6 +12,7 @@ import { flowPenMock } from '../test/mocks/graph-flow-pen.mock.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { SELECTION_COLORS_STUB, THEME_COLORS_STUB } from '../test/stubs/theme-colors.stub.ts';
 import { drawFlow } from '../utils/flow-draw.util.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 const COLORS = THEME_COLORS_STUB;
 

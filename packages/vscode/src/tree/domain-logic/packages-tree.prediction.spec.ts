@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { PackagesTree } from './packages-tree.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
@@ -14,6 +13,7 @@ import { ROOT_FOLDER_STUB } from '../test/stubs/root-state.stub.ts';
 import { TREE_NODE_STUB } from '../test/stubs/tree-node.stub.ts';
 import { loadedWith, packageNamed } from '../test/utils/tree-model.spec.util.ts';
 import { SCRIPTS_HIDDEN_PORTS } from '../test/utils/tree-ports.spec.util.ts';
+import { PackagesTree } from './packages-tree.ts';
 
 describe('FEATURE: packages tree cache prediction feed', () => {
   let shared: SharedPredictionFake;

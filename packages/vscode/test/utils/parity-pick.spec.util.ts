@@ -1,11 +1,11 @@
 import * as vscode from 'vscode';
 
-import { driveCommand } from './quick-input-drive.spec.util.ts';
-import { sleep } from './suite-env.spec.util.ts';
-import { manifestTree } from './tree-walk.spec.util.ts';
 import type { ShownManifest, ShownPackage } from '../common/launch.type.ts';
 import { BUILD_TASK } from '../common/parity.const.ts';
 import type { PickStep } from '../common/parity.type.ts';
+import { driveCommand } from './quick-input-drive.spec.util.ts';
+import { sleep } from './suite-env.spec.util.ts';
+import { manifestTree } from './tree-walk.spec.util.ts';
 
 /** Spec §5.3 case 8: how long a quick pick gets to open before the suite sends it a key. */
 const PICK_OPEN_MS = 200;

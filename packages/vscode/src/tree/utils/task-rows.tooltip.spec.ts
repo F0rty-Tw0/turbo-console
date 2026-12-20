@@ -1,11 +1,11 @@
 import type { PackageNode, RunExtras, RunMatch, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { taskRowOf } from './task-rows.util.ts';
 import type { RunEntry, RunLookup } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import { PACKAGE_NODE_STUB, ROW_SCOPE_STUB, TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { taskRowOf } from './task-rows.util.ts';
 
 const LAUNCHED_AT = 1_699_999_990_000;
 const STARTED = 'Started: 2023-11-14T22:13:10.000Z';

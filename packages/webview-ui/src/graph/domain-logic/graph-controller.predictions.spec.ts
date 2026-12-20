@@ -1,7 +1,6 @@
 import cytoscape from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createGraphController } from './graph-controller.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
 import type { TaskDrawing } from '../common/task-canvas.type.ts';
@@ -11,6 +10,7 @@ import { packageSideDepsMock } from '../test/mocks/graph-package-side.mock.ts';
 import { NAMING_STUB, SINGLE_TASK_STATE_STUB } from '../test/stubs/graph-task.stub.ts';
 import { stubPackageSideGlobals } from '../test/utils/graph-package-side.spec.util.ts';
 import { taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { createGraphController } from './graph-controller.ts';
 
 const RUNS = { '//#build': 'passed' };
 

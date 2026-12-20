@@ -1,6 +1,6 @@
-import { median } from './median.util.ts';
 import { NS_PER_MS } from '../common/bench.const.ts';
 import type { BenchComparison, BenchResult, ComparisonRow, ReducedResult } from '../common/bench.type.ts';
+import { median } from './median.util.ts';
 
 type RunGroup = {
   readonly medians: number[];

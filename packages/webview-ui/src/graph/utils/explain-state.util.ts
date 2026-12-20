@@ -1,9 +1,9 @@
-import { excerptRowsOf } from './excerpt.util.ts';
 import type { EdgeExplainResult, ManifestEntry } from '../../bridge/common/graph-message.type.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { ExplainState, MissingExplain } from '../common/details.type.ts';
 import type { ExplainPlan } from '../common/graph-details.type.ts';
 import type { Inspection } from '../common/inspection.type.ts';
+import { excerptRowsOf } from './excerpt.util.ts';
 
 /** What the explain block shows for a host reply about the link to `target`. */
 export const explainStateOf = (result: EdgeExplainResult, target: string): ExplainState => {

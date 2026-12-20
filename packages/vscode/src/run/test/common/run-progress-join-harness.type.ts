@@ -1,6 +1,5 @@
 import type { MockInstance } from 'vitest';
 
-import type { FakeRunLogTail } from './run-log-tail-fake.type.ts';
 import type {
   DependenciesOf,
   ProgressChanges,
@@ -10,6 +9,7 @@ import type {
   ProgressRuns
 } from '../../common/run-progress.type.ts';
 import type { RunDefinition, RunEntry, Runs } from '../../common/run.type.ts';
+import type { FakeRunLogTail } from './run-log-tail-fake.type.ts';
 
 type StoreCalls = {
   readonly requestStop: (definition: RunDefinition) => void;

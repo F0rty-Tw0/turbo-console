@@ -1,7 +1,7 @@
-import { drawableEdges } from './closure.util.ts';
-import { labelsOf } from './package-label.util.ts';
 import type { GraphReady } from '../../bridge/common/graph-state.type.ts';
 import type { DrawnGraph } from '../common/graph-page.type.ts';
+import { drawableEdges } from './closure.util.ts';
+import { labelsOf } from './package-label.util.ts';
 
 /**
  * The page's view of a ready state: package names for the layout, the records for the controls, only edges between

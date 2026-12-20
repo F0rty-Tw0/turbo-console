@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { enterActionOf, entryCellOf, firstSelectableOf } from './list-keys.util.ts';
 import type { CellAt, Column, ListLine } from '../common/roving.type.ts';
+import { enterActionOf, entryCellOf, firstSelectableOf } from './list-keys.util.ts';
 
 const HEADER_FLAT: ListLine = { kind: 'header', columns: ['check'] };
 

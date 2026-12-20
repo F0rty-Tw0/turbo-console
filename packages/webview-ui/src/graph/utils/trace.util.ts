@@ -1,7 +1,7 @@
-import { edgeIdOf } from './edge-id.util.ts';
-import { walkFrom } from './walk.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { TraceDirection, TraceResult } from '../common/trace.type.ts';
+import { edgeIdOf } from './edge-id.util.ts';
+import { walkFrom } from './walk.util.ts';
 
 const shortestPath = (edges: GraphEdge[], first: string, last: string): string[] | null => {
   const walk = walkFrom(edges, first, 'dependencies');

@@ -1,5 +1,5 @@
-import type { BenchRowDef } from './bench.type.ts';
 import type { GraphOptions } from '../../common/graph.type.ts';
+import type { BenchRowDef } from './bench.type.ts';
 
 type BenchRowKey =
   | 'openCold'

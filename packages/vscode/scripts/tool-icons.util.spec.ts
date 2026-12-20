@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { TOOL_ICON_PREFIX } from '@turbo-console/webview-ui';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { TOOLS } from '../src/tool/common/tool.const.ts';
+import type { ToolGlyph, ToolSpec } from '../src/tool/common/tool.type.ts';
 import { MIT_LICENSE_TEXT } from './mit-license.const.ts';
 import {
   createdOf,
@@ -20,8 +22,6 @@ import {
 } from './test/utils/sfnt.spec.util.ts';
 import { iconsOf, packageRootOf, versionOf } from './tool-icons-source.util.ts';
 import { GLYPH_PADDING, buildToolIcons, paddedSvg } from './tool-icons.util.ts';
-import { TOOLS } from '../src/tool/common/tool.const.ts';
-import type { ToolGlyph, ToolSpec } from '../src/tool/common/tool.type.ts';
 
 const FILE_NAMES = [
   'SIMPLE-ICONS-DISCLAIMER.md',

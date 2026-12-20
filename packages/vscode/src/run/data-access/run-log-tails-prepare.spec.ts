@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { RunLogTails } from './run-log-tails.ts';
 import type { RunLogPorts } from '../common/run-log-tail.type.ts';
 import { ROOT_OTHER, ROOT_WS } from '../test/common/run-log-tails.const.ts';
 import { fakeLogFs } from '../test/utils/run-log-fs.spec.util.ts';
 import { runLogDirOf } from '../utils/run-log-dir.util.ts';
 import { runLogDirErrorText } from '../utils/run-text.util.ts';
+import { RunLogTails } from './run-log-tails.ts';
 
 const DIR_WS = runLogDirOf(ROOT_WS);
 const DIR_OTHER = runLogDirOf(ROOT_OTHER);

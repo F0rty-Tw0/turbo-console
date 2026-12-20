@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { ownerTextOf } from './owner-text.util.ts';
 import { ROOT_TASKS_TITLE } from '../common/graph-task.const.ts';
+import { ownerTextOf } from './owner-text.util.ts';
 
 const LABELS: ReadonlyMap<string, string> = new Map([['@org/x', 'x']]);
 

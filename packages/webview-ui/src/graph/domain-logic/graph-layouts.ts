@@ -1,7 +1,3 @@
-import { keepDrag, noticeOf, showNotice, tidyLayout } from './graph-layout-actions.ts';
-import { GraphLayoutRuns } from './graph-layout-runs.ts';
-import { GraphLayoutSnapshots } from './graph-layout-snapshots.ts';
-import { postLayout } from './layout-post.ts';
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { GraphReady, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
@@ -12,6 +8,10 @@ import type { LayoutResult } from '../common/layout.type.ts';
 import { modeGroupsOf } from '../utils/folder-group.util.ts';
 import { freshViewStateOf } from '../utils/fresh-view-state.util.ts';
 import { arrivalOf, groupingOf, progressNoticeOf, switchPlanOf } from '../utils/layout-plan.util.ts';
+import { keepDrag, noticeOf, showNotice, tidyLayout } from './graph-layout-actions.ts';
+import { GraphLayoutRuns } from './graph-layout-runs.ts';
+import { GraphLayoutSnapshots } from './graph-layout-snapshots.ts';
+import { postLayout } from './layout-post.ts';
 
 /**
  * The flat and the grouped layout of the drawn hash: a snapshot and an engine per mode, the checkbox's mode and the

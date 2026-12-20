@@ -1,8 +1,8 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { NODE_SIZE_STUB } from './node-size.stub.ts';
 import { WRAPPER_ID_PREFIX } from '../../common/graph.const.ts';
 import { elkEdgeOf } from '../../utils/elk-grouped-graph.util.ts';
+import { NODE_SIZE_STUB } from './node-size.stub.ts';
 
 const LEAF_A: ElkNode = { id: 'a', ...NODE_SIZE_STUB };
 

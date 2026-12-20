@@ -1,10 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { folderTitleOf } from './controls-text.util.ts';
-import { folderIdOf } from './folder-id.util.ts';
-import { nodeSizeOf } from './node-size.util.ts';
-import { scriptsBoxIdOf } from './task-compound.util.ts';
-import { titleWidthsOf } from './task-title-width.util.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import { ROOT_TASKS_TITLE, TITLE_WHOLE_SLACK_PX } from '../common/graph-task.const.ts';
 import type { TaskLayoutRequest, TaskNaming } from '../common/graph-task.type.ts';
@@ -12,6 +7,11 @@ import { NODE_PADDING_X } from '../common/graph.const.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
 import { NAMING_STUB } from '../test/stubs/graph-task.stub.ts';
 import { scriptOf, taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { folderTitleOf } from './controls-text.util.ts';
+import { folderIdOf } from './folder-id.util.ts';
+import { nodeSizeOf } from './node-size.util.ts';
+import { scriptsBoxIdOf } from './task-compound.util.ts';
+import { titleWidthsOf } from './task-title-width.util.ts';
 
 type TitleRequest = Pick<TaskLayoutRequest, 'tasks' | 'shown' | 'naming'>;
 

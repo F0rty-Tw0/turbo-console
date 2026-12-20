@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { TreeVisibility } from './tree-visibility.ts';
 import { describedViewOf, visibleViewFake } from '../test/utils/ticker-fakes.spec.util.ts';
+import { TreeVisibility } from './tree-visibility.ts';
 
 describe('FEATURE: tree visibility', () => {
   describe('GIVEN no view was bound (untrusted workspace)', () => {

@@ -1,8 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConfigurationChangeEvent, Disposable } from 'vscode';
 
-import { watchIcons } from './icons-setting.ts';
-import { registerTree } from './register-tree.ts';
 import type { Session } from '../../roots/common/coordinator.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import type { Output } from '../../shared/common/output.type.ts';
@@ -14,6 +12,8 @@ import type { PackagesTreeApi } from '../common/tree-node.type.ts';
 import { iconThemeProbeMock } from '../test/mocks/icon-theme-probe.mock.ts';
 import { packagesTreeApiMock } from '../test/mocks/packages-tree-api.mock.ts';
 import { SHARED_AFFECTED_STUB } from '../test/stubs/shared-affected.stub.ts';
+import { watchIcons } from './icons-setting.ts';
+import { registerTree } from './register-tree.ts';
 
 type SettingsListener = (event: ConfigurationChangeEvent) => void;
 

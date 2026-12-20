@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { collapsedIdOf, folderIdOf } from './folder-id.util.ts';
-import { anchorsOf, joinedBoxOf, keepClearNamesOf, keepClearPanOf } from './keep-clear.util.ts';
 import type { Inspection } from '../common/inspection.type.ts';
 import type { AnchorBox } from '../common/keep-clear.type.ts';
+import { collapsedIdOf, folderIdOf } from './folder-id.util.ts';
+import { anchorsOf, joinedBoxOf, keepClearNamesOf, keepClearPanOf } from './keep-clear.util.ts';
 
 type KeepClearNamesRow = {
   readonly title: string;

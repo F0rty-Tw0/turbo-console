@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { dotOf, offsetOf, scaledOf, sumOf } from './vector.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
+import { dotOf, offsetOf, scaledOf, sumOf } from './vector.util.ts';
 
 const FIRST: Position = { x: 3, y: -4 };
 

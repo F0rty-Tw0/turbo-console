@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { tickerPortsOf } from './ticker-ports.ts';
 import type { PackagesTreeApi, RunningTasks } from '../common/tree-node.type.ts';
 import { packagesTreeApiMock } from '../test/mocks/packages-tree-api.mock.ts';
+import { tickerPortsOf } from './ticker-ports.ts';
 
 describe('FEATURE: ticker ports', () => {
   let tree: PackagesTreeApi;

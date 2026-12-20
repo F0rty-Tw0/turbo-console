@@ -1,13 +1,13 @@
 import type { Locator } from '@playwright/test';
 
-import { isInside, readRect } from './element-rect.spec.util.ts';
-import { nodeBoxOf } from './graph-geometry.spec.util.ts';
 import type { ProbeNode } from '../../../src/graph/common/graph-probe.type.ts';
 import { NODE_TOOLBAR_GAP_PX, SELECTED_BORDER_PX } from '../../../src/graph/common/graph.const.ts';
 import { folderFocusLabelOf, folderTitleOf } from '../../../src/graph/utils/controls-text.util.ts';
 import type { NodeToolbarSide, RowFrame } from '../../common/graph-folders.type.ts';
 import { WIDGET_BUTTON_PX, WIDGET_INSET_PX } from '../../common/graph.const.ts';
 import type { ElementRect, ViewportPoint } from '../../common/playwright.type.ts';
+import { isInside, readRect } from './element-rect.spec.util.ts';
+import { nodeBoxOf } from './graph-geometry.spec.util.ts';
 
 /** How far a widget may sit from where the layer should put it, in CSS pixels. */
 const PLACE_TOLERANCE_PX = 1;

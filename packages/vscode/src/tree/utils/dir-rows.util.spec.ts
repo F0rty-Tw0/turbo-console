@@ -1,13 +1,13 @@
 import type { PackageNode, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { dirRows } from './dir-rows.util.ts';
 import { DESCRIPTION_MAX, LABEL_MAX } from '../../shared/common/text.const.ts';
 import type { FolderDir } from '../common/folder-tree.type.ts';
 import type { IconSpec, RowInputs } from '../common/tree-row.type.ts';
 import { ROW_INPUTS_STUB } from '../test/stubs/tree-row.stub.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { modelViewWith } from '../test/utils/row-context.spec.util.ts';
+import { dirRows } from './dir-rows.util.ts';
 
 const BIDI = String.fromCodePoint(0x202e);
 

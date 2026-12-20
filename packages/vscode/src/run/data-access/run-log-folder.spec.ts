@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { prepareRunLogDir } from './run-log-folder.ts';
 import { ROOT_WS } from '../test/common/run-log-tails.const.ts';
 import { fakeLogFs } from '../test/utils/run-log-fs.spec.util.ts';
 import { runLogDirOf } from '../utils/run-log-dir.util.ts';
 import { runLogDirErrorText } from '../utils/run-text.util.ts';
+import { prepareRunLogDir } from './run-log-folder.ts';
 
 const DIR_WS = runLogDirOf(ROOT_WS);
 

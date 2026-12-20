@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import type { GraphReady, GraphRunsMessage, GraphTask } from '@turbo-console/webview-ui';
 import * as vscode from 'vscode';
 
+import { ALL_TASKS_COMMAND, GRAPH_COMMAND } from '../common/graph.const.ts';
+import { HIDE_PREDICTION_COMMAND, QUIET_WINDOW_MS, SHOW_PREDICTION_COMMAND } from '../common/prediction.const.ts';
+import type { PredictionScene } from '../common/prediction.type.ts';
 import { lastGraphState, lastPostedRuns, postedRunsAfter } from './graph-posted.spec.util.ts';
 import { filtersOf, packageOfTask, predictionRunsOf, taskWordOf } from './prediction-scene.spec.util.ts';
 import { closeGraph } from './prediction-spawn-cases.spec.util.ts';
 import { log, sleep, step, waitFor } from './suite-env.spec.util.ts';
-import { ALL_TASKS_COMMAND, GRAPH_COMMAND } from '../common/graph.const.ts';
-import { HIDE_PREDICTION_COMMAND, QUIET_WINDOW_MS, SHOW_PREDICTION_COMMAND } from '../common/prediction.const.ts';
-import type { PredictionScene } from '../common/prediction.type.ts';
 
 /** The graph word on the wire for each tree row word, written out here so a swapped host mapping fails. */
 const GRAPH_WORD_BY_TREE_WORD: Readonly<Record<string, string>> = { cached: 'cached', 'not cached': 'notCached', unknown: 'unknown' };

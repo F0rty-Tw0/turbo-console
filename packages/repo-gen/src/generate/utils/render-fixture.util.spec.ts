@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { planFixture, renderFixtureFiles } from './render-fixture.util.ts';
 import { PRESETS } from '../common/fixture.const.ts';
 import type { FixtureSpec } from '../common/fixture.type.ts';
+import { planFixture, renderFixtureFiles } from './render-fixture.util.ts';
 
 const TARGET_LIKE = PRESETS['target-like'];
 

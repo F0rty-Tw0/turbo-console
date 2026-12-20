@@ -2,7 +2,6 @@ import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 import type { GraphState } from '@turbo-console/webview-ui';
 import { describe, expect, it, vi } from 'vitest';
 
-import { isRequestMessage, requestHandledOf } from './graph-requests.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
 import type { SharedAtoms } from '../../tree/common/atom-load.type.ts';
@@ -22,6 +21,7 @@ import { GRAPH_SHOWN_STUB, GRAPH_STATE_STUB, NO_LAYOUT_CACHES_STUB } from '../te
 import { atomsFake, feedsOf, predictionFake, togglesOf } from '../test/utils/graph-feeds.spec.util.ts';
 import { smokeGroupTasksOf } from '../test/utils/graph-model.spec.util.ts';
 import { graphStateOf } from '../utils/graph-state.util.ts';
+import { isRequestMessage, requestHandledOf } from './graph-requests.ts';
 
 const ERROR_STATE: GraphState = { kind: 'error', message: 'failed' };
 const LOADING_STATE: GraphState = { kind: 'loading' };

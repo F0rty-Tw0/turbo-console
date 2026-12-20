@@ -1,11 +1,11 @@
-import { edgeIdOf } from './edge-id.util.ts';
-import { folderOfElementId } from './folder-id.util.ts';
-import { folderLinkOf, hasEnds } from './folder-links.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { FolderLink, FolderScene } from '../common/folder-scene.type.ts';
 import type { ProbeState } from '../common/graph-probe.type.ts';
 import { NORMAL_FOLDER_PAINT } from '../common/paint.const.ts';
 import type { FolderPaint, Paint } from '../common/paint.type.ts';
+import { edgeIdOf } from './edge-id.util.ts';
+import { folderOfElementId } from './folder-id.util.ts';
+import { folderLinkOf, hasEnds } from './folder-links.util.ts';
 
 type NodeState = (name: string) => ProbeState;
 

@@ -4,7 +4,6 @@ import type { AtomFile, PackageNode, TaskNode } from '@turbo-console/core';
 import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { registerOpenSpec } from './open-spec.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -19,6 +18,7 @@ import { PACKAGE_NODE_STUB, ROW_SCOPE_STUB, TASK_NODE_STUB } from '../test/stubs
 import { atomModelOf } from '../test/utils/atom-model.spec.util.ts';
 import { rowContextOf } from '../test/utils/row-context.spec.util.ts';
 import { fileRow } from '../utils/atom-rows.util.ts';
+import { registerOpenSpec } from './open-spec.ts';
 
 const FOLDER: RootFolder = { root: ROOT, name: 'ws' };
 

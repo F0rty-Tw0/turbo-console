@@ -2,14 +2,14 @@ import cytoscape from 'cytoscape';
 import type { BoundingBox12, Core, ElementDefinition, EventObject, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
-import { applyBoxFrames, refitBoxFrames, reframeBox, unframeBox } from './graph-task-frames.ts';
 import { BOX_FRAMED_CLASS, TASK_BOX_CLASS } from '../common/graph-task.const.ts';
 import { EXPORTING_CLASS } from '../common/graph.const.ts';
 import type { BoxFrame, BoxFrames } from '../common/layout.type.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { frameLineOf, sideErrorOf } from '../test/utils/box-frame.spec.util.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
+import { applyBoxFrames, refitBoxFrames, reframeBox, unframeBox } from './graph-task-frames.ts';
 
 const PRESET = { name: 'preset', fit: false };
 

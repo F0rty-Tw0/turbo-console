@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildModulesBar } from './modules-bar-elements.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
+import { buildModulesBar } from './modules-bar-elements.ts';
 
 const tagOf = (element: Element): string => element.tagName;
 

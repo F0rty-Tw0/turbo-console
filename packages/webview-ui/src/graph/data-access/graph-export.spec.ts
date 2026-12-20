@@ -1,13 +1,13 @@
 import type { Core, ExportStringOptions } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { setBoxes } from './graph-boxes.ts';
-import { exportImageOf } from './graph-export.ts';
 import type { GraphImage } from '../common/graph-image.type.ts';
 import { boxedCyMock } from '../test/mocks/folder-boxes.mock.ts';
 import { graphRendererMock } from '../test/mocks/graph-renderer.mock.ts';
 import { BOX_GROUPS_STUB, BOX_IDS_STUB } from '../test/stubs/folder-boxes.stub.ts';
 import { styleTextOf } from '../test/utils/folder-boxes.spec.util.ts';
+import { setBoxes } from './graph-boxes.ts';
+import { exportImageOf } from './graph-export.ts';
 
 const BG = '#1f1f1f';
 

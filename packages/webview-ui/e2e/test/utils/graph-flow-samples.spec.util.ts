@@ -1,7 +1,7 @@
-import { lineSegmentsOf } from './graph-geometry.spec.util.ts';
 import type { ProbeEdgeLine } from '../../../src/graph/common/graph-probe.type.ts';
 import type { EdgeSample } from '../../common/graph-flow.type.ts';
 import type { LinkEnds, ScreenClip, ViewportPoint } from '../../common/playwright.type.ts';
+import { lineSegmentsOf } from './graph-geometry.spec.util.ts';
 
 /** One 12 px dash cycle around a line's middle, a pixel apart. */
 const EDGE_STEPS = Array.from({ length: 13 }, (_, index: number): number => index - 6);

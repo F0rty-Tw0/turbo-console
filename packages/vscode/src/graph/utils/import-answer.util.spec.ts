@@ -3,7 +3,6 @@ import { ENTRY_TEXT_MAX } from '@turbo-console/webview-ui';
 import type { ImportKind, ImportLimit, ImportSite } from '@turbo-console/webview-ui';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import { answerImports } from './import-answer.util.ts';
 import { TARGET_NAME } from '../test/common/import-edge.const.ts';
 import { IMPORT_EDGE_STUB } from '../test/stubs/import-edge.stub.ts';
 import {
@@ -17,6 +16,7 @@ import {
   scannedFileOf,
   sourceImportOf
 } from '../test/utils/import-scan.spec.util.ts';
+import { answerImports } from './import-answer.util.ts';
 
 const ELLIPSIS = String.fromCodePoint(0x2026);
 

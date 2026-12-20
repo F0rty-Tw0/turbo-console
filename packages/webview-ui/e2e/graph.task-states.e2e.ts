@@ -1,9 +1,9 @@
+import type { GraphState } from '../src/bridge/common/graph-state.type.ts';
+import { CONTROLS_LABEL, DETAILS_LABEL, LOADING_TEXT } from '../src/graph/common/graph.const.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { ERROR_STUB, LOADING_STUB } from './test/stubs/graph-state.stub.ts';
 import { TASK_MODE_DOCS_TASK_STUB, TASK_MODE_NEW_HASH_STUB, TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import type { GraphState } from '../src/bridge/common/graph-state.type.ts';
-import { CONTROLS_LABEL, DETAILS_LABEL, LOADING_TEXT } from '../src/graph/common/graph.const.ts';
 
 const STATES = { description: 'M4-5a slice 2 review P1', type: 'requirement' };
 
@@ -30,21 +30,31 @@ const CHAIN = ['app#build', 'lib#build', 'ui#build'];
 const EXPORT_FAILED_TEXT = 'Could not export the image';
 
 type Interruption = {
-  readonly kind: string;
+  readonly title: string;
   readonly state: GraphState;
   readonly text: string;
 };
 
 /** A non-graph state and the text the page shows for it. */
 const INTERRUPTIONS: Interruption[] = [
-  { kind: 'an error', state: ERROR_STUB, text: 'turbo exited with code 1' },
-  { kind: 'a loading', state: LOADING_STUB, text: LOADING_TEXT }
+  {
+    title:
+      'GIVEN task mode on, an error state then the graph again shows the toolbar and the chain, and Packages still leaves task mode',
+    state: ERROR_STUB,
+    text: 'turbo exited with code 1'
+  },
+  {
+    title:
+      'GIVEN task mode on, a loading state then the graph again shows the toolbar and the chain, and Packages still leaves task mode',
+    state: LOADING_STUB,
+    text: LOADING_TEXT
+  }
 ];
 
 test.describe('FEATURE: task mode across a state with no graph', () => {
-  for (const { kind, state, text } of INTERRUPTIONS) {
+  for (const { title, state, text } of INTERRUPTIONS) {
     test(
-      `GIVEN task mode on, ${kind} state then the graph again shows the toolbar and the chain, and Packages still leaves task mode`,
+      title,
       { annotation: STATES },
       async ({ graphHost, graphPage, graphProbe, graphTask, graphTaskProbe, graphToolbar }): Promise<void> => {
         await test.step('WHEN the page opens cold in task mode with app#build chosen', async (): Promise<void> => {
@@ -53,7 +63,7 @@ test.describe('FEATURE: task mode across a state with no graph', () => {
           await graphTaskProbe.expectTaskIds(CHAIN);
         });
 
-        await test.step(`AND ${kind} state arrives`, async (): Promise<void> => {
+        await test.step('AND the state with no graph arrives', async (): Promise<void> => {
           await graphHost.sendState(state);
           await graphPage.expectText(text);
         });

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { contrastRatioOf } from './contrast.util.ts';
-import { themeColorsOf } from './theme-colors.util.ts';
 import { FALLBACK_COLORS } from '../common/graph.const.ts';
 import type { SelectionColors, ThemeColors } from '../common/theme-colors.type.ts';
 import { cssVariableReaderMock } from '../test/mocks/css-variable-reader.mock.ts';
+import { contrastRatioOf } from './contrast.util.ts';
+import { themeColorsOf } from './theme-colors.util.ts';
 
 /** The git modified colour the affected halo takes. */
 const GIT_VARIABLE = '--vscode-gitDecoration-modifiedResourceForeground';

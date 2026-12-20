@@ -1,10 +1,10 @@
-import { explainInput, onClick, selectInput, wired } from './graph-details-wire-parts.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { BundleDetails } from '../common/details-view.type.ts';
 import type { BundleEndModel, BundleViewModel } from '../common/details.type.ts';
 import type { DetailsContext, DetailsEnv, DetailsView } from '../common/graph-details.type.ts';
 import type { BundleInspection, InspectionInput } from '../common/inspection.type.ts';
 import { bundleModelOf } from '../utils/details-model.util.ts';
+import { explainInput, onClick, selectInput, wired } from './graph-details-wire-parts.ts';
 
 /** A package end selects the package; a folder end inspects the folder, which stays collapsed. */
 const endInputOf = (end: BundleEndModel): InspectionInput => {

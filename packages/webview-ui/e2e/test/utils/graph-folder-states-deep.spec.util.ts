@@ -1,7 +1,7 @@
-import { packageOf } from './graph-package.spec.util.ts';
-import { positionsOf } from './graph-positions.spec.util.ts';
 import type { GraphPackage, GraphReady } from '../../../src/bridge/common/graph-state.type.ts';
 import type { PositionRow } from '../../common/graph.type.ts';
+import { packageOf } from './graph-package.spec.util.ts';
+import { positionsOf } from './graph-positions.spec.util.ts';
 
 /** The packages `d01` to `d12` of the folder `deep`. */
 const DEEP_NAMES = Array.from({ length: 12 }, (_, index): string => `d${String(index + 1).padStart(2, '0')}`);

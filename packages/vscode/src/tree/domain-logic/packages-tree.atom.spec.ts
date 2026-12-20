@@ -1,7 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PackagesTree } from './packages-tree.ts';
-import { sharedAtomsOf } from './shared-atoms.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import type { TreeNode, TreePorts } from '../common/tree-node.type.ts';
@@ -12,6 +10,8 @@ import { SHARED_AFFECTED_STUB } from '../test/stubs/shared-affected.stub.ts';
 import { SHARED_PREDICTION_STUB } from '../test/stubs/shared-prediction.stub.ts';
 import { loadedWith } from '../test/utils/tree-model.spec.util.ts';
 import { ATOM_IDLE_PORTS } from '../test/utils/tree-ports.spec.util.ts';
+import { PackagesTree } from './packages-tree.ts';
+import { sharedAtomsOf } from './shared-atoms.ts';
 
 const PACKAGE_NODE: TreeNode = { kind: 'pkg', id: 'pkg:/ws\0e2e', root: '/ws', key: 'e2e', packageName: 'e2e' };
 

@@ -6,10 +6,10 @@ import { setTimeout } from 'node:timers/promises';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { runTurbo } from './run-turbo.ts';
 import type { ExitStallCheck, RunTurboOptions, TurboResult } from '../common/turbo.type.ts';
 import { isAlive } from '../test/utils/process.spec.util.ts';
 import { isJsonEnd, jsonExitCode } from '../utils/stalled-exit-code.util.ts';
+import { runTurbo } from './run-turbo.ts';
 
 type RunOutcome = {
   readonly settled: unknown;

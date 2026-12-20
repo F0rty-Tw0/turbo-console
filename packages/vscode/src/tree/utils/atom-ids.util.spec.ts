@@ -1,9 +1,9 @@
 import { atomGroupsOf } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { atomFileIds, atomIdsKey, packageAtomIdsKey } from './atom-ids.util.ts';
 import { FILE_A, FILE_B, PKG } from '../test/common/atom-load.const.ts';
 import { atomModelOf } from '../test/utils/atom-model.spec.util.ts';
+import { atomFileIds, atomIdsKey, packageAtomIdsKey } from './atom-ids.util.ts';
 
 const BASE_GROUPS = atomGroupsOf(atomModelOf(['tests/a.spec.ts', 'tests/b fails.spec.ts']));
 

@@ -1,7 +1,6 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { allRows } from './all-rows.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { LoadFailure } from '../../roots/common/root.type.ts';
 import { LOAD_FAILURE_STUB } from '../../roots/test/stubs/root.stub.ts';
@@ -14,6 +13,7 @@ import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../test
 import { atomContextOf } from '../test/utils/atom-context.spec.util.ts';
 import { liveIdsOf } from '../test/utils/live-ids.spec.util.ts';
 import { ROW_NOW, rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { allRows } from './all-rows.util.ts';
 
 const packageWithBuild = (name: string, path: string): PackageNode => {
   const task = { ...TASK_NODE_STUB, id: `${name}#build` };

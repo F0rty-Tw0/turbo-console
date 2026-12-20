@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { fixtureKey } from './fixture-key.util.ts';
 import type { FixtureFile } from '../common/fixture.type.ts';
+import { fixtureKey } from './fixture-key.util.ts';
 
 const ROOT_FILE: FixtureFile = { path: 'package.json', content: '{}\n' };
 const HUB_FILE: FixtureFile = { path: 'packages/hub/src/index.ts', content: 'export const hub = 1;\n' };

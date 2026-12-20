@@ -1,9 +1,9 @@
+import type { Bridge } from '../../bridge/common/bridge.type.ts';
+import type { ModuleSitesFound } from '../../bridge/common/graph-module-sites.type.ts';
 import type { ImportsViewModel } from './details-imports.type.ts';
 import type { DetailsElements, ImportsDetails } from './details-view.type.ts';
 import type { TaskModes } from './graph-task.type.ts';
 import type { PageElements } from './page-elements.type.ts';
-import type { Bridge } from '../../bridge/common/bridge.type.ts';
-import type { ModuleSitesFound } from '../../bridge/common/graph-module-sites.type.ts';
 
 type ModuleSitesScanning = { readonly kind: 'scanning'; readonly previous: ModuleSitesFound | null };
 

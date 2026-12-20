@@ -1,10 +1,10 @@
 import type { AffectedResult, TaskNode, WorkspaceModel } from '@turbo-console/core';
 
+import { AFFECTED_FILE_REASONS, AFFECTED_LEVELS, AFFECTED_REQUIRED_DETAIL } from '../common/affected.const.ts';
+import type { AffectedEntry, AffectedPackageFlags, AffectedView } from '../common/affected.type.ts';
 import { affectedMarkOf } from './affected-mark.util.ts';
 import { affectedWhyOf } from './affected-why.util.ts';
 import { clockOf } from './clock-text.util.ts';
-import { AFFECTED_FILE_REASONS, AFFECTED_LEVELS, AFFECTED_REQUIRED_DETAIL } from '../common/affected.const.ts';
-import type { AffectedEntry, AffectedPackageFlags, AffectedView } from '../common/affected.type.ts';
 
 type AffectedRow = AffectedResult['tasks'][number];
 

@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
-import { lastGraphState } from './graph-posted.spec.util.ts';
-import { expandAndSettle, expandTogether, filtersOf, predictionRunsOf } from './prediction-scene.spec.util.ts';
-import { sleep, step, waitFor } from './suite-env.spec.util.ts';
 import { ALL_TASKS_COMMAND, CLOSE_EDITOR_COMMAND, GRAPH_COMMAND } from '../common/graph.const.ts';
 import { HIDE_PREDICTION_COMMAND, QUIET_WINDOW_MS, SHOW_PREDICTION_COMMAND } from '../common/prediction.const.ts';
 import type { PredictionScene } from '../common/prediction.type.ts';
+import { lastGraphState } from './graph-posted.spec.util.ts';
+import { expandAndSettle, expandTogether, filtersOf, predictionRunsOf } from './prediction-scene.spec.util.ts';
+import { sleep, step, waitFor } from './suite-env.spec.util.ts';
 
 /** Opens the graph, switches it to task mode and has the page report the shown packages, as it does when the toggle is on. */
 const showTasksInGraph = async (scene: PredictionScene): Promise<void> => {

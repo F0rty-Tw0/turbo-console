@@ -1,6 +1,6 @@
-import { whenRunnable } from './runnable.util.ts';
 import type { RootState, Roots } from '../../roots/common/coordinator.type.ts';
 import type { TaskTarget } from '../common/run.type.ts';
+import { whenRunnable } from './runnable.util.ts';
 
 /** The state of the root of `target` once it can run: a cached model published before the binary waits for its load to settle. */
 export const runnableStateOf = async (roots: Roots, target: TaskTarget): Promise<RootState | undefined> => {

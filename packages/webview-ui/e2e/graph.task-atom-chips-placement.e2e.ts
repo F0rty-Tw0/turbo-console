@@ -1,7 +1,7 @@
-import { test } from './graph-atom-chips.fixture.ts';
-import { TARGET_LIKE_UMBRELLA } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import type { ProbeRect } from '../src/graph/common/graph-probe-titles.type.ts';
 import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
+import { test } from './graph-atom-chips.fixture.ts';
+import { TARGET_LIKE_UMBRELLA } from './test/utils/graph-target-like-tasks.spec.util.ts';
 
 const AC3 = { description: 'G2-3b AC3', type: 'requirement' };
 

@@ -1,8 +1,3 @@
-import { keepBoxClear } from './graph-keep-clear.ts';
-import { taskToolbarBoxOf } from './graph-task-toolbar-box.ts';
-import { GraphWidgetMenus } from './graph-widget-menus.ts';
-import { readLayerBounds, watchLayerBounds } from './layer-bounds-watch.ts';
-import { TaskToolbar } from './task-toolbar.ts';
 import type { MenuAnchor } from '../common/graph-widgets.type.ts';
 import type { TaskDetailsModel, TaskMenuActions, TaskRunAction, TaskWidgetsDeps } from '../common/task-details.type.ts';
 import type { MenuItemModel } from '../common/widget-menu.type.ts';
@@ -12,6 +7,11 @@ import { taskAnchorOf } from '../utils/task-anchor.util.ts';
 import { taskMenuOf } from '../utils/task-menu-model.util.ts';
 import { runMessageOf } from '../utils/task-run.util.ts';
 import { shownNodeToolbarOf } from '../utils/widget-geometry.util.ts';
+import { keepBoxClear } from './graph-keep-clear.ts';
+import { taskToolbarBoxOf } from './graph-task-toolbar-box.ts';
+import { GraphWidgetMenus } from './graph-widget-menus.ts';
+import { readLayerBounds, watchLayerBounds } from './layer-bounds-watch.ts';
+import { TaskToolbar } from './task-toolbar.ts';
 
 /** A task menu is named by its task id, as the task toolbar's "…" is. */
 const taskIdOf = (id: string): string => id;

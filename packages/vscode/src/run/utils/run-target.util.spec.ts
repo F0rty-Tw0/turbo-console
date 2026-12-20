@@ -3,7 +3,6 @@ import { join } from 'node:path';
 import type { PackageManager, PackageManagerSource, PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { directRequestOf, modelTaskOf, runRequestOf, taskIdsOf, taskTargetOf } from './run-target.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import { TURBO_BINARY_STUB } from '../../roots/test/stubs/root.stub.ts';
 import { ROOT_STATE_STUB } from '../../tree/test/stubs/root-state.stub.ts';
@@ -16,6 +15,7 @@ import {
 } from '../../tree/test/stubs/workspace-model.stub.ts';
 import type { RunDefinition, RunRequest, TaskTarget } from '../common/run.type.ts';
 import { RUN_REQUEST_STUB } from '../test/stubs/run.stub.ts';
+import { directRequestOf, modelTaskOf, runRequestOf, taskIdsOf, taskTargetOf } from './run-target.util.ts';
 
 const RUN: RunDefinition = { root: '/ws', id: 'build' };
 

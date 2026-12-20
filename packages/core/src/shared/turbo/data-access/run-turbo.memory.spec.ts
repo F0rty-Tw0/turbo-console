@@ -8,13 +8,13 @@ import { setTimeout } from 'node:timers/promises';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { runTurbo } from './run-turbo.ts';
-import { watchMemory } from './watch-memory.ts';
-import type * as watchMemoryModule from './watch-memory.ts';
 import { toTurboException } from '../../errors/utils/turbo-error.util.ts';
 import { MemoryLimitError } from '../common/memory-limit.exception.ts';
 import type { WatchMemoryOptions } from '../common/turbo.type.ts';
 import { isAlive } from '../test/utils/process.spec.util.ts';
+import { runTurbo } from './run-turbo.ts';
+import { watchMemory } from './watch-memory.ts';
+import type * as watchMemoryModule from './watch-memory.ts';
 
 const spawns = vi.hoisted(() => {
   const stubs = new Set<string>();

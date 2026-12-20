@@ -1,13 +1,6 @@
 import { ROOT_NAME } from '@turbo-console/core';
 import type { PackageNode, TurboErrorKind, WorkspaceModel } from '@turbo-console/core';
 
-import { dirRows, packageRow } from './dir-rows.util.ts';
-import { packageList } from './folder-tree.util.ts';
-import { liveOf } from './live-of.util.ts';
-import { rootAffectedLineOf } from './root-affected.util.ts';
-import { rowIdOf } from './row-id.util.ts';
-import { rowInputsOf, withRunningSuffix } from './running-count.util.ts';
-import { lineOf } from './task-row.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
 import { LABEL_MAX } from '../../shared/common/text.const.ts';
@@ -17,6 +10,13 @@ import { MESSAGE_ICONS, MESSAGE_TEXTS, SHOW_OUTPUT_COMMAND } from '../common/mes
 import type { ModelView } from '../common/model-view.type.ts';
 import type { RowContext } from '../common/tree-node.type.ts';
 import type { MessageKind, RowInputs, TreeRow } from '../common/tree-row.type.ts';
+import { dirRows, packageRow } from './dir-rows.util.ts';
+import { packageList } from './folder-tree.util.ts';
+import { liveOf } from './live-of.util.ts';
+import { rootAffectedLineOf } from './root-affected.util.ts';
+import { rowIdOf } from './row-id.util.ts';
+import { rowInputsOf, withRunningSuffix } from './running-count.util.ts';
+import { lineOf } from './task-row.util.ts';
 
 const messageRow = (root: string, kind: MessageKind): TreeRow => {
   const row: TreeRow = {

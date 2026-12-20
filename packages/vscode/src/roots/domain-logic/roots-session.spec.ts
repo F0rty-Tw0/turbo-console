@@ -3,13 +3,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import type { CachedWorkspace, WorkspaceModel } from '@turbo-console/core';
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, assert, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RootsSession } from './roots-session.ts';
 import type { Coordinator } from '../common/coordinator.type.ts';
 import type { LoadDeps, RootFolder, SessionPorts } from '../common/root.type.ts';
 import { CACHED_WORKSPACE_STUB, LOAD_FAILURE_STUB, TURBO_BINARY_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/root.stub.ts';
 import { sessionPortsWith, tickLoad } from '../test/utils/session-ports.spec.util.ts';
+import { RootsSession } from './roots-session.ts';
 
 const A_FOLDER: RootFolder = { root: '/a', name: 'a' };
 
@@ -204,7 +204,11 @@ describe('FEATURE: roots session', () => {
 
       void coordinator.ensureLoaded();
       await vi.waitFor(() => {
-        expect(session.store.get('/a')?.state.model).not.toBeNull();
+        const entry = session.store.get('/a');
+
+        assert(entry, 'the store has no /a');
+
+        expect(entry.state.model).not.toBeNull();
       });
       coordinator.request('refresh');
       await coordinator.whenSettled();

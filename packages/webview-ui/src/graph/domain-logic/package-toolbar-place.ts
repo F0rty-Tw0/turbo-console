@@ -1,7 +1,7 @@
-import { placeToolbarRoot, writeShown } from './node-toolbar-place.ts';
 import type { RectPx, ToolbarEntry } from '../common/widget.type.ts';
 import { TOOLBAR_ORDER, packageToolbarShownOf, toolbarShownKindsOf, toolbarStopOf } from '../utils/package-toolbar.util.ts';
 import { isNodeToolbarCompact } from '../utils/widget-geometry.util.ts';
+import { placeToolbarRoot, writeShown } from './node-toolbar-place.ts';
 
 /** Shows the buttons the zoom and the state allow with `preferred` (else the first shown) as the Tab stop; focus left on a hidden one goes to the "…". */
 const placeButtons = (entry: ToolbarEntry, zoom: number): void => {

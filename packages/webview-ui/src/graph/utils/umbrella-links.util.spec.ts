@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { edgeIdOf } from './edge-id.util.ts';
-import { umbrellaLinkEndsOf } from './umbrella-links.util.ts';
 import type { GraphEdge, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { AtomPositions, BoxBounds } from '../common/atom-layout.type.ts';
 import { ATOM_BOX_PREFIX } from '../common/graph-atom.const.ts';
 import type { AtomPlacement } from '../common/graph-atom.type.ts';
+import { edgeIdOf } from './edge-id.util.ts';
+import { umbrellaLinkEndsOf } from './umbrella-links.util.ts';
 
 const UMBRELLA = 'app#e2e-ci';
 const TARGET = 'lib#build';

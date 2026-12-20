@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphModuleDetails } from './graph-module-details.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ImportsViewModel } from '../common/details-imports.type.ts';
 import type { ModuleDetailsView } from '../common/module-details.type.ts';
@@ -11,6 +10,7 @@ import { textsWith } from '../test/utils/class-elements.spec.util.ts';
 import { blockOf, firstRowOf, focusOf, latestOf, moduleDetailsRigOf } from '../test/utils/graph-module-details.spec.util.ts';
 import { stubElementClass } from '../test/utils/graph-package-side.spec.util.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
+import { GraphModuleDetails } from './graph-module-details.ts';
 
 const FRESH_WEB: ModulesViewState = freshModulesViewOf('web');
 

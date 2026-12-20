@@ -2,10 +2,10 @@ import { join } from 'node:path';
 
 import type { RunLogEvent } from '@turbo-console/core';
 
-import { fakeLogFs } from './run-log-fs.spec.util.ts';
 import type { RunLogPorts } from '../../common/run-log-tail.type.ts';
 import { runLogDirOf } from '../../utils/run-log-dir.util.ts';
 import type { StartedTail, TailsFactory, TailsHarness } from '../common/run-log-tails.type.ts';
+import { fakeLogFs } from './run-log-fs.spec.util.ts';
 
 export const logPathOf = (root: string, name: string): string => join(runLogDirOf(root), name);
 

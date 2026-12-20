@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Mocked } from 'vitest';
 
-import { depthEdited, expandAll, focusCleared, focusToggled, resetView, toggleShown } from './graph-module-view-edits.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ModuleViewEditMode } from '../common/module-controls.type.ts';
 import type { ModulePhase } from '../common/module-mode.type.ts';
 import { ALL_SHOWN_STUB, MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
+import { depthEdited, expandAll, focusCleared, focusToggled, resetView, toggleShown } from './graph-module-view-edits.ts';
 
 type EditedMode = Mocked<ModuleViewEditMode>;
 

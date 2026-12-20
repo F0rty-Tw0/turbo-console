@@ -1,5 +1,5 @@
-import type { ShownManifest, ShownPackage } from './launch.type.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import type { ShownManifest, ShownPackage } from './launch.type.ts';
 
 /** One quick pick the suite drives: the rows it lists, in order, and the row to accept. */
 export type PickStep = {

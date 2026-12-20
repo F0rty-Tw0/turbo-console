@@ -4,7 +4,6 @@ import { join, resolve } from 'node:path';
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { loadWorkspace } from './load-workspace.ts';
 import { TurboBinary } from '../../binary/common/index.ts';
 import { PACKAGE_GRAPH_QUERY } from '../../shared/turbo/common/turbo-query.const.ts';
 import type { GraphTask, TurboResult } from '../../shared/turbo/common/turbo.type.ts';
@@ -13,6 +12,7 @@ import type { WorkspaceModel } from '../common/workspace-model.type.ts';
 import { configOf } from '../test/utils/config-ok.spec.util.ts';
 import { graphPackage, graphTask, packageGraph } from '../test/utils/graph.spec.util.ts';
 import { rootWithFiles } from '../test/utils/root-files.spec.util.ts';
+import { loadWorkspace } from './load-workspace.ts';
 
 const turbo = vi.hoisted(() => {
   const queryArgs: unknown[][] = [];

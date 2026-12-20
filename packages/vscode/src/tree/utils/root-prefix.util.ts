@@ -1,10 +1,10 @@
 import { ROOT_NAME } from '@turbo-console/core';
 import type { PackageNode } from '@turbo-console/core';
 
-import { restOf } from './scope-rest.util.ts';
 import { LABEL_MAX } from '../../shared/common/text.const.ts';
 import { cleanText } from '../../shared/utils/clean-text.util.ts';
 import { NO_NAME_ROOT_LABEL, ROOT_LABEL_ONLY, ROOT_PREFIX } from '../common/root-prefix.const.ts';
+import { restOf } from './scope-rest.util.ts';
 
 const isRootNode = (pkg: PackageNode): boolean => pkg.name === ROOT_NAME;
 

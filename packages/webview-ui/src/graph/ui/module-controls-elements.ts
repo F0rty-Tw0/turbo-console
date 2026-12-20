@@ -1,5 +1,3 @@
-import { checkField, checkbox, controlsSection, depthInput, hintedField } from './controls-fields.ts';
-import { textButton } from './icon-button.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import { CLEAR_FOCUS_LABEL } from '../common/details.const.ts';
 import {
@@ -15,6 +13,8 @@ import {
 } from '../common/graph-module.const.ts';
 import { DEPTH_HINT, DEPTH_LABEL, VIEW_SECTION_TITLE } from '../common/graph.const.ts';
 import type { ModuleControlsElements } from '../common/module-controls.type.ts';
+import { checkField, checkbox, controlsSection, depthInput, hintedField } from './controls-fields.ts';
+import { textButton } from './icon-button.ts';
 
 /**
  * The module Controls panel `aside#graph-module-controls`, hidden and unwired (spec §6.2): the Focus section (the target

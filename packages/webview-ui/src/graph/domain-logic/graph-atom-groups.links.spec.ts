@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphAtomGroups } from './graph-atom-groups.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { AtomDrawSpec } from '../common/atom-layout.type.ts';
 import { ATOM_BOX_PREFIX } from '../common/graph-atom.const.ts';
@@ -9,6 +8,7 @@ import { E2E_CI, SIZE, SIZES, atomRigOf, layoutOf } from '../test/utils/graph-at
 import { taskOf } from '../test/utils/shown-set.spec.util.ts';
 import { atomPositionsOf } from '../utils/atom-positions.util.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
+import { GraphAtomGroups } from './graph-atom-groups.ts';
 
 const UMBRELLA = 'app#e2e-ci';
 

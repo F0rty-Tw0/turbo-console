@@ -1,9 +1,9 @@
 import { TurboException } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { errorKeyOf } from './error-key.util.ts';
 import type { LoadFailure } from '../common/root.type.ts';
 import { LOAD_FAILURE_STUB } from '../test/stubs/root.stub.ts';
+import { errorKeyOf } from './error-key.util.ts';
 
 describe('FEATURE: error key of a load failure', () => {
   describe('GIVEN a binary not-found failure', () => {

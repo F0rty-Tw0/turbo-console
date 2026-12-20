@@ -1,6 +1,6 @@
-import { argsErrorText } from './run-options-text.util.ts';
 import type { SplitArgs, SplitArgsError } from '../common/run-options.type.ts';
 import { BARE, BARE_FIRST_BLOCKED } from '../common/shell.const.ts';
+import { argsErrorText } from './run-options-text.util.ts';
 
 const isAllowedArg = (word: string): boolean => {
   const isBare = BARE.test(word);

@@ -5,11 +5,11 @@ import { runSummarySchema } from '@turbo-console/core';
 import type { RunMatch, RunSummary } from '@turbo-console/core';
 import * as vscode from 'vscode';
 
-import { log, waitFor } from './suite-env.spec.util.ts';
-import { packageNodeNamed } from './tree-walk.spec.util.ts';
 import type { RunEntry } from '../../src/run/common/run.type.ts';
 import type { RunTiming, TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
+import { log, waitFor } from './suite-env.spec.util.ts';
+import { packageNodeNamed } from './tree-walk.spec.util.ts';
 
 /** Spec §5.3 case 2: a run and its summary lookup settle within this. */
 const RUN_LIMIT_MS = 60_000;

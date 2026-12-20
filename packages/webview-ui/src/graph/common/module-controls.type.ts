@@ -1,9 +1,9 @@
+import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { TaskModes } from './graph-task.type.ts';
 import type { ModulePhase, ModuleRedraw } from './module-mode.type.ts';
 import type { ModulePanelViews } from './module-panels.type.ts';
 import type { ModuleShown } from './module-scene.type.ts';
 import type { PageElements } from './page-elements.type.ts';
-import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 
 /** The module Controls panel `aside#graph-module-controls`, hidden and unwired: the Focus section, then the View section. */
 export type ModuleControlsElements = {

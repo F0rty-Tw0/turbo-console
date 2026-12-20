@@ -1,7 +1,7 @@
-import { graphIcon } from './graph-icon.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { GraphIconId } from '../common/graph-icon.type.ts';
 import type { MenuElements, MenuItem, MenuItemModel } from '../common/widget-menu.type.ts';
+import { graphIcon } from './graph-icon.ts';
 
 /** The leading column every item keeps, so labels line up: the item's icon, or nothing. */
 const iconColumnOf = (id: GraphIconId | null): HTMLElement => {

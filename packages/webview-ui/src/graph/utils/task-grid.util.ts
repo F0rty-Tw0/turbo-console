@@ -1,12 +1,12 @@
+import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
+import { ROOT_TASK_PACKAGE } from '../common/graph-task.const.ts';
+import type { GroupLine, ProjectLine, TaskGridFacts, TaskGridOpen, TaskLine } from '../common/task-grid.type.ts';
 import { folderTitleOf, groupLabelOf } from './controls-text.util.ts';
 import { byCodeUnit } from './folder-group.util.ts';
 import { ownerTextOf } from './owner-text.util.ts';
 import { checkStateOf } from './task-check.util.ts';
 import { matchesTaskSearch } from './task-choice.util.ts';
 import { chooseFolderLabelOf, chooseProjectLabelOf, chooseTaskLabelOf } from './task-text.util.ts';
-import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
-import { ROOT_TASK_PACKAGE } from '../common/graph-task.const.ts';
-import type { GroupLine, ProjectLine, TaskGridFacts, TaskGridOpen, TaskLine } from '../common/task-grid.type.ts';
 
 /** One package and the pool tasks it owns. */
 type Project = { readonly name: string; readonly tasks: GraphTask[] };

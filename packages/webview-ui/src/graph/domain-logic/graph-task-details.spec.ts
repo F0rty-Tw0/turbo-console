@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { GraphTaskDetails } from './graph-task-details.ts';
 import type { Bridge } from '../../bridge/common/bridge.type.ts';
 import type { WebviewMessage } from '../../bridge/common/details-message.type.ts';
 import type { GraphWebviewMessage } from '../../bridge/common/graph-message.type.ts';
@@ -11,6 +10,7 @@ import type { TaskDetailsActions, TaskDetailsDeps, TaskDetailsModel, TaskDetails
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { taskDetailsViewsMock } from '../test/mocks/task-details-views.mock.ts';
 import { API_BUILD_STUB, GRAPH_TASK_STUB, WEB_BUILD_STUB } from '../test/stubs/graph-task.stub.ts';
+import { GraphTaskDetails } from './graph-task-details.ts';
 
 type Posted = WebviewMessage | GraphWebviewMessage;
 

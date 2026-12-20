@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { predictionLineOf, predictionWordOf } from './prediction-text.util.ts';
 import type { PredictionCache } from '../common/prediction.type.ts';
+import { predictionLineOf, predictionWordOf } from './prediction-text.util.ts';
 
 const SETTLED = new Date(2026, 10, 9, 14, 5).getTime();
 const EARLY = new Date(2026, 10, 9, 9, 7).getTime();

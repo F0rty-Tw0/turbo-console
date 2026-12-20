@@ -3,7 +3,6 @@ import { basename } from 'node:path';
 import type { RunTasksMatch, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RunSession } from './run-session.ts';
 import type { RootChange } from '../../roots/common/coordinator.type.ts';
 import { flush } from '../../tree/test/utils/atom-load.spec.util.ts';
 import type { RunPorts, RunRequest } from '../common/run.type.ts';
@@ -22,6 +21,7 @@ import { LOG_ENV_STUB, TURBO_ARGS_STUB } from '../test/stubs/run.stub.ts';
 import { endChangeWindow, fakeChangeWindows } from '../test/utils/run-log-change-window.spec.util.ts';
 import { LIVE_DIR, LIVE_FILE, liveSessionOf } from '../test/utils/run-session-live.spec.util.ts';
 import { directRequestOf } from '../utils/run-target.util.ts';
+import { RunSession } from './run-session.ts';
 
 const SCRIPT_TASK: TaskNode = { ...JOIN_REQUEST_STUB.task, isTurboTask: false };
 

@@ -1,11 +1,11 @@
 import type { Core } from 'cytoscape';
 
-import { readWhileExporting } from './graph-export.ts';
-import { styleText } from './graph-probe-state.ts';
-import { svgOf } from './graph-svg.ts';
 import type { GraphView } from '../common/graph-page.type.ts';
 import type { ProbeExport, ProbeExportSource } from '../common/graph-probe-titles.type.ts';
 import { EXPORTING_CLASS } from '../common/graph.const.ts';
+import { readWhileExporting } from './graph-export.ts';
+import { styleText } from './graph-probe-state.ts';
+import { svgOf } from './graph-svg.ts';
 
 /** The label `id` draws while an export is on (`EXPORTING_CLASS`), read as the export does; the class is removed either way. */
 export const exportLabelOf = (cy: Core, id: string): string => {

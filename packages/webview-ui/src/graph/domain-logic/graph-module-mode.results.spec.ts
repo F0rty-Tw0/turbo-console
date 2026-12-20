@@ -1,7 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphModuleMode } from './graph-module-mode.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphPackageModulesMessage, ModulesResult } from '../../bridge/common/graph-modules.type.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ViewStateSaver } from '../common/graph-page.type.ts';
@@ -12,6 +10,8 @@ import { REPLY_AT, RIG_CAMERA, WEB_GONE, WEB_LISTED, moduleModeRigOf } from '../
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
 import { defaultExpandedOf } from '../utils/module-expand.util.ts';
 import { moduleTreeOf } from '../utils/module-tree.util.ts';
+import { GraphModuleMode } from './graph-module-mode.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const FAILED_RESULT: ModulesResult = { kind: 'failed' };
 

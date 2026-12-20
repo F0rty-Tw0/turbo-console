@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { affectedDetailOf } from './affected-detail.util.ts';
 import type { ChangedReason } from '../../shared/turbo/common/turbo.type.ts';
+import { affectedDetailOf } from './affected-detail.util.ts';
 
 const reasonOf = (typename: string, fields: object = {}): ChangedReason => {
-  // eslint-disable-next-line @typescript-eslint/naming-convention -- GraphQL's own `__typename` key, copied from turbo's output.
   const reason: ChangedReason = { __typename: typename, ...fields };
 
   return reason;

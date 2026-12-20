@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { PredictionLaunch } from './prediction-launch.ts';
 import type {
   PredictionBatchPort,
   PredictionEntry,
@@ -16,6 +15,7 @@ import { dryRunAt, dryStateOf, flush } from '../test/utils/atom-load.spec.util.t
 import { entryAt, predictionTicketOf, seedEntry } from '../test/utils/prediction-entry.spec.util.ts';
 import { predictionHarness } from '../test/utils/prediction-load.spec.util.ts';
 import { buildModelOf, predictionModelOf, turboTaskOf } from '../test/utils/prediction-model.spec.util.ts';
+import { PredictionLaunch } from './prediction-launch.ts';
 
 const HIT_VIEW: PredictionView = { settledAt: NOW_0, tasks: new Map([[ID_A, 'HIT']]) };
 

@@ -2,7 +2,6 @@ import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 import type { DetailsState, TaskCard } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { toDetailsState } from './details-state.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { DetailsInput } from '../common/details.type.ts';
 import {
@@ -13,6 +12,7 @@ import {
   DETAILS_MODEL_STUB,
   DETAILS_ROOT_STATE_STUB
 } from '../test/stubs/details-model.stub.ts';
+import { toDetailsState } from './details-state.util.ts';
 
 const ADHOC_PACKAGE: PackageNode = { ...A_PACKAGE_STUB, tasks: [BUILD_TASK_STUB, ADHOC_TASK_STUB] };
 

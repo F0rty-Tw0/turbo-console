@@ -10,8 +10,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 import * as vscode from 'vscode';
 
-import { editorGraphHost } from './graph-ports.ts';
-import { pickSaveUri, showError, showInfo, writeBytes } from './graph-save-ports.ts';
 import type { Output } from '../../shared/common/output.type.ts';
 import type { PageRoot } from '../../shared/test/common/page-root.type.ts';
 import type { PanelFake, PanelFakes, UriFake } from '../../shared/test/common/vscode-fakes.type.ts';
@@ -22,6 +20,8 @@ import { GRAPH_VIEW_TYPE } from '../common/graph.const.ts';
 import { GRAPH_HASH_STUB, POSITIONS_STUB, ROUTES_STUB } from '../test/stubs/graph-model.stub.ts';
 import { importScanOf, scannedFileOf, sourceImportOf } from '../test/utils/import-scan.spec.util.ts';
 import { copyGraphPageRoot } from '../test/utils/page-root.spec.util.ts';
+import { editorGraphHost } from './graph-ports.ts';
+import { pickSaveUri, showError, showInfo, writeBytes } from './graph-save-ports.ts';
 
 type CreatePanel = (viewType: string, title: string, column: number, options: unknown) => PanelFake;
 

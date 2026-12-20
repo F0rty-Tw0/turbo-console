@@ -1,10 +1,10 @@
 import { mergeTests } from '@playwright/test';
 
+import { RELAYOUT_LABEL } from '../src/graph/common/graph.const.ts';
 import { test as routesTest } from './graph-routes.fixture.ts';
 import { test as taskTest } from './graph-task.fixture.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import { RELAYOUT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const test = mergeTests(taskTest, routesTest);
 

@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { collapsedIdOf } from './folder-id.util.ts';
-import { nextInspection } from './inspection.util.ts';
 import { NO_INSPECTION } from '../common/inspection.const.ts';
 import type { Inspection, InspectionInput } from '../common/inspection.type.ts';
 import {
@@ -19,6 +17,8 @@ import {
   tapLink
 } from '../test/utils/inspection-inputs.spec.util.ts';
 import { bundle, folderInspection, link, pick, pkg, trace } from '../test/utils/inspections.spec.util.ts';
+import { collapsedIdOf } from './folder-id.util.ts';
+import { nextInspection } from './inspection.util.ts';
 
 const NONE: Inspection = NO_INSPECTION;
 

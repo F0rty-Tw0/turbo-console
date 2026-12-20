@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { isGraphHostMessage } from './graph-host-message.util.ts';
 import { MODULES_FOUND_STUB, MODULE_SITES_FOUND_STUB } from '../test/stubs/graph-host-message.stub.ts';
+import { isGraphHostMessage } from './graph-host-message.util.ts';
 
 const REPEATED_TESTS = { ...MODULES_FOUND_STUB, tests: [1, 1] };
 

@@ -11,19 +11,22 @@
   --space-5: 24px;
   --radius: 4px;
   --radius-pill: 999px;
+  --code-font: var(--vscode-editor-font-family, monospace);
+
+  /* stylelint-disable custom-property-pattern -- from here on the rules read the theme variables VS Code names in camelCase (--vscode-focusBorder) */
+
   /* VS Code defines contrastBorder only in high contrast themes, so they get it and every other theme the widget border. */
   --frame: var(--vscode-contrastBorder, var(--vscode-widget-border, var(--vscode-panel-border)));
-  --code-font: var(--vscode-editor-font-family, monospace);
 }
 
 body {
-  margin: 0;
   padding: 0 var(--space-4) var(--space-5);
-  color: var(--vscode-foreground);
-  background: var(--vscode-editor-background);
+  margin: 0;
   font-family: var(--vscode-font-family);
   font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
   overflow-wrap: anywhere;
+  background: var(--vscode-editor-background);
 }
 
 h1,
@@ -56,8 +59,8 @@ ul {
 .page-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: var(--space-1) var(--space-2);
+  align-items: center;
   padding: var(--space-4) 0;
   border-bottom: 1px solid;
   border-bottom-color: var(--frame);
@@ -95,8 +98,8 @@ ul {
 .chip {
   max-width: 100%;
   padding: 0 var(--space-2);
-  border-radius: var(--radius-pill);
   font-size: 0.9em;
+  border-radius: var(--radius-pill);
 }
 
 .tag {
@@ -106,11 +109,11 @@ ul {
 
 .chip {
   display: inline-flex;
-  align-items: center;
   gap: var(--space-1);
+  align-items: center;
+  color: var(--vscode-descriptionForeground);
   border: 1px solid;
   border-color: var(--frame);
-  color: var(--vscode-descriptionForeground);
 }
 
 .chip .codicon {
@@ -122,18 +125,18 @@ ul {
 .page-actions,
 .card-actions {
   display: inline-flex;
-  align-items: center;
   gap: var(--space-1);
+  align-items: center;
 }
 
 .icon-button,
 .text-button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
   border: 1px solid var(--vscode-contrastBorder, transparent);
   border-radius: var(--radius);
-  color: inherit;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
 }
 
 /* The 16 px codicon plus padding and border: a hit area of at least 24 × 24 px. */
@@ -158,9 +161,9 @@ ul {
 /* Dark Modern's secondary background is transparent: like VS Code's own buttons, the theme's button border draws the edge. */
 .text-button {
   padding: var(--space-1) var(--space-2);
-  border-color: var(--vscode-button-border, var(--vscode-contrastBorder, transparent));
   color: var(--vscode-button-secondaryForeground);
   background: var(--vscode-button-secondaryBackground);
+  border-color: var(--vscode-button-border, var(--vscode-contrastBorder, transparent));
 }
 
 .text-button:hover {
@@ -206,8 +209,8 @@ ul {
 .banner {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: var(--space-2);
+  align-items: center;
   padding: var(--space-1) var(--space-2);
   border: 1px solid transparent;
   border-radius: var(--radius);
@@ -218,8 +221,8 @@ ul {
 }
 
 .banner-warning {
-  border-color: var(--vscode-inputValidation-warningBorder);
   background: var(--vscode-inputValidation-warningBackground);
+  border-color: var(--vscode-inputValidation-warningBorder);
 }
 
 .banner-warning .codicon {
@@ -227,8 +230,8 @@ ul {
 }
 
 .banner-error {
-  border-color: var(--vscode-inputValidation-errorBorder);
   background: var(--vscode-inputValidation-errorBackground);
+  border-color: var(--vscode-inputValidation-errorBorder);
 }
 
 .banner-error .codicon {
@@ -255,8 +258,8 @@ ul {
 }
 
 .section-count {
-  color: var(--vscode-descriptionForeground);
   font-weight: normal;
+  color: var(--vscode-descriptionForeground);
 }
 
 /* As many 26em columns as fit: two or three on a wide panel, one on a narrow one. */
@@ -276,14 +279,14 @@ ul {
  */
 .card {
   display: grid;
-  align-content: start;
   gap: var(--space-2);
+  align-content: start;
   min-width: 0;
   padding: var(--space-3);
+  container-type: inline-size;
   border: 1px solid;
   border-color: var(--frame);
   border-radius: var(--radius);
-  container-type: inline-size;
 }
 
 /* The status has its own full-width row under the title and buttons, so no title length hides it; title and buttons centre on one line. */
@@ -292,9 +295,9 @@ ul {
   grid-template-areas:
     'title actions'
     'status status';
-  align-items: center;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--space-2);
+  align-items: center;
 }
 
 .card-title {
@@ -308,8 +311,8 @@ ul {
 .run-status {
   display: flex;
   grid-area: status;
-  align-items: center;
   gap: var(--space-1);
+  align-items: center;
   min-width: 0;
   height: max(1lh, 16px);
   color: var(--vscode-descriptionForeground);
@@ -322,8 +325,8 @@ ul {
 .run-text {
   min-width: 0;
   overflow: hidden;
-  white-space: nowrap;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .card-actions {
@@ -337,11 +340,11 @@ ul {
 /* High contrast gives the code block the page background, so the outline is its only edge there. */
 .command pre {
   padding: var(--space-2);
-  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
   outline: 1px solid var(--vscode-contrastBorder, transparent);
   background: var(--vscode-textCodeBlock-background);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  border-radius: var(--radius);
 }
 
 .fields {
@@ -378,10 +381,10 @@ ul {
 /* Outlined like the command block: in high contrast the token background is the page's, so the outline is its only edge. */
 .tokens code {
   padding: 0 var(--space-1);
-  border-radius: var(--radius);
+  overflow-wrap: anywhere;
   outline: 1px solid var(--vscode-contrastBorder, transparent);
   background: var(--vscode-textCodeBlock-background);
-  overflow-wrap: anywhere;
+  border-radius: var(--radius);
 }
 
 /* A narrow card puts each term above its value; the space goes between pairs, so each term stays with its value. */

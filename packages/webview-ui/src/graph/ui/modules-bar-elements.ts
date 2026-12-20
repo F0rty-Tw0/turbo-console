@@ -1,4 +1,3 @@
-import { textButton } from './icon-button.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import {
   MODULES_BACK_LABEL,
@@ -8,6 +7,7 @@ import {
   MODULE_SLOW_TEXT
 } from '../common/graph-module.const.ts';
 import type { ModulesBarElements } from '../common/modules-bar.type.ts';
+import { textButton } from './icon-button.ts';
 
 /** The hidden banner: its status text, then Retry, hidden too until a scan fails. */
 const bannerBlock = (bannerText: HTMLElement, retry: HTMLButtonElement): HTMLElement => {

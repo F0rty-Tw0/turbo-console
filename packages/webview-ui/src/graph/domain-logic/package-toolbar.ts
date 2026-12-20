@@ -1,12 +1,12 @@
-import { setFocusToggle } from './button-title.ts';
-import { removeToolbarRoot } from './node-toolbar-place.ts';
-import { placeToolbar } from './package-toolbar-place.ts';
-import { followFocus, moveStopOnKey } from './roving-stop.ts';
 import type { PackageToolbarDeps } from '../common/graph-widgets.type.ts';
 import { FOCUS_PACKAGE_TITLE } from '../common/graph.const.ts';
 import type { MenuTarget, PackageMenuState, RectPx, ToolbarEntry } from '../common/widget.type.ts';
 import { folderTitleOf } from '../utils/controls-text.util.ts';
 import { TOOLBAR_ORDER, packageToolbarCountOf } from '../utils/package-toolbar.util.ts';
+import { setFocusToggle } from './button-title.ts';
+import { removeToolbarRoot } from './node-toolbar-place.ts';
+import { placeToolbar } from './package-toolbar-place.ts';
+import { followFocus, moveStopOnKey } from './roving-stop.ts';
 
 /** The folder's shown title, `null` on a flat page. */
 const folderTitleOrNull = (folder: string | null): string | null => {
@@ -72,7 +72,7 @@ export class PackageToolbar {
   private entryFor(name: string, folder: string | null, state: PackageMenuState): ToolbarEntry {
     const current = this.entry;
     const label = this.deps.labelOf(name);
-    const isSamePackage = current !== null && current.name === name && current.label === label;
+    const isSamePackage = current?.name === name && current.label === label;
     const isSame = isSamePackage && current.folder === folder;
 
     if (isSame) {

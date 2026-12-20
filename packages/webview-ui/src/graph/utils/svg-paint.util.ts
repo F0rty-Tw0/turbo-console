@@ -1,7 +1,7 @@
+import type { GradientStop, Matrix, SvgGradient } from '../common/svg-context.type.ts';
 import { rgbaOf } from './colour-parse.util.ts';
 import { decimalsOf, transformed } from './svg-geometry.util.ts';
 import { textMarkupOf } from './svg-text.util.ts';
-import type { GradientStop, Matrix, SvgGradient } from '../common/svg-context.type.ts';
 
 /** What a colour paints: the inside of a shape, its line, or a gradient stop. */
 type PaintTarget = 'fill' | 'stop' | 'stroke';

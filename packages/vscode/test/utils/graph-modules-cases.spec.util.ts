@@ -5,12 +5,12 @@ import { join } from 'node:path';
 import type { GraphHostMessage, GraphPackageModulesMessage, GraphShowModulesMessage, ModuleLink } from '@turbo-console/webview-ui';
 import * as vscode from 'vscode';
 
-import { fixtureLinkOf } from './graph-explain-cases.spec.util.ts';
-import { step, waitFor } from './suite-env.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import { MODULES_COMMAND } from '../common/graph.const.ts';
 import type { GraphFixtureLink, GraphScene } from '../common/graph.type.ts';
 import { ROOT_PACKAGE } from '../common/single-package.const.ts';
+import { fixtureLinkOf } from './graph-explain-cases.spec.util.ts';
+import { step, waitFor } from './suite-env.spec.util.ts';
 
 const SOURCE_FILE = 'src/u-mod-a.ts';
 

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { AtomLoads } from './atom-loads.ts';
 import { BASE_SPEC_PATHS, PKG } from '../test/common/atom-load.const.ts';
 import { dryRunAt, flush, loadsHarness } from '../test/utils/atom-load.spec.util.ts';
 import { atomModelOf } from '../test/utils/atom-model.spec.util.ts';
+import { AtomLoads } from './atom-loads.ts';
 
 const HOSTILE_ROOT = '/ws\n2026-10-25 forged entry';
 

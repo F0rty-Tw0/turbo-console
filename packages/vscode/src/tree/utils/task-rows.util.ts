@@ -1,12 +1,12 @@
 import type { AtomFile, AtomGroup, PackageNode, TaskNode } from '@turbo-console/core';
 
+import type { RowContext } from '../common/tree-node.type.ts';
+import type { RowScope, TreeRow } from '../common/tree-row.type.ts';
 import { fileRow, fileRowsOf, umbrellaRow } from './atom-rows.util.ts';
 import { groupRowOf } from './script-rows.util.ts';
 import { isVisibleTurboTask } from './script-task.util.ts';
 import { isVisibleTask } from './task-filter.util.ts';
 import { taskRow } from './task-row.util.ts';
-import type { RowContext } from '../common/tree-node.type.ts';
-import type { RowScope, TreeRow } from '../common/tree-row.type.ts';
 
 const umbrellaGroupOf = (groups: AtomGroup[], taskId: string): AtomGroup | undefined => {
   return groups.find((group) => group.umbrella.id === taskId);

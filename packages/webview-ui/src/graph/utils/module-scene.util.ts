@@ -1,6 +1,3 @@
-import { mergedLinksOf } from './merged-links.util.ts';
-import { moduleDrawnOf } from './module-drawn.util.ts';
-import { focusSetOf } from './module-focus.util.ts';
 import type { ModuleLink, ModulesFound } from '../../bridge/common/graph-modules.type.ts';
 import { FILE_PREFIX, STUB_PREFIX } from '../common/graph-module.const.ts';
 import type { DrawnEnds, MergedLink } from '../common/merged-links.type.ts';
@@ -13,6 +10,9 @@ import type {
   ModuleStubLeaf
 } from '../common/module-scene.type.ts';
 import type { ModuleTree } from '../common/module-tree.type.ts';
+import { mergedLinksOf } from './merged-links.util.ts';
+import { moduleDrawnOf } from './module-drawn.util.ts';
+import { focusSetOf } from './module-focus.util.ts';
 
 type ModuleLinkCounts = {
   readonly statics: number;

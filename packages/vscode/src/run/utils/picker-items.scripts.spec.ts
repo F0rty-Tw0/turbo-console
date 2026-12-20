@@ -1,12 +1,12 @@
 import type { PackageNode, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { packageItems, taskItemsOf, taskNameItems } from './picker-items.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
 import { ROOT_STATE_STUB } from '../../tree/test/stubs/root-state.stub.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import type { PickItem, TaskOffer } from '../common/picker.type.ts';
+import { packageItems, taskItemsOf, taskNameItems } from './picker-items.util.ts';
 
 const HIDDEN: TaskOffer = { scriptsShown: false, packageManager: 'pnpm' };
 

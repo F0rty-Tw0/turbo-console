@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { PredictionWaits } from './prediction-waits.ts';
 import { OTHER_ROOT, ROOT } from '../test/common/atom-load.const.ts';
 import { buildModelOf } from '../test/utils/prediction-model.spec.util.ts';
+import { PredictionWaits } from './prediction-waits.ts';
 
 const PKG_A = '@fx/a';
 const PKG_B = '@fx/b';

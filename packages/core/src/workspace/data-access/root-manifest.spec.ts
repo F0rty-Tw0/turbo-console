@@ -4,13 +4,13 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { detectPackageManager, readManifestFields } from './root-manifest.ts';
 import { MAX_KEYED_FILE_BYTES, MISSING_DIGEST } from '../../cache/common/cache.const.ts';
 import type { KeyedFile } from '../../cache/common/cache.type.ts';
 import type { ManifestFields } from '../common/manifest-fields.type.ts';
 import { NO_MANIFEST_FIELDS } from '../common/package-manager.const.ts';
 import { NPM_BY_DEFAULT_STUB, PNPM_BY_DEV_ENGINES_STUB, YARN_BY_LOCKFILE_STUB } from '../test/stubs/package-manager.stub.ts';
 import { rootWithFiles } from '../test/utils/root-files.spec.util.ts';
+import { detectPackageManager, readManifestFields } from './root-manifest.ts';
 
 const keyed = (path: string, digest: string): KeyedFile => {
   const file: KeyedFile = { path, digest, mtimeMs: null };

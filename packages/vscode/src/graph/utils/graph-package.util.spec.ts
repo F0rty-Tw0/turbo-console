@@ -2,9 +2,9 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { hasEdge, manifestFilesOf, packageNamesOf, packagesByName } from './graph-package.util.ts';
 import { GRAPH_STATE_STUB } from '../test/stubs/graph-model.stub.ts';
 import { graphPackageOf } from '../test/utils/graph-model.spec.util.ts';
+import { hasEdge, manifestFilesOf, packageNamesOf, packagesByName } from './graph-package.util.ts';
 
 describe('FEATURE: graph package lookups', () => {
   describe('GIVEN packages', () => {

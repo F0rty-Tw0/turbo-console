@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import { turboRunAllArgs } from '@turbo-console/core';
 import * as vscode from 'vscode';
 
+import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import { BUILD_TASK } from '../common/parity.const.ts';
+import type { PickStep } from '../common/parity.type.ts';
+import { ROOT_BUILD_ID, ROOT_PACKAGE, SINGLE_TASK_IDS } from '../common/single-package.const.ts';
 import { runPicked } from './parity-pick.spec.util.ts';
 import { finishedAllRun, watchAllRun } from './parity-run.spec.util.ts';
 import { taskNodeNamed } from './run-wait.spec.util.ts';
 import { step } from './suite-env.spec.util.ts';
 import { whenQuiet } from './watch-wait.spec.util.ts';
-import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
-import { BUILD_TASK } from '../common/parity.const.ts';
-import type { PickStep } from '../common/parity.type.ts';
-import { ROOT_BUILD_ID, ROOT_PACKAGE, SINGLE_TASK_IDS } from '../common/single-package.const.ts';
 
 const SINGLE_PACKAGE_FLAG = '--single-package';
 

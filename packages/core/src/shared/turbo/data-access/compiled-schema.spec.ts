@@ -3,11 +3,11 @@ import { number, object, string, xor } from 'zod/mini';
 import type { ZodMiniType } from 'zod/mini';
 import { compileFn } from 'zod/v4/core';
 
-import { lazyCompiled } from './compiled-schema.ts';
 import { invalidOutputMessage } from '../../errors/utils/turbo-message.util.ts';
 import { affectedTasksSchema } from '../common/affected-tasks.schema.ts';
 import { dryRunSchema } from '../common/dry-run.schema.ts';
 import { packageGraphSchema } from '../common/package-graph.schema.ts';
+import { lazyCompiled } from './compiled-schema.ts';
 
 const BUILD_TASK =
   '{"fullName":"web#build","command":"vite build","script":"vite build","tags":[],"extra":true,' +

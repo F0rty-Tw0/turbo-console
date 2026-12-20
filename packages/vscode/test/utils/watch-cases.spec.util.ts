@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import type { TreeNode, TreeRefresh } from '../../src/tree/common/tree-node.type.ts';
+import type { ShownManifest, SpawnCounter } from '../common/launch.type.ts';
 import { firstPackageWith, packageDirOf, setScript, writeEdited } from './package-edit.spec.util.ts';
 import { loadsOf, log, step } from './suite-env.spec.util.ts';
 import { packageNodeNamed } from './tree-walk.spec.util.ts';
 import { whenLoadedAfter, whenQuiet } from './watch-wait.spec.util.ts';
-import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
-import type { TreeNode, TreeRefresh } from '../../src/tree/common/tree-node.type.ts';
-import type { ShownManifest, SpawnCounter } from '../common/launch.type.ts';
 
 const BUILD_TASK = 'build';
 

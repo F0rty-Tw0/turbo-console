@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
-import { taskNodeNamed } from './run-wait.spec.util.ts';
-import { sleep, step, waitFor } from './suite-env.spec.util.ts';
-import { stopRun, withLiveRun } from './tree-polish-live.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import type { SpawnCounter } from '../common/launch.type.ts';
 import { DEV_TASK_ID, POLISH_PACKAGE } from '../common/tree-polish.const.ts';
 import type { RunCost } from '../common/tree-polish.type.ts';
+import { taskNodeNamed } from './run-wait.spec.util.ts';
+import { sleep, step, waitFor } from './suite-env.spec.util.ts';
+import { stopRun, withLiveRun } from './tree-polish-live.spec.util.ts';
 
 /** Spec 1c-a §6.4 case 6: the ticker stays flat this long while the tree is hidden. */
 const HIDDEN_WINDOW_MS = 3000;

@@ -1,10 +1,10 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 import type { FocusStep } from './common/graph.type.ts';
 import { expect, test } from './graph.fixture.ts';
 import { placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { folderInspection, packageInspection, pickingInspection } from './test/utils/graph-inspection.spec.util.ts';
 import { savedWith } from './test/utils/graph-saved-state.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 
 const C6 = { description: 'M4-4 C6', type: 'requirement' };
 

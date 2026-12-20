@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { iconButton, iconTextButton } from './icon-button.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
+import { iconButton, iconTextButton } from './icon-button.ts';
 
 const classAndTextOf = (element: Element): (string | null)[] => [element.className, element.textContent];
 

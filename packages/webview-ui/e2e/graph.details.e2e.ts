@@ -1,8 +1,8 @@
+import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 import type { PackageFacts, WidthChange } from './common/graph.type.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { DETAILS_RECOUNT_STUB, DETAILS_STUB } from './test/stubs/graph-details.stub.ts';
 import { packageInspection } from './test/utils/graph-inspection.spec.util.ts';
-import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 
 const AC1 = { description: 'M4-3 AC1', type: 'requirement' };
 

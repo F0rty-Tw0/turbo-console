@@ -5,14 +5,14 @@ import { join } from 'node:path';
 import type { TaskCard } from '@turbo-console/webview-ui';
 import * as vscode from 'vscode';
 
+import { OPEN_COMMAND } from '../common/details.const.ts';
+import type { DetailsScene } from '../common/details.type.ts';
 import { isPanelShown, lastPackageState, lastRunView, packageStates } from './details-posted.spec.util.ts';
 import { packageDirOf, setTaskOutputs, writeEdited } from './package-edit.spec.util.ts';
 import { endedRun, taskNodeNamed } from './run-wait.spec.util.ts';
 import { loadsOf, step, waitFor } from './suite-env.spec.util.ts';
 import { manifestTree } from './tree-walk.spec.util.ts';
 import { whenLoadedAfter } from './watch-wait.spec.util.ts';
-import { OPEN_COMMAND } from '../common/details.const.ts';
-import type { DetailsScene } from '../common/details.type.ts';
 
 const OUTPUTS_GLOB = 'zz-details-out/**';
 

@@ -1,12 +1,12 @@
 import type { TurboBinary } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { runnableStateOf } from './runnable-state.util.ts';
 import type { Coordinator, RootChange, RootEntry, RootState, Roots } from '../../roots/common/coordinator.type.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { TURBO_BINARY_STUB } from '../../roots/test/stubs/root.stub.ts';
 import { ROOT_STATE_STUB } from '../../tree/test/stubs/root-state.stub.ts';
 import type { RunDefinition, TaskTarget } from '../common/run.type.ts';
+import { runnableStateOf } from './runnable-state.util.ts';
 
 const CHANGE: RootChange = { root: '/ws', before: null, after: null, errorBefore: null, errorAfter: null };
 

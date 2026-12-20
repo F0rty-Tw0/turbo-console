@@ -5,9 +5,9 @@ import { setTimeout } from 'node:timers/promises';
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { readTurboConfigs } from './turbo-config.ts';
 import type * as smallFile from '../../shared/fs/data-access/small-file.ts';
 import type { TaskPresence, TurboConfigOk } from '../common/turbo-config.type.ts';
+import { readTurboConfigs } from './turbo-config.ts';
 
 const reads = vi.hoisted(() => {
   const paths: string[] = [];

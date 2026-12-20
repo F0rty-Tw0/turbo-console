@@ -1,8 +1,8 @@
 import type { TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { byName, isOfferedTask, isRunnableTask, isVisibleTask } from './task-filter.util.ts';
 import { TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { byName, isOfferedTask, isRunnableTask, isVisibleTask } from './task-filter.util.ts';
 
 const taskOf = (overrides: Partial<TaskNode>): TaskNode => {
   const task: TaskNode = { ...TASK_NODE_STUB, id: 'a#build', ...overrides };

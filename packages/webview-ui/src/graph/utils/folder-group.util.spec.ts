@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { folderGroupsOf, folderKeysOf, folderOf, modeGroupsOf, namesInFolderOf, tagsOf } from './folder-group.util.ts';
 import type { GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { FolderGroup } from '../common/folder-group.type.ts';
 import { BOARDS_INFOS } from '../test/utils/folder-boards.spec.util.ts';
+import { folderGroupsOf, folderKeysOf, folderOf, modeGroupsOf, namesInFolderOf, tagsOf } from './folder-group.util.ts';
 
 const pkgOf = (name: string, path: string, tags: string[] = []): GraphPackage => {
   const pkg: GraphPackage = { name, bareName: name, path, tags, taskCount: 0 };

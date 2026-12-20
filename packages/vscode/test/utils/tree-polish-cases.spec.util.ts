@@ -3,14 +3,14 @@ import { join } from 'node:path';
 
 import * as vscode from 'vscode';
 
-import { lastPackageState, packageStates } from './details-posted.spec.util.ts';
-import { step, waitFor } from './suite-env.spec.util.ts';
-import { packageNodes, packageRows } from './tree-polish-tree.spec.util.ts';
-import { packageNodeNamed } from './tree-walk.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import type { TreeMode } from '../../src/tree/common/tree-row.type.ts';
 import { ADHOC_TASK_ID, DEV_TASK_ID, DUP_PACKAGE, EMPTY_PACKAGE, POLISH_PACKAGE } from '../common/tree-polish.const.ts';
 import type { PackageRowFacts } from '../common/tree-polish.type.ts';
+import { lastPackageState, packageStates } from './details-posted.spec.util.ts';
+import { step, waitFor } from './suite-env.spec.util.ts';
+import { packageNodes, packageRows } from './tree-polish-tree.spec.util.ts';
+import { packageNodeNamed } from './tree-walk.spec.util.ts';
 
 const SCOPE_PREFIX = /^@[^/]+\//u;
 

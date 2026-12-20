@@ -4,9 +4,6 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { hashKeyedFiles } from './keyed-files.ts';
-import { storeWorkspace } from './store-workspace.ts';
-import { getMemoryEntry } from './workspace-memory.ts';
 import type { WorkspaceModel } from '../../workspace/common/workspace-model.type.ts';
 import { graphPackage } from '../../workspace/test/utils/graph.spec.util.ts';
 import { ROOT_KEYED_FILES } from '../common/cache.const.ts';
@@ -14,6 +11,9 @@ import type { SpawnMark } from '../common/cache.type.ts';
 import { WORKSPACE_MODEL_STUB } from '../test/stubs/cache.stub.ts';
 import { backdateTree } from '../test/utils/backdate.spec.util.ts';
 import { AGE_MS, newRoot } from '../test/utils/root-fixture.spec.util.ts';
+import { hashKeyedFiles } from './keyed-files.ts';
+import { storeWorkspace } from './store-workspace.ts';
+import { getMemoryEntry } from './workspace-memory.ts';
 
 const PACKAGES = [graphPackage('a', 'a', [], [])];
 

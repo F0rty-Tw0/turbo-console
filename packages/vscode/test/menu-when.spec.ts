@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { array, object, omit, optional, string } from 'zod/mini';
 import type { output } from 'zod/mini';
 
-import { whenMatches } from './utils/when-clause.spec.util.ts';
 import { SINGLE_PACKAGE_KEY } from '../src/tree/common/single-package-key.const.ts';
+import { whenMatches } from './utils/when-clause.spec.util.ts';
 
 const optionalGroupSchema = optional(string());
 

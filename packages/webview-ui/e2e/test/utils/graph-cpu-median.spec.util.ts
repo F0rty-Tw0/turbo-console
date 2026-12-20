@@ -1,5 +1,5 @@
-import { median } from './stats.spec.util.ts';
 import type { CpuSteps } from '../../common/graph.type.ts';
+import { median } from './stats.spec.util.ts';
 
 /** The median of each field across `readings`, so one spiked run out of three does not decide a budget; throws on none. */
 export const medianCpuOf = (readings: CpuSteps[]): CpuSteps => {

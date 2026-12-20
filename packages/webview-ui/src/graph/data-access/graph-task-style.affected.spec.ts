@@ -2,11 +2,11 @@ import cytoscape from 'cytoscape';
 import type { Core, StylesheetJsonBlock } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
-import { taskRulesOf } from './graph-task-style.ts';
 import type { GraphAffectedMark } from '../../bridge/common/graph-affected.type.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_AFFECTED_RGB, CANVAS_COLORS, canvasNodeOf } from '../test/utils/canvas-elements.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
+import { taskRulesOf } from './graph-task-style.ts';
 
 const HALO_OPACITIES: [GraphAffectedMark, number][] = [
   ['changed', 0.4],

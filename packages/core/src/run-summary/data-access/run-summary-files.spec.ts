@@ -4,9 +4,9 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { readRunSummaryFile } from './run-summary-files.ts';
 import { RUN_SUMMARY_STUB } from '../test/stubs/run-summary.stub.ts';
 import { newRunsRoot, runsDirOf, summaryText, taskEntry } from '../test/utils/run-summary.spec.util.ts';
+import { readRunSummaryFile } from './run-summary-files.ts';
 
 /** Symlinks without extra privileges are POSIX only. */
 const IS_POSIX = process.platform !== 'win32';

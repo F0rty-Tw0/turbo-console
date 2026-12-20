@@ -1,7 +1,7 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { COLUMN_LEAVES_STUB, EDGE_A_C_STUB, LEAF_A_STUB, LEAF_B_STUB, LEAF_C_STUB } from './clear-lines.stub.ts';
 import { WRAPPER_ID_PREFIX } from '../../common/graph.const.ts';
+import { COLUMN_LEAVES_STUB, EDGE_A_C_STUB, LEAF_A_STUB, LEAF_B_STUB, LEAF_C_STUB } from './clear-lines.stub.ts';
 
 const EDGE_A_GONE: ElkEdge = { id: 'a->gone', sources: ['a'], targets: ['gone'] };
 

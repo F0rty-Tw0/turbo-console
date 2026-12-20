@@ -2,9 +2,9 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { markPredictions, markRuns, taskNodes } from './graph-task-marks.ts';
 import { ATOM_FILE_CLASS } from '../common/graph-atom.const.ts';
 import { TASK_NODE_CLASS } from '../common/graph-task.const.ts';
+import { markPredictions, markRuns, taskNodes } from './graph-task-marks.ts';
 
 const BOX_DATA = { id: 'pkg:a' };
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { drawnGraphOf } from './drawn-graph.util.ts';
 import type { GraphEdge, GraphPackage, GraphReady } from '../../bridge/common/graph-state.type.ts';
+import { drawnGraphOf } from './drawn-graph.util.ts';
 
 const PACKAGES: GraphPackage[] = [
   { name: 'core', bareName: 'core', path: 'packages/core', tags: [], taskCount: 0 },

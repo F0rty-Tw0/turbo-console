@@ -1,7 +1,7 @@
 import type { TestInfo } from '@playwright/test';
 
-import { cpuRunsOf } from './graph-thread-time.spec.util.ts';
 import type { CpuRuns, HoverBudget } from '../../common/graph.type.ts';
+import { cpuRunsOf } from './graph-thread-time.spec.util.ts';
 
 /**
  * Annotates the median hover-flow CPU of `runs`, every run's total/maxStep and every run's render count, and prints them

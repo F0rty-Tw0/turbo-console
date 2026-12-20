@@ -1,7 +1,5 @@
 import { posix } from 'node:path';
 
-import { ROOT_DIR, ROOT_NAME, dirOfName, packageDirOf, rootKeyTaskOf } from './turbo-task-lookup.util.ts';
-import { applyPersistent, bareTasksOf } from './turbo-task-persistent.util.ts';
 import type {
   RootTaskIndex,
   TaskPresence,
@@ -13,6 +11,8 @@ import type {
   TurboTaskTarget
 } from '../common/turbo-config.type.ts';
 import { NOT_PERSISTENT_FACTS } from '../common/turbo-task.const.ts';
+import { ROOT_DIR, ROOT_NAME, dirOfName, packageDirOf, rootKeyTaskOf } from './turbo-task-lookup.util.ts';
+import { applyPersistent, bareTasksOf } from './turbo-task-persistent.util.ts';
 
 /** Read only, never pushed to: a chain is copied into its child's with a spread. */
 const EMPTY_CHAIN: TurboConfigOk[] = [];

@@ -1,5 +1,5 @@
-import { resolveSpecifierOf } from './module-resolve.util.ts';
 import type { ModuleResolveContext, ModuleTarget } from '../common/module-graph.type.ts';
+import { resolveSpecifierOf } from './module-resolve.util.ts';
 
 /** The target of `specifier` imported from `fromDir`, resolved once per (importing dir, specifier) and kept in `memo`. */
 export const memoTargetOf = (

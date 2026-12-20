@@ -5,12 +5,12 @@ import type * as fsPromises from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, assert, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { hashKeyedFiles } from './keyed-files.ts';
 import type { OpenArgs } from '../../shared/fs/test/common/open-args.type.ts';
 import type * as cacheConst from '../common/cache.const.ts';
 import type { KeyedFile } from '../common/cache.type.ts';
+import { hashKeyedFiles } from './keyed-files.ts';
 
 /** Small enough to cross without writing the real 4 MiB, and over one 64 KiB read chunk so the cap spans reads. */
 const CAP_BYTES = vi.hoisted(() => 100 * 1024);
@@ -20,7 +20,7 @@ const LOCKFILE_CAP_BYTES = vi.hoisted(() => 200 * 1024);
 
 vi.mock('../common/cache.const.ts', async (importOriginal) => {
   const real = await importOriginal<typeof cacheConst>();
-  // eslint-disable-next-line @typescript-eslint/naming-convention -- the mocked module's own constant name.
+
   const mocked = { ...real, MAX_KEYED_FILE_BYTES: CAP_BYTES, MAX_LOCKFILE_BYTES: LOCKFILE_CAP_BYTES };
 
   return mocked;
@@ -130,7 +130,10 @@ describe('FEATURE: keyed file byte cap', () => {
 
       const [after] = await hashKeyedFiles(root, ['rewritten.json']);
 
-      expect(after?.digest).not.toBe(before?.digest);
+      assert(before, 'the first hash found no file');
+      assert(after, 'the second hash found no file');
+
+      expect(after.digest).not.toBe(before.digest);
     });
 
     it('WHEN a package.json holds one byte over the cap THEN it is keyed by its size and mtime', async () => {

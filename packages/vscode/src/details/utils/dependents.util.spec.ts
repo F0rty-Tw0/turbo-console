@@ -1,7 +1,6 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { dependentsOf } from './dependents.util.ts';
 import {
   A_PACKAGE_STUB,
   DETAILS_MODEL_STUB,
@@ -9,6 +8,7 @@ import {
   TEST_TASK_STUB,
   WEB_PACKAGE_STUB
 } from '../test/stubs/details-model.stub.ts';
+import { dependentsOf } from './dependents.util.ts';
 
 describe('FEATURE: task dependents', () => {
   describe('GIVEN a model whose tasks depend on each other across packages', () => {

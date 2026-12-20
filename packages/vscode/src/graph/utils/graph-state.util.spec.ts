@@ -2,7 +2,6 @@ import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core'
 import type { GraphPackage, GraphState, GraphTask, Positions } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { graphStateOf, rootLabelOf, rootPackageLabelOf } from './graph-state.util.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import type { GraphLayoutCacheEntry, GraphLayoutCaches } from '../common/graph-cache.type.ts';
 import {
@@ -14,6 +13,7 @@ import {
   POSITIONS_STUB
 } from '../test/stubs/graph-model.stub.ts';
 import { graphPackageOf, rootNode } from '../test/utils/graph-model.spec.util.ts';
+import { graphStateOf, rootLabelOf, rootPackageLabelOf } from './graph-state.util.ts';
 
 const ROOT_FIRST_NAMES = [{ name: '//' }, { name: '@org/x' }, { name: 'a' }, { name: 'web' }];
 const PROTO_NAMES = [{ name: '__proto__', tags: ['constructor'] }];

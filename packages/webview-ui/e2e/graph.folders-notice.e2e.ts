@@ -1,6 +1,6 @@
+import { LAYING_OUT_FOLDERS_TEXT } from '../src/graph/common/graph.const.ts';
 import { test } from './graph.fixture.ts';
 import { BOARD_FOLDER_KEYS, cachedBoardsState } from './test/utils/graph-boards.spec.util.ts';
-import { LAYING_OUT_FOLDERS_TEXT } from '../src/graph/common/graph.const.ts';
 
 const CACHED_BOARDS = cachedBoardsState();
 

@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+import { NEXT_FRAME } from '../common/graph.const.ts';
 import { withSession } from './bench-session.ts';
 import type { BenchSession } from './common/bench.type.ts';
-import { NEXT_FRAME } from '../common/graph.const.ts';
 import { rejectionOf } from './test/utils/rejection.spec.util.ts';
 
 const THROW_LATER = "setTimeout(() => { throw new Error('bench page error'); }, 0)";

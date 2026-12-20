@@ -1,6 +1,5 @@
 import type { Mock, Mocked } from 'vitest';
 
-import type { LayoutRuns } from './graph-layouts.type.ts';
 import type { WebviewMessage } from '../../../bridge/common/details-message.type.ts';
 import type { GraphWebviewMessage } from '../../../bridge/common/graph-message.type.ts';
 import type { AtomChipsPort } from '../../common/atom-chips.type.ts';
@@ -16,6 +15,7 @@ import type { TaskGridRow } from '../../common/task-grid.type.ts';
 import type { TaskToolbarElements } from '../../common/task-toolbar.type.ts';
 import type { MenuElements } from '../../common/widget-menu.type.ts';
 import type { WidgetViews } from '../../common/widget.type.ts';
+import type { LayoutRuns } from './graph-layouts.type.ts';
 
 type MockedCanvas = { readonly tasks: Mocked<TaskCanvas>; readonly atoms: Mocked<AtomCanvas> };
 

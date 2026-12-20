@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { wirePanelSashes } from './graph-panel-sashes.ts';
 import type { PanelWidths } from '../../bridge/common/graph-view-state.type.ts';
 import { MODULES_MODE_CLASS } from '../common/graph-module.const.ts';
 import { TASK_MODE_CLASS } from '../common/graph-task.const.ts';
 import type { PanelSashPageMock } from '../test/common/panel-sash-page.type.ts';
 import { panelSashPageMock } from '../test/mocks/panel-sash-page.mock.ts';
+import { wirePanelSashes } from './graph-panel-sashes.ts';
 
 const WIDE_SAVED: PanelWidths = { controls: 400, details: 400 };
 

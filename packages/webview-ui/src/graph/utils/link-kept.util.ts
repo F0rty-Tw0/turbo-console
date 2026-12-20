@@ -1,6 +1,6 @@
-import { hasEdge } from './edge-exists.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { GraphLinkRef } from '../../bridge/common/graph-view-state.type.ts';
+import { hasEdge } from './edge-exists.util.ts';
 
 /** Whether a link can still be shown: both ends visible and its edge drawn (spec §4.3 re-check, §4.6 restore). */
 export const isLinkKept = (link: GraphLinkRef, visible: ReadonlySet<string>, edges: GraphEdge[]): boolean => {

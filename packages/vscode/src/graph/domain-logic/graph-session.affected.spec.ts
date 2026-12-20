@@ -1,7 +1,6 @@
 import type { GraphRunsMessage } from '@turbo-console/webview-ui';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphSession } from './graph-session.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
@@ -13,6 +12,7 @@ import { GRAPH_LOADED_STUB } from '../test/stubs/graph-model.stub.ts';
 import { affectedFake, feedsOf, togglesOf } from '../test/utils/graph-feeds.spec.util.ts';
 import { postedRunsMessagesOf } from '../test/utils/graph-session-runs.spec.util.ts';
 import { portsWith, postedStatesOf } from '../test/utils/graph-session.spec.util.ts';
+import { GraphSession } from './graph-session.ts';
 
 type AffectedSession = {
   readonly session: GraphSession;

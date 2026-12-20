@@ -1,8 +1,8 @@
 import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { failedToStartNotice } from './run-notice.util.ts';
 import type { ShowError } from '../common/run.type.ts';
+import { failedToStartNotice } from './run-notice.util.ts';
 
 describe('FEATURE: the failed to start notice', () => {
   let showOutput: Mock<() => void>;

@@ -4,9 +4,9 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { hasPnpmWorkspacePackages } from './pnpm-workspace.ts';
 import type * as smallFile from '../../shared/fs/data-access/small-file.ts';
 import { rootWithFiles } from '../test/utils/root-files.spec.util.ts';
+import { hasPnpmWorkspacePackages } from './pnpm-workspace.ts';
 
 const failing = vi.hoisted(() => {
   const state = { code: '' };

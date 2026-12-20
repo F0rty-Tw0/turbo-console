@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createGraphController } from './graph-controller.ts';
 import type { WebviewMessage } from '../../bridge/common/details-message.type.ts';
 import type { GraphWebviewMessage } from '../../bridge/common/graph-message.type.ts';
 import type { GraphScanModuleSitesMessage, ModuleEnd } from '../../bridge/common/graph-module-sites.type.ts';
@@ -20,6 +19,7 @@ import { moduleControlsOf, stubPackageSideGlobals } from '../test/utils/graph-pa
 import { freshModulesViewOf, freshViewStateOf } from '../utils/fresh-view-state.util.ts';
 import { defaultExpandedOf } from '../utils/module-expand.util.ts';
 import { moduleTreeOf } from '../utils/module-tree.util.ts';
+import { createGraphController } from './graph-controller.ts';
 
 const WEB_FOUND: GraphPackageModulesMessage = { type: 'packageModules', packageName: 'web', result: MODULES_FOUND_STUB };
 

@@ -7,7 +7,6 @@ import { afterAll, beforeAll, describe, expect, expectTypeOf, it } from 'vitest'
 import { record, string, unknown } from 'zod/mini';
 import type { output } from 'zod/mini';
 
-import { readCacheFile, writeCacheFile } from './cache-file.ts';
 import type { PackageManager, TaskNode, WorkspaceModel } from '../../workspace/common/workspace-model.type.ts';
 import {
   BUN_BY_LOCKFILE_STUB,
@@ -19,6 +18,7 @@ import { workspaceModelSchema } from '../common/cache-file.schema.ts';
 import type { CacheEntry } from '../common/cache.type.ts';
 import { ROOT_TASKS_MODEL_STUB, SINGLE_PACKAGE_MODEL_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/cache.stub.ts';
 import { cacheFileName } from '../utils/cache-key.util.ts';
+import { readCacheFile, writeCacheFile } from './cache-file.ts';
 
 const ROOT = WORKSPACE_MODEL_STUB.root;
 

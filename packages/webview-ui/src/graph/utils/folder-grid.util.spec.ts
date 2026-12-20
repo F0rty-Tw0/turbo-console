@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { folderGridOf } from './folder-grid.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { FOLDER_PADDING_PX } from '../common/graph.const.ts';
 import type {
@@ -16,6 +15,7 @@ import type { NodeSize } from '../common/node-size.type.ts';
 import type { RectPx } from '../common/widget.type.ts';
 import { NODE_SIZE_STUB } from '../test/stubs/node-size.stub.ts';
 import { rectOf } from '../test/utils/rect.spec.util.ts';
+import { folderGridOf } from './folder-grid.util.ts';
 
 type RectById = ReadonlyMap<string, RectPx>;
 

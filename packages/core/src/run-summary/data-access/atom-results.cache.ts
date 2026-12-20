@@ -1,7 +1,7 @@
-import { readRunSummaryFile } from './run-summary-files.ts';
 import type { AtomResult } from '../common/atom-result.type.ts';
 import type { RunSummaryFile } from '../common/run-summary-file.type.ts';
 import { atomResultsOf } from '../utils/atom-result.util.ts';
+import { readRunSummaryFile } from './run-summary-files.ts';
 
 type CachedResults = {
   readonly mtimeMs: number;

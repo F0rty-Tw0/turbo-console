@@ -1,6 +1,3 @@
-import { banners } from './banners.ts';
-import { iconButton } from './page-elements.ts';
-import { taskCard } from './task-card.ts';
 import type { Bridge } from '../../bridge/common/bridge.type.ts';
 import type { DetailsState, MissingPackage, PackageDetails } from '../../bridge/common/details-state.type.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
@@ -13,6 +10,9 @@ import {
   TURBO_TASKS_TITLE
 } from '../common/field-text.const.ts';
 import { noCardsText } from '../utils/field-text.util.ts';
+import { banners } from './banners.ts';
+import { iconButton } from './page-elements.ts';
+import { taskCard } from './task-card.ts';
 
 /** The page title takes focus only from `refocus`, when the focused control is gone after a re-render. */
 const pageTitle = (packageName: string, focusTargets: FocusTargets): HTMLElement => {

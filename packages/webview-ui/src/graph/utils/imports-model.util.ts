@@ -1,16 +1,3 @@
-import {
-  failedTextOf,
-  foundTextOf,
-  importsHeadingOf,
-  lookingTextOf,
-  noneTextOf,
-  openImportLabelOf,
-  scanAgainLabelOf,
-  showMoreTextOf,
-  showingTextOf,
-  skippedTextOf,
-  tagsOf
-} from './imports-text.util.ts';
 import type { ImportSite } from '../../bridge/common/graph-imports.type.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import {
@@ -25,6 +12,19 @@ import {
 } from '../common/details-imports.const.ts';
 import type { ImportGroupModel, ImportRowModel, ImportsStatus, ImportsViewModel } from '../common/details-imports.type.ts';
 import type { ImportsState } from '../common/imports-state.type.ts';
+import {
+  failedTextOf,
+  foundTextOf,
+  importsHeadingOf,
+  lookingTextOf,
+  noneTextOf,
+  openImportLabelOf,
+  scanAgainLabelOf,
+  showMoreTextOf,
+  showingTextOf,
+  skippedTextOf,
+  tagsOf
+} from './imports-text.util.ts';
 
 const FAILED_STATUS: ImportsStatus = { icon: 'warning', word: SCAN_FAILED_WORD };
 

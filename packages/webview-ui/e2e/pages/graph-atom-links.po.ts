@@ -1,10 +1,10 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { ProbeEdgeLine, ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
 import type { ViewportPoint } from '../common/playwright.type.ts';
 import { readEdgeLines, startsOnNodeCountOf, throughNodeCountOf } from '../test/utils/graph-lines.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** How far, in page px, a line must reach inside a file's box to count as crossing it, so one grazing its border does not. */
 const THROUGH_INSET_PX = 1;

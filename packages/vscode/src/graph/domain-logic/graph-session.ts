@@ -1,16 +1,16 @@
 import type { GraphShowRequest, GraphState, GraphTask, GraphWebviewMessage } from '@turbo-console/webview-ui';
 
+import type { RootChange, Roots } from '../../roots/common/coordinator.type.ts';
+import { logTextOf } from '../../shared/utils/log-text.util.ts';
+import type { GraphFeeds, GraphPorts, LookupGate, RequestContext, TaskFeedGate } from '../common/graph.type.ts';
+import { droppedGraphText, parseGraphMessage } from '../utils/graph-message.util.ts';
+import { graphStateOfRoot, persistentIdsOfRoot, runIdsOfRoot, shownOf, tasksOfRoot } from '../utils/graph-state.util.ts';
 import { GraphImageSaver } from './graph-image-saver.ts';
 import { layoutCachesOf, storePositions } from './graph-layout-store.ts';
 import { GraphListingMemo } from './graph-listing-memo.ts';
 import { GraphLookups, isLookupMessage } from './graph-lookups.ts';
 import { isRequestMessage, requestHandledOf } from './graph-requests.ts';
 import { GraphTaskFeed } from './graph-task-feed.ts';
-import type { RootChange, Roots } from '../../roots/common/coordinator.type.ts';
-import { logTextOf } from '../../shared/utils/log-text.util.ts';
-import type { GraphFeeds, GraphPorts, LookupGate, RequestContext, TaskFeedGate } from '../common/graph.type.ts';
-import { droppedGraphText, parseGraphMessage } from '../utils/graph-message.util.ts';
-import { graphStateOfRoot, persistentIdsOfRoot, runIdsOfRoot, shownOf, tasksOfRoot } from '../utils/graph-state.util.ts';
 
 /**
  * The host side of one Package Graph panel. Each state is built from the store and the layout cache when it is posted

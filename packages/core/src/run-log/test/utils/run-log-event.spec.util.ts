@@ -1,7 +1,7 @@
-import { runLogFixtureBytes } from './run-log-fixture.spec.util.ts';
 import type { RunLogEntry, RunLogEvent } from '../../common/run-log.type.ts';
 import { runLogEventOf } from '../../utils/run-log-event.util.ts';
 import { scanRunLog } from '../../utils/run-log-scan.util.ts';
+import { runLogFixtureBytes } from './run-log-fixture.spec.util.ts';
 
 const fixtureEntriesOf = async (name: string): Promise<RunLogEntry[]> => {
   const bytes = await runLogFixtureBytes(name);

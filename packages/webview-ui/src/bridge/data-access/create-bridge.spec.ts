@@ -1,9 +1,9 @@
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createBridge } from './create-bridge.ts';
 import type { PostMessage, VsCodeApi } from '../common/bridge.type.ts';
 import { postMessageMock, vsCodeApiMock } from '../test/mocks/post-message.mock.ts';
+import { createBridge } from './create-bridge.ts';
 
 type AddListener = (type: string, handler: (event: MessageEvent) => void) => void;
 

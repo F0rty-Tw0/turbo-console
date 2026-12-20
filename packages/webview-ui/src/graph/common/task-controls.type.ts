@@ -1,7 +1,7 @@
-import type { PageElements } from './page-elements.type.ts';
-import type { ProjectLine, TaskGridFacts, TaskGridRow } from './task-grid.type.ts';
 import type { GraphViewToggle } from '../../bridge/common/graph-message.type.ts';
 import type { TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
+import type { PageElements } from './page-elements.type.ts';
+import type { ProjectLine, TaskGridFacts, TaskGridRow } from './task-grid.type.ts';
 
 /**
  * The task mode Controls panel `aside#graph-task-controls`, unwired: the Search section, the View section (Dependents depth

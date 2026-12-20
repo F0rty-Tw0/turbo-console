@@ -1,6 +1,3 @@
-import { buildDetailsContent } from './details-elements.ts';
-import { actionButton, leadOf, lineOf, sectionOf } from './details-parts.ts';
-import { graphIcon } from './graph-icon.ts';
 import type { GraphRunState, GraphTask } from '../../bridge/common/graph-state.type.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { DetailsElements } from '../common/details-view.type.ts';
@@ -23,6 +20,9 @@ import type { TaskDependencyButton, TaskDetailsEmpty, TaskDetailsModel, TaskDeta
 import { runStateTextOf, showPackageLabelOf, stopRunOfLabelOf } from '../utils/controls-text.util.ts';
 import { ownerTextOf } from '../utils/owner-text.util.ts';
 import { isLiveRun } from '../utils/task-run.util.ts';
+import { buildDetailsContent } from './details-elements.ts';
+import { actionButton, leadOf, lineOf, sectionOf } from './details-parts.ts';
+import { graphIcon } from './graph-icon.ts';
 
 /** A button whose `data-focus` key names its twin in the next view built. */
 const focusButton = (button: HTMLButtonElement, key: string): HTMLButtonElement => {

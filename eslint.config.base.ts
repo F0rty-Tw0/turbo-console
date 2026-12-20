@@ -1,10 +1,16 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
+import { recommended, vitest } from 'lint-suite/eslint';
 
 const ACQUIRE_VS_CODE_API_MESSAGE = 'Only src/bridge/ may touch acquireVsCodeApi; go through the bridge.';
 
 const DERIVED_TYPE_MESSAGE = 'Name the type: import the one the function or library declares, or export an alias.';
 
+// Files a runner loads by path, so no import names them: our bench runner and VS Code.
+const ENTRY_POINTS = ['**/*.bench.ts', '**/*.suite.ts', '**/extension.ts'];
+
 export const workspaceConfig = defineConfig([
+  ...recommended,
+  ...vitest,
   globalIgnores(
     [
       '**/dist',
@@ -29,14 +35,6 @@ export const workspaceConfig = defineConfig([
         { object: 'window', property: 'acquireVsCodeApi', message: ACQUIRE_VS_CODE_API_MESSAGE },
         { object: 'globalThis', property: 'acquireVsCodeApi', message: ACQUIRE_VS_CODE_API_MESSAGE }
       ]
-    }
-  },
-  {
-    // nodenext type resolution rejects a directory import, so './index.ts' stays spelled out.
-    name: 'workspace/index-imports',
-    files: ['**/*.{ts,tsx,cts,mts}'],
-    rules: {
-      'import-x/no-useless-path-segments': ['error', { noUselessIndex: false }]
     }
   },
   {
@@ -87,32 +85,9 @@ export const workspaceConfig = defineConfig([
   },
   {
     name: 'workspace/entry-points',
-    files: ['**/*.ts'],
+    files: ENTRY_POINTS,
     rules: {
-      'local/no-unused-exports': [
-        'error',
-        {
-          entryPoints: [
-            '**/main.ts',
-            '**/main.*.ts',
-            '**/public-api.ts',
-            '**/index.ts',
-            '**/*.config.ts',
-            '**/*.config.mts',
-            '**/*.config.cts',
-            '**/*.spec.ts',
-            '**/*.spec.util.ts',
-            '**/*.stub.ts',
-            '**/*.mock.ts',
-            '**/*.d.ts',
-            '**/*.stories.ts',
-            '**/environment*.ts',
-            '**/*.bench.ts',
-            '**/*.suite.ts',
-            '**/extension.ts'
-          ]
-        }
-      ]
+      'local/no-unused-exports': ['error', { entryPoints: ENTRY_POINTS }]
     }
   }
 ]);

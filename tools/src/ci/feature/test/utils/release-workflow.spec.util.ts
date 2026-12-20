@@ -1,5 +1,5 @@
-import { indentOf, isBlank, isCode, isCodeLine, jobsOf, stepsOf } from './workflow-lines.spec.util.ts';
 import type { Job } from '../common/workflow.type.ts';
+import { indentOf, isBlank, isCode, isCodeLine, jobsOf, stepsOf } from './workflow-lines.spec.util.ts';
 
 const USES = /^\s*(?:- )?uses:\s*(\S+)/;
 const PINNED = /^([\w.-]+\/[\w.-]+)@[0-9a-f]{40}$/;

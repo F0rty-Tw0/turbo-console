@@ -1,10 +1,5 @@
 import { vi } from 'vitest';
 
-import { flowControlMock } from './graph-flow.mock.ts';
-import { graphViewMock } from './graph-view.mock.ts';
-import { layoutRunsMock } from './layout-runner.mock.ts';
-import { mediaQueryMock } from './media-query.mock.ts';
-import { modulePanelViewsMock } from './module-panel-views.mock.ts';
 import type { Bridge } from '../../../bridge/common/bridge.type.ts';
 import type { CardClockPorts } from '../../common/card-clock.type.ts';
 import type { BundleDetails, PackageDetails } from '../../common/details-view.type.ts';
@@ -38,6 +33,11 @@ import { buildFolderRow, buildPackageToolbar, buildTaskToolbar } from '../../ui/
 import { buildMenu } from '../../ui/widget-menu.ts';
 import type { PackageSideDepsMock } from '../common/graph-package-side.type.ts';
 import { HOME_CAMERA_STUB } from '../stubs/layout.stub.ts';
+import { flowControlMock } from './graph-flow.mock.ts';
+import { graphViewMock } from './graph-view.mock.ts';
+import { layoutRunsMock } from './layout-runner.mock.ts';
+import { mediaQueryMock } from './media-query.mock.ts';
+import { modulePanelViewsMock } from './module-panel-views.mock.ts';
 
 const NODE_SIZE: NodeSize = { width: 100, height: 32 };
 

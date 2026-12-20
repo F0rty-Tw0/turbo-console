@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { isSafeScriptName, scriptCommandOf } from './script-name.util.ts';
-import { quoteArg } from './shell-quote.util.ts';
 import { LABEL_MAX } from '../../shared/common/text.const.ts';
 import type { ShellKind } from '../common/shell.type.ts';
 import { METACHARACTERS, seededScriptNames } from '../test/utils/script-names.spec.util.ts';
+import { isSafeScriptName, scriptCommandOf } from './script-name.util.ts';
+import { quoteArg } from './shell-quote.util.ts';
 
 const SHELL_KINDS: ShellKind[] = ['posix', 'pwsh', 'cmd'];
 
@@ -64,7 +64,7 @@ describe('FEATURE: script name', () => {
     });
 
     it('WHEN the passing names are scanned THEN none holds a shell metacharacter', () => {
-      const metaChars = [...METACHARACTERS];
+      const metaChars = Array.from(METACHARACTERS);
       const hasMeta = (name: string): boolean => metaChars.some((char) => name.includes(char));
 
       expect(passing.filter(hasMeta)).toStrictEqual([]);

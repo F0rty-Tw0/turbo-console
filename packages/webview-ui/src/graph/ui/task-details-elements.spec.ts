@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildTaskDetails, buildTaskDetailsPanel } from './task-details-elements.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import { ROOT_TASKS_TITLE, TASK_DETAILS_ID } from '../common/graph-task.const.ts';
 import { DETAILS_LABEL } from '../common/graph.const.ts';
 import type { TaskDetailsModel } from '../common/task-details.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { API_BUILD_STUB, GRAPH_TASK_STUB, ROOT_BUILD_STUB, WEB_BUILD_STUB } from '../test/stubs/graph-task.stub.ts';
+import { buildTaskDetails, buildTaskDetailsPanel } from './task-details-elements.ts';
 
 const TASK_NO_COMMAND: GraphTask = { ...GRAPH_TASK_STUB, command: null, isRunnable: false };
 

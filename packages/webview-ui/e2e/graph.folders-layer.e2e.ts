@@ -1,9 +1,9 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 import { OVERLAY_WIDTH_PX } from './common/graph.const.ts';
 import type { GraphOptions } from './common/graph.type.ts';
 import { test } from './graph-task.fixture.ts';
 import { placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { savedWith } from './test/utils/graph-saved-state.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 
 const C9 = { description: 'M4-4 C9', type: 'requirement' };
 

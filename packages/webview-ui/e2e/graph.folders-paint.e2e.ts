@@ -16,21 +16,17 @@ const DIMMED_BY_CONFIG = ['docs', 'web', '@acme/ui', '@acme/utils'];
 
 test.describe('FEATURE: folder paint', () => {
   for (const row of FOLDER_PAINT_ROWS_STUB) {
-    test(
-      `GIVEN ${row.name}, each folder and folder link takes the state its packages give it`,
-      { annotation: C6 },
-      async ({ graphFolders, graphHost, graphPage }): Promise<void> => {
-        const opened = collapsedSavedState(BOARDS.hash, row.collapsed);
-        const saved = { ...opened, ...row.saved };
+    test(row.title, { annotation: C6 }, async ({ graphFolders, graphHost, graphPage }): Promise<void> => {
+      const opened = collapsedSavedState(BOARDS.hash, row.collapsed);
+      const saved = { ...opened, ...row.saved };
 
-        await test.step('WHEN the boards open grouped', async (): Promise<void> => graphPage.open({ savedState: saved }));
+      await test.step('WHEN the boards open grouped', async (): Promise<void> => graphPage.open({ savedState: saved }));
 
-        await test.step('AND the boards state is sent', async (): Promise<void> => graphHost.sendState(BOARDS));
+      await test.step('AND the boards state is sent', async (): Promise<void> => graphHost.sendState(BOARDS));
 
-        await test.step('THEN the folders and the folder links read their states', async (): Promise<void> =>
-          graphFolders.expectPaint(row.paint));
-      }
-    );
+      await test.step('THEN the folders and the folder links read their states', async (): Promise<void> =>
+        graphFolders.expectPaint(row.paint));
+    });
   }
 
   test(

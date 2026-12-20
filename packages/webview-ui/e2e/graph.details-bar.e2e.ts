@@ -1,8 +1,8 @@
+import { TASK_DETAILS_ID } from '../src/graph/common/graph-task.const.ts';
+import { DETAILS_ID } from '../src/graph/common/graph.const.ts';
 import { test } from './graph-task.fixture.ts';
 import { DETAILS_STUB } from './test/stubs/graph-details.stub.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
-import { TASK_DETAILS_ID } from '../src/graph/common/graph-task.const.ts';
-import { DETAILS_ID } from '../src/graph/common/graph.const.ts';
 
 const U3_D1 = { description: 'U3 spec D1, R1', type: 'requirement' };
 

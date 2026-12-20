@@ -1,7 +1,6 @@
 import { TurboException } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DetailsSession } from './details-session.ts';
 import type { LoadFailure } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -23,6 +22,7 @@ import {
   WEB_PACKAGE_STUB
 } from '../test/stubs/details-model.stub.ts';
 import { deferDryRuns, dryRunAt, postedPhasesOf, postedStatesOf } from '../test/utils/deferred-dry-runs.spec.util.ts';
+import { DetailsSession } from './details-session.ts';
 
 const ABORTED = new TurboException('failed', 'This operation was aborted');
 const FAILED = new TurboException('failed', 'turbo exited 1');

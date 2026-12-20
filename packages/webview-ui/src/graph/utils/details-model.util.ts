@@ -1,10 +1,3 @@
-import { folderTitleOf } from './controls-text.util.ts';
-import { manifestFileOf } from './details-text.util.ts';
-import { folderOfElementId } from './folder-id.util.ts';
-import { folderLinkOf } from './folder-links.util.ts';
-import { bundleEndTextOf, folderCountsOf, folderLinkCountTextOf, folderPackagesTitleOf, folderSummaryOf } from './folder-text.util.ts';
-import { neighboursOf } from './neighbours.util.ts';
-import { labelIn } from './package-label.util.ts';
 import type {
   BundleEndModel,
   BundleViewModel,
@@ -21,6 +14,13 @@ import type {
 import type { DetailsContext } from '../common/graph-details.type.ts';
 import type { TraceInspection } from '../common/inspection.type.ts';
 import type { TraceCandidate, TraceCandidates, TraceResult } from '../common/trace.type.ts';
+import { folderTitleOf } from './controls-text.util.ts';
+import { manifestFileOf } from './details-text.util.ts';
+import { folderOfElementId } from './folder-id.util.ts';
+import { folderLinkOf } from './folder-links.util.ts';
+import { bundleEndTextOf, folderCountsOf, folderLinkCountTextOf, folderPackagesTitleOf, folderSummaryOf } from './folder-text.util.ts';
+import { neighboursOf } from './neighbours.util.ts';
+import { labelIn } from './package-label.util.ts';
 
 const neighbourModels = (names: string[], visible: ReadonlySet<string>): NeighbourModel[] => {
   const modelOf = (name: string): NeighbourModel => {

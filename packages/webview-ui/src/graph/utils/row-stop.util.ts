@@ -1,5 +1,5 @@
-import { kindIn, stopOf } from './roving-stop.util.ts';
 import type { RowButtonKind, RowPlan } from '../common/widget.type.ts';
+import { kindIn, stopOf } from './roving-stop.util.ts';
 
 /** A row's buttons in DOM order. */
 export const ROW_ORDER: RowButtonKind[] = ['chevron', 'title', 'focus', 'ellipsis'];

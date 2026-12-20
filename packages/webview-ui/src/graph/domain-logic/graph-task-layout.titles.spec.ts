@@ -2,8 +2,6 @@ import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { GraphTaskLayout } from './graph-task-layout.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { NodeSizer, ViewStateSaver } from '../common/graph-page.type.ts';
 import type { TaskLayoutRequest, TaskNaming } from '../common/graph-task.type.ts';
@@ -14,6 +12,8 @@ import { NAMING_STUB, ROOT_BUILD_STUB, TASK_CHAIN_STUB } from '../test/stubs/gra
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { taskModeRigOf, taskSavedOf } from '../test/utils/graph-task-mode.spec.util.ts';
 import { folderIdOf } from '../utils/folder-id.util.ts';
+import { GraphTaskLayout } from './graph-task-layout.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const API_AT: Position = { x: 10, y: 20 };
 

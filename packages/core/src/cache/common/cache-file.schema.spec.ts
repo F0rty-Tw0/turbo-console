@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { ROOT_TASKS_MODEL_STUB, SINGLE_PACKAGE_MODEL_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/cache.stub.ts';
 import { cacheFileSchema, workspaceModelSchema } from './cache-file.schema.ts';
 import { CACHE_FORMAT_VERSION } from './cache.const.ts';
-import { ROOT_TASKS_MODEL_STUB, SINGLE_PACKAGE_MODEL_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/cache.stub.ts';
 
 const FILE = { formatVersion: CACHE_FORMAT_VERSION, key: 'abc', keyedPaths: ['package.json'], model: WORKSPACE_MODEL_STUB };
 

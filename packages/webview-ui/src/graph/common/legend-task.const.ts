@@ -1,11 +1,11 @@
+import type { GraphAffected } from '../../bridge/common/graph-affected.type.ts';
+import { RUN_STATES } from '../../bridge/common/graph-message.const.ts';
+import type { GraphRunState } from '../../bridge/common/graph-state.type.ts';
 import { FLOW_DASH_PX, FLOW_EDGE_LIMIT, FLOW_IDLE_MS, FLOW_LINE_PX } from './flow.const.ts';
 import { RUN_STATE_TEXT, SCRIPTS_BOX_DASH_PX, TASK_BOX_DASH_PX } from './graph-task.const.ts';
 import { DASHED_BORDER_PX, HIGHLIGHTED_EDGE_WIDTH } from './graph.const.ts';
 import { BOX_SWATCH, LINE_SWATCH, PILL_SWATCH } from './legend-swatch.const.ts';
 import type { LegendOutline, LegendRow, LegendSwatch } from './legend.type.ts';
-import type { GraphAffected } from '../../bridge/common/graph-affected.type.ts';
-import { RUN_STATES } from '../../bridge/common/graph-message.const.ts';
-import type { GraphRunState } from '../../bridge/common/graph-state.type.ts';
 
 /** A task or file outline is 2 px, as wide as the stylesheet's `outline-width`. */
 const OUTLINE_PX = 2;

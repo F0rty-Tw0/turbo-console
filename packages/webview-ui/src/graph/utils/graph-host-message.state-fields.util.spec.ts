@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { isGraphHostMessage } from './graph-host-message.util.ts';
 import { HOST_GRAPH_STUB, HOST_PACKAGES_STUB } from '../test/stubs/graph-host-message.stub.ts';
 import { ROUTES_STUB } from '../test/stubs/layout.stub.ts';
 import { graphWithTaskOf, stateMessageOf, without } from '../test/utils/graph-host-message.spec.util.ts';
+import { isGraphHostMessage } from './graph-host-message.util.ts';
 
 describe('FEATURE: graph host message, state fields', () => {
   describe('GIVEN a state message checked for the isTurboTask of its task', () => {

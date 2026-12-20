@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { dryRunRequestOf } from './dry-run-request.util.ts';
 import {
   ADHOC_TASK_STUB,
   A_PACKAGE_STUB,
@@ -10,6 +9,7 @@ import {
   FILE_TASK_STUB,
   TEST_TASK_STUB
 } from '../test/stubs/details-model.stub.ts';
+import { dryRunRequestOf } from './dry-run-request.util.ts';
 
 describe('FEATURE: details dry-run request', () => {
   describe('GIVEN a package with command, umbrella and file tasks', () => {

@@ -2,8 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core, EdgeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { flowEdgesOf } from './graph-flow-edges.ts';
-import { createTaskCanvas } from './graph-task-view.ts';
 import type { GraphTask, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { FlowEdgeGeometry, FlowEdgeReader, FlowEdgeSource } from '../common/flow.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
@@ -11,6 +9,8 @@ import type { TaskCanvas, TaskDrawing } from '../common/task-canvas.type.ts';
 import { NAMING_STUB } from '../test/stubs/graph-task.stub.ts';
 import { canvasEdgeOf, canvasNodeOf } from '../test/utils/canvas-elements.spec.util.ts';
 import { taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { flowEdgesOf } from './graph-flow-edges.ts';
+import { createTaskCanvas } from './graph-task-view.ts';
 
 const SOURCE: Position = { x: 1, y: 2 };
 

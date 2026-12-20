@@ -3,11 +3,11 @@ import { join } from 'node:path';
 import { parseTree } from 'jsonc-parser';
 import { describe, expect, it, vi } from 'vitest';
 
-import { answerModules } from './modules-answer.util.ts';
 import type { ModulesContext } from '../common/import-match.type.ts';
 import { IMPORT_ROOT } from '../test/common/import-edge.const.ts';
 import { GRAPH_INFOS_STUB } from '../test/stubs/graph-model.stub.ts';
 import { importScanOf, scannedFileOf, sourceImportOf } from '../test/utils/import-scan.spec.util.ts';
+import { answerModules } from './modules-answer.util.ts';
 
 vi.mock(import('jsonc-parser'), async (importOriginal) => {
   const actual = await importOriginal();

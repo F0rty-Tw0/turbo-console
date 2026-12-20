@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 
+import type { ProgressRecord } from '../../src/run/common/run-progress.type.ts';
+import type { GraphLiveScene, GraphScene } from '../common/graph.type.ts';
 import {
   goFileOf,
   isLLeftAs,
@@ -16,8 +18,6 @@ import { logFilesOf } from './run-live-case.spec.util.ts';
 import { endedRun, startGraphRun, startRun } from './run-wait.spec.util.ts';
 import { log, step, waitFor } from './suite-env.spec.util.ts';
 import { whenQuiet } from './watch-wait.spec.util.ts';
-import type { ProgressRecord } from '../../src/run/common/run-progress.type.ts';
-import type { GraphLiveScene, GraphScene } from '../common/graph.type.ts';
 
 /** L13-15: A's run holds L, so the graph posts L running with owner A; once A passes, L shows passed and the log file is gone. */
 export const ownerCase = async (graph: GraphScene): Promise<void> => {

@@ -1,8 +1,6 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { vi } from 'vitest';
 
-import { rowContextOf } from './row-context.spec.util.ts';
-import { packageNamed } from './tree-model.spec.util.ts';
 import type { RootEntry, RootState, Roots } from '../../../roots/common/coordinator.type.ts';
 import type { RootFolder } from '../../../roots/common/root.type.ts';
 import { coordinatorMock } from '../../../roots/test/mocks/coordinator.mock.ts';
@@ -17,6 +15,8 @@ import { nodesOf } from '../../utils/node-cache.util.ts';
 import { rootRowOf } from '../../utils/root-rows.util.ts';
 import type { RefresherFixture } from '../common/refresher-fixture.type.ts';
 import { TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../stubs/workspace-model.stub.ts';
+import { rowContextOf } from './row-context.spec.util.ts';
+import { packageNamed } from './tree-model.spec.util.ts';
 
 const NOBODY: ReadonlySet<string> = new Set();
 

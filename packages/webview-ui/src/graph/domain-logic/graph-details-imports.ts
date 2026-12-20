@@ -1,4 +1,3 @@
-import { isAriaDisabled } from './graph-details-wire-parts.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import { IMPORTS_FOLD_AT, IMPORTS_STATUS_DELAY_MS } from '../common/details-imports.const.ts';
 import type { ImportRowElements, ImportsDetails } from '../common/details-view.type.ts';
@@ -8,6 +7,7 @@ import type { ImportsState } from '../common/imports-state.type.ts';
 import { closestButtonOf } from '../utils/closest-button.util.ts';
 import { isReplyFor } from '../utils/explain-state.util.ts';
 import { importsModelOf } from '../utils/imports-model.util.ts';
+import { isAriaDisabled } from './graph-details-wire-parts.ts';
 
 type ImportsBlockDeps = Pick<GraphDetailsDeps, 'views' | 'onOpenImport'>;
 

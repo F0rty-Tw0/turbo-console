@@ -1,37 +1,7 @@
-import { playwright, recommended, vitest } from 'lint-suite/eslint';
-import type { ConfigArray, FlatConfig } from 'typescript-eslint';
+import type { Config } from 'eslint/config';
+import { playwright } from 'lint-suite/eslint';
 
 import { workspaceConfig } from '../../eslint.config.base.ts';
-
-const languageOptions = {
-  parserOptions: {
-    tsconfigRootDir: import.meta.dirname
-  }
-};
-
-const typescriptFiles = {
-  name: 'webview-ui/typescript',
-  files: ['**/*.ts'],
-  languageOptions
-};
-
-const pageObjectAssertions: FlatConfig.Config = {
-  name: 'webview-ui/page-object-assertions',
-  files: ['**/*.e2e.ts'],
-  rules: {
-    'playwright/expect-expect': ['warn', { assertFunctionPatterns: ['^expect'] }],
-    'playwright/prefer-ending-with-an-expect': ['error', { assertFunctionPatterns: ['^expect'] }]
-  }
-};
-
-const constantTableTitles: FlatConfig.Config = {
-  name: 'webview-ui/constant-table-titles',
-  files: ['**/*.e2e.ts'],
-  rules: {
-    // Parameterized cases build their titles from constant tables, so each title is stable and --grep still finds it.
-    'playwright/no-template-literal-title': 'off'
-  }
-};
 
 const TEXT_ONLY_MESSAGE = 'Webview text goes through textContent (spec 1b D3)';
 
@@ -42,17 +12,21 @@ const UNSAFE_ATTRIBUTES = 'srcdoc|style|on.*|href|src|action|formaction|xlink:hr
 
 const URL_PROPERTIES = 'href|src|action|formAction';
 
-const baseConfigs: ConfigArray = [
-  ...recommended,
-  ...vitest,
-  ...playwright,
-  ...workspaceConfig,
-  typescriptFiles,
-  pageObjectAssertions,
-  constantTableTitles
-];
+// The e2e tests assert through page objects, whose assertion methods are all named expectSomething().
+const ASSERT_FUNCTIONS = { assertFunctionPatterns: ['^expect'] };
 
-const restrictedSyntaxOf = (config: FlatConfig.Config): unknown[] => {
+const pageObjectAssertions: Config = {
+  name: 'webview-ui/page-object-assertions',
+  files: ['**/*.e2e.ts'],
+  rules: {
+    'playwright/expect-expect': ['error', ASSERT_FUNCTIONS],
+    'playwright/prefer-ending-with-an-expect': ['error', ASSERT_FUNCTIONS]
+  }
+};
+
+const baseConfigs: Config[] = [...workspaceConfig, ...playwright, pageObjectAssertions];
+
+const restrictedSyntaxOf = (config: Config): unknown[] => {
   const rule = config.rules?.['no-restricted-syntax'];
 
   if (!Array.isArray(rule)) return [];
@@ -75,7 +49,7 @@ const uniqueEntries = entriesBySelector.values();
 const inheritedRestrictedSyntax = [...uniqueEntries];
 
 /** Spec 1b D3: no HTML sink in webview code, so repo text reaches the DOM only as text. */
-const textOnlyDom: FlatConfig.Config = {
+const textOnlyDom: Config = {
   name: 'webview-ui/text-only-dom',
   files: ['**/*.{ts,tsx,mts,cts}'],
   rules: {
@@ -112,6 +86,6 @@ const textOnlyDom: FlatConfig.Config = {
   }
 };
 
-const config: ConfigArray = [...baseConfigs, textOnlyDom];
+const config: Config[] = [...baseConfigs, textOnlyDom];
 
 export default config;

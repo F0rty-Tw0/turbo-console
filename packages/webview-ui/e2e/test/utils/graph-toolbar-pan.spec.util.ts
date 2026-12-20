@@ -1,5 +1,3 @@
-import { isInside } from './element-rect.spec.util.ts';
-import { nodeBoxOf } from './graph-geometry.spec.util.ts';
 import type { GraphReady } from '../../../src/bridge/common/graph-state.type.ts';
 import type { ProbeNode } from '../../../src/graph/common/graph-probe.type.ts';
 import {
@@ -11,6 +9,8 @@ import {
 import { folderOf } from '../../../src/graph/utils/folder-group.util.ts';
 import { folderOfElementId } from '../../../src/graph/utils/folder-id.util.ts';
 import type { ElementRect } from '../../common/playwright.type.ts';
+import { isInside } from './element-rect.spec.util.ts';
+import { nodeBoxOf } from './graph-geometry.spec.util.ts';
 
 /** The container less `margin` on every side. */
 const shrunkBy = (container: ElementRect, margin: number): ElementRect => {

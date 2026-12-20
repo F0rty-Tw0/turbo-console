@@ -1,8 +1,8 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 import { test } from './graph-task.fixture.ts';
 import { DIAMOND_CHAIN_CACHED_STUB, EDITED_STUB } from './test/stubs/graph-state.stub.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 
 const AC3 = { description: 'M4-1 AC3', type: 'requirement' };
 

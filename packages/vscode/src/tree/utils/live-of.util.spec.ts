@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { liveOf } from './live-of.util.ts';
 import type { LiveIds } from '../../run/common/run.type.ts';
 import { rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { liveOf } from './live-of.util.ts';
 
 describe('FEATURE: the live ids a view reads', () => {
   describe('GIVEN scripts are hidden', () => {

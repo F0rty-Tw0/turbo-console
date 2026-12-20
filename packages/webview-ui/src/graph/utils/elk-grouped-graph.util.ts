@@ -1,13 +1,13 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { edgeIdOf } from './edge-id.util.ts';
-import { groupedRootOptionsOf, paddedOptionsOf } from './elk-options.util.ts';
-import { packComponentsOf } from './elk-pack.util.ts';
-import { folderIdOf } from './folder-id.util.ts';
 import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { FolderGroup } from '../common/folder-group.type.ts';
 import { LAYERING_DEFAULT } from '../common/graph-layout.const.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
+import { edgeIdOf } from './edge-id.util.ts';
+import { groupedRootOptionsOf, paddedOptionsOf } from './elk-options.util.ts';
+import { packComponentsOf } from './elk-pack.util.ts';
+import { folderIdOf } from './folder-id.util.ts';
 
 export const elkEdgeOf = (edge: GraphEdge): ElkEdge => {
   const elkEdge: ElkEdge = { id: edgeIdOf(edge), sources: [edge.source], targets: [edge.target] };

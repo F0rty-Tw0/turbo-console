@@ -6,11 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 import * as vscode from 'vscode';
 
-import { setPanelHtml } from './panel-html.ts';
 import type { HtmlAssets, HtmlBuilder } from '../common/html-assets.type.ts';
 import type { PanelFake, PanelFakes, UriFake } from '../test/common/vscode-fakes.type.ts';
 import { webviewPanelMock } from '../test/mocks/webview-panel.mock.ts';
 import { CSP_SOURCE_STUB } from '../test/stubs/csp-source.stub.ts';
+import { setPanelHtml } from './panel-html.ts';
 
 /** The arguments of one `HtmlBuilder` call. */
 type BuildCall = [template: string, assets: HtmlAssets, nonce: string];

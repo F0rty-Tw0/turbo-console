@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { labelsOf } from './package-label.util.ts';
-import { revealFiltersOf } from './reveal-filters.util.ts';
 import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { GraphFocus } from '../../bridge/common/graph-view-state.type.ts';
 import type { GraphFilters } from '../common/graph-filters.type.ts';
 import type { DrawnGraph } from '../common/graph-page.type.ts';
+import { labelsOf } from './package-label.util.ts';
+import { revealFiltersOf } from './reveal-filters.util.ts';
 
 const INFOS: GraphPackage[] = [
   { name: 'a', bareName: 'a', path: 'libs/a', tags: [], taskCount: 0 },

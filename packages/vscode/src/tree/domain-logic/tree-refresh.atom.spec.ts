@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { TreeRefresher } from './tree-refresh.ts';
 import type { TreeNode } from '../common/tree-node.type.ts';
 import type { RefresherFixture } from '../test/common/refresher-fixture.type.ts';
 import { ATOM_VIEW_STUB, A_FILE_STUB, E2E_PACKAGE_STUB } from '../test/stubs/atom-view.stub.ts';
@@ -9,6 +8,7 @@ import { atomContextOf } from '../test/utils/atom-context.spec.util.ts';
 import { refresherFixtureOf, taskRunOf } from '../test/utils/tree-refresher.spec.util.ts';
 import { packageFileRows } from '../utils/atom-rows.util.ts';
 import { nodesOf } from '../utils/node-cache.util.ts';
+import { TreeRefresher } from './tree-refresh.ts';
 
 const FILE_A_ID = A_FILE_STUB.task.id;
 

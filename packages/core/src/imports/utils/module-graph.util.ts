@@ -1,7 +1,5 @@
 import { join, posix } from 'node:path';
 
-import { memoTargetOf } from './module-target.util.ts';
-import { isTestFile } from './test-file.util.ts';
 import type { ScannedFile, SourceImport } from '../common/import-scan.type.ts';
 import type {
   ModuleBucket,
@@ -11,6 +9,8 @@ import type {
   ModuleResolveContext,
   ModuleTarget
 } from '../common/module-graph.type.ts';
+import { memoTargetOf } from './module-target.util.ts';
+import { isTestFile } from './test-file.util.ts';
 
 type LinkRow = [from: number, to: number, statics: number, types: number, lazies: number];
 

@@ -1,7 +1,6 @@
 import type { AtomFile, AtomResult, RunMatch } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { fileRow } from './atom-rows.util.ts';
 import type { RunEntry, RunLookup } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import type { AtomCache, AtomView } from '../common/atom-view.type.ts';
@@ -11,6 +10,7 @@ import { ATOM_VIEW_STUB, A_FILE_STUB, E2E_PACKAGE_STUB, LIVE_FILE_STUB, SPACED_F
 import { ROW_SCOPE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { atomContextOf } from '../test/utils/atom-context.spec.util.ts';
 import { ROW_NOW } from '../test/utils/row-context.spec.util.ts';
+import { fileRow } from './atom-rows.util.ts';
 
 const ENDED_AT = 1_700_000_000_000;
 

@@ -1,10 +1,10 @@
 import type { Core } from 'cytoscape';
 
-import { SvgContext } from './svg-context.ts';
 import { EXPORT_SVG_START } from '../../bridge/common/graph-message.const.ts';
 import type { FontMeasure, FontMetrics } from '../common/svg-context.type.ts';
 import type { Point } from '../common/widget.type.ts';
 import { textMarkupOf } from '../utils/svg-text.util.ts';
+import { SvgContext } from './svg-context.ts';
 
 const ICON_FAMILY = 'codicon';
 

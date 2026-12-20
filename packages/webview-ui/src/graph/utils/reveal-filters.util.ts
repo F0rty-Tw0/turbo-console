@@ -1,7 +1,7 @@
-import { focusClearedOf, toggleRow } from './controls-rules.util.ts';
-import { visibleOf } from './visibility.util.ts';
 import type { GraphFilters } from '../common/graph-filters.type.ts';
 import type { DrawnGraph } from '../common/graph-page.type.ts';
+import { focusClearedOf, toggleRow } from './controls-rules.util.ts';
+import { visibleOf } from './visibility.util.ts';
 
 const isShownBy = (filters: GraphFilters, graph: DrawnGraph, name: string): boolean => {
   const visible = visibleOf(graph.infos, graph.edges, filters);

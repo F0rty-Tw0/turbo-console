@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { fitFlowCanvas } from './flow-canvas.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
+import { fitFlowCanvas } from './flow-canvas.ts';
 
 type PenSpy = {
   readonly setTransform: Mock<CanvasRenderingContext2D['setTransform']>;

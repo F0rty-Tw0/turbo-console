@@ -1,14 +1,5 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { addLineSlots, packedOf } from './clear-lines-constraints.util.ts';
-import { clashesOf } from './frame-clashes.util.ts';
-import { leafLayoutOf, movedPositionsOf, widthCapOf, widthOf } from './leaf-layout.util.ts';
-import { crossingsOf } from './line-crossings.util.ts';
-import { lineSidesOf } from './line-sides.util.ts';
-import { nestedNodesOf } from './nested-frames.util.ts';
-import { orderRowsOf } from './nested-order.util.ts';
-import { pullBack, sweep } from './projection-sweep.util.ts';
-import { valueAt } from './typed-array.util.ts';
 import type { Positions } from '../../bridge/common/graph-state.type.ts';
 import {
   CLEAR_CHECK_EVERY,
@@ -25,6 +16,15 @@ import {
   CLEAR_SWEEPS_MAX
 } from '../common/clear-lines.const.ts';
 import type { ConstraintList, LeafConstraints, LeafLayout, NestedNode } from '../common/clear-lines.type.ts';
+import { addLineSlots, packedOf } from './clear-lines-constraints.util.ts';
+import { clashesOf } from './frame-clashes.util.ts';
+import { leafLayoutOf, movedPositionsOf, widthCapOf, widthOf } from './leaf-layout.util.ts';
+import { crossingsOf } from './line-crossings.util.ts';
+import { lineSidesOf } from './line-sides.util.ts';
+import { nestedNodesOf } from './nested-frames.util.ts';
+import { orderRowsOf } from './nested-order.util.ts';
+import { pullBack, sweep } from './projection-sweep.util.ts';
+import { valueAt } from './typed-array.util.ts';
 
 /** One state of the leaf x's, kept or not by the keep-best selection. */
 type Candidate = {

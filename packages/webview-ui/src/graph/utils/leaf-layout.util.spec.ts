@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { leafEdgesOf, leafLayoutOf, movedPositionsOf, widthCapOf, widthOf } from './leaf-layout.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { LeafLayout } from '../common/clear-lines.type.ts';
 import {
@@ -11,6 +10,7 @@ import {
 } from '../test/stubs/clear-lines.stub.ts';
 import { COLUMN_GONE_GRAPH_STUB, EDGE_B_C_STUB, PACKED_GRAPH_STUB } from '../test/stubs/leaf-layout.stub.ts';
 import { placeOf } from '../test/utils/nested-graph.spec.util.ts';
+import { leafEdgesOf, leafLayoutOf, movedPositionsOf, widthCapOf, widthOf } from './leaf-layout.util.ts';
 
 /** The centre of an id the layout holds no leaf for. */
 const OTHER: Position = { x: 7, y: 8 };

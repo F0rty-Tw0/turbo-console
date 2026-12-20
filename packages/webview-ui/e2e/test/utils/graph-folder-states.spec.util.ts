@@ -1,10 +1,10 @@
+import type { GraphEdge, GraphReady } from '../../../src/bridge/common/graph-state.type.ts';
+import type { GraphViewState } from '../../../src/bridge/common/graph-view-state.type.ts';
+import { freshViewStateOf } from '../../../src/graph/utils/fresh-view-state.util.ts';
 import { boardsState } from './graph-boards.spec.util.ts';
 import { packageOf } from './graph-package.spec.util.ts';
 import { positionsOf } from './graph-positions.spec.util.ts';
 import { groupedSavedState } from './graph-saved-state.spec.util.ts';
-import type { GraphEdge, GraphReady } from '../../../src/bridge/common/graph-state.type.ts';
-import type { GraphViewState } from '../../../src/bridge/common/graph-view-state.type.ts';
-import { freshViewStateOf } from '../../../src/graph/utils/fresh-view-state.util.ts';
 
 const SHOWN = { scopeShown: true, scriptsShown: true, predictionShown: false, affectedShown: false };
 

@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildTaskControls } from './task-controls-elements.ts';
 import {
   SEARCH_TASKS_LABEL,
   SHOW_AFFECTED_LABEL,
@@ -18,6 +17,7 @@ import {
 import type { TaskControlsElements } from '../common/task-controls.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { childAt } from '../test/utils/html-child.spec.util.ts';
+import { buildTaskControls } from './task-controls-elements.ts';
 
 describe('FEATURE: task controls elements', () => {
   beforeEach(() => {

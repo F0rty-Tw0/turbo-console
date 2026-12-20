@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { affectedListenersOf } from './affected-listeners.ts';
 import type { AffectedListener } from '../common/affected.type.ts';
 import { ROOT } from '../test/common/atom-load.const.ts';
+import { affectedListenersOf } from './affected-listeners.ts';
 
 describe('FEATURE: affected listeners', () => {
   describe('GIVEN two subscribed listeners', () => {

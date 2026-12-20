@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { GraphPackageRuns } from './graph-package-runs.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import { graphViewMock } from '../test/mocks/graph-view.mock.ts';
 import { WEB_BUILD_STUB } from '../test/stubs/graph-task.stub.ts';
 import { HOME_CAMERA_STUB } from '../test/stubs/layout.stub.ts';
 import { mapOf } from '../test/utils/run-marks.spec.util.ts';
+import { GraphPackageRuns } from './graph-package-runs.ts';
 
 const TASKS: GraphTask[] = [WEB_BUILD_STUB];
 

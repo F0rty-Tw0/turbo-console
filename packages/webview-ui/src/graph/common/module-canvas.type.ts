@@ -1,6 +1,6 @@
-import type { ModuleMeasures, ModuleScene } from './module-scene.type.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { ModuleSelection } from '../../bridge/common/graph-view-state.type.ts';
+import type { ModuleMeasures, ModuleScene } from './module-scene.type.ts';
 
 export type ModuleElementKind = 'box' | 'file' | 'dir' | 'stub';
 

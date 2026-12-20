@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { ScriptsToggle } from './scripts-toggle.ts';
 import type { ScriptsTogglePorts } from '../common/scripts-toggle.type.ts';
+import { ScriptsToggle } from './scripts-toggle.ts';
 
 const KEY = 'turboConsole.scriptsShown';
 

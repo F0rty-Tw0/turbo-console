@@ -1,10 +1,10 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 import { test } from './graph-task.fixture.ts';
 import { THEME_DARK_STUB, THEME_HC_STUB } from './test/stubs/graph-theme.stub.ts';
 import { closedPanelsSavedState } from './test/utils/graph-shot-state.spec.util.ts';
 import { TARGET_LIKE_CHOSEN_TASK, targetLikeTasksState } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import { targetLikeState } from './test/utils/graph-target-like.spec.util.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 
 const HC_FLOOR = { description: 'M4-5a Task 3.4, WCAG 1.4.11 non-text contrast', type: 'requirement' };
 
@@ -37,7 +37,7 @@ test.describe('FEATURE: graph dimmed contrast', () => {
         await graphProbe.expectSelected('hub');
       });
 
-      await test.step(`THEN ${DIMMED_PACKAGE} reads at least 3:1 against the background`, async (): Promise<void> =>
+      await test.step('THEN the dimmed package reads at least 3:1 against the background', async (): Promise<void> =>
         graphLook.expectDimmedContrastAtLeast(DIMMED_PACKAGE, THEME_HC_STUB.expected.fill, NON_TEXT_RATIO));
     }
   );
@@ -55,7 +55,7 @@ test.describe('FEATURE: graph dimmed contrast', () => {
         await graphTaskHost.expectSavedTask({ selected: 'lib-3#test' });
       });
 
-      await test.step(`THEN ${DIMMED_TASK} reads at least 3:1 against the background`, async (): Promise<void> =>
+      await test.step('THEN the dimmed task reads at least 3:1 against the background', async (): Promise<void> =>
         graphLook.expectDimmedContrastAtLeast(DIMMED_TASK, THEME_HC_STUB.expected.fill, NON_TEXT_RATIO));
     }
   );
@@ -71,7 +71,7 @@ test.describe('FEATURE: graph dimmed contrast', () => {
         await graphProbe.expectSelected('hub');
       });
 
-      await test.step(`THEN ${DIMMED_PACKAGE} reads below 3:1 against the background`, async (): Promise<void> =>
+      await test.step('THEN the dimmed package reads below 3:1 against the background', async (): Promise<void> =>
         graphLook.expectDimmedContrastBelow(DIMMED_PACKAGE, THEME_DARK_STUB.expected.fill, NON_TEXT_RATIO));
     }
   );

@@ -1,9 +1,9 @@
-import { actionButton, markOf, nameButton, sectionOf, viewBase } from './details-parts.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { FolderMemberItem, FolderViewElements } from '../common/details-view.type.ts';
 import { CLEAR_FOCUS_LABEL, EXCLUDE_FOLDER_LABEL, FOCUS_FOLDER_LABEL } from '../common/details.const.ts';
 import type { FolderViewModel, NeighbourModel } from '../common/details.type.ts';
 import { folderToggleTextOf } from '../utils/controls-text.util.ts';
+import { actionButton, markOf, nameButton, sectionOf, viewBase } from './details-parts.ts';
 
 type FolderButtons = {
   readonly actions: HTMLElement;

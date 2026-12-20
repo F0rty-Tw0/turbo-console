@@ -1,9 +1,9 @@
-import { descriptionIfAny } from './prediction-scene.spec.util.ts';
-import { packageNodeNamed } from './tree-walk.spec.util.ts';
 import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
 import type { ShownManifest, ShownTask } from '../common/launch.type.ts';
 import { CACHED_WORD } from '../common/prediction.const.ts';
 import type { PredictionScene } from '../common/prediction.type.ts';
+import { descriptionIfAny } from './prediction-scene.spec.util.ts';
+import { packageNodeNamed } from './tree-walk.spec.util.ts';
 
 const isTaskRow = (node: TreeNode): boolean => node.kind === 'task';
 

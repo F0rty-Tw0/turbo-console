@@ -3,7 +3,6 @@ import { array, nullable, object, optional, string } from 'zod/mini';
 const detailSchema = optional(nullable(string()));
 
 const reasonSchema = object({
-  // eslint-disable-next-line @typescript-eslint/naming-convention -- GraphQL's own `__typename` key, copied from turbo's output.
   __typename: string(),
   filePath: detailSchema,
   taskName: detailSchema,

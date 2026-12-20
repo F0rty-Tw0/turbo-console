@@ -3,11 +3,6 @@ import { join } from 'node:path';
 
 import * as vscode from 'vscode';
 
-import { lensCountOf, lensTitlesOf, packageLensTitles } from './scripts-lens.spec.util.ts';
-import { listedPackages, scriptKeysOf, scriptNodeNamed, scriptsGroupOf } from './scripts-tree.spec.util.ts';
-import { log, step } from './suite-env.spec.util.ts';
-import { descriptionOf, tooltipLinesOf } from './tree-polish-tree.spec.util.ts';
-import { packageNodeNamed } from './tree-walk.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import {
   ADDED_TASK_IDS,
@@ -19,6 +14,11 @@ import {
   SCRIPTS_ONLY_PACKAGE,
   SCRIPTS_PACKAGE
 } from '../common/scripts.const.ts';
+import { lensCountOf, lensTitlesOf, packageLensTitles } from './scripts-lens.spec.util.ts';
+import { listedPackages, scriptKeysOf, scriptNodeNamed, scriptsGroupOf } from './scripts-tree.spec.util.ts';
+import { log, step } from './suite-env.spec.util.ts';
+import { descriptionOf, tooltipLinesOf } from './tree-polish-tree.spec.util.ts';
+import { packageNodeNamed } from './tree-walk.spec.util.ts';
 
 const lensCountOver = async (root: string, name: string): Promise<number> => {
   const titles = await packageLensTitles(root, name);

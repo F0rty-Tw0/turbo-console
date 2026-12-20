@@ -2,11 +2,11 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { packageDirOf, packageTargetOf, taskNameOf } from './package-target.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { PackageTarget } from '../common/package-action.type.ts';
 import { ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
 import { TASK_TREE_NODE_STUB, TREE_NODE_STUB } from '../test/stubs/tree-node.stub.ts';
+import { packageDirOf, packageTargetOf, taskNameOf } from './package-target.util.ts';
 
 const TARGET: PackageTarget = { root: '/ws', packageName: 'a' };
 

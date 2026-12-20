@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { detailsViewOf } from './module-details-view.util.ts';
-import { moduleSitesModelOf } from './module-sites-model.util.ts';
 import type { ModuleSite, ModuleSitesFound } from '../../bridge/common/graph-module-sites.type.ts';
 import { IMPORTS_FOLD_AT } from '../common/details-imports.const.ts';
 import { MODULE_IMPORTED_BY_HEADING, MODULE_IMPORTS_HEADING } from '../common/graph-module.const.ts';
@@ -9,6 +7,8 @@ import type { ModuleDetailsView, ModuleSitesState } from '../common/module-detai
 import type { ModuleFolds } from '../common/module-selection.type.ts';
 import { MODULE_SITES_FOUND_STUB } from '../test/stubs/graph-host-message.stub.ts';
 import { link, node } from '../test/utils/module-selections.spec.util.ts';
+import { detailsViewOf } from './module-details-view.util.ts';
+import { moduleSitesModelOf } from './module-sites-model.util.ts';
 
 const CLOSED: ModuleFolds = { imports: false, importedBy: false };
 

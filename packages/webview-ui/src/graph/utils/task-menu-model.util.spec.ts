@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { taskMenuOf } from './task-menu-model.util.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { TaskMenuActions } from '../common/task-details.type.ts';
 import { graphIconConstMock } from '../test/mocks/graph-icon-const.mock.ts';
 import { SWAPPED_ACTION_ICONS_STUB as SWAPPED } from '../test/stubs/action-icons.stub.ts';
 import { GRAPH_TASK_STUB } from '../test/stubs/graph-task.stub.ts';
 import { iconsOf, itemLabelled, labelsOf } from '../test/utils/widget-menu.spec.util.ts';
+import { taskMenuOf } from './task-menu-model.util.ts';
 
 const NOT_RUNNABLE: GraphTask = { ...GRAPH_TASK_STUB, isRunnable: false };
 

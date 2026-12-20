@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseTurboConfig } from './turbo-config.util.ts';
 import type { TaskPresence, TurboConfigError, TurboConfigOk } from '../common/turbo-config.type.ts';
+import { parseTurboConfig } from './turbo-config.util.ts';
 
 const PATH = 'packages/a/turbo.jsonc';
 

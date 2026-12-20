@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { readGraphViewState } from './graph-view-state.util.ts';
-import { labelsOf } from './package-label.util.ts';
-import { controlsFieldsOf, restoredFilters } from './restored-filters.util.ts';
 import type { GraphPackage, Position } from '../../bridge/common/graph-state.type.ts';
 import type { GraphFocus, GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { RestoredControls } from '../common/graph-controls.type.ts';
 import type { GraphFilters } from '../common/graph-filters.type.ts';
 import type { DrawnGraph } from '../common/graph-page.type.ts';
+import { readGraphViewState } from './graph-view-state.util.ts';
+import { labelsOf } from './package-label.util.ts';
+import { controlsFieldsOf, restoredFilters } from './restored-filters.util.ts';
 
 const INFOS: GraphPackage[] = [
   { name: 'web', bareName: 'web', path: 'apps/web', tags: ['ui'], taskCount: 0 },

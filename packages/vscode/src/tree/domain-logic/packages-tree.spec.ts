@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PackagesTree } from './packages-tree.ts';
 import type { Coordinator } from '../../roots/common/coordinator.type.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
@@ -13,6 +12,7 @@ import { ROOT_FOLDER_STUB } from '../test/stubs/root-state.stub.ts';
 import { loadedWith, packageNamed } from '../test/utils/tree-model.spec.util.ts';
 import { SCRIPTS_HIDDEN_PORTS } from '../test/utils/tree-ports.spec.util.ts';
 import { taskRunOf } from '../test/utils/tree-refresher.spec.util.ts';
+import { PackagesTree } from './packages-tree.ts';
 
 const OTHER_FOLDER: RootFolder = { root: '/other', name: 'other' };
 

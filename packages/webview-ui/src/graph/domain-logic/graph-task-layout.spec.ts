@@ -2,8 +2,6 @@ import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { GraphTaskLayout } from './graph-task-layout.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphAtomGroup, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { AtomBoxSpec } from '../common/atom-layout.type.ts';
@@ -17,6 +15,8 @@ import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { taskModeRigOf, taskSavedOf } from '../test/utils/graph-task-mode.spec.util.ts';
 import { atomPositionsOf } from '../utils/atom-positions.util.ts';
 import { titleSlotIdOf } from '../utils/task-compound.util.ts';
+import { GraphTaskLayout } from './graph-task-layout.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const API_AT: Position = { x: 10, y: 20 };
 

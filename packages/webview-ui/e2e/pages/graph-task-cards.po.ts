@@ -1,9 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphHost } from './graph-host.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
-import { GraphPage } from './graph.po.ts';
 import type { GraphReady, GraphTask } from '../../src/bridge/common/graph-state.type.ts';
 import { CARD_PADDING_X } from '../../src/graph/common/graph-card.const.ts';
 import { CODICON_FONT, GLYPH_CODE_POINTS } from '../../src/graph/common/graph-glyph.const.ts';
@@ -16,6 +13,9 @@ import { TASK_MODE_STATE_STUB } from '../test/stubs/graph-task-mode.stub.ts';
 import { boldGlyphWidths, boldRowWidth, isFontLoaded } from '../test/utils/graph-card-measure.spec.util.ts';
 import { taskSavedState } from '../test/utils/graph-task-saved.spec.util.ts';
 import { withoutSpaces } from '../test/utils/graph-theme.spec.util.ts';
+import { GraphHost } from './graph-host.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
+import { GraphPage } from './graph.po.ts';
 
 /** The spec numbers written out, so a changed constant cannot move the oracle with it. */
 const MIN_WIDTH = 180;

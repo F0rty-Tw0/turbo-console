@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { traceView } from './details-trace.ts';
 import type { TraceDetails } from '../common/details-view.type.ts';
 import type { TraceStepModel, TraceViewModel } from '../common/details.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { actionElementsIn, namesIn } from '../test/utils/details-names.spec.util.ts';
+import { traceView } from './details-trace.ts';
 
 const stepOf = (name: string): TraceStepModel => {
   const step: TraceStepModel = { name, isVisible: true, isShowable: false };

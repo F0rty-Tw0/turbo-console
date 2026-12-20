@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphStateRouting } from './graph-state-routing.ts';
 import type { RoutingRig } from '../test/common/state-routing.type.ts';
 import { EXIT_AT, NEW_HASH, SINGLE, routingRigOf } from '../test/utils/state-routing.spec.util.ts';
+import { GraphStateRouting } from './graph-state-routing.ts';
 
 describe('FEATURE: GraphStateRouting in modules mode', () => {
   let rig: RoutingRig;

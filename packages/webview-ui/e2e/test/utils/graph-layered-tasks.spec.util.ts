@@ -1,6 +1,6 @@
+import type { GraphEdge, GraphReady, GraphRunState, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
 import { packageOf } from './graph-package.spec.util.ts';
 import { overCapTasksState } from './graph-target-like-tasks.spec.util.ts';
-import type { GraphEdge, GraphReady, GraphRunState, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
 
 type Cell = readonly [layer: number, column: number];
 

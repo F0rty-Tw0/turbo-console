@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { deltasOf, longestWithin, stretchPanOf } from './pan-trace.util.ts';
 import type { PanTrace } from '../common/bench.type.ts';
+import { deltasOf, longestWithin, stretchPanOf } from './pan-trace.util.ts';
 
 describe('FEATURE: pan trace', () => {
   describe('GIVEN frames 10, 30, 50, 70, 90 and a window 30 to 70', () => {

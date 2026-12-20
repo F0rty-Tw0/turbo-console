@@ -1,7 +1,6 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphSession } from './graph-session.ts';
 import type { LoadedModel } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -19,6 +18,7 @@ import { A_BUILD_DEFINITION_STUB, RUN_A_BUILD_STUB } from '../test/stubs/graph-r
 import { feedsOf, progressFake, togglesOf } from '../test/utils/graph-feeds.spec.util.ts';
 import { postedRunsOf, postedTypesOf } from '../test/utils/graph-session-runs.spec.util.ts';
 import { portsWith, postedOf } from '../test/utils/graph-session.spec.util.ts';
+import { GraphSession } from './graph-session.ts';
 
 type ShownSession = {
   readonly session: GraphSession;

@@ -1,9 +1,6 @@
 import type { Core, NodeSingular } from 'cytoscape';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { setBoxes } from './graph-boxes.ts';
-import { widgetRectsOf } from './graph-rects.ts';
-import { showOnly } from './graph-visibility.ts';
 import { FOLDER_HIDDEN_CLASS, FOLDER_NODE_CLASS } from '../common/graph.const.ts';
 import type { FolderRect, RectPx } from '../common/widget.type.ts';
 import { boardsCyMock, groupedCyMock } from '../test/mocks/folder-boards.mock.ts';
@@ -12,6 +9,9 @@ import { PROTO_EDGES_STUB, PROTO_GROUPS_STUB, PROTO_POSITIONS_STUB } from '../te
 import { BOX_GROUPS_STUB } from '../test/stubs/folder-boxes.stub.ts';
 import { BOARDS_NAMES } from '../test/utils/folder-boards.spec.util.ts';
 import { collapsedIdOf, folderIdOf } from '../utils/folder-id.util.ts';
+import { setBoxes } from './graph-boxes.ts';
+import { widgetRectsOf } from './graph-rects.ts';
+import { showOnly } from './graph-visibility.ts';
 
 const renderedRectOf = (node: NodeSingular): RectPx => {
   const box = node.renderedBoundingBox({ includeLabels: false, includeOverlays: false });

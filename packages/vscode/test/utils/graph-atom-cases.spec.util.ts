@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 
 import type { GraphAtomCounts, GraphAtomGroup, GraphReady } from '@turbo-console/webview-ui';
 
-import { lastGraphState, postedAtoms } from './graph-posted.spec.util.ts';
-import { step, waitFor } from './suite-env.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import type { GraphScene } from '../common/graph.type.ts';
 import type { ShownManifest, ShownTask } from '../common/launch.type.ts';
+import { lastGraphState, postedAtoms } from './graph-posted.spec.util.ts';
+import { step, waitFor } from './suite-env.spec.util.ts';
 
 const COUNTS_BEFORE_LOAD: GraphAtomCounts = { files: 10, cached: null, failed: null };
 

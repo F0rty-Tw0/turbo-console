@@ -1,9 +1,9 @@
 import { join, posix } from 'node:path';
 
-import { memoTargetOf } from './module-target.util.ts';
 import type { ScannedFile } from '../common/import-scan.type.ts';
 import type { ModuleGraphInput, ModuleResolveContext, ModuleTarget } from '../common/module-graph.type.ts';
 import type { ModuleEnd, ModuleSiteRow, ModuleSites, ModuleSitesQuery } from '../common/module-sites.type.ts';
+import { memoTargetOf } from './module-target.util.ts';
 
 /** One call's walk state: targets memoized per (importing dir, specifier), and the unsorted rows of both lists. */
 type SitesWalk = {

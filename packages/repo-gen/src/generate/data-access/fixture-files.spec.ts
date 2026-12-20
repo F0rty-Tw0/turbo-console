@@ -4,6 +4,9 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { FixtureFile } from '../common/fixture.type.ts';
+import { fileTree } from '../test/utils/file-tree.spec.util.ts';
+import { stubTempDir } from '../test/utils/temp-env.spec.util.ts';
 import {
   appendToFiles,
   copyFixture,
@@ -15,9 +18,6 @@ import {
   renameDir,
   writeFiles
 } from './fixture-files.ts';
-import type { FixtureFile } from '../common/fixture.type.ts';
-import { fileTree } from '../test/utils/file-tree.spec.util.ts';
-import { stubTempDir } from '../test/utils/temp-env.spec.util.ts';
 
 const NESTED_FILES: FixtureFile[] = [
   { path: '.gitignore', content: 'node_modules/\n' },
@@ -96,7 +96,7 @@ describe('FEATURE: fixture files on disk', () => {
 
       const rename = renameDir(join(root, 'repo'), join(root, 'taken'));
 
-      await expect(rename).rejects.toThrow();
+      await expect(rename).rejects.toThrow(/ENOTEMPTY|EEXIST|EPERM/);
     });
 
     it('WHEN it is removed THEN pathExists reports false', async () => {

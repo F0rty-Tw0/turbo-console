@@ -1,7 +1,3 @@
-import { buildDetailsContent } from './details-elements.ts';
-import { importsView } from './details-imports.ts';
-import { leadOf } from './details-parts.ts';
-import { iconTextButton } from './icon-button.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { ImportsViewModel } from '../common/details-imports.type.ts';
 import type { DetailsElements } from '../common/details-view.type.ts';
@@ -18,6 +14,10 @@ import type {
 } from '../common/module-details.type.ts';
 import { focusFaceOf } from '../utils/details-text.util.ts';
 import { scanningTextOf } from '../utils/module-text.util.ts';
+import { buildDetailsContent } from './details-elements.ts';
+import { importsView } from './details-imports.ts';
+import { leadOf } from './details-parts.ts';
+import { iconTextButton } from './icon-button.ts';
 
 type ModuleDetailsKind = ModuleDetailsView['kind'];
 

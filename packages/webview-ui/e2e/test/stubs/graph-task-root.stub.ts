@@ -1,6 +1,6 @@
-import { TASK_MODE_STATE_STUB } from './graph-task-mode.stub.ts';
 import type { GraphPackage, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
 import { packageOf } from '../utils/graph-package.spec.util.ts';
+import { TASK_MODE_STATE_STUB } from './graph-task-mode.stub.ts';
 
 const ROOT_PACKAGE: GraphPackage = packageOf('//', '.', [], 1);
 

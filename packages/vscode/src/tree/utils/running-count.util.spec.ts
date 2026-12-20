@@ -1,7 +1,6 @@
 import type { PackageNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { parentDirsOf, runningCountsOf, withRunningSuffix } from './running-count.util.ts';
 import type { LiveIds, RunEntry, RunLookup } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import type { ModelView } from '../common/model-view.type.ts';
@@ -9,6 +8,7 @@ import type { RowContext } from '../common/tree-node.type.ts';
 import type { RunningCounts } from '../common/tree-row.type.ts';
 import { PACKAGE_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { modelViewWith, rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { parentDirsOf, runningCountsOf, withRunningSuffix } from './running-count.util.ts';
 
 const packageAt = (name: string, path: string): PackageNode => {
   const pkg: PackageNode = { ...PACKAGE_NODE_STUB, name, path };

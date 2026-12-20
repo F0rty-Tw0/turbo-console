@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { SvgContext } from './svg-context.ts';
 import { FONT_MEASURE_STUB } from '../test/stubs/svg-context.stub.ts';
+import { SvgContext } from './svg-context.ts';
 
 describe('FEATURE: SvgContextState', () => {
   let context: SvgContext;

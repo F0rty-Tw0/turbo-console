@@ -1,6 +1,6 @@
-import { eventRunOf } from './run-progress-event.util.ts';
 import type { ProgressInput, ProgressRecord, ProgressRun, ProgressState } from '../common/run-progress.type.ts';
 import type { RunEntry } from '../common/run.type.ts';
+import { eventRunOf } from './run-progress-event.util.ts';
 
 const absentStateOf = (entry: RunEntry): ProgressState | null => {
   if (entry.state === 'passed') return 'passed';

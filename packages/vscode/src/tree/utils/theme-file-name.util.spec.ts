@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { themeFileNameOf } from './theme-file-name.util.ts';
 import type { IconsState, TreeRow } from '../common/tree-row.type.ts';
 import { TREE_ROW_STUB } from '../test/stubs/tree-row.stub.ts';
+import { themeFileNameOf } from './theme-file-name.util.ts';
 
 const NAMES = new Set(['vitest.config.js']);
 

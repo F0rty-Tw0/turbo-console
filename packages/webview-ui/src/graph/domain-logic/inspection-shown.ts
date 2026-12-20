@@ -1,4 +1,3 @@
-import { showDetailsBar } from './details-bar-shown.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { DetailsContext } from '../common/graph-details.type.ts';
 import type { CanvasShown, GraphInspectionDeps, ShownParts } from '../common/graph-inspection.type.ts';
@@ -10,6 +9,7 @@ import { recheckInspection } from '../utils/inspection-recheck.util.ts';
 import { restoredInspection } from '../utils/inspection-state.util.ts';
 import { inspectionTextOf } from '../utils/inspection-text.util.ts';
 import { showableNamesOf } from '../utils/showable.util.ts';
+import { showDetailsBar } from './details-bar-shown.ts';
 
 /** What showing `next` builds for the graph on screen and the folder scene; `null` while the page shows no graph. */
 export const shownPartsOf = (deps: GraphInspectionDeps, next: Inspection, isRebuild: boolean): ShownParts | null => {

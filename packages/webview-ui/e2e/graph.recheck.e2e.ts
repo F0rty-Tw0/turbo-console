@@ -1,3 +1,4 @@
+import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 import { test } from './graph.fixture.ts';
 import { PROTO_DETAILS_STUB } from './test/stubs/graph-details-edge.stub.ts';
 import { DETAILS_NAMES_STUB, DETAILS_STUB } from './test/stubs/graph-details.stub.ts';
@@ -8,7 +9,6 @@ import {
   WEB_TO_CORE_HIDDEN_FACTS_STUB
 } from './test/stubs/graph-trace-facts.stub.ts';
 import { linkInspection, packageInspection, pickingInspection, traceInspection } from './test/utils/graph-inspection.spec.util.ts';
-import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 
 const AC1 = { description: 'M4-3 AC1', type: 'requirement' };
 

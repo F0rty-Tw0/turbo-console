@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { editorAffectedPorts } from './affected-ports.ts';
 import type { RootEntry, RootState, Roots } from '../../roots/common/coordinator.type.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { rootsMock } from '../../roots/test/mocks/roots.mock.ts';
@@ -10,6 +9,7 @@ import { outputMock } from '../../shared/test/mocks/output.mock.ts';
 import type { AffectedHostPorts } from '../common/affected.type.ts';
 import { ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
 import { affectedResultOf } from '../test/utils/affected-result.spec.util.ts';
+import { editorAffectedPorts } from './affected-ports.ts';
 
 const readAffectedMock = vi.hoisted(() => vi.fn());
 

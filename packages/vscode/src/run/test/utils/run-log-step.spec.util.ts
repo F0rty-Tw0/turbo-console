@@ -1,8 +1,8 @@
-import { bytesOf } from './run-log-bytes.spec.util.ts';
 import { RUN_LOG_READ_MAX, RUN_LOG_START } from '../../common/run-log-tail.const.ts';
 import type { RunLogCursor, RunLogStep } from '../../common/run-log-tail.type.ts';
 import { runLogStepOf } from '../../utils/run-log-step.util.ts';
 import type { RunLogProbe, RunLogSummary } from '../common/run-log-step.type.ts';
+import { bytesOf } from './run-log-bytes.spec.util.ts';
 
 const FIRST_STEP: RunLogStep = { cursor: RUN_LOG_START, entries: [], isUnknown: false };
 

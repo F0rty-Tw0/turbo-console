@@ -1,7 +1,7 @@
 import { basename } from 'node:path';
 
-import { ROOT_NAME } from './turbo-task-lookup.util.ts';
 import { plainLine } from '../../shared/errors/utils/plain-text.util.ts';
+import { ROOT_NAME } from './turbo-task-lookup.util.ts';
 
 /** npm's package name limit: a longer `name` is cut, so a hostile one never makes a long row. */
 const MAX_NAME_LENGTH = 214;

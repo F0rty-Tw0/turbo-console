@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphViewState, ModulesViewState, PackageViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ViewStateSaver } from '../common/graph-page.type.ts';
 import { freshModulesViewOf, freshViewStateOf } from '../utils/fresh-view-state.util.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const FRESH_WEB = freshModulesViewOf('web');
 

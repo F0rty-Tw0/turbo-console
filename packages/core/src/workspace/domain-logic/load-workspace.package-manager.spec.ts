@@ -5,7 +5,6 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { loadWorkspace } from './load-workspace.ts';
 import { TurboBinary } from '../../binary/common/index.ts';
 import { TurboException } from '../../shared/errors/common/turbo.exception.ts';
 import type * as smallFile from '../../shared/fs/data-access/small-file.ts';
@@ -20,6 +19,7 @@ import {
 } from '../test/stubs/package-manager.stub.ts';
 import { graphPackage, packageGraph } from '../test/utils/graph.spec.util.ts';
 import { rootWithFiles } from '../test/utils/root-files.spec.util.ts';
+import { loadWorkspace } from './load-workspace.ts';
 
 const turbo = vi.hoisted(() => {
   const state = { stdout: '' };

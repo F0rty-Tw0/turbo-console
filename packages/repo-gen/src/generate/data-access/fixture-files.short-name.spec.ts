@@ -6,8 +6,8 @@ import { promisify } from 'node:util';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createTempDir } from './fixture-files.ts';
 import { stubTempDir } from '../test/utils/temp-env.spec.util.ts';
+import { createTempDir } from './fixture-files.ts';
 
 const IS_WINDOWS = process.platform === 'win32';
 

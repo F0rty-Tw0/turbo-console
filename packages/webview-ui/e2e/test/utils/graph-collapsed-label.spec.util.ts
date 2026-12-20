@@ -1,13 +1,13 @@
 import type { Page } from '@playwright/test';
 
-import { measuredWidthsOf } from './graph-title-measure.spec.util.ts';
 import { collapsedLabelOf } from '../../../src/graph/utils/collapsed-label.util.ts';
+import { measuredWidthsOf } from './graph-title-measure.spec.util.ts';
 
 const ELLIPSIS = '…';
 
 /** Every text `collapsedLabelOf` may measure for `title`: the title, then each of its code-point prefixes followed by "…". */
 const candidatesOf = (title: string): string[] => {
-  const points = [...title];
+  const points = Array.from(title);
   const prefixOf = (_point: string, length: number): string => `${points.slice(0, length).join('')}${ELLIPSIS}`;
   const prefixes = points.map(prefixOf);
 

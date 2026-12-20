@@ -3,8 +3,8 @@ import { once } from 'node:events';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { rssOf } from './rss-probe.ts';
 import type { RssDeps } from '../common/turbo.type.ts';
+import { rssOf } from './rss-probe.ts';
 
 type Exec = RssDeps['exec'];
 

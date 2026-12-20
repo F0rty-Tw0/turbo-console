@@ -1,7 +1,7 @@
-import { fakeClassListMock } from './fake-class-list.mock.ts';
-import { fakeStyleMock } from './fake-style.mock.ts';
 import type { AddedListener, FakeClassList, FakeEvent, FakeListener, FakeRect } from '../common/fake-document.type.ts';
 import { FakeNode } from '../utils/fake-node.spec.util.ts';
+import { fakeClassListMock } from './fake-class-list.mock.ts';
+import { fakeStyleMock } from './fake-style.mock.ts';
 
 type FakeFocus = {
   element: FakeElement | null;

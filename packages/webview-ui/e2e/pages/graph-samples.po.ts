@@ -1,13 +1,13 @@
 import type { Page } from '@playwright/test';
 
+import { postStates } from '../test/utils/graph-host-state.spec.util.ts';
+import { largeState } from '../test/utils/graph-large.spec.util.ts';
+import { expectMinUnder } from '../test/utils/graph-min-under.spec.util.ts';
 import { GraphDetailsBar } from './graph-details-bar.po.ts';
 import { GraphDetailsTrace } from './graph-details-trace.po.ts';
 import { GraphDetailsPage } from './graph-details.po.ts';
 import { GraphPackageList } from './graph-package-list.po.ts';
 import { GraphTimings } from './graph-timings.po.ts';
-import { postStates } from '../test/utils/graph-host-state.spec.util.ts';
-import { largeState } from '../test/utils/graph-large.spec.util.ts';
-import { expectMinUnder } from '../test/utils/graph-min-under.spec.util.ts';
 
 const HUB_NAME = 'pkg-000';
 

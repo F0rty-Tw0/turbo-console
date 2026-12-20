@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { delegationOf } from './delegation.util.ts';
 import { BUILTINS_BY_MANAGER, TURBO_BUILTINS } from '../common/delegation.const.ts';
 import type { PackageScripts } from '../common/tool.type.ts';
+import { delegationOf } from './delegation.util.ts';
 
 const scriptsOf = (bodies: Record<string, string>, followTurbo = true): PackageScripts => {
   const scripts: PackageScripts = { bodies: new Map(Object.entries(bodies)), followTurbo };

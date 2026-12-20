@@ -1,13 +1,13 @@
 import type { TaskNode } from '@turbo-console/core';
 import { describe, expect, it, vi } from 'vitest';
 
-import { clockedRunsOf } from './graph-tasks.util.ts';
 import type { ProgressOwner, ProgressRecord } from '../../run/common/run-progress.type.ts';
 import type { RunEntry } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import { recordOf } from '../../run/test/utils/run-progress.spec.util.ts';
 import { TASK_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import type { RunSources } from '../common/graph.type.ts';
+import { clockedRunsOf } from './graph-tasks.util.ts';
 
 type MergeRow = {
   readonly given: string;

@@ -1,8 +1,6 @@
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { emptyDrawnLinks, markFolderLinks } from './graph-folder-routes.ts';
-import { createFoldersView } from './graph-folders-view.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { DrawnLinks } from '../common/folder-link-route.type.ts';
 import type { FolderLink, FolderScene } from '../common/folder-scene.type.ts';
@@ -12,6 +10,8 @@ import { containerAtMock } from '../test/mocks/folder-boxes.mock.ts';
 import { THREE_POSITIONS_STUB } from '../test/stubs/folder-boards.stub.ts';
 import { THREE, THREE_EDGES, THREE_GROUPS, folderLinksByIdOf, sceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { collapsedIdOf, folderLinkIdOf } from '../utils/folder-id.util.ts';
+import { emptyDrawnLinks, markFolderLinks } from './graph-folder-routes.ts';
+import { createFoldersView } from './graph-folders-view.ts';
 
 const labelOf = (folder: string): string => folder;
 

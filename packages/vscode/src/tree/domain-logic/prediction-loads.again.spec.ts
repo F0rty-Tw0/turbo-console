@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { PredictionLoads } from './prediction-loads.ts';
 import { OTHER_ROOT, ROOT } from '../test/common/atom-load.const.ts';
 import { ID_A, PKG_A, PKG_B, RESTARTABLE_STATES } from '../test/common/prediction-load.const.ts';
 import type { PredictionHarness, PredictionState } from '../test/common/prediction-load.type.ts';
 import { dryRunAt, dryStateOf, flush } from '../test/utils/atom-load.spec.util.ts';
 import { predictionHarness, toState } from '../test/utils/prediction-load.spec.util.ts';
 import { buildModelOf, packageNamesOf } from '../test/utils/prediction-model.spec.util.ts';
+import { PredictionLoads } from './prediction-loads.ts';
 
 const IDLE: PredictionState[] = ['queued'];
 

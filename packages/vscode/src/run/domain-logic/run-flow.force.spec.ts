@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { runTask } from './run-flow.ts';
-import { RunStore } from './run-store.ts';
 import type { RunPorts, RunRequest, Terminable } from '../common/run.type.ts';
 import { LOG_ENV_STUB, RUN_REQUEST_STUB } from '../test/stubs/run.stub.ts';
 import { fakeRunPorts } from '../test/utils/fake-run-ports.spec.util.ts';
+import { runTask } from './run-flow.ts';
+import { RunStore } from './run-store.ts';
 
 const FORCED: RunRequest = { ...RUN_REQUEST_STUB, force: true };
 

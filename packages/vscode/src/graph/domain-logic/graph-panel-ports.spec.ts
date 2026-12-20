@@ -2,7 +2,6 @@ import type { GraphHostMessage } from '@turbo-console/webview-ui';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { graphPortsOf } from './graph-panel-ports.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
 import type { ViewFake } from '../../shared/test/common/panel-fakes.type.ts';
@@ -14,6 +13,7 @@ import type { GraphHostFakes } from '../test/common/graph.type.ts';
 import { graphHostMock } from '../test/mocks/graph-host.mock.ts';
 import { GRAPH_HASH_STUB, GRAPH_STATE_STUB, POSITIONS_STUB } from '../test/stubs/graph-model.stub.ts';
 import { affectedFake, predictionFake, progressFake, togglesOf } from '../test/utils/graph-feeds.spec.util.ts';
+import { graphPortsOf } from './graph-panel-ports.ts';
 
 const STATE_POSTED: GraphHostMessage = { type: 'state', state: GRAPH_STATE_STUB };
 const ENTRY = { hash: GRAPH_HASH_STUB, positions: POSITIONS_STUB, routes: {} };

@@ -1,7 +1,7 @@
-import { valueAt } from './typed-array.util.ts';
 import { CLEAR_CONSTRAINTS_MAX, CLEAR_MARGIN_PX, CLEAR_ROW_GAP_PX } from '../common/clear-lines.const.ts';
 import type { ConstraintList, LeafConstraints, LeafLayout } from '../common/clear-lines.type.ts';
 import { FOLDER_PADDING_PX } from '../common/graph.const.ts';
+import { valueAt } from './typed-array.util.ts';
 
 /** The leaf extent of one folder and its members, by leaf index. */
 type FolderBox = {

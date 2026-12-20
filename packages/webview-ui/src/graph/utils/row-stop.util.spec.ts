@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { kindOf, rowStopOf, shownKindsOf } from './row-stop.util.ts';
 import type { RowButtonKind, RowPlan } from '../common/widget.type.ts';
+import { kindOf, rowStopOf, shownKindsOf } from './row-stop.util.ts';
 
 type StopRow = { preferred: RowButtonKind; shown: RowButtonKind[]; expected: RowButtonKind };
 

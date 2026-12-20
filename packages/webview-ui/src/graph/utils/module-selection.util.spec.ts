@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { freshModulesViewOf } from './fresh-view-state.util.ts';
-import { keptViewOf } from './module-selection.util.ts';
 import type { ModuleSelection, ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import { MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
 import { link, node } from '../test/utils/module-selections.spec.util.ts';
+import { freshModulesViewOf } from './fresh-view-state.util.ts';
+import { keptViewOf } from './module-selection.util.ts';
 
 const FRESH: ModulesViewState = freshModulesViewOf('web');
 

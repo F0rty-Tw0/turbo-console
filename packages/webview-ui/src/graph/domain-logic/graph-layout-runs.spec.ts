@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphLayoutRuns } from './graph-layout-runs.ts';
 import type { Positions } from '../../bridge/common/graph-state.type.ts';
 import type { LayoutResult } from '../common/layout.type.ts';
 import type { LayoutsRig } from '../test/common/graph-layouts.type.ts';
@@ -13,6 +12,7 @@ import {
   STATE_STUB
 } from '../test/stubs/graph-layouts.stub.ts';
 import { isGroupedGraph, layoutsRigOf, resultOf } from '../test/utils/graph-layouts.spec.util.ts';
+import { GraphLayoutRuns } from './graph-layout-runs.ts';
 
 const GROUPED_RESULT: LayoutResult = resultOf('h1', GROUPED_POSITIONS_STUB);
 

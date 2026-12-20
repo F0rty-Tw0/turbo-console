@@ -1,4 +1,5 @@
 import type { PanelWidths } from '../../bridge/common/graph-view-state.type.ts';
+import type { WatchedMediaQuery } from './media-query.type.ts';
 
 /** The panel a sash resizes. */
 export type PanelSide = 'controls' | 'details';
@@ -35,6 +36,6 @@ export type PanelSashDeps = {
   readonly body: HTMLElement;
   readonly sashes: PanelSashes;
   /** `window.matchMedia(OVERLAY_MEDIA_QUERY)`: while it matches, Details floats over the canvas. */
-  readonly overlay: MediaQueryList;
+  readonly overlay: WatchedMediaQuery;
   readonly store: PanelWidthStore;
 };

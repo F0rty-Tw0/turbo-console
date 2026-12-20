@@ -2,9 +2,6 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
-import { lastGraphState, pooledIdsOf, postedShowTasks, runStatesOf } from './graph-posted.spec.util.ts';
-import { endedRun, startGraphRun, taskNodeNamed } from './run-wait.spec.util.ts';
-import { step, waitFor } from './suite-env.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import { ALL_TASKS_COMMAND } from '../common/graph.const.ts';
 import {
@@ -15,6 +12,9 @@ import {
   SINGLE_SCRIPT_IDS,
   SINGLE_TASK_IDS
 } from '../common/single-package.const.ts';
+import { lastGraphState, pooledIdsOf, postedShowTasks, runStatesOf } from './graph-posted.spec.util.ts';
+import { endedRun, startGraphRun, taskNodeNamed } from './run-wait.spec.util.ts';
+import { step, waitFor } from './suite-env.spec.util.ts';
 
 const showTasksCountOf = (api: TurboConsoleApi, root: string): number => {
   const posted = api.graph.posted(root);
