@@ -35,7 +35,7 @@ catalogs:
     # TS 6 stays for typescript-eslint and editors; TS 7 runs typecheck and declaration emit.
     typescript: '6.0.3'
     typescript7: 'npm:typescript@7.1.2'
-    vitest: '5.1.0'
+    vitest: '5.1.2'
 
 catalogMode: strict
 
