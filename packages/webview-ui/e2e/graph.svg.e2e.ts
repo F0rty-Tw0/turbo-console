@@ -22,9 +22,23 @@ import { taskShotSetup } from './test/utils/graph-task-shot.spec.util.ts';
 
 const test = mergeTests(modulesTest, svgTest);
 
+const DARK_TITLES = {
+  targetLike: 'GIVEN the target-like graph in the dark theme, its SVG looks like its PNG',
+  selected: 'GIVEN one selected package in the dark theme, the SVG dims the others like the PNG',
+  taskRuns: 'GIVEN a task graph with run states in the dark theme, its SVG looks like its PNG',
+  modules: 'GIVEN a module graph in the dark theme, its SVG looks like its PNG'
+} as const;
+
+const LIGHT_TITLES = {
+  targetLike: 'GIVEN the target-like graph in the light theme, its SVG looks like its PNG',
+  selected: 'GIVEN one selected package in the light theme, the SVG dims the others like the PNG',
+  taskRuns: 'GIVEN a task graph with run states in the light theme, its SVG looks like its PNG',
+  modules: 'GIVEN a module graph in the light theme, its SVG looks like its PNG'
+} as const;
+
 const THEMES = [
-  { name: 'dark', theme: THEME_DARK_STUB },
-  { name: 'light', theme: THEME_LIGHT_STUB }
+  { name: 'dark', theme: THEME_DARK_STUB, titles: DARK_TITLES },
+  { name: 'light', theme: THEME_LIGHT_STUB, titles: LIGHT_TITLES }
 ] as const;
 
 const TARGET_LIKE_STATE = targetLikeState();
@@ -64,11 +78,8 @@ test.use({ launchOptions: GREY_TEXT });
  * Coloured text smoothing left on gave up to 0.0186, on the light target-like graph.
  */
 test.describe('FEATURE: graph SVG export', () => {
-  for (const { name, theme } of THEMES) {
-    test(`GIVEN the target-like graph in the ${name} theme, its SVG looks like its PNG`, async ({
-      graphShots,
-      graphSvg
-    }): Promise<void> => {
+  for (const { name, theme, titles } of THEMES) {
+    test(titles.targetLike, async ({ graphShots, graphSvg }): Promise<void> => {
       await test.step('WHEN the graph is drawn', async (): Promise<void> => graphShots.openCached(TARGET_LIKE, theme));
 
       await test.step('AND it is exported as SVG and as PNG', async (): Promise<void> =>
@@ -77,10 +88,7 @@ test.describe('FEATURE: graph SVG export', () => {
       await test.step('THEN at most 2% of the pixels differ', (): void => graphSvg.expectSameDrawing());
     });
 
-    test(`GIVEN one selected package in the ${name} theme, the SVG dims the others like the PNG`, async ({
-      graphShots,
-      graphSvg
-    }): Promise<void> => {
+    test(titles.selected, async ({ graphShots, graphSvg }): Promise<void> => {
       await test.step('WHEN the graph is drawn', async (): Promise<void> => graphShots.openCached(TARGET_LIKE, theme));
 
       await test.step('AND app-1 is selected', async (): Promise<void> => graphShots.inspect('app-1'));
@@ -90,10 +98,7 @@ test.describe('FEATURE: graph SVG export', () => {
       await test.step('THEN at most 2% of the pixels differ', (): void => graphSvg.expectSameDrawing());
     });
 
-    test(`GIVEN a task graph with run states in the ${name} theme, its SVG looks like its PNG`, async ({
-      graphShots,
-      graphSvg
-    }): Promise<void> => {
+    test(titles.taskRuns, async ({ graphShots, graphSvg }): Promise<void> => {
       await test.step('WHEN the task graph is drawn', async (): Promise<void> => graphShots.openTasks(TASKS, theme));
 
       await test.step('AND one task runs and one has failed', async (): Promise<void> => graphShots.sendRuns(RUNS));
@@ -103,10 +108,7 @@ test.describe('FEATURE: graph SVG export', () => {
       await test.step('THEN at most 2% of the pixels differ', (): void => graphSvg.expectSameDrawing());
     });
 
-    test(`GIVEN a module graph in the ${name} theme, its SVG looks like its PNG`, async ({
-      graphModulesShots,
-      graphSvg
-    }): Promise<void> => {
+    test(titles.modules, async ({ graphModulesShots, graphSvg }): Promise<void> => {
       await test.step('WHEN the module graph is drawn', async (): Promise<void> => graphModulesShots.openModules(theme));
 
       await test.step('AND it is exported as SVG and as PNG', async (): Promise<void> => graphSvg.compareWithPng(`modules-${name}`));

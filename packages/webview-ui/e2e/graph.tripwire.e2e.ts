@@ -372,7 +372,7 @@ test.describe('FEATURE: graph tripwires', () => {
       await test.step('THEN the fastest filter change was applied in under 50 ms', (): void =>
         graphSamples.expectFilterAppliedMinUnder(BUDGET_MS));
 
-      await test.step(`AND ${LAST_VISIBLE} of ${LARGE_PACKAGE_COUNT} packages are counted as visible`, async (): Promise<void> =>
+      await test.step('AND every package but the unchecked pkg-007 is counted as visible', async (): Promise<void> =>
         graphControls.expectCount(LAST_VISIBLE, LARGE_PACKAGE_COUNT));
     }
   );

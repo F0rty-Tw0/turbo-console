@@ -30,13 +30,23 @@ const UMBRELLA_CHANGED: GraphAffected = { mode: 'task', tasks: UMBRELLA_MARKS };
 /** A running task's 2 px outline in the default theme stub, as Cytoscape reports it. */
 const RUNNING_OUTLINE: RunOutline = { width: 2, colour: 'rgb(191,136,3)' };
 
+type LayoutName = 'flat' | 'grouped';
+
+/** The test title of one task state in each layout. */
+type LayoutTitles = Readonly<Record<LayoutName, string>>;
+
+type LayoutCase = {
+  readonly name: LayoutName;
+  readonly isGrouped: boolean;
+};
+
 /**
  * A task state the titles are checked on: `isLarge` for the 280 and 300 task states, whose layout runs 3-5x slower on
  * the Windows and macOS runners; `mustFrame` where it holds one-task (titled-row) boxes, so at least one box must be
  * drawn on its ELK frame.
  */
 type TitleRow = {
-  readonly name: string;
+  readonly titles: LayoutTitles;
   readonly state: () => GraphReady;
   readonly isLarge: boolean;
   readonly mustFrame: boolean;
@@ -56,13 +66,29 @@ const LARGE: RowSize = { isLarge: true, timeout: LARGE_TIMEOUT, settleMs: LARGE_
 
 const SMALL: RowSize = { isLarge: false, timeout: PRODUCTION_TIMEOUT, settleMs: LAYOUT_SETTLE_MS };
 
+const REPO_GEN_LIKE_TITLES: LayoutTitles = {
+  flat: 'GIVEN the repo-gen-like tasks flat with every task chosen, every package box title draws over the lines crossing it',
+  grouped: 'GIVEN the repo-gen-like tasks grouped with every task chosen, every package box title draws over the lines crossing it'
+};
+
+const BUILD_ONLY_TITLES: LayoutTitles = {
+  flat: 'GIVEN the stretch build-only tasks flat with every task chosen, every package box title draws over the lines crossing it',
+  grouped:
+    'GIVEN the stretch build-only tasks grouped with every task chosen, every package box title draws over the lines crossing it'
+};
+
+const TARGET_LIKE_TITLES: LayoutTitles = {
+  flat: 'GIVEN the target-like tasks flat with every task chosen, every package box title draws over the lines crossing it',
+  grouped: 'GIVEN the target-like tasks grouped with every task chosen, every package box title draws over the lines crossing it'
+};
+
 const ROWS: TitleRow[] = [
-  { name: 'repo-gen-like', state: repoGenLikeTasksState, ...LARGE, mustFrame: true },
-  { name: 'stretch build-only', state: buildOnlyStretchState, ...LARGE, mustFrame: true },
-  { name: 'target-like', state: (): GraphReady => targetLikeTasksState(), ...SMALL, mustFrame: false }
+  { titles: REPO_GEN_LIKE_TITLES, state: repoGenLikeTasksState, ...LARGE, mustFrame: true },
+  { titles: BUILD_ONLY_TITLES, state: buildOnlyStretchState, ...LARGE, mustFrame: true },
+  { titles: TARGET_LIKE_TITLES, state: (): GraphReady => targetLikeTasksState(), ...SMALL, mustFrame: false }
 ];
 
-const LAYOUTS = [
+const LAYOUTS: LayoutCase[] = [
   { name: 'flat', isGrouped: false },
   { name: 'grouped', isGrouped: true }
 ];
@@ -85,20 +111,14 @@ const everyTaskSaved = (state: GraphReady, isGrouped: boolean): GraphViewState =
 test.describe('FEATURE: task box titles readable over lines', () => {
   for (const row of ROWS)
     for (const layout of LAYOUTS)
-      test(`GIVEN the ${row.name} tasks ${layout.name} with every task chosen, every package box title draws over the lines crossing it`, async ({
-        graphHost,
-        graphPage,
-        graphProbe,
-        graphTaskProbe,
-        page
-      }): Promise<void> => {
+      test(row.titles[layout.name], async ({ graphHost, graphPage, graphProbe, graphTaskProbe, page }): Promise<void> => {
         test.slow(row.isLarge, 'a 280 or 300 task ELK layout');
 
         const state = row.state();
         const graphBoxTitles = new GraphBoxTitles(page);
         const savedState = everyTaskSaved(state, layout.isGrouped);
 
-        await test.step(`WHEN the page opens ${layout.name} with every task chosen and the cap lifted`, async (): Promise<void> =>
+        await test.step('WHEN the page opens in the layout with every task chosen and the cap lifted', async (): Promise<void> =>
           graphPage.open({ ...row.timeout, savedState }));
 
         await test.step('AND the task state is sent', async (): Promise<void> => graphHost.sendState(state));

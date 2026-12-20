@@ -16,16 +16,48 @@ const CARD = { width: 180, height: 60 };
 type RunCase = {
   readonly state: GraphRunState;
   readonly accent: string;
+  readonly sizeStep: string;
+  readonly labelStep: string;
 };
 
 /** Neighbours differ in colour, so each bar proves its own state landed and not the one before. */
 const RUN_CASES: RunCase[] = [
-  { state: 'running', accent: 'rgb(191,136,3)' },
-  { state: 'continuous', accent: 'rgb(56,138,52)' },
-  { state: 'failed', accent: 'rgb(241,76,76)' },
-  { state: 'passed', accent: 'rgb(56,138,52)' },
-  { state: 'stopped', accent: 'rgb(113,113,113)' },
-  { state: 'failed-to-start', accent: 'rgb(248,81,73)' }
+  {
+    state: 'running',
+    sizeStep: 'WHEN app#build is running THEN it is 180 x 60',
+    labelStep: 'WHEN app#build is running THEN its label shows that state',
+    accent: 'rgb(191,136,3)'
+  },
+  {
+    state: 'continuous',
+    sizeStep: 'WHEN app#build is continuous THEN it is 180 x 60',
+    labelStep: 'WHEN app#build is continuous THEN its label shows that state',
+    accent: 'rgb(56,138,52)'
+  },
+  {
+    state: 'failed',
+    sizeStep: 'WHEN app#build is failed THEN it is 180 x 60',
+    labelStep: 'WHEN app#build is failed THEN its label shows that state',
+    accent: 'rgb(241,76,76)'
+  },
+  {
+    state: 'passed',
+    sizeStep: 'WHEN app#build is passed THEN it is 180 x 60',
+    labelStep: 'WHEN app#build is passed THEN its label shows that state',
+    accent: 'rgb(56,138,52)'
+  },
+  {
+    state: 'stopped',
+    sizeStep: 'WHEN app#build is stopped THEN it is 180 x 60',
+    labelStep: 'WHEN app#build is stopped THEN its label shows that state',
+    accent: 'rgb(113,113,113)'
+  },
+  {
+    state: 'failed-to-start',
+    sizeStep: 'WHEN app#build is failed-to-start THEN it is 180 x 60',
+    labelStep: 'WHEN app#build is failed-to-start THEN its label shows that state',
+    accent: 'rgb(248,81,73)'
+  }
 ];
 
 /** The drawn text of `app#build` per run state: row 1 the glyph and ` build`, row 2 the word; written out, not derived from the code under test. */
@@ -51,8 +83,8 @@ test.describe('FEATURE: graph task status cards', () => {
 
       await test.step('THEN app#build is 180 x 60 idle', async (): Promise<void> => cards.expectCardSize('app#build', CARD));
 
-      for (const { state, accent } of RUN_CASES) {
-        await test.step(`WHEN app#build is ${state} THEN it is 180 x 60`, async (): Promise<void> => {
+      for (const { state, accent, sizeStep } of RUN_CASES) {
+        await test.step(sizeStep, async (): Promise<void> => {
           await graphTaskHost.sendRuns({ 'app#build': state });
           await cards.expectRunAccent('app#build', accent);
           await cards.expectCardSize('app#build', CARD);
@@ -82,8 +114,8 @@ test.describe('FEATURE: graph task status cards', () => {
       await test.step('THEN app#build reads the blank glyph, build and Not run', async (): Promise<void> =>
         graphTaskProbe.expectText('app#build', IDLE_TEXT));
 
-      for (const { state } of RUN_CASES) {
-        await test.step(`WHEN app#build is ${state} THEN its label shows that state`, async (): Promise<void> => {
+      for (const { state, labelStep } of RUN_CASES) {
+        await test.step(labelStep, async (): Promise<void> => {
           await graphTaskHost.sendRuns({ 'app#build': state });
           await graphTaskProbe.expectText('app#build', TEXT_BY_STATE[state]);
         });

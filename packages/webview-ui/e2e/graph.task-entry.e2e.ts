@@ -27,14 +27,20 @@ const CHAIN = ['app#build', 'lib#build', 'ui#build'];
 const RUN_APP: GraphWebviewMessage = { type: 'runTask', taskId: 'app#build', noCache: false };
 
 type ToggleExit = {
-  readonly way: string;
+  readonly title: string;
   readonly leave: (toggle: Locator) => Promise<void>;
 };
 
 /** The two ways off Tasks: a pointer click and Enter with Packages focused. */
 const TOGGLE_EXITS: ToggleExit[] = [
-  { way: 'a click', leave: async (toggle): Promise<void> => toggle.click() },
-  { way: 'Enter', leave: async (toggle): Promise<void> => toggle.press('Enter') }
+  {
+    title: 'a click on Packages leaves task mode and gives it focus once the package graph shows',
+    leave: async (toggle): Promise<void> => toggle.click()
+  },
+  {
+    title: 'Enter on Packages leaves task mode and gives it focus once the package graph shows',
+    leave: async (toggle): Promise<void> => toggle.press('Enter')
+  }
 ];
 
 /** Another hash than the stubs', so the grouping carries over and the camera fits the new graph. */
@@ -155,18 +161,14 @@ test.describe('FEATURE: the task "…" menu and leaving a cold task mode', () =>
     }
   );
 
-  for (const { way, leave } of TOGGLE_EXITS) {
-    test(
-      `${way} on Packages leaves task mode and gives it focus once the package graph shows`,
-      { annotation: FOCUS },
-      async ({ graphPage, graphProbe, graphTask }): Promise<void> => {
-        await test.step(`WHEN Packages gets ${way}`, async (): Promise<void> => leave(graphTask.packagesButton));
+  for (const { title, leave } of TOGGLE_EXITS) {
+    test(title, { annotation: FOCUS }, async ({ graphPage, graphProbe, graphTask }): Promise<void> => {
+      await test.step('WHEN Packages is activated', async (): Promise<void> => leave(graphTask.packagesButton));
 
-        await test.step('THEN the package nodes are drawn', async (): Promise<void> => graphProbe.expectNodeIds(PACKAGES));
+      await test.step('THEN the package nodes are drawn', async (): Promise<void> => graphProbe.expectNodeIds(PACKAGES));
 
-        await test.step('AND Packages has focus', async (): Promise<void> => graphPage.expectButtonFocused(PACKAGES_MODE_LABEL));
-      }
-    );
+      await test.step('AND Packages has focus', async (): Promise<void> => graphPage.expectButtonFocused(PACKAGES_MODE_LABEL));
+    });
   }
 });
 

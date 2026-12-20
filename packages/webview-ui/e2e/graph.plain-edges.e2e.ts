@@ -33,21 +33,25 @@ const BOX_FILL = rgbOfHex(THEME_DARK_STUB.vars['--vscode-editor-background'] ?? 
 const EDGE_INK = rgbOfHex(THEME_DARK_STUB.vars['--vscode-descriptionForeground'] ?? '');
 
 const STATES: PlainEdgeState[] = [
-  { name: 'every folder expanded', collapsed: [], shown: 'none' },
-  { name: 'libs/ui alone collapsed', collapsed: [LIBS_UI], shown: 'some' }
+  {
+    name: 'every folder expanded',
+    title:
+      'GIVEN the U0 workspace grouped in the dark theme with every folder expanded THEN every package edge and folder link is a bezier at card depth, and a line inside the libs box shows over its fill',
+    collapsed: [],
+    shown: 'none'
+  },
+  {
+    name: 'libs/ui alone collapsed',
+    title:
+      'GIVEN the U0 workspace grouped in the dark theme with libs/ui alone collapsed THEN every package edge and folder link is a bezier at card depth, and a line inside the libs box shows over its fill',
+    collapsed: [LIBS_UI],
+    shown: 'some'
+  }
 ];
 
 test.describe('FEATURE: every edge draws as a plain bezier over the folder boxes and under the cards', () => {
-  for (const { name, collapsed, shown } of STATES)
-    test(`GIVEN the U0 workspace grouped in the dark theme with ${name} THEN every package edge and folder link is a bezier at card depth, and a line inside the libs box shows over its fill`, async ({
-      graphCanvas,
-      graphFolders,
-      graphHost,
-      graphLook,
-      graphPage,
-      graphPlainEdges,
-      graphProbe
-    }): Promise<void> => {
+  for (const { name, title, collapsed, shown } of STATES)
+    test(title, async ({ graphCanvas, graphFolders, graphHost, graphLook, graphPage, graphPlainEdges, graphProbe }): Promise<void> => {
       await test.step('WHEN the page is opened grouped in the dark theme and the U0 state is sent', async (): Promise<void> => {
         await graphPage.open({ savedState: GROUPED_SAVED, viewport: U0_GROUPED_VIEWPORT });
         await graphLook.applyTheme(THEME_DARK_STUB);
@@ -56,7 +60,7 @@ test.describe('FEATURE: every edge draws as a plain bezier over the folder boxes
 
       await test.step('AND ELK has laid it out', async (): Promise<void> => graphProbe.expectLayoutEngine('elk'));
 
-      await test.step(`AND ${name}`, async (): Promise<void> => {
+      await test.step('AND the folders of the case are collapsed', async (): Promise<void> => {
         for (const folder of collapsed) await graphFolders.toggleInList(folder, true);
       });
 

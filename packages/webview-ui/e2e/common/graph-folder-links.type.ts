@@ -28,6 +28,7 @@ export type FolderLinksShown = 'some' | 'none';
 /** A folder state the plain-edge checks run in: the folders collapsed from the list, and whether folder links show. */
 export type PlainEdgeState = {
   readonly name: string;
+  readonly title: string;
   readonly collapsed: string[];
   readonly shown: FolderLinksShown;
 };

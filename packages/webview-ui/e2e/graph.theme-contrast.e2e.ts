@@ -37,7 +37,7 @@ test.describe('FEATURE: graph dimmed contrast', () => {
         await graphProbe.expectSelected('hub');
       });
 
-      await test.step(`THEN ${DIMMED_PACKAGE} reads at least 3:1 against the background`, async (): Promise<void> =>
+      await test.step('THEN the dimmed package reads at least 3:1 against the background', async (): Promise<void> =>
         graphLook.expectDimmedContrastAtLeast(DIMMED_PACKAGE, THEME_HC_STUB.expected.fill, NON_TEXT_RATIO));
     }
   );
@@ -55,7 +55,7 @@ test.describe('FEATURE: graph dimmed contrast', () => {
         await graphTaskHost.expectSavedTask({ selected: 'lib-3#test' });
       });
 
-      await test.step(`THEN ${DIMMED_TASK} reads at least 3:1 against the background`, async (): Promise<void> =>
+      await test.step('THEN the dimmed task reads at least 3:1 against the background', async (): Promise<void> =>
         graphLook.expectDimmedContrastAtLeast(DIMMED_TASK, THEME_HC_STUB.expected.fill, NON_TEXT_RATIO));
     }
   );
@@ -71,7 +71,7 @@ test.describe('FEATURE: graph dimmed contrast', () => {
         await graphProbe.expectSelected('hub');
       });
 
-      await test.step(`THEN ${DIMMED_PACKAGE} reads below 3:1 against the background`, async (): Promise<void> =>
+      await test.step('THEN the dimmed package reads below 3:1 against the background', async (): Promise<void> =>
         graphLook.expectDimmedContrastBelow(DIMMED_PACKAGE, THEME_DARK_STUB.expected.fill, NON_TEXT_RATIO));
     }
   );

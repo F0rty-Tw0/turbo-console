@@ -28,9 +28,24 @@ const FAILED_RGB = 'rgb(244, 135, 113)';
  * `--vscode-disabledForeground`, so a row fails if a stopped run goes back to it.
  */
 const STOPPED_THEMES = [
-  { name: 'light', stub: THEME_LIGHT_STUB, stopped: 'rgb(59, 59, 59)' },
-  { name: 'dark', stub: THEME_DARK_STUB, stopped: 'rgb(157, 157, 157)' },
-  { name: 'high contrast', stub: THEME_HC_STUB, stopped: 'rgb(255, 255, 255)' }
+  {
+    barTitle: 'a stopped app#build has a top bar in the light theme description colour',
+    panelTitle: 'the panel of a stopped app#build paints its icon in the light theme description colour',
+    stub: THEME_LIGHT_STUB,
+    stopped: 'rgb(59, 59, 59)'
+  },
+  {
+    barTitle: 'a stopped app#build has a top bar in the dark theme description colour',
+    panelTitle: 'the panel of a stopped app#build paints its icon in the dark theme description colour',
+    stub: THEME_DARK_STUB,
+    stopped: 'rgb(157, 157, 157)'
+  },
+  {
+    barTitle: 'a stopped app#build has a top bar in the high contrast theme description colour',
+    panelTitle: 'the panel of a stopped app#build paints its icon in the high contrast theme description colour',
+    stub: THEME_HC_STUB,
+    stopped: 'rgb(255, 255, 255)'
+  }
 ];
 
 const RUN_APP: GraphWebviewMessage = { type: 'runTask', taskId: 'app#build', noCache: false };
@@ -94,39 +109,31 @@ test.describe('FEATURE: graph task runs and the task panel', () => {
       }
     );
 
-    for (const { name, stub, stopped } of STOPPED_THEMES) {
-      test(
-        `a stopped app#build has a top bar in the ${name} theme description colour`,
-        { annotation: RUNS },
-        async ({ graphLook, graphTaskHost, page }): Promise<void> => {
-          const cards = new GraphTaskCards(page);
+    for (const { barTitle, stub, stopped } of STOPPED_THEMES) {
+      test(barTitle, { annotation: RUNS }, async ({ graphLook, graphTaskHost, page }): Promise<void> => {
+        const cards = new GraphTaskCards(page);
 
-          await test.step(`WHEN the ${name} theme applies and app#build stopped`, async (): Promise<void> => {
-            await graphLook.applyTheme(stub);
-            await graphTaskHost.sendRuns({ 'app#build': 'stopped' });
-          });
+        await test.step('WHEN the theme applies and app#build stopped', async (): Promise<void> => {
+          await graphLook.applyTheme(stub);
+          await graphTaskHost.sendRuns({ 'app#build': 'stopped' });
+        });
 
-          await test.step('THEN app#build has a top bar in the description colour', async (): Promise<void> =>
-            cards.expectRunAccent('app#build', stopped));
-        }
-      );
+        await test.step('THEN app#build has a top bar in the description colour', async (): Promise<void> =>
+          cards.expectRunAccent('app#build', stopped));
+      });
     }
 
-    for (const { name, stub, stopped } of STOPPED_THEMES) {
-      test(
-        `the panel of a stopped app#build paints its icon in the ${name} theme description colour`,
-        { annotation: RUNS },
-        async ({ graphCanvas, graphLook, graphTaskDetails, graphTaskHost }): Promise<void> => {
-          await test.step(`WHEN the ${name} theme applies and app#build stopped and is tapped`, async (): Promise<void> => {
-            await graphLook.applyTheme(stub);
-            await graphTaskHost.sendRuns({ 'app#build': 'stopped' });
-            await graphCanvas.tapNode('app#build');
-          });
+    for (const { panelTitle, stub, stopped } of STOPPED_THEMES) {
+      test(panelTitle, { annotation: RUNS }, async ({ graphCanvas, graphLook, graphTaskDetails, graphTaskHost }): Promise<void> => {
+        await test.step('WHEN the theme applies and app#build stopped and is tapped', async (): Promise<void> => {
+          await graphLook.applyTheme(stub);
+          await graphTaskHost.sendRuns({ 'app#build': 'stopped' });
+          await graphCanvas.tapNode('app#build');
+        });
 
-          await test.step('THEN the run state icon has the description colour', async (): Promise<void> =>
-            graphTaskDetails.expectStateIconColour('stopped', stopped));
-        }
-      );
+        await test.step('THEN the run state icon has the description colour', async (): Promise<void> =>
+          graphTaskDetails.expectStateIconColour('stopped', stopped));
+      });
     }
 
     test(
