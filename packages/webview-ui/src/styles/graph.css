@@ -4,8 +4,6 @@
  * --vscode-* variables for secondary text. The canvas colours are set in code from the same variables.
  */
 
-/* stylelint-disable custom-property-pattern -- VS Code names its own theme variables in camelCase (--vscode-focusBorder) */
-
 :root {
   --space-1: 4px;
   --space-2: 8px;
@@ -14,6 +12,8 @@
   --radius: 4px;
   --tc-muted: color-mix(in srgb, var(--vscode-foreground) 75%, var(--vscode-editor-background));
 }
+
+/* stylelint-disable custom-property-pattern -- from here on the rules read the theme variables VS Code names in camelCase (--vscode-focusBorder) */
 
 html,
 body {

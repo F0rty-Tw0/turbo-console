@@ -3,8 +3,6 @@
  * the theme. The custom properties below are layout tokens or aliases of --vscode-* variables, never colour values.
  */
 
-/* stylelint-disable custom-property-pattern -- VS Code names its own theme variables in camelCase (--vscode-focusBorder) */
-
 :root {
   --space-1: 4px;
   --space-2: 8px;
@@ -13,10 +11,12 @@
   --space-5: 24px;
   --radius: 4px;
   --radius-pill: 999px;
+  --code-font: var(--vscode-editor-font-family, monospace);
+
+  /* stylelint-disable custom-property-pattern -- from here on the rules read the theme variables VS Code names in camelCase (--vscode-focusBorder) */
 
   /* VS Code defines contrastBorder only in high contrast themes, so they get it and every other theme the widget border. */
   --frame: var(--vscode-contrastBorder, var(--vscode-widget-border, var(--vscode-panel-border)));
-  --code-font: var(--vscode-editor-font-family, monospace);
 }
 
 body {
