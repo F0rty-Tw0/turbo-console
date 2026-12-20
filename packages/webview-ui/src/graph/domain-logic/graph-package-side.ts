@@ -159,7 +159,7 @@ export class GraphPackageSide {
 
     const shown = this.drawn;
 
-    if (shown !== null && state.hash === shown.hash) {
+    if (shown?.hash === state.hash) {
       const refreshed = refreshedDrawn(shown, state);
       const isChanged = refreshed !== shown;
       const isRelabelled = refreshed.labels !== shown.labels;

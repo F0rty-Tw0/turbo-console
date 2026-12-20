@@ -72,7 +72,7 @@ export class PackageToolbar {
   private entryFor(name: string, folder: string | null, state: PackageMenuState): ToolbarEntry {
     const current = this.entry;
     const label = this.deps.labelOf(name);
-    const isSamePackage = current !== null && current.name === name && current.label === label;
+    const isSamePackage = current?.name === name && current.label === label;
     const isSame = isSamePackage && current.folder === folder;
 
     if (isSame) {
