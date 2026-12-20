@@ -3,7 +3,6 @@ import { array, nullable, object, optional, string } from 'zod/mini';
 const detailSchema = optional(nullable(string()));
 
 const reasonSchema = object({
-   
   __typename: string(),
   filePath: detailSchema,
   taskName: detailSchema,

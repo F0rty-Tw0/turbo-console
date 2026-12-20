@@ -1,4 +1,3 @@
- 
 import { describe, expect, it } from 'vitest';
 
 import { VSIX_PATH } from './common/vsix.const.ts';

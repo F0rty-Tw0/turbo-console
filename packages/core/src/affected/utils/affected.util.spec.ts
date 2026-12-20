@@ -6,10 +6,8 @@ import { affectedVariables, toAffectedResult } from './affected.util.ts';
 
 type ChangedTask = AffectedTasks['data']['affectedTasks']['items'][number];
 
- 
 const FILE_CHANGED = { __typename: 'TaskFileChanged' };
 
- 
 const ALL_CHANGED = { __typename: 'TaskAllChanged' };
 
 const INVALID_ARGUMENT = { kind: 'invalid-argument' };

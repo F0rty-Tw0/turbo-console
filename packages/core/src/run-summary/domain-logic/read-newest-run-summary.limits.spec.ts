@@ -16,7 +16,7 @@ const cap = vi.hoisted(() => {
 
 vi.mock('../common/run-summary.const.ts', async (importOriginal) => {
   const real = await importOriginal<typeof runSummaryConst>();
-   
+
   const mocked = { ...real, MAX_SUMMARY_BYTES: cap.bytes };
 
   return mocked;

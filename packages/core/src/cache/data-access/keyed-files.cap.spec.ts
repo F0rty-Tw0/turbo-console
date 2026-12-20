@@ -20,7 +20,7 @@ const LOCKFILE_CAP_BYTES = vi.hoisted(() => 200 * 1024);
 
 vi.mock('../common/cache.const.ts', async (importOriginal) => {
   const real = await importOriginal<typeof cacheConst>();
-   
+
   const mocked = { ...real, MAX_KEYED_FILE_BYTES: CAP_BYTES, MAX_LOCKFILE_BYTES: LOCKFILE_CAP_BYTES };
 
   return mocked;

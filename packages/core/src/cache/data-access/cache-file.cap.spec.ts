@@ -20,7 +20,7 @@ const cap = vi.hoisted(() => {
 
 vi.mock('../common/cache.const.ts', async (importOriginal) => {
   const real = await importOriginal<typeof cacheConst>();
-   
+
   const mocked = { ...real, MAX_CACHE_BYTES: cap.bytes };
 
   return mocked;

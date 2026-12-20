@@ -4,7 +4,6 @@ import type { ChangedReason } from '../../shared/turbo/common/turbo.type.ts';
 import { affectedDetailOf } from './affected-detail.util.ts';
 
 const reasonOf = (typename: string, fields: object = {}): ChangedReason => {
-   
   const reason: ChangedReason = { __typename: typename, ...fields };
 
   return reason;
