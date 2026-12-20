@@ -24,8 +24,6 @@
   },
   "devDependencies": {
     "@turbo-console/tools": "workspace:*",
-    "lint-suite": "catalog:dev",
-    "typescript-eslint": "catalog:dev",
     "vitest": "catalog:dev"
   }
 }

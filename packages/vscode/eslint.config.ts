@@ -1,25 +1,12 @@
-import { playwright, recommended, vitest } from 'lint-suite/eslint';
-import type { ConfigArray, FlatConfig } from 'typescript-eslint';
+import type { Config } from 'eslint/config';
 
 import { workspaceConfig } from '../../eslint.config.base.ts';
-
-const languageOptions = {
-  parserOptions: {
-    tsconfigRootDir: import.meta.dirname
-  }
-};
-
-const typescriptFiles = {
-  name: 'vscode/typescript',
-  files: ['**/*.ts'],
-  languageOptions
-};
 
 /**
  * webview-ui code is for the webview page; the extension bundle may take its types, the two HTML-shell helpers, the two
  * pure duration formatters, the pure hidden-scripts hint and the icon-id pattern, tool-icon prefix and graph limit, import-site cap, module caps, SVG export cap and start, layout version and route bend limit constants only.
  */
-const webviewHostImports: FlatConfig.Config = {
+const webviewHostImports: Config = {
   name: 'vscode/webview-host-imports',
   files: ['**/*.ts'],
   rules: {
@@ -68,6 +55,6 @@ const webviewHostImports: FlatConfig.Config = {
   }
 };
 
-const config: ConfigArray = [...recommended, ...vitest, ...playwright, ...workspaceConfig, typescriptFiles, webviewHostImports];
+const config: Config[] = [...workspaceConfig, webviewHostImports];
 
 export default config;
