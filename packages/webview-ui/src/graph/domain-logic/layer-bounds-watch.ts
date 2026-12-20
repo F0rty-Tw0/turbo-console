@@ -1,4 +1,5 @@
 import type { BodyRecord, LayerBoundsWatch } from '../common/graph-widgets.type.ts';
+import type { WatchedMediaQuery } from '../common/media-query.type.ts';
 import type { PageElements } from '../common/page-elements.type.ts';
 import type { LayerBounds } from '../common/widget.type.ts';
 import { overlayLeftOf } from '../utils/widget-geometry.util.ts';
@@ -59,7 +60,7 @@ class SizeWatch {
  */
 export const watchLayerBounds = (
   page: WatchPage,
-  overlay: MediaQueryList,
+  overlay: WatchedMediaQuery,
   aside: () => HTMLElement | null,
   onChange: () => void
 ): LayerBoundsWatch => {

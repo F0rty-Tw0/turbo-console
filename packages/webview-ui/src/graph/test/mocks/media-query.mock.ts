@@ -1,18 +1,13 @@
 import { vi } from 'vitest';
 
+import type { WatchedMediaQuery } from '../../common/media-query.type.ts';
 import type { SwitchableMediaQueryMock } from '../common/media-query.type.ts';
 
 /** A media query fixed at `matches`, every listener call a spy. */
-export const mediaQueryMock = (matches: boolean): MediaQueryList => {
-  const query: MediaQueryList = {
+export const mediaQueryMock = (matches: boolean): WatchedMediaQuery => {
+  const query: WatchedMediaQuery = {
     matches,
-    media: '',
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(() => true)
+    addEventListener: vi.fn()
   };
 
   return query;
@@ -23,17 +18,11 @@ export const switchableMediaQueryMock = (matches: boolean): SwitchableMediaQuery
   const state = { matches };
   const target = new EventTarget();
   const addEventListener = target.addEventListener.bind(target);
-  const query: MediaQueryList = {
+  const query: WatchedMediaQuery = {
     get matches(): boolean {
       return state.matches;
     },
-    media: '',
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(addEventListener),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(() => true)
+    addEventListener: vi.fn(addEventListener)
   };
   const flip = (next: boolean): void => {
     state.matches = next;

@@ -3,6 +3,7 @@ import type { GraphRunState, GraphTask } from '../../bridge/common/graph-state.t
 import type { TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { DetailsElements } from './details-view.type.ts';
 import type { GraphView } from './graph-page.type.ts';
+import type { WatchedMediaQuery } from './media-query.type.ts';
 import type { PageElements } from './page-elements.type.ts';
 import type { TaskToolbarElements, TaskToolbarKind } from './task-toolbar.type.ts';
 import type { RovingEntry, WidgetViews } from './widget.type.ts';
@@ -150,7 +151,7 @@ export type TaskWidgetsDeps = {
   /** Show package was clicked: the package graph shows package `name`. */
   readonly onShowPackage: (name: string) => void;
   /** `window.matchMedia(OVERLAY_MEDIA_QUERY)`: while it matches, the task details panel overlays the canvas. */
-  readonly overlay: MediaQueryList;
+  readonly overlay: WatchedMediaQuery;
   /** The task details panel; while it overlays the canvas, the toolbar hides under it and the menu opens left of it. */
   readonly aside: () => HTMLElement;
 };

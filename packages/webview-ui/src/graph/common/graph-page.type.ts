@@ -14,6 +14,7 @@ import type { GraphImage } from './graph-image.type.ts';
 import type { ProbeFacts } from './graph-probe.type.ts';
 import type { AnchorBox } from './keep-clear.type.ts';
 import type { LayoutRunner } from './layout.type.ts';
+import type { WatchedMediaQuery } from './media-query.type.ts';
 import type { ModuleCanvas } from './module-canvas.type.ts';
 import type { ModulePanelViews } from './module-panels.type.ts';
 import type { NodeSize } from './node-size.type.ts';
@@ -210,7 +211,7 @@ type GraphControllerOwnDeps = {
   /** The module panel builders, handed in for the same reason. */
   readonly moduleViews: ModulePanelViews;
   /** `window.matchMedia(OVERLAY_MEDIA_QUERY)`: while it matches, the details panel overlays the canvas. */
-  readonly overlay: MediaQueryList;
+  readonly overlay: WatchedMediaQuery;
   /** The computed `--vscode-editor-background` of `body`, read at each export. */
   readonly background: () => string;
 };

@@ -4,6 +4,7 @@ import type { GraphFilters } from './graph-filters.type.ts';
 import type { GraphView } from './graph-page.type.ts';
 import type { Inspection } from './inspection.type.ts';
 import type { AnchorBox } from './keep-clear.type.ts';
+import type { WatchedMediaQuery } from './media-query.type.ts';
 import type { PackageActions, PackageInspectionActions } from './package-actions.type.ts';
 import type { PageElements } from './page-elements.type.ts';
 import type { MenuItemModel } from './widget-menu.type.ts';
@@ -25,7 +26,7 @@ export type GraphWidgetsDeps = {
   readonly view: Pick<GraphView, 'widgetRects' | 'markRowLess' | 'viewport'>;
   readonly widgetViews: WidgetViews;
   /** `window.matchMedia(OVERLAY_MEDIA_QUERY)`: while it matches, the details panel overlays the canvas. */
-  readonly overlay: MediaQueryList;
+  readonly overlay: WatchedMediaQuery;
   /** The details panel, once mounted. */
   readonly aside: () => HTMLElement | null;
   readonly state: () => WidgetState;
