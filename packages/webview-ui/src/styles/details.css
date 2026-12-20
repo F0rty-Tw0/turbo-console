@@ -3,6 +3,8 @@
  * the theme. The custom properties below are layout tokens or aliases of --vscode-* variables, never colour values.
  */
 
+/* stylelint-disable custom-property-pattern -- VS Code names its own theme variables in camelCase (--vscode-focusBorder) */
+
 :root {
   --space-1: 4px;
   --space-2: 8px;
