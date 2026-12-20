@@ -24,11 +24,18 @@ export const trustedTypesEscapes = (): string[] => {
 
 /** Runs in the page: the `x` and `y` own keys a draw may have written onto `Object` or its members, by name. */
 export const pollutedBuiltins = (): string[] => {
+  const memberOf = (name: string): object => {
+    const member: unknown = Reflect.get(Object.prototype, name);
+
+    if (typeof member !== 'function') throw new Error(`Object.prototype.${name} is not a function`);
+
+    return member;
+  };
   const builtins: [string, object][] = [
     ['Object', Object],
     ['Object.prototype', Object.prototype],
-    ['Object.prototype.toString', Object.prototype.toString],
-    ['Object.prototype.hasOwnProperty', Object.prototype.hasOwnProperty]
+    ['Object.prototype.toString', memberOf('toString')],
+    ['Object.prototype.hasOwnProperty', memberOf('hasOwnProperty')]
   ];
   const isPolluted = ([, value]: [string, object]): boolean => Object.hasOwn(value, 'x') || Object.hasOwn(value, 'y');
 

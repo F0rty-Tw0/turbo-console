@@ -37,7 +37,7 @@ export type FakeLogFs = {
   readonly logs: string[];
   readonly mtimes: Map<string, number>;
   readonly madeDirs: string[];
-  readonly failMakeDir: (error: unknown) => void;
+  readonly failMakeDir: (error: Error) => void;
   readonly nowMs: number;
   readonly ports: RunLogPorts;
 };
@@ -60,7 +60,7 @@ export type FolderCalls = {
   readonly logs: string[];
   readonly mtimes: Map<string, number>;
   readonly madeDirs: string[];
-  readonly failMakeDir: (error: unknown) => void;
+  readonly failMakeDir: (error: Error) => void;
   readonly log: RunLogPorts['log'];
   readonly remove: RunLogPorts['remove'];
   readonly list: RunLogPorts['list'];
