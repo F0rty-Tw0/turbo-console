@@ -220,8 +220,8 @@ catalogs:
       specifier: 3.10.3
       version: 3.10.3
     simple-icons:
-      specifier: 16.37.0
-      version: 16.37.0
+      specifier: 16.41.0
+      version: 16.41.0
     stylelint:
       specifier: 18.2.0
       version: 18.2.0
@@ -376,7 +376,7 @@ importers:
         version: 1.4.0(@types/node@24.19.2)(supports-color@7.2.0)
       simple-icons:
         specifier: catalog:dev
-        version: 16.37.0
+        version: 16.41.0
       svg2ttf:
         specifier: catalog:dev
         version: 6.1.0
@@ -3057,8 +3057,8 @@ packages:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
 
-  simple-icons@16.37.0:
-    resolution: {integrity: sha512-8mCJIhpMYOL9g13GW59EiL3sVXJnTEKGCTZFaekl9UQ3Qo0SwVjnLaJ82QiaH8BKBdouEDzrHMXIWh8cBIy48A==}
+  simple-icons@16.41.0:
+    resolution: {integrity: sha512-29nOUWjDlGmcPn2IOPbYRsvDDPnQgtI3WHv2Fm/BD4eVe8rtdf+h07v4rAEco0B/jx9H3vsFjPbKZzrbzs/xbQ==}
     engines: {node: '>=0.12.18'}
 
   simple-invariant@2.0.1:
@@ -5993,7 +5993,7 @@ snapshots:
 
   signal-exit@4.1.0: {}
 
-  simple-icons@16.37.0: {}
+  simple-icons@16.41.0: {}
 
   simple-invariant@2.0.1: {}
 
