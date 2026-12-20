@@ -7,11 +7,7 @@ catalogs:
     cytoscape: '3.35.1'
     elkjs: '0.12.2'
     jsonc-parser: '^3.3.1'
-    yaml: '^2.9.1'
     zod: '^4.6.7'
-  peer:
-    '@playwright/test': '>=1.56.0'
-    turbo: '>=2.11.7 <2.12.0'
   dev:
     '@playwright/test': '1.66.1'
     # Stays on 24: the extension runs on VS Code's Node 24, and the Node 26 types would let it use APIs missing there.
