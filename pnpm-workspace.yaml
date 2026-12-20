@@ -29,7 +29,9 @@ catalogs:
     stylelint: '18.2.0'
     svg2ttf: '6.1.0'
     svgicons2svgfont: '16.0.0'
-    turbo: '2.11.13'
+    # 2.11.15 merges several `extends` parents in listed order (https://github.com/vercel/turborepo/pull/15402), so it
+    # resolves `persistent` differently from core's model; the persistent contract spec fails until core reads both orders.
+    turbo: '2.11.14'
     # TS 6 stays for typescript-eslint and editors; TS 7 runs typecheck and declaration emit.
     typescript: '6.0.3'
     typescript7: 'npm:typescript@7.0.2'
