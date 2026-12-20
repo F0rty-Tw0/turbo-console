@@ -1,7 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphTaskMode } from './graph-task-mode.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphAtomGroup, GraphReady, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { AtomChipsPort } from '../common/atom-chips.type.ts';
@@ -18,6 +16,8 @@ import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { taskModeRigOf, taskSavedOf } from '../test/utils/graph-task-mode.spec.util.ts';
 import { umbrellaSizeOf } from '../utils/atom-size.util.ts';
 import { taskLayoutKeyOf } from '../utils/elk-task-graph.util.ts';
+import { GraphTaskMode } from './graph-task-mode.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const API_AT: Position = { x: 10, y: 20 };
 

@@ -1,3 +1,4 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 import { DOCKED_WIDTH_PX, OVERLAY_WIDTH_PX } from './common/graph.const.ts';
 import { expect, test } from './graph.fixture.ts';
 import { PROTO_DETAILS_STUB } from './test/stubs/graph-details-edge.stub.ts';
@@ -9,7 +10,6 @@ import { WEB_UI_EDGES_STUB, WEB_UI_NODES_STUB } from './test/stubs/graph-link-st
 import { SAVED_BASE_STUB, WEB_FACTS_STUB, WEB_STATUS_STUB } from './test/stubs/graph-saved.stub.ts';
 import { SITE_TO_STORE_HIDDEN_FACTS_STUB } from './test/stubs/graph-trace-facts.stub.ts';
 import { linkInspection, packageInspection, pickingInspection, traceInspection } from './test/utils/graph-inspection.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 
 const C5 = { description: 'M4-3 C5', type: 'requirement' };
 

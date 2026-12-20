@@ -1,8 +1,8 @@
 import type { RunExtras } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { extrasOf } from './run-extras.util.ts';
 import type { RunOption, RunPicks } from '../common/run-options.type.ts';
+import { extrasOf } from './run-extras.util.ts';
 
 const NONE: RunPicks = { options: [], concurrency: null, args: [] };
 const ALL: RunOption[] = ['force', 'only', 'continue', 'concurrency', 'passThrough'];

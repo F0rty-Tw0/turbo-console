@@ -2,10 +2,10 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
 import { styleTextOf } from '../test/utils/folder-boxes.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 /** The codicon blank state glyph, U+EC03, built from its code point so no private-use character sits in the source. */
 const BLANK_GLYPH = String.fromCodePoint(0xec03);

@@ -4,11 +4,11 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { matchRunTasks } from './match-run-tasks.ts';
 import type { RunMatch, RunTasksMatch, RunToMatch, TaskOutcome } from '../common/run-match.type.ts';
 import { SUMMARY_MTIME_SLACK_MS } from '../common/run-summary.const.ts';
 import { TASK_NODE_STUB } from '../test/stubs/task-node.stub.ts';
 import { cutShortOf, newRunsRoot, summaryJson, summaryOf, taskEntry, writeRun } from '../test/utils/run-summary.spec.util.ts';
+import { matchRunTasks } from './match-run-tasks.ts';
 
 /** Seconds since the epoch: the launch of `RUN` and the mtime of its own summary. */
 const OLDEST = 1_760_000_000;

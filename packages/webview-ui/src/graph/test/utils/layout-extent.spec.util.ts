@@ -1,7 +1,7 @@
-import { sumOf } from './layout-geometry.spec.util.ts';
 import type { Position } from '../../../bridge/common/graph-state.type.ts';
 import type { DrawnLine, LayoutFit, PlacedRect, Placement, Rect } from '../common/layout-quality.type.ts';
 import type { U0Canvas } from '../common/u0-workspace.type.ts';
+import { sumOf } from './layout-geometry.spec.util.ts';
 
 const BORDER_PX = 1.5;
 const FIT_MARGIN_PX = 24;

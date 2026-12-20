@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { AtomLoads } from './atom-loads.ts';
 import { TURBO_BINARY_STUB } from '../../roots/test/stubs/root.stub.ts';
 import { BASE_SPEC_PATHS, FILE_A, PKG, ROOT } from '../test/common/atom-load.const.ts';
 import type { LoadsHarness } from '../test/common/atom-load.type.ts';
 import { dryRunAt, dryStateOf, flush, loadsHarness, toLoading } from '../test/utils/atom-load.spec.util.ts';
 import { atomModelOf } from '../test/utils/atom-model.spec.util.ts';
+import { AtomLoads } from './atom-loads.ts';
 
 describe('FEATURE: atom loads that have nothing to load or are disposed', () => {
   let h: LoadsHarness;

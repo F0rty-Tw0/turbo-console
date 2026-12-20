@@ -1,8 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphPackageList } from './graph-package-list.po.ts';
-import { GraphTimings } from './graph-timings.po.ts';
 import type { ProbeFolder, ProbeFolderLink } from '../../src/graph/common/graph-probe.type.ts';
 import { GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
 import { folderTitleOf } from '../../src/graph/utils/controls-text.util.ts';
@@ -19,6 +17,8 @@ import {
 import { boxCornerOf, folderTapOf } from '../test/utils/graph-folder-points.spec.util.ts';
 import { findFolder, folderKeyed, outOfViewOf } from '../test/utils/graph-folders.spec.util.ts';
 import { expectMinUnder } from '../test/utils/graph-min-under.spec.util.ts';
+import { GraphPackageList } from './graph-package-list.po.ts';
+import { GraphTimings } from './graph-timings.po.ts';
 
 /** The accessible name of a folder's list header button. */
 const toggleNameOf = (folder: string, isCollapsing: boolean): string => {

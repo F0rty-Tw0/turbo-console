@@ -1,8 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { RunProgressJoin } from './run-progress-join.ts';
-import { RunProgress } from './run-progress.ts';
-import { RunStore } from './run-store.ts';
 import type { JoinHarness } from '../test/common/run-progress-join-harness.type.ts';
 import {
   B_PASSED_STUB,
@@ -13,6 +10,9 @@ import {
 } from '../test/stubs/run-progress-join.stub.ts';
 import { joinHarnessOf } from '../test/utils/run-progress-join.spec.util.ts';
 import { progressChangesOf } from '../test/utils/run-progress.spec.util.ts';
+import { RunProgressJoin } from './run-progress-join.ts';
+import { RunProgress } from './run-progress.ts';
+import { RunStore } from './run-store.ts';
 
 const throwingListener = (): void => {
   throw new Error('feed bug');

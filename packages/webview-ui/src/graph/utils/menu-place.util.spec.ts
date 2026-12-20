@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { menuPlaceOf, targetRectOf, uncoveredAreaOf } from './menu-place.util.ts';
 import type { FolderRect, LayerBounds, MenuTarget, Point, Size, WidgetRects } from '../common/widget.type.ts';
 import { rectOf } from '../test/utils/rect.spec.util.ts';
+import { menuPlaceOf, targetRectOf, uncoveredAreaOf } from './menu-place.util.ts';
 
 const sizeOf = (width: number, height: number): Size => {
   const size: Size = { width, height };

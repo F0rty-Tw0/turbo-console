@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { hasSavedGrouping, readGraphViewState } from './graph-view-state.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { GraphFocus, GraphViewState, PanelWidths, TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
+import { hasSavedGrouping, readGraphViewState } from './graph-view-state.util.ts';
 
 const PAN: Position = { x: -10, y: 20 };
 

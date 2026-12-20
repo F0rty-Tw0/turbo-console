@@ -1,6 +1,6 @@
-import { nextInspection } from './inspection.util.ts';
 import type { InputPlan, SameHashPlan } from '../common/graph-inspection.type.ts';
 import type { Inspection, InspectionInput } from '../common/inspection.type.ts';
+import { nextInspection } from './inspection.util.ts';
 
 /**
  * What a list Focus toggle does to the inspection: a new focus selects that package, without a camera move; while

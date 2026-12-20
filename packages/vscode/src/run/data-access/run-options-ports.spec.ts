@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { editorRunOptionsPorts } from './run-options-ports.ts';
 import type { RunControl, RunRequest } from '../common/run.type.ts';
 import { RUN_REQUEST_STUB } from '../test/stubs/run.stub.ts';
+import { editorRunOptionsPorts } from './run-options-ports.ts';
 
 vi.mock('vscode', () => {
   const module = { window: {} };

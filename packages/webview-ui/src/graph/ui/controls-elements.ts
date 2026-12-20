@@ -1,14 +1,3 @@
-import {
-  checkbox,
-  controlsSection,
-  depthInput,
-  field,
-  groupingField,
-  hintedField,
-  scopeField,
-  searchInput
-} from './controls-fields.ts';
-import { gridCell, gridLine, listButton, listCheck, listIconButton } from './controls-list-parts.ts';
 import type { GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { ControlsElements, ControlsGroup, ControlsRow } from '../common/controls-elements.type.ts';
@@ -38,6 +27,17 @@ import {
   rowLabelsOf
 } from '../utils/controls-text.util.ts';
 import { labelIn } from '../utils/package-label.util.ts';
+import {
+  checkbox,
+  controlsSection,
+  depthInput,
+  field,
+  groupingField,
+  hintedField,
+  scopeField,
+  searchInput
+} from './controls-fields.ts';
+import { gridCell, gridLine, listButton, listCheck, listIconButton } from './controls-list-parts.ts';
 
 /** A Focus toggle: the action table's focus icon, unpressed until `renderControls` reads the focus; `label` names it for good. */
 const focusToggle = (label: string, title: string): HTMLButtonElement => {

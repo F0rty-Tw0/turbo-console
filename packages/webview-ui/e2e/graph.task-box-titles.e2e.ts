@@ -1,3 +1,6 @@
+import type { GraphAffected, GraphAffectedMark } from '../src/bridge/common/graph-affected.type.ts';
+import type { GraphReady, GraphTask } from '../src/bridge/common/graph-state.type.ts';
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 import { LAYOUT_SETTLE_MS } from './common/graph.const.ts';
 import type { GraphOptions, RunOutline } from './common/graph.type.ts';
 import { LARGE_LAYOUT_SETTLE_MS, LARGE_LAYOUT_TIMEOUT_MS } from './common/large-layout.const.ts';
@@ -7,9 +10,6 @@ import { GraphTaskAffected } from './pages/graph-task-affected.po.ts';
 import { buildOnlyStretchState, repoGenLikeTasksState } from './test/utils/graph-box-titles.spec.util.ts';
 import { TARGET_LIKE_UMBRELLA, targetLikeFileIds, targetLikeTasksState } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import type { GraphAffected, GraphAffectedMark } from '../src/bridge/common/graph-affected.type.ts';
-import type { GraphReady, GraphTask } from '../src/bridge/common/graph-state.type.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 
 const SPEC_3_4 = { description: 'M5-2 spec 3.4', type: 'requirement' };
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { locationCrumbsOf } from './location.util.ts';
 import { NO_NAMES, ROOT_TASKS_TITLE } from '../common/graph-task.const.ts';
 import type { LocationCrumb, LocationState } from '../common/location.type.ts';
+import { locationCrumbsOf } from './location.util.ts';
 
 type Row = [title: string, state: LocationState, labels: string[], current: string];
 

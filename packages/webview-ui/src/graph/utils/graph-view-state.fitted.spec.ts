@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import { freshTaskViewOf, freshViewStateOf } from './fresh-view-state.util.ts';
 import { readGraphViewState } from './graph-view-state.util.ts';
-import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 
 type FittedRow = readonly [unknown, boolean];
 

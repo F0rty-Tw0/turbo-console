@@ -4,12 +4,12 @@ import { join } from 'node:path';
 import { applyEdit, checkoutBranch } from '@turbo-console/repo-gen';
 import type { FixtureSpec } from '@turbo-console/repo-gen';
 
+import { FEAT_BRANCH, README_FILE, SOURCE_FILE, UNCOMMITTED_LINE } from '../common/affected.const.ts';
+import type { LaunchName, PreparedWorkspace, RunScratch, WorkspacePrep } from '../common/launch.type.ts';
 import { affectedEditsOf } from './affected-edits.spec.util.ts';
 import { copyFixture } from './fixture-copy.spec.util.ts';
 import { readManifestFile } from './suite-input.spec.util.ts';
 import { folderWorkspace, workspaceDirOf } from './workspace.spec.util.ts';
-import { FEAT_BRANCH, README_FILE, SOURCE_FILE, UNCOMMITTED_LINE } from '../common/affected.const.ts';
-import type { LaunchName, PreparedWorkspace, RunScratch, WorkspacePrep } from '../common/launch.type.ts';
 
 /** The options of `featRepoOf`: whether the leaf package also gets an edit left uncommitted. */
 type FeatRepoOptions = {

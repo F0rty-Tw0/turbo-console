@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { layoutTimeoutOf } from './layout-timeout.util.ts';
 import type { ProbeHost } from '../common/graph-probe.type.ts';
 import { FALLBACK_TIMEOUT_MS } from '../common/graph.const.ts';
+import { layoutTimeoutOf } from './layout-timeout.util.ts';
 
 describe('FEATURE: layoutTimeoutOf', () => {
   describe.each([

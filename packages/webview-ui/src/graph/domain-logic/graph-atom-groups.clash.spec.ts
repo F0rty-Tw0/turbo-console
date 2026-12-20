@@ -2,7 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphAtomGroups } from './graph-atom-groups.ts';
 import type { GraphAtomGroup, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { AtomGroupsDeps } from '../common/graph-atom.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
@@ -13,6 +12,7 @@ import { atomChipsMock } from '../test/mocks/atom-chips.mock.ts';
 import { NAMING_STUB } from '../test/stubs/graph-task.stub.ts';
 import { RESTING_CAMERA, layoutOf } from '../test/utils/graph-atom-groups.spec.util.ts';
 import { taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { GraphAtomGroups } from './graph-atom-groups.ts';
 
 const UMBRELLA = 'web#e2e-ci';
 

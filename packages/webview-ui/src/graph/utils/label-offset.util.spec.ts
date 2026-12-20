@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { labelOffsetOf } from './label-offset.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
+import { labelOffsetOf } from './label-offset.util.ts';
 
 type Point = [number, number];
 

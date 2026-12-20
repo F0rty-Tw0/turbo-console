@@ -1,3 +1,6 @@
+import type { ModulesFound, ModulesResult } from '../src/bridge/common/graph-modules.type.ts';
+import type { ModulesViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { MODULE_SHOWN_CAP } from '../src/graph/common/graph-module.const.ts';
 import {
   BACK_LABEL,
   D9_IDS,
@@ -14,9 +17,6 @@ import { MODULES_APP_STUB, MODULES_EMPTY_STUB, MODULES_FAILED_STUB } from './tes
 import { SINGLE_PACKAGE_TASKS_STUB } from './test/stubs/graph-single-package.stub.ts';
 import { TASK_MODE_NEW_HASH_STUB, TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { flatModulesOf } from './test/utils/graph-modules.spec.util.ts';
-import type { ModulesFound, ModulesResult } from '../src/bridge/common/graph-modules.type.ts';
-import type { ModulesViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { MODULE_SHOWN_CAP } from '../src/graph/common/graph-module.const.ts';
 
 const MODULES = { description: '2026-11-22-package-modules-graph spec 7, 9', type: 'requirement' };
 

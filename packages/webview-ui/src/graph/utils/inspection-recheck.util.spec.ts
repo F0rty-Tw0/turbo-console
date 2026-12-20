@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { collapsedIdOf } from './folder-id.util.ts';
-import { recheckInspection } from './inspection-recheck.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
 import { NO_INSPECTION } from '../common/inspection.const.ts';
 import type { Inspection } from '../common/inspection.type.ts';
 import { BOARDS_EDGES, BOARDS_INFOS, BOARDS_NAMES, sceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { bundle, folderInspection } from '../test/utils/inspections.spec.util.ts';
+import { collapsedIdOf } from './folder-id.util.ts';
+import { recheckInspection } from './inspection-recheck.util.ts';
 
 const E: GraphEdge[] = [
   { source: 'web', target: 'ui' },

@@ -1,12 +1,12 @@
 import type { CachedWorkspace } from '@turbo-console/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { LoadCoordinator } from './load-coordinator.ts';
-import { loadRoot } from './load-root.ts';
 import type { CoordinatorPorts } from '../common/coordinator.type.ts';
 import { CACHE_DEADLINE_MS } from '../common/roots.const.ts';
 import { loadDepsMock } from '../test/mocks/load-deps.mock.ts';
 import { STALE_CACHED_WORKSPACE_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/root.stub.ts';
+import { LoadCoordinator } from './load-coordinator.ts';
+import { loadRoot } from './load-root.ts';
 
 const READ_EXPIRED = 'cache read still running after 10 s; loading without the cache';
 

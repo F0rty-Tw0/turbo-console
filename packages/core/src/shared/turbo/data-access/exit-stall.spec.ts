@@ -8,10 +8,10 @@ import { setImmediate as nextImmediate } from 'node:timers/promises';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { collectTail } from './collect-tail.ts';
-import { watchExitStall } from './exit-stall.ts';
 import type { ExitStallCheck, RunTurboOptions } from '../common/turbo.type.ts';
 import { isJsonEnd, jsonExitCode } from '../utils/stalled-exit-code.util.ts';
+import { collectTail } from './collect-tail.ts';
+import { watchExitStall } from './exit-stall.ts';
 
 /** Prints `{"a":{}`, which ends like JSON; on stdin input `,"b":1`, which does not, then creates the file its argument names. */
 const LATE_CHUNK = `process.stdout.write('{"a":{}');

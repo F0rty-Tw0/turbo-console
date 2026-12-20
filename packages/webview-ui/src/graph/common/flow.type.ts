@@ -1,5 +1,5 @@
-import type { Viewport } from './graph-page.type.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
+import type { Viewport } from './graph-page.type.ts';
 
 /** One edge's geometry in model coordinates; `controlPoints` is empty for a lone edge. */
 export type FlowEdgeGeometry = {

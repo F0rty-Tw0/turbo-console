@@ -4,9 +4,9 @@ import type { PackageImportScan, SourceImport } from '@turbo-console/core';
 import { IMPORT_SITES_MAX, MANIFEST_FILE_MAX, MANIFEST_LINE_MAX } from '@turbo-console/webview-ui';
 import type { EdgeImportsResult, ImportKind, ImportLimit, ImportSite, ImportVia } from '@turbo-console/webview-ui';
 
+import type { ImportEdge } from '../common/import-match.type.ts';
 import { cutEntryText } from './entry-text.util.ts';
 import { importMatchOf } from './import-match.util.ts';
-import type { ImportEdge } from '../common/import-match.type.ts';
 
 type Match = {
   readonly file: string;

@@ -1,8 +1,8 @@
+import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
+import { LOCATION_MAX_LINES } from '../common/graph.const.ts';
 import { folderTitleOf } from './controls-text.util.ts';
 import { byCodeUnit, folderOf } from './folder-group.util.ts';
 import { pluralOf } from './plural.util.ts';
-import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
-import { LOCATION_MAX_LINES } from '../common/graph.const.ts';
 
 type FolderLinkCount = {
   readonly title: string;

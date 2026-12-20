@@ -1,11 +1,11 @@
+import type { GraphFocus, GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 import type { FolderStatusRow } from './common/graph-folders.type.ts';
 import { expect, test } from './graph.fixture.ts';
 import { protoFolderState, rootFoldersState } from './test/utils/graph-boards-roots.spec.util.ts';
 import { placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { folderInspection, packageInspection } from './test/utils/graph-inspection.spec.util.ts';
 import { groupedSavedState, savedWith } from './test/utils/graph-saved-state.spec.util.ts';
-import type { GraphFocus, GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 
 const C8 = { description: 'M4-4 C8', type: 'requirement' };
 

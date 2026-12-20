@@ -1,6 +1,6 @@
-import { pickRandom } from './prng.util.ts';
 import { BASE_TASKS } from '../common/fixture.const.ts';
 import type { FixtureSpec, PackagePlan } from '../common/fixture.type.ts';
+import { pickRandom } from './prng.util.ts';
 
 const isPhantomEligible = (task: string): boolean => task !== 'build' && task !== 'test';
 

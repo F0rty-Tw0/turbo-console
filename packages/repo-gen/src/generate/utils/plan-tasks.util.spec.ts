@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { planPackages } from './plan-packages.util.ts';
-import { planTasks, taskNamesFor } from './plan-tasks.util.ts';
-import { createPrng } from './prng.util.ts';
 import { PRESETS } from '../common/fixture.const.ts';
 import type { FixtureSpec, PackagePlan } from '../common/fixture.type.ts';
 import { FIXTURE_SPEC_STUB, PACKAGE_PLAN_STUB } from '../test/stubs/fixture.stub.ts';
+import { planPackages } from './plan-packages.util.ts';
+import { planTasks, taskNamesFor } from './plan-tasks.util.ts';
+import { createPrng } from './prng.util.ts';
 
 describe('FEATURE: task planning', () => {
   describe('GIVEN the stub spec with ten packages and six tasks per package', () => {

@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 
-import { endedRun, taskNodeNamed } from './run-wait.spec.util.ts';
-import { log, sleep, step, waitFor } from './suite-env.spec.util.ts';
-import { holdsWithin, isAlive, stopRun, withLiveRun } from './tree-polish-live.spec.util.ts';
-import { countRedraws, descriptionOf } from './tree-polish-tree.spec.util.ts';
 import type { RunEntry } from '../../src/run/common/run.type.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
 import { CTRL_C, CTRL_C_PROVEN_PLATFORMS, CTRL_C_WAIT_MS, DEV_TASK_ID, POLISH_PACKAGE } from '../common/tree-polish.const.ts';
+import { endedRun, taskNodeNamed } from './run-wait.spec.util.ts';
+import { log, sleep, step, waitFor } from './suite-env.spec.util.ts';
+import { holdsWithin, isAlive, stopRun, withLiveRun } from './tree-polish-live.spec.util.ts';
+import { countRedraws, descriptionOf } from './tree-polish-tree.spec.util.ts';
 
 const CONTINUOUS_DESCRIPTION = /^continuous · \d+s$/u;
 

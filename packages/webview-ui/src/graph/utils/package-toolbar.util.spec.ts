@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { packageToolbarCountOf, packageToolbarShownOf, toolbarShownKindsOf, toolbarStopOf } from './package-toolbar.util.ts';
 import type { PackageMenuState, PackageToolbarKind, PackageToolbarShown } from '../common/widget.type.ts';
+import { packageToolbarCountOf, packageToolbarShownOf, toolbarShownKindsOf, toolbarStopOf } from './package-toolbar.util.ts';
 
 const stateOf = (isFocus: boolean, hasTasks: boolean): PackageMenuState => {
   const state: PackageMenuState = { isFocus, hasTasks };

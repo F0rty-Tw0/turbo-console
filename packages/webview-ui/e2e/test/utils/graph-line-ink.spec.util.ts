@@ -1,6 +1,6 @@
-import { channelGapOf } from './graph-title-chip.spec.util.ts';
 import type { Rgb } from '../../common/graph-title-chip.type.ts';
 import type { ScreenClip, ViewportPoint } from '../../common/playwright.type.ts';
+import { channelGapOf } from './graph-title-chip.spec.util.ts';
 
 /** Runs in the page: every pixel of a base64 PNG clip, row by row. */
 export const pixelsOfPng = async (png: string): Promise<Rgb[]> => {

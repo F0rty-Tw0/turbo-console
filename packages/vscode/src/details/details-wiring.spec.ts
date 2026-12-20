@@ -1,10 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 
-import { createPanels } from './details-wiring.ts';
-import type { DetailsPanels } from './domain-logic/details-panels.ts';
-import { DETAILS_LOADED_STUB } from './test/stubs/details-model.stub.ts';
-import { copyPageRoot } from './test/utils/page-root.spec.util.ts';
 import type { PanelRoots } from '../roots/common/panel-roots.type.ts';
 import { RootStore } from '../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../roots/test/mocks/coordinator.mock.ts';
@@ -15,6 +11,10 @@ import type { PanelFake, UriFake } from '../shared/test/common/vscode-fakes.type
 import { scriptsToggleMock } from '../shared/test/mocks/scripts-toggle.mock.ts';
 import { webviewPanelMock } from '../shared/test/mocks/webview-panel.mock.ts';
 import { ROOT_FOLDER_STUB } from '../tree/test/stubs/root-state.stub.ts';
+import { createPanels } from './details-wiring.ts';
+import type { DetailsPanels } from './domain-logic/details-panels.ts';
+import { DETAILS_LOADED_STUB } from './test/stubs/details-model.stub.ts';
+import { copyPageRoot } from './test/utils/page-root.spec.util.ts';
 
 type CreatePanel = (viewType: string, title: string, column: number, options: unknown) => PanelFake;
 

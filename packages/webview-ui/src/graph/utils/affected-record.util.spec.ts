@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { affectedUpdateOf } from './affected-record.util.ts';
 import { TASK_COUNT_MAX } from '../../bridge/common/graph-message.const.ts';
+import { affectedUpdateOf } from './affected-record.util.ts';
 
 const VALID_TASKS = { 'app#build': 'changed', 'lib#build': 'dependency' };
 

@@ -1,8 +1,8 @@
 import { webviewCsp } from '@turbo-console/webview-ui';
 import { describe, expect, it, vi } from 'vitest';
 
-import { detailsHtml } from './details-webview.util.ts';
 import type { HtmlAssets } from '../../shared/common/html-assets.type.ts';
+import { detailsHtml } from './details-webview.util.ts';
 
 const TEMPLATE_LINES = [
   '<meta http-equiv="Content-Security-Policy" content="{{csp}}" />',

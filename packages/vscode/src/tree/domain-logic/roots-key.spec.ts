@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { trackRootsKey } from './roots-key.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { ROOT_FOLDER_STUB } from '../test/stubs/root-state.stub.ts';
 import { loadedWith, packageNamed, scriptPackageNamed } from '../test/utils/tree-model.spec.util.ts';
 import { hasScriptsOf } from '../utils/has-scripts.util.ts';
+import { trackRootsKey } from './roots-key.ts';
 
 const ROOT = ROOT_FOLDER_STUB.root;
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { isCount, isManifestLine } from './number.util.ts';
 import { MANIFEST_LINE_MAX } from '../common/graph-message.const.ts';
+import { isCount, isManifestLine } from './number.util.ts';
 
 describe('FEATURE: number guards', () => {
   describe.each([

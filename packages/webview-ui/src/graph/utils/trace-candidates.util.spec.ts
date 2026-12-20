@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { candidatesOf } from './trace-candidates.util.ts';
-import { traceOf } from './trace.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { TraceCandidate } from '../common/trace.type.ts';
+import { candidatesOf } from './trace-candidates.util.ts';
+import { traceOf } from './trace.util.ts';
 
 const edgesOf = (list: string): GraphEdge[] => {
   const pairs = list.split(', ');

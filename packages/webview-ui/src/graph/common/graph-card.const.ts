@@ -1,5 +1,5 @@
-import { RUN_STATE_TEXT } from './graph-task.const.ts';
 import { RUN_STATES } from '../../bridge/common/graph-message.const.ts';
+import { RUN_STATE_TEXT } from './graph-task.const.ts';
 
 /** The height of a plain task's status card. */
 export const CARD_HEIGHT = 60;

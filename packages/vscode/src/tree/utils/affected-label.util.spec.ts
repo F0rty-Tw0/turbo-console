@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { affectedLabelOf } from './affected-label.util.ts';
 import type { AffectedStatus, AffectedView } from '../common/affected.type.ts';
 import { AFFECTED_VIEW_STUB } from '../test/stubs/affected-view.stub.ts';
+import { affectedLabelOf } from './affected-label.util.ts';
 
 type Read = { readonly status: AffectedStatus; readonly view: AffectedView | null };
 

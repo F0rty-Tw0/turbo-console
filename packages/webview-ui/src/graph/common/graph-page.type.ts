@@ -1,5 +1,8 @@
 import type { Core } from 'cytoscape';
 
+import type { Bridge } from '../../bridge/common/bridge.type.ts';
+import type { GraphEdge, GraphPackage, GraphRunState, Position, Positions } from '../../bridge/common/graph-state.type.ts';
+import type { GraphViewState, PackageViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { CardClockPorts } from './card-clock.type.ts';
 import type { ControlsElements } from './controls-elements.type.ts';
 import type { DetailsViews } from './details.type.ts';
@@ -22,9 +25,6 @@ import type { TaskControlsViews } from './task-controls.type.ts';
 import type { TaskDetailsViews } from './task-details.type.ts';
 import type { ThemeColors } from './theme-colors.type.ts';
 import type { RowPlan, WidgetRects, WidgetViews } from './widget.type.ts';
-import type { Bridge } from '../../bridge/common/bridge.type.ts';
-import type { GraphEdge, GraphPackage, GraphRunState, Position, Positions } from '../../bridge/common/graph-state.type.ts';
-import type { GraphViewState, PackageViewState } from '../../bridge/common/graph-view-state.type.ts';
 
 /** The controls fields of the saved view state: `GraphControls` keeps all but `collapsed`, which `GraphFiltering` adds; the selection's saves carry them along. */
 export type ControlsViewFields = Pick<

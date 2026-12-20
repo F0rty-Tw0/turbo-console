@@ -1,9 +1,9 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 import type { ControlsFields } from './common/graph.type.ts';
 import { test } from './graph.fixture.ts';
 import { CONTROLS_CACHED_STUB, CONTROLS_EDITED_STUB, PROTO_CONTROLS_STUB } from './test/stubs/graph-controls.stub.ts';
 import { without } from './test/utils/graph-controls.spec.util.ts';
 import { stateNamesOf } from './test/utils/graph-package.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 
 const AC4 = { description: 'M4-2 AC4', type: 'requirement' };
 

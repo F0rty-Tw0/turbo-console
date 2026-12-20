@@ -1,10 +1,10 @@
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createViewStateSaver } from './view-state-saver.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ViewStateSaver } from '../common/graph-page.type.ts';
+import { createViewStateSaver } from './view-state-saver.ts';
 
 const PAN: Position = { x: 0, y: 0 };
 

@@ -1,8 +1,6 @@
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { createFoldersView } from './graph-folders-view.ts';
-import { createGraphProbe } from './graph-probe.ts';
 import type { GraphPackage, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { FolderGroup } from '../common/folder-group.type.ts';
 import type { FoldersView, GraphView, Viewport } from '../common/graph-page.type.ts';
@@ -12,6 +10,8 @@ import { boardsCyMock, groupedCyMock } from '../test/mocks/folder-boards.mock.ts
 import { GRAPH_PROBE_STUB, PROBE_EXPORT_SOURCE_STUB } from '../test/stubs/graph-probe.stub.ts';
 import { BOARDS_NAMES, boardsSceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { collapsedIdOf } from '../utils/folder-id.util.ts';
+import { createFoldersView } from './graph-folders-view.ts';
+import { createGraphProbe } from './graph-probe.ts';
 
 const GHOST_CLASSES = 'highlighted ghost';
 

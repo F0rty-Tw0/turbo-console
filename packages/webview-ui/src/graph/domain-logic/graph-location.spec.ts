@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { graphLocationOf } from './graph-location.ts';
 import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewMode } from '../../bridge/common/graph-view-state.type.ts';
 import type { DrawnGraph } from '../common/graph-page.type.ts';
@@ -10,6 +9,7 @@ import type { GraphLocation, GraphLocationDeps, LocationCrumb, LocationFacts, Lo
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { pageMock } from '../test/mocks/page.mock.ts';
 import { labelsOf } from '../utils/package-label.util.ts';
+import { graphLocationOf } from './graph-location.ts';
 
 type LocationSpies = {
   readonly render: Mock<LocationViews['render']>;

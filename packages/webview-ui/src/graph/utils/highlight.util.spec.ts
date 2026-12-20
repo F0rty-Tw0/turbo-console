@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { edgeStateOf, nodeStateOf } from './highlight.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { Closure } from '../common/closure.type.ts';
 import type { ProbeState } from '../common/graph-probe.type.ts';
+import { edgeStateOf, nodeStateOf } from './highlight.util.ts';
 
 const CORE = new Set(['core']);
 

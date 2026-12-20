@@ -1,7 +1,6 @@
 import type { Mock, Mocked } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { moduleScreenOf } from './graph-module-screen.ts';
 import type { ModuleCounts, ModulesFound } from '../../bridge/common/graph-modules.type.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import { MODULE_SLOW_TEXT } from '../common/graph-module.const.ts';
@@ -14,6 +13,7 @@ import { MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
 import { settled } from '../test/utils/graph-package-side.spec.util.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
 import { moduleStatusOf, moduleTooltipOf } from '../utils/module-banner.util.ts';
+import { moduleScreenOf } from './graph-module-screen.ts';
 
 /** Ends a frame wait or a draw the test holds back. */
 type PendingStep = () => void;

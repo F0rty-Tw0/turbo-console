@@ -1,7 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphTaskLayout } from './graph-task-layout.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ViewStateSaver } from '../common/graph-page.type.ts';
@@ -11,6 +9,8 @@ import { NAMING_STUB, TASK_CHAIN_STUB } from '../test/stubs/graph-task.stub.ts';
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { taskModeRigOf, taskSavedOf } from '../test/utils/graph-task-mode.spec.util.ts';
 import { taskLayoutKeyOf } from '../utils/elk-task-graph.util.ts';
+import { GraphTaskLayout } from './graph-task-layout.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const SAVED_ZOOM = 1.25;
 

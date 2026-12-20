@@ -4,8 +4,8 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { editorRunLogPorts } from './run-log-fs.ts';
 import { textOf } from '../test/utils/run-log-bytes.spec.util.ts';
+import { editorRunLogPorts } from './run-log-fs.ts';
 
 const MTIME_S = 1_700_000_000;
 

@@ -1,6 +1,6 @@
-import { isAnyWord, isPunct, isWord } from './source-token-match.util.ts';
 import type { ImportClause } from '../common/import-clause.type.ts';
 import type { SourceToken } from '../common/source-token.type.ts';
+import { isAnyWord, isPunct, isWord } from './source-token-match.util.ts';
 
 type NamedItems = {
   readonly next: number;

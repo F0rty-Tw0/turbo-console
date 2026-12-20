@@ -1,8 +1,8 @@
 import { graphCsp } from '@turbo-console/webview-ui';
 import { describe, expect, it, vi } from 'vitest';
 
-import { graphHtml, graphTitleOf } from './graph-webview.util.ts';
 import type { HtmlAssets } from '../../shared/common/html-assets.type.ts';
+import { graphHtml, graphTitleOf } from './graph-webview.util.ts';
 
 const CSP_SOURCE = 'https://webview.test';
 const FIXTURE_TEMPLATE = '{{csp}}|{{nonce}}|{{scriptUri}}|{{styleUri}}|{{codiconUri}}';

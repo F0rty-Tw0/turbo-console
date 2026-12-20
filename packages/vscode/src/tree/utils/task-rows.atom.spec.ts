@@ -1,7 +1,6 @@
 import type { PackageNode, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { taskChildRows, taskRowOf, taskRows } from './task-rows.util.ts';
 import {
   ATOM_VIEW_STUB,
   A_FILE_STUB,
@@ -15,6 +14,7 @@ import {
 import { ROW_SCOPE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { atomContextOf } from '../test/utils/atom-context.spec.util.ts';
 import { rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { taskChildRows, taskRowOf, taskRows } from './task-rows.util.ts';
 
 const CONTEXT = atomContextOf(ATOM_VIEW_STUB);
 

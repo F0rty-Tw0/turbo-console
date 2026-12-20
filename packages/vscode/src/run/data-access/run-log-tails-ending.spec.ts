@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RunLogTails } from './run-log-tails.ts';
 import { RUN_LOG_FAILED_TEXT, RUN_LOG_MISSING_TEXT, RUN_LOG_UNKNOWN_TEXT } from '../common/run-log-tail.const.ts';
 import type { RunLogPorts, RunLogTail } from '../common/run-log-tail.type.ts';
 import { ENTRY_A, INVALID_OBJECT } from '../test/common/run-log-step.const.ts';
 import { ROOT_WS } from '../test/common/run-log-tails.const.ts';
 import { endChangeWindow, fakeChangeWindows } from '../test/utils/run-log-change-window.spec.util.ts';
 import { logPathOf, tailsHarnessOf } from '../test/utils/run-log-tails.spec.util.ts';
+import { RunLogTails } from './run-log-tails.ts';
 
 const tailsOf = (ports: RunLogPorts): RunLogTails => new RunLogTails(ports);
 

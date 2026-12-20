@@ -1,9 +1,9 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { MODULE_SHOWN_CAP } from '../src/graph/common/graph-module.const.ts';
 import { MODULES_FIRST_FRAME_MS } from './common/graph-tripwire.const.ts';
 import { test } from './graph-modules.fixture.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { modulesAtCapOf, modulesSavedState } from './test/utils/graph-modules.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { MODULE_SHOWN_CAP } from '../src/graph/common/graph-module.const.ts';
 
 const AC5 = { description: '2026-11-22-package-modules-graph AC5', type: 'requirement' };
 const AC13 = { description: '2026-11-22-modules-panels AC13', type: 'requirement' };

@@ -6,12 +6,12 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { PACKAGE_GRAPH_QUERY, loadWorkspace, packageGraphSchema, readDryRun, resolveTurbo } from '../index.ts';
 import type { DryRunState, PackageGraph, TaskNode, TurboBinary, WorkspaceModel } from '../index.ts';
-import type { PersistentVariant } from './test/common/persistent-fixture.type.ts';
-import { writePersistentFixture } from './test/utils/persistent-fixture.spec.util.ts';
 import { queryTurbo } from '../shared/turbo/data-access/query-turbo.ts';
 import { devTurboPath } from '../shared/turbo/test/utils/dev-turbo.spec.util.ts';
 import { scriptedTaskNames } from '../shared/turbo/test/utils/package-graph.spec.util.ts';
 import { optsOutExcludedTasks } from '../shared/turbo/test/utils/turbo-opt-out.spec.util.ts';
+import type { PersistentVariant } from './test/common/persistent-fixture.type.ts';
+import { writePersistentFixture } from './test/utils/persistent-fixture.spec.util.ts';
 
 /** Every task name a fixture package has a script for: one dry run of all of them covers every package. */
 const ALL_TASKS = ['build', 'dev', 'serve', 'watch', 'lint', 'start', 'zap', 'keep', 'z2', 'z3'];

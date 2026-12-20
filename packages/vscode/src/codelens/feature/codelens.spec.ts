@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CodeLens, Disposable } from 'vscode';
 import { Uri } from 'vscode';
 
-import { registerCodeLens } from './register-codelens.ts';
 import type { Coordinator } from '../../roots/common/coordinator.type.ts';
 import type { LoadedModel, RootFolder } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
@@ -13,6 +12,7 @@ import type { ScriptsToggleFake } from '../../shared/test/common/scripts-toggle-
 import { scriptsToggleMock } from '../../shared/test/mocks/scripts-toggle.mock.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import type { LensDocument } from '../common/codelens.type.ts';
+import { registerCodeLens } from './register-codelens.ts';
 
 type LinePosition = {
   readonly line: number;

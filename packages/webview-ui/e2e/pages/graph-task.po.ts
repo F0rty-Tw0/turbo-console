@@ -1,8 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphDetailsCard } from './graph-details-card.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { Position } from '../../src/bridge/common/graph-state.type.ts';
 import {
   DEPENDENTS_DEPTH_LABEL,
@@ -17,6 +15,8 @@ import {
 } from '../../src/graph/common/graph-task.const.ts';
 import { readGraphViewState } from '../../src/graph/utils/graph-view-state.util.ts';
 import { tasksHiddenText } from '../../src/graph/utils/task-text.util.ts';
+import { GraphDetailsCard } from './graph-details-card.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** Task mode's page parts: the Packages and Tasks buttons, the prompt, the cap banner, the notice and the task Controls panel. */
 export class GraphTask {

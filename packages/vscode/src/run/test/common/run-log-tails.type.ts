@@ -1,7 +1,7 @@
 import type { RunLogEvent } from '@turbo-console/core';
 
-import type { FakeLogFs } from './run-log-fs.type.ts';
 import type { RunLogListener, RunLogPorts, RunLogTail } from '../../common/run-log-tail.type.ts';
+import type { FakeLogFs } from './run-log-fs.type.ts';
 
 /** What the harness needs of `RunLogTails`, so a spec util builds it without importing the class. */
 type TailStarter = {

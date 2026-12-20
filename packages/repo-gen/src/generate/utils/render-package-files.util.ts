@@ -1,6 +1,6 @@
-import { toJsonFile } from './json-file.util.ts';
 import { NOOP_SCRIPT } from '../common/fixture.const.ts';
 import type { FixtureFile, PackagePlan } from '../common/fixture.type.ts';
+import { toJsonFile } from './json-file.util.ts';
 
 type PackageJson = {
   readonly name: string;

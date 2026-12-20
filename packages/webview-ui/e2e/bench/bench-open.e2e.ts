@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-import { coldOpen } from './bench-open.ts';
 import { LAYOUT_SETTLE_MS } from '../common/graph.const.ts';
-import { rejectionOf } from './test/utils/rejection.spec.util.ts';
 import { targetLikeState } from '../test/utils/graph-target-like.spec.util.ts';
+import { coldOpen } from './bench-open.ts';
+import { rejectionOf } from './test/utils/rejection.spec.util.ts';
 
 // The case waits out the whole settle time before anything can be asserted. The default 30 s budget leaves only as
 // much again for a cold browser context, which a loaded macOS runner used up (PR #371).

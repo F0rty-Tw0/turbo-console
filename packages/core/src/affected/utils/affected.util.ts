@@ -1,9 +1,9 @@
-import { affectedDetailOf } from './affected-detail.util.ts';
 import { compareText } from '../../shared/text/utils/compare-text.util.ts';
 import type { AffectedTasks } from '../../shared/turbo/common/turbo.type.ts';
 import { assertTurboName } from '../../shared/turbo/utils/turbo-name.util.ts';
 import type { AffectedMode } from '../../workspace/common/workspace-model.type.ts';
 import type { AffectedResult, AffectedTask, ReadAffectedOptions } from '../common/affected.type.ts';
+import { affectedDetailOf } from './affected-detail.util.ts';
 
 type ChangedTask = AffectedTasks['data']['affectedTasks']['items'][number];
 

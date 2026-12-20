@@ -1,6 +1,6 @@
-import { entryRowTextOf } from './details-text.util.ts';
 import type { ManifestEntry } from '../../bridge/common/graph-message.type.ts';
 import type { ExcerptRow } from '../common/details.type.ts';
+import { entryRowTextOf } from './details-text.util.ts';
 
 /** Leading whitespace is dropped so the excerpt fits the panel; inner spaces stay (D22). */
 const rowOf = (number: number, text: string, isEntry: boolean): ExcerptRow => {

@@ -1,9 +1,9 @@
 import type { Collection, Core, NodeSingular } from 'cytoscape';
 
-import { packageNodes } from './graph-boxes.ts';
 import type { Viewport } from '../common/graph-page.type.ts';
 import { FOLDER_NODE_CLASS } from '../common/graph.const.ts';
 import { flooredViewportOf } from '../utils/floored-viewport.util.ts';
+import { packageNodes } from './graph-boxes.ts';
 
 /** Hides every package outside `visible` with a bypass `display`, which survives restyling and class changes and keeps positions. */
 export const showOnly = (cy: Core, visible: ReadonlySet<string>): void => {

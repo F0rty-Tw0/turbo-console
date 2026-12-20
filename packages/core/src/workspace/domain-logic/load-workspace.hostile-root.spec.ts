@@ -6,7 +6,6 @@ import { basename, join } from 'node:path';
 
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { loadWorkspace } from './load-workspace.ts';
 import { TurboBinary } from '../../binary/common/index.ts';
 import { growOnce } from '../../cache/test/utils/file-growth.spec.util.ts';
 import { newRoot } from '../../cache/test/utils/root-fixture.spec.util.ts';
@@ -14,6 +13,7 @@ import type { TurboException } from '../../shared/errors/common/turbo.exception.
 import type { OpenArgs } from '../../shared/fs/test/common/open-args.type.ts';
 import type { TurboResult } from '../../shared/turbo/common/turbo.type.ts';
 import { graphPackage, packageGraph } from '../test/utils/graph.spec.util.ts';
+import { loadWorkspace } from './load-workspace.ts';
 
 /** The spawn is always mocked here: a real turbo reads a hostile root file to its end and can exhaust the machine's memory. */
 const turbo = vi.hoisted(() => {

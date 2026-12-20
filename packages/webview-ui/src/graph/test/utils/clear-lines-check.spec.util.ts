@@ -1,8 +1,6 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import elkConstructor from 'elkjs/lib/elk.bundled.js';
 
-import { frozenNow } from './frozen-clock.spec.util.ts';
-import { repoInputOf } from './straight-lines.spec.util.ts';
 import type { LayoutGrouping } from '../../../bridge/common/graph-message.type.ts';
 import type { Positions } from '../../../bridge/common/graph-state.type.ts';
 import type { LeafLayout } from '../../common/clear-lines.type.ts';
@@ -12,6 +10,8 @@ import { leafLayoutOf } from '../../utils/leaf-layout.util.ts';
 import { valueAt } from '../../utils/typed-array.util.ts';
 import type { Cleared } from '../common/clear-lines.type.ts';
 import type { Rect } from '../common/layout-quality.type.ts';
+import { frozenNow } from './frozen-clock.spec.util.ts';
+import { repoInputOf } from './straight-lines.spec.util.ts';
 
 type LeafPairEntry = [string, number, number];
 

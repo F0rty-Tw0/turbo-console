@@ -1,7 +1,7 @@
 import type { AtomFile, AtomGroup, PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 
-import { TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from './workspace-model.stub.ts';
 import type { AtomView } from '../../common/atom-view.type.ts';
+import { TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from './workspace-model.stub.ts';
 
 const PLAIN_ATOM: NonNullable<TaskNode['atom']> = { group: 'e2e-ci', isLive: false };
 

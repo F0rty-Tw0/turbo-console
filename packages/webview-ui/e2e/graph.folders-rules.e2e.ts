@@ -1,10 +1,10 @@
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
+import { collapsedIdOf } from '../src/graph/utils/folder-id.util.ts';
 import type { FolderLinkFacts } from './common/graph-folders.type.ts';
 import { test } from './graph-task.fixture.ts';
 import { collapsedSavedState, ghostFolderState, placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { bundleInspection } from './test/utils/graph-inspection.spec.util.ts';
 import { groupedSavedState } from './test/utils/graph-saved-state.spec.util.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
-import { collapsedIdOf } from '../src/graph/utils/folder-id.util.ts';
 
 const C6 = { description: 'M4-4 C6', type: 'requirement' };
 

@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
+import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
+import { LONG_TASK_ID, ONLY_LONG_TASK_ID, SCRIPTS_ONLY_PACKAGE, SCRIPTS_PACKAGE } from '../common/scripts.const.ts';
+import { CTRL_C, CTRL_C_PROVEN_PLATFORMS, CTRL_C_WAIT_MS } from '../common/tree-polish.const.ts';
 import { endedRun } from './run-wait.spec.util.ts';
 import { withScriptRun } from './scripts-run.spec.util.ts';
 import { listedPackages, scriptKeysOf, scriptNodeNamed, scriptsGroupOf } from './scripts-tree.spec.util.ts';
@@ -9,10 +13,6 @@ import { log, step } from './suite-env.spec.util.ts';
 import { holdsWithin, stopRun } from './tree-polish-live.spec.util.ts';
 import { logExit } from './tree-polish-run.spec.util.ts';
 import { descriptionOf } from './tree-polish-tree.spec.util.ts';
-import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
-import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
-import { LONG_TASK_ID, ONLY_LONG_TASK_ID, SCRIPTS_ONLY_PACKAGE, SCRIPTS_PACKAGE } from '../common/scripts.const.ts';
-import { CTRL_C, CTRL_C_PROVEN_PLATFORMS, CTRL_C_WAIT_MS } from '../common/tree-polish.const.ts';
 
 const longNode = async (api: TurboConsoleApi): Promise<TreeNode> => scriptNodeNamed(api, SCRIPTS_PACKAGE, LONG_TASK_ID);
 

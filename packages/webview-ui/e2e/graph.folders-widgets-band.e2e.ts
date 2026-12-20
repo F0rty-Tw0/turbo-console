@@ -1,10 +1,10 @@
+import type { Position } from '../src/bridge/common/graph-state.type.ts';
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import { test } from './graph.fixture.ts';
 import { deepFolderState } from './test/utils/graph-folder-states-deep.spec.util.ts';
 import { LONG_FOLDER, collapsedSavedState, longTitleState, placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { savedWith } from './test/utils/graph-saved-state.spec.util.ts';
-import type { Position } from '../src/bridge/common/graph-state.type.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const C9 = { description: 'M4-4 C9', type: 'requirement' };
 

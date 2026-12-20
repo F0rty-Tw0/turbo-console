@@ -5,12 +5,12 @@ import { MANIFEST_FILE_MAX, MODULE_FILES_MAX, MODULE_LINKS_MAX } from '@turbo-co
 import type { ModuleCounts, ModulesFound } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { answerModules } from './modules-answer.util.ts';
 import type { ModulesContext } from '../common/import-match.type.ts';
 import { IMPORT_ROOT } from '../test/common/import-edge.const.ts';
 import { GRAPH_INFOS_STUB } from '../test/stubs/graph-model.stub.ts';
 import { graphPackageOf } from '../test/utils/graph-model.spec.util.ts';
 import { frozenScanOf, importScanOf, scannedFileOf, sourceImportOf } from '../test/utils/import-scan.spec.util.ts';
+import { answerModules } from './modules-answer.util.ts';
 
 const WEB_DIR = join(IMPORT_ROOT, 'apps', 'web');
 const WEB_CTX: ModulesContext = {

@@ -1,11 +1,11 @@
 import type { Page } from '@playwright/test';
 
-import { boxRectOf } from './graph-folders.spec.util.ts';
-import { lineSegmentsOf } from './graph-geometry.spec.util.ts';
-import { crossesBox } from './graph-lines.spec.util.ts';
 import type { ProbeEdgeLine, ProbeFolder } from '../../../src/graph/common/graph-probe.type.ts';
 import { FOLDER_ID_PREFIX, FOLDER_PADDING_PX } from '../../../src/graph/common/graph.const.ts';
 import type { ElementRect, LinkEnds } from '../../common/playwright.type.ts';
+import { boxRectOf } from './graph-folders.spec.util.ts';
+import { lineSegmentsOf } from './graph-geometry.spec.util.ts';
+import { crossesBox } from './graph-lines.spec.util.ts';
 
 /** The folder boxes the probe reports, in page pixels; runs in the page through `evaluate`. */
 export const readFolders = async (page: Page): Promise<ProbeFolder[]> =>

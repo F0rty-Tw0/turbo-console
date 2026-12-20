@@ -1,4 +1,3 @@
-import { setButtonText } from './button-title.ts';
 import { NOTICE_TEXT_DELAY_MS, PACKAGE_NOTICE_MS, TASK_CAP, TASK_MODE_CLASS } from '../common/graph-task.const.ts';
 import type {
   PanelToggleDeps,
@@ -12,6 +11,7 @@ import type {
 import type { PageElements } from '../common/page-elements.type.ts';
 import type { TaskWidgets } from '../common/task-details.type.ts';
 import { showEveryTextOf, tasksHiddenText } from '../utils/task-text.util.ts';
+import { setButtonText } from './button-title.ts';
 
 type TaskPanelPage = Pick<
   PageElements,

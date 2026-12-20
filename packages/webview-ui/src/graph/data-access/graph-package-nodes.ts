@@ -1,10 +1,10 @@
 import type { Core, ElementDefinition } from 'cytoscape';
 
-import { positionOf } from './graph-place.ts';
 import type { GraphEdge, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { GraphView, NodeSizer } from '../common/graph-page.type.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
 import { labelledSizeOf } from '../utils/package-label.util.ts';
+import { positionOf } from './graph-place.ts';
 
 type PackageWriters = Pick<GraphView, 'setGraph' | 'setLabels'>;
 

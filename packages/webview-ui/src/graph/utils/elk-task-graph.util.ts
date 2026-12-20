@@ -1,5 +1,11 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
+import type { GraphEdge, GraphTask } from '../../bridge/common/graph-state.type.ts';
+import { TASK_LAYOUT_VERSION } from '../common/graph-layout.const.ts';
+import type { NodeSizer } from '../common/graph-page.type.ts';
+import type { TaskLayoutRequest, TaskNaming } from '../common/graph-task.type.ts';
+import type { ElkOptions } from '../common/layout.type.ts';
+import type { TaskDrawing } from '../common/task-canvas.type.ts';
 import { edgeIdOf } from './edge-id.util.ts';
 import { elkEdgeOf } from './elk-grouped-graph.util.ts';
 import { groupedRootOptionsOf, paddedOptionsOf, taskLayeringOf } from './elk-options.util.ts';
@@ -14,12 +20,6 @@ import {
   taskPackagesOf,
   titledRowOf
 } from './task-compound.util.ts';
-import type { GraphEdge, GraphTask } from '../../bridge/common/graph-state.type.ts';
-import { TASK_LAYOUT_VERSION } from '../common/graph-layout.const.ts';
-import type { NodeSizer } from '../common/graph-page.type.ts';
-import type { TaskLayoutRequest, TaskNaming } from '../common/graph-task.type.ts';
-import type { ElkOptions } from '../common/layout.type.ts';
-import type { TaskDrawing } from '../common/task-canvas.type.ts';
 
 type TaskGraphInput = Pick<TaskLayoutRequest, 'tasks' | 'shown' | 'sizes' | 'naming'> & Pick<TaskDrawing, 'titleWidths'>;
 

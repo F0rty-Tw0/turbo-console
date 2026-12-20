@@ -1,11 +1,11 @@
 import type { Core, SingularElementArgument } from 'cytoscape';
 
-import { BOARDS_NAMES, boardsSceneOf } from './folder-boards.spec.util.ts';
-import { styleTextOf } from './folder-boxes.spec.util.ts';
-import { seededRandomOf } from './seeded-random.spec.util.ts';
 import type { Position, Positions } from '../../../bridge/common/graph-state.type.ts';
 import type { ElementSnapshot, FolderStep } from '../common/folder-history.type.ts';
 import { BOARDS_POSITIONS_STUB } from '../stubs/folder-boards.stub.ts';
+import { BOARDS_NAMES, boardsSceneOf } from './folder-boards.spec.util.ts';
+import { styleTextOf } from './folder-boxes.spec.util.ts';
+import { seededRandomOf } from './seeded-random.spec.util.ts';
 
 type Random = () => number;
 

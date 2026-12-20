@@ -1,3 +1,4 @@
+import type { GraphOpenImportMessage } from '../src/bridge/common/graph-imports.type.ts';
 import {
   IMPORTED_BY_HEADING,
   IMPORTS_HEADING,
@@ -23,7 +24,6 @@ import {
 } from './test/stubs/graph-module-sites.stub.ts';
 import { MODULES_APP_STUB } from './test/stubs/graph-modules.stub.ts';
 import { SINGLE_PACKAGE_TASKS_STUB } from './test/stubs/graph-single-package.stub.ts';
-import type { GraphOpenImportMessage } from '../src/bridge/common/graph-imports.type.ts';
 
 const PANELS = { description: '2026-11-22-modules-panels spec 10.1', type: 'requirement' };
 

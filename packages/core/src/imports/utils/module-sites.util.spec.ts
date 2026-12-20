@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { moduleSitesOf } from './module-sites.util.ts';
 import type { ModuleGraphInput } from '../common/module-graph.type.ts';
 import type { ModuleSiteRow, ModuleSitesQuery } from '../common/module-sites.type.ts';
 import { A_DIR } from '../test/common/module-dirs.const.ts';
 import { importOf, moduleScanOf } from '../test/utils/module-scan.spec.util.ts';
 import { dirEndOf, fileEndOf, queryOf, sitesInputOf, stubEndOf } from '../test/utils/module-sites.spec.util.ts';
+import { moduleSitesOf } from './module-sites.util.ts';
 
 type SitesRow = {
   readonly label: string;

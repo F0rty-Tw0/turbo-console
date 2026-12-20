@@ -1,8 +1,8 @@
+import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 import { test } from './graph.fixture.ts';
 import { DETAILS_STUB } from './test/stubs/graph-details.stub.ts';
 import { SAVED_BASE_STUB } from './test/stubs/graph-saved.stub.ts';
 import { linkInspection, packageInspection, traceInspection } from './test/utils/graph-inspection.spec.util.ts';
-import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 
 const C5 = { description: 'M4-3 C5', type: 'requirement' };
 

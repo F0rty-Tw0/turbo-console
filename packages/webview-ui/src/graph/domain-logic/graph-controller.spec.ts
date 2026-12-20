@@ -1,8 +1,6 @@
 import type { MockInstance } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createGraphController } from './graph-controller.ts';
-import { LinkLookups } from './graph-details-lookups.ts';
 import type { EdgeImportsResult } from '../../bridge/common/graph-imports.type.ts';
 import type { GraphPackage, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { GraphController } from '../common/graph-page.type.ts';
@@ -14,6 +12,8 @@ import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { stubPackageSideGlobals } from '../test/utils/graph-package-side.spec.util.ts';
 import { taskSavedOf } from '../test/utils/graph-task-mode.spec.util.ts';
 import { importsReplyOf } from '../test/utils/imports-reply.spec.util.ts';
+import { createGraphController } from './graph-controller.ts';
+import { LinkLookups } from './graph-details-lookups.ts';
 
 const ORIGIN: Position = { x: 0, y: 0 };
 

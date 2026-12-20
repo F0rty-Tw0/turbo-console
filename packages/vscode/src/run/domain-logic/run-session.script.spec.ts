@@ -1,11 +1,11 @@
 import type { PackageManager, PackageManagerSource, TaskNode } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RunSession } from './run-session.ts';
 import { TASK_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import type { RunDefinition, RunEvent, RunPorts, RunRequest } from '../common/run.type.ts';
 import { RUN_REQUEST_STUB } from '../test/stubs/run.stub.ts';
 import { fakeRunPorts } from '../test/utils/fake-run-ports.spec.util.ts';
+import { RunSession } from './run-session.ts';
 
 const RUN: RunDefinition = { root: '/ws', id: 'build' };
 

@@ -1,13 +1,13 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { ManifestEntry } from '../../src/bridge/common/graph-message.type.ts';
 import type { ExcerptRow } from '../../src/graph/common/details.type.ts';
 import { DETAILS_LABEL, DOUBLE_TAP_MS } from '../../src/graph/common/graph.const.ts';
 import { codiconClassOf } from '../test/utils/codicon-class.spec.util.ts';
 import { expectExcerptRow } from '../test/utils/graph-excerpt.spec.util.ts';
 import { lineMidpointOf, readEdgeLines } from '../test/utils/graph-lines.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** The link view: tapping a link, its two ends, and the explain block with its excerpts and Open buttons. */
 export class GraphDetailsLink {

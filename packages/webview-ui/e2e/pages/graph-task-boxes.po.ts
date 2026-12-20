@@ -1,10 +1,10 @@
 import { expect } from '@playwright/test';
 
-import { GraphBoxesPage } from './graph-boxes.po.ts';
 import type { ProbeFolder, ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
 import { SCRIPTS_BOX_PREFIX } from '../../src/graph/common/graph-task.const.ts';
 import { sortedNames } from '../test/utils/graph-package.spec.util.ts';
 import { expectTitlesFit } from '../test/utils/graph-title-measure.spec.util.ts';
+import { GraphBoxesPage } from './graph-boxes.po.ts';
 
 /** Model px a containment check allows for the sub-pixel rounding of compound bounds. */
 const CONTAIN_SLACK_PX = 0.5;

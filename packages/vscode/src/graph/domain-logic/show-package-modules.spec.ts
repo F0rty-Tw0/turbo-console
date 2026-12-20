@@ -3,7 +3,6 @@ import type { GraphHostMessage } from '@turbo-console/webview-ui';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { showPackageModules } from './show-package-modules.ts';
 import type { Coordinator } from '../../roots/common/coordinator.type.ts';
 import type { LoadResult } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
@@ -14,6 +13,7 @@ import { PACKAGE_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts
 import type { GraphOpener, OpenGraphPanel, RootPickPorts, ShowTaskGraphDeps } from '../common/graph-panel.type.ts';
 import { GRAPH_OPEN_FAILED_TEXT, MODULES_PICK_PLACEHOLDER } from '../common/graph.const.ts';
 import { GRAPH_LOADED_STUB, GRAPH_MODEL_STUB } from '../test/stubs/graph-model.stub.ts';
+import { showPackageModules } from './show-package-modules.ts';
 
 const PACKAGE_ROW = { kind: 'pkg', root: '/ws', packageName: 'web' };
 const TASK_ROW = { kind: 'task', root: '/other', key: 'api#build', packageName: 'api' };

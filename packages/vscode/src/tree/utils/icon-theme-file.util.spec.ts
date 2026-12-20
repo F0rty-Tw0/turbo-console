@@ -2,9 +2,9 @@ import { resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { fileNamesOf, hasFolderKey, themeFileOf } from './icon-theme-file.util.ts';
 import { NO_FILE_NAMES } from '../common/icon-theme.const.ts';
 import type { ThemeExtension } from '../common/icon-theme.type.ts';
+import { fileNamesOf, hasFolderKey, themeFileOf } from './icon-theme-file.util.ts';
 
 const EXTENSION = '/ext/theme';
 

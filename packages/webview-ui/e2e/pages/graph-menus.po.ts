@@ -1,12 +1,12 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphWidgetsPage } from './graph-widgets.po.ts';
 import type { GraphIconId } from '../../src/graph/common/graph-icon.type.ts';
 import { DETAILS_LABEL, GRAPH_LABEL, GROUP_BY_FOLDER_LABEL } from '../../src/graph/common/graph.const.ts';
 import { codiconClassOf } from '../test/utils/codicon-class.spec.util.ts';
 import { readRect } from '../test/utils/element-rect.spec.util.ts';
 import { menuFaultsOf } from '../test/utils/graph-widgets.spec.util.ts';
+import { GraphWidgetsPage } from './graph-widgets.po.ts';
 
 const recordContextMenus = (): void => {
   window.tcContextMenus = [];

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
+import type { NodeSizer, UmbrellaSizers } from '../common/graph-page.type.ts';
+import { NO_NAMES } from '../common/graph-task.const.ts';
+import type { TaskNaming, UmbrellaFacts } from '../common/graph-task.type.ts';
+import type { NodeSize } from '../common/node-size.type.ts';
+import type { ShownSet } from '../common/shown-set.type.ts';
+import { GRAPH_TASK_STUB, NAMING_STUB, ROOT_BUILD_STUB, TASK_CHAIN_STUB } from '../test/stubs/graph-task.stub.ts';
 import { umbrellaSizeOf } from './atom-size.util.ts';
 import { taskLayoutKeyOf } from './elk-task-graph.util.ts';
 import {
@@ -12,12 +18,6 @@ import {
   taskDepthOf,
   taskIdsOf
 } from './task-choice.util.ts';
-import type { NodeSizer, UmbrellaSizers } from '../common/graph-page.type.ts';
-import { NO_NAMES } from '../common/graph-task.const.ts';
-import type { TaskNaming, UmbrellaFacts } from '../common/graph-task.type.ts';
-import type { NodeSize } from '../common/node-size.type.ts';
-import type { ShownSet } from '../common/shown-set.type.ts';
-import { GRAPH_TASK_STUB, NAMING_STUB, ROOT_BUILD_STUB, TASK_CHAIN_STUB } from '../test/stubs/graph-task.stub.ts';
 
 /** `web#build` and the `api#build` it needs, listed in the reverse of the stub's order. */
 const SHOWN_SET: ShownSet = { ids: ['web#build', 'api#build'], hiddenCount: 0, droppedIds: [] };

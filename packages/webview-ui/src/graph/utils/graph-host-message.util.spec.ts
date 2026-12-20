@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { isGraphHostMessage } from './graph-host-message.util.ts';
 import type { Positions } from '../../bridge/common/graph-state.type.ts';
 import {
   HOST_EDGES_STUB,
@@ -10,6 +9,7 @@ import {
   IMPORT_SITE_STUB
 } from '../test/stubs/graph-host-message.stub.ts';
 import { graphWithTaskOf, stateMessageOf, without } from '../test/utils/graph-host-message.spec.util.ts';
+import { isGraphHostMessage } from './graph-host-message.util.ts';
 
 const NO_TARGET_EDGE = { source: 'app' };
 

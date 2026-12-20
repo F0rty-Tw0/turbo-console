@@ -1,15 +1,15 @@
 import { expect } from '@playwright/test';
 
+import type { GraphEdge } from '../src/bridge/common/graph-state.type.ts';
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { edgeIdOf } from '../src/graph/utils/edge-id.util.ts';
+import { freshViewStateOf } from '../src/graph/utils/fresh-view-state.util.ts';
 import type { ViewportPoint } from './common/playwright.type.ts';
 import { test } from './graph-routes.fixture.ts';
 import { U0_STATE_STUB } from './test/stubs/graph-u0.stub.ts';
 import { boardsTreeState } from './test/utils/graph-boards.spec.util.ts';
 import { expectGrabbable, grabbableSpotOn } from './test/utils/graph-grab.spec.util.ts';
 import { GROUPED_SAVED } from './test/utils/graph-u0-routes.spec.util.ts';
-import type { GraphEdge } from '../src/bridge/common/graph-state.type.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { edgeIdOf } from '../src/graph/utils/edge-id.util.ts';
-import { freshViewStateOf } from '../src/graph/utils/fresh-view-state.util.ts';
 
 const U0 = U0_STATE_STUB;
 

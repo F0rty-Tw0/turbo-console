@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { controlsActionsOf } from './graph-controls-actions.ts';
 import type { ControlsElements } from '../common/controls-elements.type.ts';
 import type { ControlsMounted, ControlsOps } from '../common/graph-controls.type.ts';
 import type { GraphFilters } from '../common/graph-filters.type.ts';
@@ -9,6 +8,7 @@ import { boardsControlsMock } from '../test/mocks/boards-controls.mock.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { rowOf } from '../test/utils/controls-elements.spec.util.ts';
 import { menuFiltersOf } from '../test/utils/widget-menu.spec.util.ts';
+import { controlsActionsOf } from './graph-controls-actions.ts';
 
 /** The boards panel after Show all was pressed, and the ops it called. */
 type ShowAllRun = {

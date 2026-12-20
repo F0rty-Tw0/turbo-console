@@ -1,8 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { AtomTree } from './atom-tree.ts';
-import { sharedAtomsOf } from './shared-atoms.ts';
 import type { RootChange } from '../../roots/common/coordinator.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -30,6 +28,8 @@ import {
 import { dryRunAt, dryStateOf, flush, loadsHarness, settleOk } from '../test/utils/atom-load.spec.util.ts';
 import { atomModelOf } from '../test/utils/atom-model.spec.util.ts';
 import { loadedOf, runOf } from '../test/utils/atom-tree.spec.util.ts';
+import { AtomTree } from './atom-tree.ts';
+import { sharedAtomsOf } from './shared-atoms.ts';
 
 const PACKAGELESS_TASK_NODE: TreeNode = { ...UMBRELLA_TREE_NODE_STUB, packageName: null };
 

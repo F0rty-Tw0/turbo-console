@@ -4,8 +4,8 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { findRoots } from './find-roots.ts';
 import type { RootFolder } from '../common/root.type.ts';
+import { findRoots } from './find-roots.ts';
 
 const folderAt = (parent: string, name: string): RootFolder => {
   const folder: RootFolder = { root: join(parent, name), name };

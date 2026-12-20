@@ -1,5 +1,5 @@
-import { pluralOf } from './plural.util.ts';
 import { COLLAPSED_LABEL_MAX_PX } from '../common/graph.const.ts';
+import { pluralOf } from './plural.util.ts';
 
 const ELLIPSIS = '…';
 

@@ -1,6 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import { moduleSitesModelOf } from './module-sites-model.util.ts';
 import type { ModuleSite, ModuleSitesFound } from '../../bridge/common/graph-module-sites.type.ts';
 import {
   LIMIT_NOTES,
@@ -12,6 +11,7 @@ import {
 } from '../common/details-imports.const.ts';
 import type { ImportRowModel, ImportsStatus, ImportsViewModel } from '../common/details-imports.type.ts';
 import type { ModuleDetailsView, ModuleSitesState } from '../common/module-details.type.ts';
+import { moduleSitesModelOf } from './module-sites-model.util.ts';
 
 type SitesList = 'imports' | 'importedBy' | 'link';
 

@@ -1,11 +1,11 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import { OVERLAY_WIDTH_PX } from './common/graph.const.ts';
 import { test } from './graph-task.fixture.ts';
 import { DETAILS_STUB } from './test/stubs/graph-details.stub.ts';
 import { SAVED_BASE_STUB } from './test/stubs/graph-saved.stub.ts';
 import { TASK_LONG_NAMES_STUB, TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const T3 = { description: 'U3 D3 T3', type: 'requirement' };
 

@@ -1,8 +1,8 @@
 import type { Page, TestInfo } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { PageViewport } from './page-viewport.po.ts';
 import { BLANK_PAGE } from '../common/graph.const.ts';
+import { PageViewport } from './page-viewport.po.ts';
 
 /** Registered before any other listener: keeps every real `resize` event from the page, as a frame that never comes would. */
 const RESIZE_SWALLOWER = `addEventListener('resize', (event) => {

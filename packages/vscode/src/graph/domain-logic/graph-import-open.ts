@@ -2,10 +2,10 @@ import { join } from 'node:path';
 
 import { isWithin } from '@turbo-console/core';
 
-import { logUnreadable, openReadable } from './graph-read.ts';
 import type { ExplainContext } from '../common/graph.type.ts';
 import { packagesByName } from '../utils/graph-package.util.ts';
 import { importFileOf } from '../utils/import-file.util.ts';
+import { logUnreadable, openReadable } from './graph-read.ts';
 
 /**
  * Where the real location (symlinks resolved) of `absolute` lies against the real `packageDir`: `gone` when the file

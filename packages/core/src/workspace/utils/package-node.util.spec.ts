@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { toPackageNode } from './package-node.util.ts';
-import { okConfigsByDir } from './task-description.util.ts';
-import { turboTaskLookupOf } from './turbo-task.util.ts';
 import type { TurboConfigFile } from '../common/turbo-config.type.ts';
 import type { ClassifiedPackage, ClassifiedTask, PackageContext, PackageNode } from '../common/workspace-model.type.ts';
 import { configError } from '../test/utils/config-error.spec.util.ts';
 import { configOf } from '../test/utils/config-ok.spec.util.ts';
+import { toPackageNode } from './package-node.util.ts';
+import { okConfigsByDir } from './task-description.util.ts';
+import { turboTaskLookupOf } from './turbo-task.util.ts';
 
 const COMMAND = 'node -e 0';
 

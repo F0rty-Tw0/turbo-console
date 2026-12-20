@@ -1,3 +1,9 @@
+import type { DetailsViews } from '../common/details.type.ts';
+import type { LocationViews } from '../common/location.type.ts';
+import type { ModulePanelViews } from '../common/module-panels.type.ts';
+import type { TaskControlsViews } from '../common/task-controls.type.ts';
+import type { TaskDetailsViews } from '../common/task-details.type.ts';
+import type { WidgetViews } from '../common/widget.type.ts';
 import { buildAtomChipRow } from './atom-chips-elements.ts';
 import { bundleView } from './details-bundle.ts';
 import { buildDetails } from './details-elements.ts';
@@ -18,12 +24,6 @@ import { buildTaskDetails, buildTaskDetailsEmpty, buildTaskDetailsPanel } from '
 import { buildProjectLine } from './task-grid-rows.ts';
 import { buildFolderRow, buildPackageToolbar, buildTaskToolbar } from './widget-elements.ts';
 import { buildMenu } from './widget-menu.ts';
-import type { DetailsViews } from '../common/details.type.ts';
-import type { LocationViews } from '../common/location.type.ts';
-import type { ModulePanelViews } from '../common/module-panels.type.ts';
-import type { TaskControlsViews } from '../common/task-controls.type.ts';
-import type { TaskDetailsViews } from '../common/task-details.type.ts';
-import type { WidgetViews } from '../common/widget.type.ts';
 
 /** The package graph's details panel views. */
 export const detailsViews: DetailsViews = {

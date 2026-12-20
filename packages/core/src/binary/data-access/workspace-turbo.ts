@@ -3,12 +3,12 @@ import { join } from 'node:path';
 
 import { object, string } from 'zod/mini';
 
-import { platformBinary } from './platform-binary.ts';
 import { TurboException } from '../../shared/errors/common/turbo.exception.ts';
 import { errnoCode, isMissing } from '../../shared/errors/utils/errno.util.ts';
 import { ioMessage, plainPath } from '../../shared/errors/utils/turbo-message.util.ts';
 import { readSmallFile } from '../../shared/fs/data-access/small-file.ts';
 import type { WorkspaceTurbo } from '../common/turbo-binary.type.ts';
+import { platformBinary } from './platform-binary.ts';
 
 const turboManifestSchema = object({ version: string() });
 

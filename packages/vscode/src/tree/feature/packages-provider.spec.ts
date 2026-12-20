@@ -3,7 +3,6 @@ import { join } from 'node:path';
 import type { PackageNode } from '@turbo-console/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PackagesTreeProvider } from './packages-provider.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import type { LiveIds, RunEntry } from '../../run/common/run.type.ts';
@@ -17,6 +16,7 @@ import { ROOT_FOLDER_STUB } from '../test/stubs/root-state.stub.ts';
 import { liveIdsOf } from '../test/utils/live-ids.spec.util.ts';
 import { providerDepsOf } from '../test/utils/provider-deps.spec.util.ts';
 import { loadedWith, packageNamed, scriptPackageNamed } from '../test/utils/tree-model.spec.util.ts';
+import { PackagesTreeProvider } from './packages-provider.ts';
 
 /** Every value the provider's event emitters fired, in order. */
 const fired = vi.hoisted((): unknown[] => []);

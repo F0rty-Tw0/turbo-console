@@ -1,3 +1,7 @@
+import type { ScrollState } from '../bridge/common/bridge.type.ts';
+import type { DetailsState } from '../bridge/common/details-state.type.ts';
+import { createBridge } from '../bridge/data-access/create-bridge.ts';
+import { readScrollY } from '../bridge/utils/scroll-state.util.ts';
 import type { CardIndex, FocusTargets, RenderedPage } from './common/details-page.type.ts';
 import { render } from './ui/details-page.ts';
 import { focusedKey, refocus } from './ui/focus-targets.ts';
@@ -5,10 +9,6 @@ import { patchRun } from './ui/patch-run.ts';
 import { holdPointerClicks, installRunClickHold } from './ui/run-click-hold.ts';
 import { RunClock } from './ui/run-clock.ts';
 import { isHostMessage } from './utils/host-message.util.ts';
-import type { ScrollState } from '../bridge/common/bridge.type.ts';
-import type { DetailsState } from '../bridge/common/details-state.type.ts';
-import { createBridge } from '../bridge/data-access/create-bridge.ts';
-import { readScrollY } from '../bridge/utils/scroll-state.util.ts';
 
 const bridge = createBridge();
 const clock = new RunClock();

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { settledMatchOf } from './run-result.util.ts';
 import type { RunEntry } from '../common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../test/stubs/run.stub.ts';
+import { settledMatchOf } from './run-result.util.ts';
 
 const MATCH = { cache: 'HIT' as const, durationMs: 3200, interrupted: false };
 

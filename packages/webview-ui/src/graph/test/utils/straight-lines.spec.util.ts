@@ -1,6 +1,5 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { edgesUnder, hits, sumOf } from './layout-geometry.spec.util.ts';
 import type { LayoutGrouping } from '../../../bridge/common/graph-message.type.ts';
 import type { GraphReady, Positions } from '../../../bridge/common/graph-state.type.ts';
 import type { NodeSize } from '../../common/node-size.type.ts';
@@ -9,6 +8,7 @@ import { layoutGraphOf } from '../../utils/elk-graph.util.ts';
 import type { Rect, Segment } from '../common/layout-quality.type.ts';
 import { TASK_STATE_STUB } from '../stubs/graph-task.stub.ts';
 import { REPO_EDGES_STUB, REPO_PACKAGES_STUB, REPO_SIZES_STUB } from '../stubs/repo-graph.stub.ts';
+import { edgesUnder, hits, sumOf } from './layout-geometry.spec.util.ts';
 
 /** A placed leaf: its id and its box in root coordinates. */
 type LeafBox = {

@@ -1,9 +1,9 @@
 import type { RunMatch, RunTasksMatch, TaskOutcome } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RunStore } from './run-store.ts';
 import type { RunDefinition, Terminable } from '../common/run.type.ts';
 import { RUN_REQUEST_STUB } from '../test/stubs/run.stub.ts';
+import { RunStore } from './run-store.ts';
 
 const RUN: RunDefinition = { root: '/ws', id: 'build' };
 const FIRST_MATCH: RunMatch = { cache: 'HIT', durationMs: 9999, interrupted: false };

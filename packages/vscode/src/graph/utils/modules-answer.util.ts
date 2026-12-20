@@ -5,9 +5,9 @@ import type { ModuleGraph, ModuleGraphInput, PackageImportScan, WorkspaceTarget 
 import { MANIFEST_FILE_MAX, MODULE_FILES_MAX, MODULE_LINKS_MAX, MODULE_STUB_NAME_MAX } from '@turbo-console/webview-ui';
 import type { GraphPackage, ModuleLink, ModulesFound, ModulesResult } from '@turbo-console/webview-ui';
 
+import type { ModulesContext } from '../common/import-match.type.ts';
 import { namesOfEach } from './manifest-entries.util.ts';
 import { isRecord } from './record.util.ts';
-import type { ModulesContext } from '../common/import-match.type.ts';
 
 /** Old index → new index of every entry kept. */
 type IndexMap = ReadonlyMap<number, number>;

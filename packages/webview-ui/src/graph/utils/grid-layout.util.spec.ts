@@ -1,8 +1,8 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
-import { cellPitchOf, gridPositions } from './grid-layout.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
+import { cellPitchOf, gridPositions } from './grid-layout.util.ts';
 
 const childOf = (id: string, width: number): ElkNode => {
   const child: ElkNode = { id, width, height: 32 };

@@ -3,7 +3,6 @@ import type { Core } from 'cytoscape';
 import type { Mocked } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphModuleSelection } from './graph-module-selection.ts';
 import type { GraphScanModuleSitesMessage, ModuleEnd } from '../../bridge/common/graph-module-sites.type.ts';
 import type { ModuleSelection, ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ModuleCanvas, ModuleDrawing } from '../common/module-canvas.type.ts';
@@ -22,6 +21,7 @@ import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
 import { detailsViewOf } from '../utils/module-details-view.util.ts';
 import { moduleSceneOf } from '../utils/module-scene.util.ts';
 import { moduleTreeOf } from '../utils/module-tree.util.ts';
+import { GraphModuleSelection } from './graph-module-selection.ts';
 
 const B = { kind: 'node', id: 'file:src/lib/b.ts' } as const satisfies ModuleSelection;
 

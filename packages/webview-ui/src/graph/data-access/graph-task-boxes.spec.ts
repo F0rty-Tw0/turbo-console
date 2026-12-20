@@ -1,7 +1,6 @@
 import type { ElementDefinition } from 'cytoscape';
 import { describe, expect, it } from 'vitest';
 
-import { boxesOf } from './graph-task-boxes.ts';
 import type { GraphTask, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { ROOT_TASKS_TITLE } from '../common/graph-task.const.ts';
 import type { TaskNaming } from '../common/graph-task.type.ts';
@@ -11,6 +10,7 @@ import { NAMING_STUB } from '../test/stubs/graph-task.stub.ts';
 import { scriptOf, taskOf } from '../test/utils/shown-set.spec.util.ts';
 import { folderTitleOf } from '../utils/controls-text.util.ts';
 import { folderIdOf } from '../utils/folder-id.util.ts';
+import { boxesOf } from './graph-task-boxes.ts';
 
 const NODE_SIZE: NodeSize = { width: 80, height: 32 };
 

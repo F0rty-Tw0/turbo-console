@@ -1,9 +1,9 @@
 import type { Mock, Mocked } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphCardClock } from './graph-card-clock.ts';
 import type { CardClockDeps } from '../common/card-clock.type.ts';
 import type { TaskCanvas } from '../common/task-canvas.type.ts';
+import { GraphCardClock } from './graph-card-clock.ts';
 
 const TIMER_ID = 7;
 

@@ -1,7 +1,7 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { seededRandomOf } from './seeded-random.spec.util.ts';
 import { NODE_HEIGHT } from '../../common/graph.const.ts';
+import { seededRandomOf } from './seeded-random.spec.util.ts';
 
 type Pair = [number, number];
 

@@ -1,7 +1,7 @@
+import type { GraphEdge, GraphPackage, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
 import { indexesOf, largeState } from './graph-large.spec.util.ts';
 import { packageOf } from './graph-package.spec.util.ts';
 import { stretchTasksState } from './graph-stretch.spec.util.ts';
-import type { GraphEdge, GraphPackage, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
 
 const REPO_GEN_HASH = '9e9e9e01';
 

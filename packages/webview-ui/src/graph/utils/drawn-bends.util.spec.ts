@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { drawnBendsOf } from './drawn-bends.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { DrawnBendsSource } from '../common/flow.type.ts';
+import { drawnBendsOf } from './drawn-bends.util.ts';
 
 const CURVE_BENDS: Position[] = [{ x: 8, y: 9 }];
 

@@ -1,12 +1,12 @@
 import type { Mock, Mocked } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { viewHandlersOf } from './graph-view-handlers.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { GraphDrag, GraphViewHandlers } from '../common/graph-page.type.ts';
 import type { InspectionInput } from '../common/inspection.type.ts';
 import type { HandledModules } from '../common/module-canvas.type.ts';
 import { collapsedIdOf } from '../utils/folder-id.util.ts';
+import { viewHandlersOf } from './graph-view-handlers.ts';
 
 const WEB_AT: Position = { x: 1, y: 2 };
 

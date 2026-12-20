@@ -1,7 +1,3 @@
-import { focusNameOf } from './controls-rules.util.ts';
-import { folderToggleTextOf } from './controls-text.util.ts';
-import { focusFolderOf } from './folder-rules.util.ts';
-import { showFolderChecksOf, showFolderOf } from './show-folder.util.ts';
 import {
   CLEAR_FOCUS_LABEL,
   EXCLUDE_FOLDER_LABEL,
@@ -24,6 +20,10 @@ import type { Inspection } from '../common/inspection.type.ts';
 import type { PackageActions } from '../common/package-actions.type.ts';
 import type { MenuItem, MenuItemModel } from '../common/widget-menu.type.ts';
 import type { FolderMenuState, MenuTarget, PackageMenuState } from '../common/widget.type.ts';
+import { focusNameOf } from './controls-rules.util.ts';
+import { folderToggleTextOf } from './controls-text.util.ts';
+import { focusFolderOf } from './folder-rules.util.ts';
+import { showFolderChecksOf, showFolderOf } from './show-folder.util.ts';
 
 const SEPARATOR: MenuItemModel = { kind: 'separator' };
 

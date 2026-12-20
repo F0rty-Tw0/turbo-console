@@ -1,8 +1,8 @@
+import type { GraphAtomFile, GraphAtomGroup, GraphEdge, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
+import type { GraphViewState } from '../../../src/bridge/common/graph-view-state.type.ts';
 import { packagesOf } from './graph-package.spec.util.ts';
 import { targetLikeState } from './graph-target-like.spec.util.ts';
 import { taskSavedState } from './graph-task-saved.spec.util.ts';
-import type { GraphAtomFile, GraphAtomGroup, GraphEdge, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
-import type { GraphViewState } from '../../../src/bridge/common/graph-view-state.type.ts';
 
 const DEPENDENT_COUNT = 400;
 

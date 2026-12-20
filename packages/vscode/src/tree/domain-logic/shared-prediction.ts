@@ -1,9 +1,9 @@
 import type { WorkspaceModel } from '@turbo-console/core';
 
-import { predictionListenersOf } from './prediction-listeners.ts';
-import { PredictionLoads } from './prediction-loads.ts';
 import type { RootChange, Roots } from '../../roots/common/coordinator.type.ts';
 import type { PredictionHostPorts, SharedPrediction } from '../common/prediction.type.ts';
+import { predictionListenersOf } from './prediction-listeners.ts';
+import { PredictionLoads } from './prediction-loads.ts';
 
 /**
  * One `PredictionLoads` over `ports` and the models of `roots`, as `sharedAtomsOf` is for the Atomizer loads: every

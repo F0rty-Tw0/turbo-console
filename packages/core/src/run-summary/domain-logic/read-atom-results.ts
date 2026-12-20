@@ -1,6 +1,6 @@
-import { pastRunFiles } from './newest-run-names.ts';
 import type { AtomResult } from '../common/atom-result.type.ts';
 import { dropUnlistedAtomResults, readCachedAtomResults } from '../data-access/atom-results.cache.ts';
+import { pastRunFiles } from './newest-run-names.ts';
 
 /** Adds the entries of `found`, one summary's results, whose id is wanted and has no result yet. */
 const collect = (found: ReadonlyMap<string, AtomResult>, fileIds: ReadonlySet<string>, results: Map<string, AtomResult>): void => {

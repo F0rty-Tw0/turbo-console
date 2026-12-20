@@ -1,9 +1,9 @@
-import { addConstraint } from './clear-lines-constraints.util.ts';
-import { rectOf } from './nested-frames.util.ts';
-import { valueAt } from './typed-array.util.ts';
 import { CLEAR_ROW_GAP_PX } from '../common/clear-lines.const.ts';
 import type { ConstraintList, FrameRect, LeafLayout, NestedNode } from '../common/clear-lines.type.ts';
 import { FOLDER_PADDING_PX } from '../common/graph.const.ts';
+import { addConstraint } from './clear-lines-constraints.util.ts';
+import { rectOf } from './nested-frames.util.ts';
+import { valueAt } from './typed-array.util.ts';
 
 /** How far from a card's centre something ends, in px: the card itself or a title, with the frames around it. */
 type Reach = {

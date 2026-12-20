@@ -3,7 +3,6 @@ import { resolve } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { loadWorkspace } from './load-workspace.ts';
 import { TurboBinary } from '../../binary/common/index.ts';
 import { TurboException } from '../../shared/errors/common/turbo.exception.ts';
 import { TURBO_BUDGET_MS } from '../../shared/turbo/common/turbo-budget.const.ts';
@@ -13,6 +12,7 @@ import type { TurboConfigError, TurboConfigFile } from '../common/turbo-config.t
 import type { ModelSource, WorkspaceModel } from '../common/workspace-model.type.ts';
 import { graphPackage, graphTask, packageGraph } from '../test/utils/graph.spec.util.ts';
 import type * as workspaceModelUtil from '../utils/workspace-model.util.ts';
+import { loadWorkspace } from './load-workspace.ts';
 
 const turbo = vi.hoisted(() => {
   const queryArgs: unknown[][] = [];

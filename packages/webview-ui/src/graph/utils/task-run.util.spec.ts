@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { isLiveRun, runMessageOf, runStateOf, taskDetailsModelOf, taskWithId } from './task-run.util.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { LatestRuns, TaskDetailsModel, TaskOwners, TaskRuns } from '../common/task-details.type.ts';
 import {
@@ -12,6 +11,7 @@ import {
   WEB_LINT_STUB
 } from '../test/stubs/graph-task.stub.ts';
 import { TASK_DETAILS_STUB } from '../test/stubs/task-details.stub.ts';
+import { isLiveRun, runMessageOf, runStateOf, taskDetailsModelOf, taskWithId } from './task-run.util.ts';
 
 const RUNS: TaskRuns = { 'a#build': 'running', 'api#build': 'failed' };
 

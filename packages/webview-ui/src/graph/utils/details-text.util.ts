@@ -1,4 +1,3 @@
-import { pluralOf } from './plural.util.ts';
 import type { ManifestEntry } from '../../bridge/common/graph-message.type.ts';
 import {
   CLEAR_FOCUS_LABEL,
@@ -12,6 +11,7 @@ import {
 import type { CandidateKey, FocusFace } from '../common/details.type.ts';
 import { ACTION_ICONS } from '../common/graph-icon.const.ts';
 import type { TraceDirection } from '../common/trace.type.ts';
+import { pluralOf } from './plural.util.ts';
 
 type EntryPlace = Pick<ManifestEntry, 'field' | 'line'>;
 

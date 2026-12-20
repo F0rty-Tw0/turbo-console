@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { walkFrom } from './walk.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
+import { walkFrom } from './walk.util.ts';
 
 const DIAMOND: GraphEdge[] = [
   { source: 'app', target: 'lib-b' },

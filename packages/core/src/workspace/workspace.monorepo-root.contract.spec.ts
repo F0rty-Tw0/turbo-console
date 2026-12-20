@@ -6,10 +6,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { loadWorkspace, resolveTurbo, turboRunArgs } from '../index.ts';
 import type { PackageNode, TaskNode, WorkspaceModel } from '../index.ts';
-import { writeMonorepoRootFixture } from './test/utils/monorepo-root-fixture.spec.util.ts';
 import type { TurboResult } from '../shared/turbo/common/turbo.type.ts';
 import { runTurbo } from '../shared/turbo/data-access/run-turbo.ts';
 import { devTurboPath } from '../shared/turbo/test/utils/dev-turbo.spec.util.ts';
+import { writeMonorepoRootFixture } from './test/utils/monorepo-root-fixture.spec.util.ts';
 
 type TaskRow = [id: string, isTurboTask: boolean];
 

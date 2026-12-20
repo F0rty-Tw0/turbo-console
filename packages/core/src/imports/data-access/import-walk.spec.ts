@@ -6,11 +6,11 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { walkSourceFiles } from './import-walk.ts';
 import { IMPORT_SCAN_CAPS } from '../common/import-scan.const.ts';
 import type { ImportScanRun, ImportWalk } from '../common/import-walk.type.ts';
 import { writeImportTree } from '../test/utils/import-tree.spec.util.ts';
 import { capsOf } from '../test/utils/scan-caps.spec.util.ts';
+import { walkSourceFiles } from './import-walk.ts';
 
 type ReaddirOptions = { readonly withFileTypes: true };
 

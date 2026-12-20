@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { lineThrough } from './graph-lines.spec.util.ts';
-import { titleCrossingsOf, unreadableTitlesOf } from './graph-title-crossings.spec.util.ts';
 import type { ProbeLink, ProbeRect, ProbeTitle } from '../../../src/graph/common/graph-probe-titles.type.ts';
 import type { ProbeEdgeLine } from '../../../src/graph/common/graph-probe.type.ts';
+import { lineThrough } from './graph-lines.spec.util.ts';
+import { titleCrossingsOf, unreadableTitlesOf } from './graph-title-crossings.spec.util.ts';
 
 /** The title of `pkg:web`: its label runs x 100-160, y 100-113. */
 const LABEL: ProbeRect = { left: 100, top: 100, width: 60, height: 13 };

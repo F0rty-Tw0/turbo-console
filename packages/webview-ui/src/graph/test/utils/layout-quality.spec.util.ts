@@ -1,11 +1,11 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { boxOverlapOf, fitOf } from './layout-extent.spec.util.ts';
-import { crosses, edgesUnder, hits, isInside, midpointOf, placementOf, segmentsOf, sumOf } from './layout-geometry.spec.util.ts';
 import type { Position } from '../../../bridge/common/graph-state.type.ts';
 import { FOLDER_PADDING_PX } from '../../common/graph.const.ts';
 import type { DrawnLine, LayoutQuality, PlacedRect, Rect, Segment } from '../common/layout-quality.type.ts';
 import type { U0Canvas } from '../common/u0-workspace.type.ts';
+import { boxOverlapOf, fitOf } from './layout-extent.spec.util.ts';
+import { crosses, edgesUnder, hits, isInside, midpointOf, placementOf, segmentsOf, sumOf } from './layout-geometry.spec.util.ts';
 
 // The metrics of the U6c harness `score` (`~/.cache/tc-u6c-plan/harness.mjs:81-130`) on routed layouts. One difference: an
 // edge ELK gave no route is counted in `edgeCount` but not drawn straight, so it adds to no other count; c6 fails on it.

@@ -1,5 +1,3 @@
-import { iconButton } from './icon-button.ts';
-import { legendSvgOf } from './legend-svg.ts';
 import type { GraphAffected } from '../../bridge/common/graph-affected.type.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import { LEGEND_HEADING_ID, LEGEND_ID, LEGEND_LABEL, LEGEND_ROWS, LEGEND_TITLE } from '../common/legend.const.ts';
@@ -7,6 +5,8 @@ import type { LegendElements, LegendRow } from '../common/legend.type.ts';
 import type { ThemeColors } from '../common/theme-colors.type.ts';
 import { affectedLegendRowsOf } from '../utils/legend-affected-rows.util.ts';
 import { swatchPartsOf } from '../utils/legend-swatch.util.ts';
+import { iconButton } from './icon-button.ts';
+import { legendSvgOf } from './legend-svg.ts';
 
 const legendButton = (): HTMLButtonElement => {
   const button = iconButton('info', LEGEND_LABEL, LEGEND_TITLE);

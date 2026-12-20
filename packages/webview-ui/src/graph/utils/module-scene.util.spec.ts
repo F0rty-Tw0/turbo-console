@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { moduleSceneOf } from './module-scene.util.ts';
-import { moduleTreeOf } from './module-tree.util.ts';
 import type { ModulesFound } from '../../bridge/common/graph-modules.type.ts';
 import type { ModuleScene, ModuleSceneLink, ModuleShown } from '../common/module-scene.type.ts';
 import { ALL_SHOWN_STUB, MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
+import { moduleSceneOf } from './module-scene.util.ts';
+import { moduleTreeOf } from './module-tree.util.ts';
 
 type LinkRow = [source: string, target: string, statics: number, types: number, lazies: number];
 

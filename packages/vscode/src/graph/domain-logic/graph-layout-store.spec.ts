@@ -1,7 +1,6 @@
 import type { GraphState, Routes } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { layoutCachesOf, storePositions } from './graph-layout-store.ts';
 import type { GraphLayoutCacheEntry, PositionsPost } from '../common/graph-cache.type.ts';
 import { graphPortsMock } from '../test/mocks/graph-ports.mock.ts';
 import {
@@ -16,6 +15,7 @@ import {
 import { positionsOf } from '../test/utils/graph-session.spec.util.ts';
 import { cacheKeyOf } from '../utils/graph-cache.util.ts';
 import { graphStateOf } from '../utils/graph-state.util.ts';
+import { layoutCachesOf, storePositions } from './graph-layout-store.ts';
 
 const FLAT_ENTRY: GraphLayoutCacheEntry = {
   hash: GRAPH_HASH_STUB,

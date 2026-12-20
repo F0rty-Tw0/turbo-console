@@ -1,7 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
 import { NODE_FONT_SIZE, SELECTED_BORDER_PX } from '../../src/graph/common/graph.const.ts';
 import type { LabelFontInput } from '../common/graph-theme.type.ts';
@@ -10,6 +9,7 @@ import type { ScreenClip } from '../common/playwright.type.ts';
 import { nodeBoxOf } from '../test/utils/graph-geometry.spec.util.ts';
 import { labelWidthsOf } from '../test/utils/graph-label-font.spec.util.ts';
 import { colourInkOf } from '../test/utils/graph-png.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** How far inside a node's left border the fill patch starts, in screen px: clear of the border and of the label. */
 const FILL_INSET_PX = 4;

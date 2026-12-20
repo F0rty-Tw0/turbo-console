@@ -1,5 +1,5 @@
-import type { FilteringFacts, LayoutEngine } from './graph-probe.type.ts';
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
+import type { FilteringFacts, LayoutEngine } from './graph-probe.type.ts';
 
 /** What the probe facts read of the page's frame clock. */
 type FactFrames = {

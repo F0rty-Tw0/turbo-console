@@ -1,3 +1,7 @@
+import type { RootState } from '../../roots/common/coordinator.type.ts';
+import type { FolderDir, FolderTree } from '../common/folder-tree.type.ts';
+import type { RowContext } from '../common/tree-node.type.ts';
+import type { TreeMode, TreeRow } from '../common/tree-row.type.ts';
 import { packageFileRows } from './atom-rows.util.ts';
 import { dirRows } from './dir-rows.util.ts';
 import { liveOf } from './live-of.util.ts';
@@ -6,10 +10,6 @@ import { rowScopeOf } from './row-scope.util.ts';
 import { rowInputsOf } from './running-count.util.ts';
 import { scriptRows } from './script-rows.util.ts';
 import { taskRows } from './task-rows.util.ts';
-import type { RootState } from '../../roots/common/coordinator.type.ts';
-import type { FolderDir, FolderTree } from '../common/folder-tree.type.ts';
-import type { RowContext } from '../common/tree-node.type.ts';
-import type { TreeMode, TreeRow } from '../common/tree-row.type.ts';
 
 const withDescendants = (dir: FolderDir): FolderDir[] => {
   const nested = dir.dirs.flatMap(withDescendants);

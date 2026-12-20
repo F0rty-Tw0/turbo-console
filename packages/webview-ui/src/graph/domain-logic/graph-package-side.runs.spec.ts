@@ -1,8 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphFrames } from './graph-frames.ts';
-import { GraphPackageSide } from './graph-package-side.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphReady, GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { PackageSideDepsMock } from '../test/common/graph-package-side.type.ts';
@@ -11,6 +8,9 @@ import { GROUPED_POSITIONS_STUB, SAVED_FLAT_STUB, SAVED_GROUPED_STUB, STATE_STUB
 import { WEB_BUILD_STUB } from '../test/stubs/graph-task.stub.ts';
 import { settled, stubPackageSideGlobals } from '../test/utils/graph-package-side.spec.util.ts';
 import { mapOf } from '../test/utils/run-marks.spec.util.ts';
+import { GraphFrames } from './graph-frames.ts';
+import { GraphPackageSide } from './graph-package-side.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 type RunsSideParts = {
   readonly side: GraphPackageSide;

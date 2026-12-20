@@ -1,6 +1,3 @@
-import { ImportsBlock } from './graph-details-imports.ts';
-import { updateExplain } from './graph-details-render.ts';
-import { wireExplain } from './graph-details-wire.ts';
 import type { GraphEdgeImportsMessage } from '../../bridge/common/graph-imports.type.ts';
 import type { GraphEdgeExplainedMessage } from '../../bridge/common/graph-message.type.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
@@ -17,6 +14,9 @@ import type { ImportsState } from '../common/imports-state.type.ts';
 import type { LinkInspection } from '../common/inspection.type.ts';
 import { explainPlanOf, explainStateOf, isReplyFor } from '../utils/explain-state.util.ts';
 import { askedImportsOf, repliedImportsOf } from '../utils/imports-state.util.ts';
+import { ImportsBlock } from './graph-details-imports.ts';
+import { updateExplain } from './graph-details-render.ts';
+import { wireExplain } from './graph-details-wire.ts';
 
 /**
  * The shown link's look-ups: asks the host for its manifest entry and its imports when a link view is built or a

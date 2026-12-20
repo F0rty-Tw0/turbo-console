@@ -1,9 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphFoldersPage } from './graph-folders.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
-import { GraphWidgetsPage } from './graph-widgets.po.ts';
 import { BUNDLE_HEADING_TEXT } from '../../src/graph/common/details.const.ts';
 import { DETAILS_LABEL, GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
 import { explainLabelOf, folderEndLabelOf } from '../../src/graph/utils/details-text.util.ts';
@@ -14,6 +11,9 @@ import { isInside, pointBoxOf, readRect } from '../test/utils/element-rect.spec.
 import { endCentreOf, linkPointOf } from '../test/utils/graph-folder-points.spec.util.ts';
 import { MIN_LINE_DISTANCE_PX, distanceFromLine, labelTapPointOf } from '../test/utils/graph-label-tap.spec.util.ts';
 import { isHitWithin } from '../test/utils/graph-widgets.spec.util.ts';
+import { GraphFoldersPage } from './graph-folders.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
+import { GraphWidgetsPage } from './graph-widgets.po.ts';
 
 /** Half way from the source end to the target end: clear of both ends' nodes. */
 const LINK_MIDPOINT = 0.5;

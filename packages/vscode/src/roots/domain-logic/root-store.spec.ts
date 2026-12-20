@@ -3,11 +3,11 @@ import type { WorkspaceModel } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { RootStore } from './root-store.ts';
 import type { Coordinator, RootChange, RootEntry } from '../common/coordinator.type.ts';
 import type { LoadFailure, LoadedModel, RootFolder } from '../common/root.type.ts';
 import { coordinatorMock } from '../test/mocks/coordinator.mock.ts';
 import { LOADED_MODEL_STUB, LOAD_FAILURE_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/root.stub.ts';
+import { RootStore } from './root-store.ts';
 
 const WS: RootFolder = { root: '/ws', name: 'ws' };
 const OTHER: RootFolder = { root: '/other', name: 'other' };

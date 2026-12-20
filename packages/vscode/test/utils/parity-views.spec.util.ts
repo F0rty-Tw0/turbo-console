@@ -2,8 +2,6 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
-import { step } from './suite-env.spec.util.ts';
-import { manifestTree } from './tree-walk.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import { OPEN_SPEC_COMMAND } from '../../src/tree/common/atom.const.ts';
 import type { FixedItem } from '../../src/tree/common/fixed-view.type.ts';
@@ -11,6 +9,8 @@ import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
 import type { ShownManifest } from '../common/launch.type.ts';
 import type { ParityScene } from '../common/parity.type.ts';
 import { RUN_OPTIONS_COMMAND } from '../common/run-options.const.ts';
+import { step } from './suite-env.spec.util.ts';
+import { manifestTree } from './tree-walk.spec.util.ts';
 
 const COMMAND_IDS = ['runEverywhere', 'runAffected', 'refresh'];
 

@@ -2,7 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
 import { PACKAGE_RUN_CLASS, RUN_CLASS_PREFIX } from '../common/graph-task.const.ts';
 import { FOCUS_TARGET_CLASS, FOLDER_NODE_CLASS, NODE_BORDER_PX } from '../common/graph.const.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
@@ -13,6 +12,7 @@ import {
   CANVAS_SELECTION_FILL_RGB,
   canvasNodeOf
 } from '../test/utils/canvas-elements.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 const EDITOR_FILL = 'rgb(17,17,17)';
 

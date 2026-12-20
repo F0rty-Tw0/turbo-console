@@ -1,10 +1,10 @@
 import { isWithin } from '@turbo-console/core';
 import type { TaskNode } from '@turbo-console/core';
 
-import { unsafeScriptText } from './run-text.util.ts';
-import { isSafeScriptName } from './script-name.util.ts';
 import { NOT_TURBO_FORCE_TEXT } from '../common/run.const.ts';
 import type { RunRequest } from '../common/run.type.ts';
+import { unsafeScriptText } from './run-text.util.ts';
+import { isSafeScriptName } from './script-name.util.ts';
 
 /**
  * Whether a script has a non-blank body: bun runs a same-named file for an empty one; umbrella and aggregate rows keep a

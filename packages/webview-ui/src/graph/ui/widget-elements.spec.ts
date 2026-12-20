@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildFolderRow, buildPackageToolbar, buildTaskToolbar } from './widget-elements.ts';
 import { START_TRACE_TITLE } from '../common/details.const.ts';
 import { ACTION_ICONS } from '../common/graph-icon.const.ts';
 import { FOCUS_PACKAGE_TITLE } from '../common/graph.const.ts';
@@ -9,6 +8,7 @@ import type { FolderRowElements, PackageToolbarElements } from '../common/widget
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { packageButtonsOf, taskButtonsOf } from '../test/utils/node-toolbar.spec.util.ts';
 import { folderTitleOf } from '../utils/controls-text.util.ts';
+import { buildFolderRow, buildPackageToolbar, buildTaskToolbar } from './widget-elements.ts';
 
 const classesOf = (parent: Element): string[] => {
   return Array.from(parent.children, (child): string => {

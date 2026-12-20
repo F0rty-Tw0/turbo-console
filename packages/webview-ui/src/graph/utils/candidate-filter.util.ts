@@ -1,6 +1,6 @@
-import { matchesSearch } from './search.util.ts';
 import type { GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { TraceCandidates } from '../common/trace.type.ts';
+import { matchesSearch } from './search.util.ts';
 
 /** `''` keeps every candidate; a filter keeps those whose package record matches and drops one with no record. */
 export const filteredCandidatesOf = (candidates: TraceCandidates, packages: GraphPackage[], filter: string): TraceCandidates => {

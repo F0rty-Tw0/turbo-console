@@ -1,9 +1,9 @@
 import type { Core } from 'cytoscape';
 
-import { svgOf } from './graph-svg.ts';
 import { ATOM_UMBRELLA_CLASS } from '../common/graph-atom.const.ts';
 import type { GraphImage } from '../common/graph-image.type.ts';
 import { EXPORTING_CLASS, FOLDER_NODE_CLASS } from '../common/graph.const.ts';
+import { svgOf } from './graph-svg.ts';
 
 /** Longest side of an exported PNG, in px; a graph with a longer side in model px is exported as SVG. */
 const EXPORT_MAX_PX = 4096;

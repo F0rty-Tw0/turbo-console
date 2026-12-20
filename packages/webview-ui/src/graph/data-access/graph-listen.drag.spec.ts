@@ -2,8 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setBoxes } from './graph-boxes.ts';
-import { listen } from './graph-listen.ts';
 import type { GraphDrag, GraphViewHandlers } from '../common/graph-page.type.ts';
 import { boxedCyMock } from '../test/mocks/folder-boxes.mock.ts';
 import { handlersMock } from '../test/mocks/graph-handlers.mock.ts';
@@ -11,6 +9,8 @@ import { BOX_GROUPS_STUB } from '../test/stubs/folder-boxes.stub.ts';
 import { CANVAS_ELEMENTS, canvasEdgeOf } from '../test/utils/canvas-elements.spec.util.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
 import { folderIdOf } from '../utils/folder-id.util.ts';
+import { setBoxes } from './graph-boxes.ts';
+import { listen } from './graph-listen.ts';
 
 const A_TO_B = edgeIdOf({ source: 'a', target: 'b' });
 

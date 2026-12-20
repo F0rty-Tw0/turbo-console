@@ -1,6 +1,6 @@
+import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { GroupState } from './graph-controls.type.ts';
 import type { TaskNaming } from './graph-task.type.ts';
-import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 
 /**
  * What the Projects grid lists: the pool tasks, the chosen ids and the drawn ids apart (a pool task that is not drawn is

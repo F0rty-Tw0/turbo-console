@@ -1,8 +1,8 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { ResizeWait } from './resize-wait.po.ts';
 import type { ViewportPoint } from '../common/playwright.type.ts';
+import { ResizeWait } from './resize-wait.po.ts';
 
 /** Reads the aria-label of the button under `point`, or `null` when no button is there. */
 const buttonLabelAt = ({ x, y }: ViewportPoint): string | null => {

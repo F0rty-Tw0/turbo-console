@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { allRows } from './all-rows.util.ts';
-import { childRowsOf, currentRowOf } from './node-rows.util.ts';
-import { rootRowOf, rootRows } from './root-rows.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { LiveIds, RunLookup } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
@@ -12,6 +9,9 @@ import { ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
 import { TREE_NODE_STUB } from '../test/stubs/tree-node.stub.ts';
 import { liveIdsOf } from '../test/utils/live-ids.spec.util.ts';
 import { rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { allRows } from './all-rows.util.ts';
+import { childRowsOf, currentRowOf } from './node-rows.util.ts';
+import { rootRowOf, rootRows } from './root-rows.util.ts';
 
 /** Package `a` (`packages/a`) of the stub model runs `a#build`; a run of `gone#build` belongs to no package of it. */
 const runs: RunLookup = (_root, taskId) => (taskId === 'a#build' ? RUN_ENTRY_STUB : undefined);

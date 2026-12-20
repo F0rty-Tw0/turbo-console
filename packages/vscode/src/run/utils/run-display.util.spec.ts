@@ -1,12 +1,12 @@
 import type { TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { displayRunOf } from './run-display.util.ts';
 import { TASK_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import type { DisplayedRun, ProgressOwner, ProgressRecord } from '../common/run-progress.type.ts';
 import type { RunEntry } from '../common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../test/stubs/run.stub.ts';
 import { recordOf } from '../test/utils/run-progress.spec.util.ts';
+import { displayRunOf } from './run-display.util.ts';
 
 type DisplayRow = {
   readonly given: string;

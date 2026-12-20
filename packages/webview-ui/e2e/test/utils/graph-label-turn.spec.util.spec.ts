@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { labelTurnDragOf } from './graph-label-turn.spec.util.ts';
-import { lineThrough } from './graph-lines.spec.util.ts';
 import type { ProbeRect } from '../../../src/graph/common/graph-probe-titles.type.ts';
 import type { ProbeFolderLink } from '../../../src/graph/common/graph-probe.type.ts';
 import type { LinkRead } from '../../common/graph-folder-links.type.ts';
 import type { ViewportPoint } from '../../common/playwright.type.ts';
+import { labelTurnDragOf } from './graph-label-turn.spec.util.ts';
+import { lineThrough } from './graph-lines.spec.util.ts';
 
 /** The collapsed `apps` end of the line, 200 px left of the package end. */
 const APPS_END: ViewportPoint = { x: 100, y: 100 };

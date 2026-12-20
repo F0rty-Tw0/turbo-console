@@ -1,12 +1,12 @@
-import { umbrellaSizeOf } from './atom-size.util.ts';
-import { taskLayoutKeyOf } from './elk-task-graph.util.ts';
-import { ownerTextOf } from './owner-text.util.ts';
-import { droppedTasksText } from './task-text.util.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import { MAX_TASK_DEPTH, MIN_TASK_DEPTH } from '../common/graph-task.const.ts';
 import type { TaskChoice, TaskLayoutRequest, TaskNaming, UmbrellaFacts } from '../common/graph-task.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
 import type { ShownSet } from '../common/shown-set.type.ts';
+import { umbrellaSizeOf } from './atom-size.util.ts';
+import { taskLayoutKeyOf } from './elk-task-graph.util.ts';
+import { ownerTextOf } from './owner-text.util.ts';
+import { droppedTasksText } from './task-text.util.ts';
 
 const WHOLE_DIGITS = /^\d+$/;
 

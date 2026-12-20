@@ -1,13 +1,13 @@
 import type { Mock, Mocked } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { controlsActionsOf, relayoutOf } from './graph-module-wire-parts.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ModuleViewEditMode } from '../common/module-controls.type.ts';
 import type { ModuleInputMode, ModulePhase } from '../common/module-mode.type.ts';
 import type { ModulePanelSelection } from '../common/module-selection.type.ts';
 import { MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
+import { controlsActionsOf, relayoutOf } from './graph-module-wire-parts.ts';
 
 const WEB_VIEW: ModulesViewState = freshModulesViewOf('web');
 

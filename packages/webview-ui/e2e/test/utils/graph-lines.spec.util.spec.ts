@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ProbeEdgeLine, ProbeNode } from '../../../src/graph/common/graph-probe.type.ts';
 import { nodeAt } from './graph-geometry.spec.util.ts';
 import {
   lineMidpointOf,
@@ -9,7 +10,6 @@ import {
   startsOnNodeCountOf,
   throughNodeCountOf
 } from './graph-lines.spec.util.ts';
-import type { ProbeEdgeLine, ProbeNode } from '../../../src/graph/common/graph-probe.type.ts';
 
 const ZOOM = 1;
 const NO_INSET = 0;

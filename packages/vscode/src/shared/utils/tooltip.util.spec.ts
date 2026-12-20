@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { tooltipMarkdownOf } from './tooltip.util.ts';
 import { TOOLTIP_LINE_MAX } from '../common/text.const.ts';
+import { tooltipMarkdownOf } from './tooltip.util.ts';
 
 describe('FEATURE: markdown tooltip text', () => {
   describe('GIVEN a line longer than the tooltip limit', () => {

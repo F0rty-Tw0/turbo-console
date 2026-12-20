@@ -4,8 +4,8 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { checkCwd } from './check-cwd.ts';
 import { toTurboException } from '../../errors/utils/turbo-error.util.ts';
+import { checkCwd } from './check-cwd.ts';
 
 /** chmod has no effect on Windows, and root searches any directory. */
 const CAN_DENY_SEARCH = process.platform !== 'win32' && process.getuid?.() !== 0;

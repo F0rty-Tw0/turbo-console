@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { selectionText } from './selection-text.util.ts';
 import type { Closure } from '../common/closure.type.ts';
 import type { Neighbours } from '../common/neighbours.type.ts';
+import { selectionText } from './selection-text.util.ts';
 
 const namesOf = (prefix: string, count: number): string[] => {
   const names = Array.from({ length: count }, (_, index): string => `${prefix}${index}`);

@@ -1,6 +1,3 @@
-import { setButtonLabel, setButtonText, setDisabled, setFocusButton } from './button-title.ts';
-import { isSameBundleView } from './graph-details-bundle.ts';
-import { renderPicking } from './graph-details-picking.ts';
 import type { ManifestEntry } from '../../bridge/common/graph-message.type.ts';
 import type { ExplainDetails, ExplainEntry, NeighbourItem, PackageDetails } from '../common/details-view.type.ts';
 import { CLEAR_FOCUS_LABEL, FOCUS_FOLDER_LABEL } from '../common/details.const.ts';
@@ -20,6 +17,9 @@ import {
 } from '../utils/details-text.util.ts';
 import { excerptRowsOf } from '../utils/excerpt.util.ts';
 import { refocusOf } from '../utils/refocus.util.ts';
+import { setButtonLabel, setButtonText, setDisabled, setFocusButton } from './button-title.ts';
+import { isSameBundleView } from './graph-details-bundle.ts';
+import { renderPicking } from './graph-details-picking.ts';
 
 const updateNeighbour = (item: NeighbourItem, visible: ReadonlySet<string>): void => {
   const isVisible = visible.has(item.name);

@@ -1,5 +1,5 @@
-import { labelIn } from './package-label.util.ts';
 import { ROOT_TASKS_TITLE, ROOT_TASK_PACKAGE } from '../common/graph-task.const.ts';
+import { labelIn } from './package-label.util.ts';
 
 /**
  * The text a reader sees for a task's package: the root label of a single-package root, else the package label in

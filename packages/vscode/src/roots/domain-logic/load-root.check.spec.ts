@@ -3,7 +3,6 @@ import type { CachedWorkspace } from '@turbo-console/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { loadRoot } from './load-root.ts';
 import type { LoadDeps, LoadResult, LoadedModel } from '../common/root.type.ts';
 import { loadDepsMock } from '../test/mocks/load-deps.mock.ts';
 import {
@@ -12,6 +11,7 @@ import {
   TURBO_BINARY_STUB,
   WORKSPACE_MODEL_STUB
 } from '../test/stubs/root.stub.ts';
+import { loadRoot } from './load-root.ts';
 
 const LOADED: LoadedModel = {
   kind: 'model',

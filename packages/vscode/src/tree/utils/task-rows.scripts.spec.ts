@@ -1,14 +1,14 @@
 import type { PackageManager, PackageManagerSource, PackageNode, TaskNode } from '@turbo-console/core';
 import { describe, expect, it, vi } from 'vitest';
 
-import { scriptRows } from './script-rows.util.ts';
-import { taskRowOf, taskRows } from './task-rows.util.ts';
 import type { LiveIds } from '../../run/common/run.type.ts';
 import type { RowContext } from '../common/tree-node.type.ts';
 import type { IconSpec, RowScope, TreeRow } from '../common/tree-row.type.ts';
 import { PACKAGE_NODE_STUB, ROW_SCOPE_STUB, TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { liveIdsOf } from '../test/utils/live-ids.spec.util.ts';
 import { rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { scriptRows } from './script-rows.util.ts';
+import { taskRowOf, taskRows } from './task-rows.util.ts';
 
 const scriptOf = (name: string, overrides: Partial<TaskNode> = {}): TaskNode => {
   const script: TaskNode = { ...TASK_NODE_STUB, id: `a#${name}`, name, command: `make ${name}`, isTurboTask: false, ...overrides };

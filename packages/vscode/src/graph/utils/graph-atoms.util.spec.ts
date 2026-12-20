@@ -1,7 +1,6 @@
 import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { atomFoldOf } from './graph-atoms.util.ts';
 import {
   APP_BUILD_TASK_STUB,
   ATOM_AGGREGATE_TASK_STUB,
@@ -12,6 +11,7 @@ import {
   GRAPH_ATOM_MODEL_STUB
 } from '../test/stubs/graph-atom-model.stub.ts';
 import { GRAPH_MODEL_STUB } from '../test/stubs/graph-model.stub.ts';
+import { atomFoldOf } from './graph-atoms.util.ts';
 
 const UMBRELLA_ID = ATOM_UMBRELLA_TASK_STUB.id;
 const AGGREGATE_ID = ATOM_AGGREGATE_TASK_STUB.id;

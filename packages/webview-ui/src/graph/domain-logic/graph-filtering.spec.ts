@@ -1,8 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphFrames } from './graph-frames.ts';
-import { GraphPackageSide } from './graph-package-side.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphEdge, GraphReady } from '../../bridge/common/graph-state.type.ts';
 import type { GraphFocus, GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { BundleDetails } from '../common/details-view.type.ts';
@@ -16,6 +13,9 @@ import { bundle, folderInspection, link, pkg } from '../test/utils/inspections.s
 import { postedOf } from '../test/utils/posted-messages.spec.util.ts';
 import { showLabelOf } from '../utils/controls-text.util.ts';
 import { collapsedIdOf } from '../utils/folder-id.util.ts';
+import { GraphFrames } from './graph-frames.ts';
+import { GraphPackageSide } from './graph-package-side.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 type DrawnSide = {
   readonly side: GraphPackageSide;

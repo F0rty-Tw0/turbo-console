@@ -1,10 +1,5 @@
 import type { Core, EdgeSingular, NodeSingular, SingularElementArgument } from 'cytoscape';
 
-import { packageEdges } from './graph-boxes.ts';
-import { setClassesAmong } from './graph-classes.ts';
-import { centreOf, syncCollapsedNodes, syncFolderLinks } from './graph-folder-elements.ts';
-import { emptyDrawnLinks, labelFolderLinks, markFolderLinks } from './graph-folder-routes.ts';
-import { markFolderRuns } from './graph-run-marks.ts';
 import type { FolderLink, FolderScene } from '../common/folder-scene.type.ts';
 import type { FoldersView, PackageRuns } from '../common/graph-page.type.ts';
 import type { ProbeState } from '../common/graph-probe.type.ts';
@@ -21,6 +16,11 @@ import {
 } from '../common/graph.const.ts';
 import type { Paint } from '../common/paint.type.ts';
 import { folderIdOf } from '../utils/folder-id.util.ts';
+import { packageEdges } from './graph-boxes.ts';
+import { setClassesAmong } from './graph-classes.ts';
+import { centreOf, syncCollapsedNodes, syncFolderLinks } from './graph-folder-elements.ts';
+import { emptyDrawnLinks, labelFolderLinks, markFolderLinks } from './graph-folder-routes.ts';
+import { markFolderRuns } from './graph-run-marks.ts';
 
 type LabelOf = (folder: string) => string;
 

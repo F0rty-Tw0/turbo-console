@@ -1,7 +1,6 @@
 import type { GraphAtomFile, GraphAtomGroup, GraphPackage, GraphState } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { graphStateOf, runIdsOfRoot } from './graph-state.util.ts';
 import { ROOT_STATE_STUB } from '../../tree/test/stubs/root-state.stub.ts';
 import {
   ATOM_FILE_A_TASK_STUB,
@@ -10,6 +9,7 @@ import {
   GRAPH_ATOM_MODEL_STUB
 } from '../test/stubs/graph-atom-model.stub.ts';
 import { GRAPH_SHOWN_STUB, NO_LAYOUT_CACHES_STUB } from '../test/stubs/graph-model.stub.ts';
+import { graphStateOf, runIdsOfRoot } from './graph-state.util.ts';
 
 const TASK_IDS = ['//#all-e2e', '@fx/app#build', ATOM_UMBRELLA_TASK_STUB.id];
 

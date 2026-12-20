@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { RunAllGuard } from './run-all.ts';
 import type { RunAllClaim, RunAllDefinition } from '../common/run-all.type.ts';
 import { runAllKey } from '../utils/run-all-task.util.ts';
+import { RunAllGuard } from './run-all.ts';
 
 const KEY = runAllKey('/ws', 'build', false);
 

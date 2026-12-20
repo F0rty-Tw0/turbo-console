@@ -1,8 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
-import { GraphTimings } from './graph-timings.po.ts';
 import type { GraphViewState } from '../../src/bridge/common/graph-view-state.type.ts';
 import { DEPTH_LABEL, GROUP_BY_FOLDER_LABEL, SEARCH_LABEL, TAGS_LABEL } from '../../src/graph/common/graph.const.ts';
 import { THEME_VAR_NAMES } from '../common/graph-theme.const.ts';
@@ -15,6 +13,8 @@ import { effectiveOpacityOf } from '../test/utils/graph-controls.spec.util.ts';
 import { nodeBoxOf } from '../test/utils/graph-geometry.spec.util.ts';
 import { sortedNames } from '../test/utils/graph-package.spec.util.ts';
 import { switchTheme, withoutSpaces } from '../test/utils/graph-theme.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
+import { GraphTimings } from './graph-timings.po.ts';
 
 type NodeColors = Pick<ExpectedThemeColors, 'fill' | 'frame' | 'label'>;
 

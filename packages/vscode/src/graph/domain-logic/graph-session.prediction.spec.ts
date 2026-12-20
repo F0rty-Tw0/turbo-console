@@ -1,7 +1,6 @@
 import type { WorkspaceModel } from '@turbo-console/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphSession } from './graph-session.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
@@ -16,6 +15,7 @@ import { postedRunsMessagesOf } from '../test/utils/graph-session-runs.spec.util
 import { portsWith } from '../test/utils/graph-session.spec.util.ts';
 import { predictionViewOf } from '../test/utils/prediction-view.spec.util.ts';
 import type * as graphTasks from '../utils/graph-tasks.util.ts';
+import { GraphSession } from './graph-session.ts';
 
 const listingSpy = vi.hoisted(() => vi.fn<(model: WorkspaceModel) => GraphListing>());
 

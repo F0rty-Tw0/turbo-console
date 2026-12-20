@@ -1,7 +1,7 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 import { expect, test } from './graph.fixture.ts';
 import { DETAILS_STUB } from './test/stubs/graph-details.stub.ts';
 import { SAVED_BASE_STUB } from './test/stubs/graph-saved.stub.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 
 const FLAT_SAVED: GraphViewState = { ...SAVED_BASE_STUB, grouped: false };
 

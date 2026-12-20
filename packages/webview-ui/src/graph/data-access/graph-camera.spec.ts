@@ -2,10 +2,10 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition } from 'cytoscape';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { anchorBoxOf, panBy } from './graph-camera.ts';
-import { showOnly } from './graph-visibility.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { AnchorBox } from '../common/keep-clear.type.ts';
+import { anchorBoxOf, panBy } from './graph-camera.ts';
+import { showOnly } from './graph-visibility.ts';
 
 const nodeAt = (id: string, x: number, y: number): ElementDefinition => {
   const data = { id };

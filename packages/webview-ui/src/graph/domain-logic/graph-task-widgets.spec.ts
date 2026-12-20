@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphTaskWidgets } from './graph-task-widgets.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { TaskDetailsModel } from '../common/task-details.type.ts';
 import type { RectPx } from '../common/widget.type.ts';
@@ -12,6 +11,7 @@ import { TASK_DETAILS_STUB } from '../test/stubs/task-details.stub.ts';
 import { accessLogOf } from '../test/utils/access-log.spec.util.ts';
 import { setBox } from '../test/utils/element-box.spec.util.ts';
 import { rectsOf, stopItemOf, taskToolbarsOf, taskWidgetsRigOf } from '../test/utils/graph-task-widgets.spec.util.ts';
+import { GraphTaskWidgets } from './graph-task-widgets.ts';
 
 /** `a#build` drawn across the panel's left edge: its toolbar under it. */
 const UNDER_RECT: RectPx = { x1: 260, y1: 50, x2: 320, y2: 80 };

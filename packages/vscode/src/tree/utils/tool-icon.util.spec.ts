@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { themeFilesOf, toolIcon } from './tool-icon.util.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import { TOOL_BY_BIN } from '../../tool/common/tool.const.ts';
 import type { ToolMatch } from '../../tool/common/tool.type.ts';
 import { CONTINUOUS_IDLE_ICON, IDLE_ICON } from '../common/icon.const.ts';
 import type { TaskDisplay } from '../common/tree-row.type.ts';
+import { themeFilesOf, toolIcon } from './tool-icon.util.ts';
 
 const IDLE: TaskDisplay = { icon: IDLE_ICON, description: '', contextValue: 'turboTask' };
 

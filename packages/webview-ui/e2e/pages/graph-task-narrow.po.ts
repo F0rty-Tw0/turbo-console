@@ -1,12 +1,12 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphCanvas } from './graph-canvas.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
 import { TASK_DETAILS_ID } from '../../src/graph/common/graph-task.const.ts';
 import { GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
 import { isTopmostAtCentre } from '../test/utils/graph-task-narrow.spec.util.ts';
 import { nodeRectNamed, rectOf } from '../test/utils/graph-widgets.spec.util.ts';
+import { GraphCanvas } from './graph-canvas.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** How far left of the task details panel a task's centre is panned: its centre stays tappable, its right side and "…" go under the panel. */
 const INSET_PX = 24;

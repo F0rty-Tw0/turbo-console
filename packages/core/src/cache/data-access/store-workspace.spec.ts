@@ -4,10 +4,6 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { readCacheFile, writeCacheFile } from './cache-file.ts';
-import { hashKeyedFiles } from './keyed-files.ts';
-import { findEntry, storeWorkspace } from './store-workspace.ts';
-import { getMemoryEntry, setMemoryEntry } from './workspace-memory.ts';
 import type { WorkspaceModel } from '../../workspace/common/workspace-model.type.ts';
 import { graphPackage } from '../../workspace/test/utils/graph.spec.util.ts';
 import { MAX_CACHE_BYTES } from '../common/cache.const.ts';
@@ -16,6 +12,10 @@ import { WORKSPACE_MODEL_STUB } from '../test/stubs/cache.stub.ts';
 import { backdateTree } from '../test/utils/backdate.spec.util.ts';
 import { markAt } from '../test/utils/spawn-mark.spec.util.ts';
 import { cacheKeyOf, keyedPathsOf } from '../utils/cache-key.util.ts';
+import { readCacheFile, writeCacheFile } from './cache-file.ts';
+import { hashKeyedFiles } from './keyed-files.ts';
+import { findEntry, storeWorkspace } from './store-workspace.ts';
+import { getMemoryEntry, setMemoryEntry } from './workspace-memory.ts';
 
 const PACKAGES = [graphPackage('a', 'a', [], [])];
 

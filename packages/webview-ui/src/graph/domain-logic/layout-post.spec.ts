@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { postLayout } from './layout-post.ts';
 import type { Routes } from '../../bridge/common/graph-state.type.ts';
 import { ROUTE_BENDS_MAX } from '../common/graph-layout.const.ts';
 import type { LayoutResult } from '../common/layout.type.ts';
@@ -8,6 +7,7 @@ import { bridgeMock } from '../test/mocks/bridge.mock.ts';
 import { CENTRES_STUB, ROUTES_STUB } from '../test/stubs/layout.stub.ts';
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { routeWithBends } from '../test/utils/route-bends.spec.util.ts';
+import { postLayout } from './layout-post.ts';
 
 describe('FEATURE: postLayout', () => {
   describe('GIVEN an elk result with routes', () => {

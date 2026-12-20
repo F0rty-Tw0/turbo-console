@@ -1,8 +1,8 @@
+import type { GraphViewMode } from '../../bridge/common/graph-view-state.type.ts';
 import type { DrawnGraph } from './graph-page.type.ts';
 import type { TaskModes } from './graph-task.type.ts';
 import type { PageElements } from './page-elements.type.ts';
 import type { WidgetViews } from './widget.type.ts';
-import type { GraphViewMode } from '../../bridge/common/graph-view-state.type.ts';
 
 /**
  * A crumb of the location bar: "Packages", a focused folder, the package of a task choice, the root `//` of a task

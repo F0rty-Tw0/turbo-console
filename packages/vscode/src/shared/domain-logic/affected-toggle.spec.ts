@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { AffectedToggle } from './affected-toggle.ts';
 import { togglePortsMock } from '../test/mocks/toggle-ports.mock.ts';
+import { AffectedToggle } from './affected-toggle.ts';
 
 const KEY = 'turboConsole.affectedShown';
 

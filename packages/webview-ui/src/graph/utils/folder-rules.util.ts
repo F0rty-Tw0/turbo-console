@@ -1,7 +1,7 @@
-import { focusClearedOf, groupStateOf, toggleGroup } from './controls-rules.util.ts';
-import { namesInFolderOf } from './folder-group.util.ts';
 import type { GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { GraphFilters } from '../common/graph-filters.type.ts';
+import { focusClearedOf, groupStateOf, toggleGroup } from './controls-rules.util.ts';
+import { namesInFolderOf } from './folder-group.util.ts';
 
 /** The folder of a folder focus; a package focus or no focus is `null`. */
 export const focusFolderOf = (filters: GraphFilters): string | null => {

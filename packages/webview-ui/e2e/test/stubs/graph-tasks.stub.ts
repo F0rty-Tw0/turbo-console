@@ -1,5 +1,5 @@
-import { DIAMOND_CHAIN_STUB } from './graph-state.stub.ts';
 import type { GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
+import { DIAMOND_CHAIN_STUB } from './graph-state.stub.ts';
 
 const BASE_TASKS: GraphTask[] = [
   { id: 'base#build', packageName: 'base', name: 'build', command: 'tsc', isRunnable: true, isTurboTask: true, dependencies: [] },

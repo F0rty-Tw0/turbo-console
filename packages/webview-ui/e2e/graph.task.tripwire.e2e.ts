@@ -1,3 +1,4 @@
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import { PAN_CPU_TEST_TIMEOUT_MS } from './common/graph-tripwire.const.ts';
 import { IS_MAC_RUNNER, TOGGLE_BUDGET_MS, TOGGLE_SAMPLES } from './common/graph.const.ts';
 import { test } from './graph-pan-cpu.fixture.ts';
@@ -8,7 +9,6 @@ import {
   targetLikeTasksState
 } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const AC8 = { description: 'M4-5a AC8', type: 'requirement' };
 

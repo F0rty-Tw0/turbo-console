@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { GraphTaskMemory } from './graph-task-memory.ts';
 import type { GraphReady, GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { TaskMemoryModes } from '../common/graph-task.type.ts';
@@ -15,6 +14,7 @@ import {
 } from '../test/stubs/graph-task.stub.ts';
 import { scriptOf, taskOf } from '../test/utils/shown-set.spec.util.ts';
 import { freshTaskViewOf } from '../utils/fresh-view-state.util.ts';
+import { GraphTaskMemory } from './graph-task-memory.ts';
 
 /** A monorepo state whose only tasks are the workspace root's. */
 const ROOT_TASKS_STATE: GraphReady = { ...SINGLE_TASK_STATE_STUB, singlePackage: false };

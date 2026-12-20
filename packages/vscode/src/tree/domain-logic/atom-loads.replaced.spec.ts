@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { AtomLoads } from './atom-loads.ts';
 import { BASE_SPEC_PATHS, FILE_A, OTHER_ROOT, PKG, ROOT } from '../test/common/atom-load.const.ts';
 import type { LoadsHarness } from '../test/common/atom-load.type.ts';
 import { dryRunAt, dryStateOf, flush, loadsHarness, toLoading } from '../test/utils/atom-load.spec.util.ts';
 import { atomModelOf } from '../test/utils/atom-model.spec.util.ts';
+import { AtomLoads } from './atom-loads.ts';
 
 describe('FEATURE: atom loads that were replaced or belong to another root', () => {
   let h: LoadsHarness;

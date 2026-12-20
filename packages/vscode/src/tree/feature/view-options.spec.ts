@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { registerViewOptions } from './view-options.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import type { Toggles } from '../../shared/common/scripts-toggle.type.ts';
 import { scriptsToggleMock } from '../../shared/test/mocks/scripts-toggle.mock.ts';
 import { ROOT_FOLDER_STUB } from '../test/stubs/root-state.stub.ts';
 import { loadedWith, scriptPackageNamed } from '../test/utils/tree-model.spec.util.ts';
+import { registerViewOptions } from './view-options.ts';
 
 type ShownIcon = {
   readonly id: string;

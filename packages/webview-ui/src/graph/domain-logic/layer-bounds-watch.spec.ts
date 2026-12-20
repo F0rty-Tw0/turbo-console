@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { readLayerBounds, watchLayerBounds } from './layer-bounds-watch.ts';
 import type { BodyRecord, LayerBoundsWatch } from '../common/graph-widgets.type.ts';
 import type { PageElements } from '../common/page-elements.type.ts';
 import type { SwitchableMediaQueryMock } from '../test/common/media-query.type.ts';
@@ -11,6 +10,7 @@ import { switchableMediaQueryMock } from '../test/mocks/media-query.mock.ts';
 import { tickObserverMock } from '../test/mocks/tick-observer.mock.ts';
 import { bodyRecordIn } from '../test/utils/body-record.spec.util.ts';
 import { setBox } from '../test/utils/element-box.spec.util.ts';
+import { readLayerBounds, watchLayerBounds } from './layer-bounds-watch.ts';
 
 type WatchRig = {
   readonly page: Pick<PageElements, 'body' | 'container'>;

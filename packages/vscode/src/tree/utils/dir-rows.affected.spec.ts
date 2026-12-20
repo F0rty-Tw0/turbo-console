@@ -1,7 +1,6 @@
 import type { PackageNode, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { dirRows, packageRow } from './dir-rows.util.ts';
 import { DESCRIPTION_MAX } from '../../shared/common/text.const.ts';
 import type { AffectedEntry, AffectedView } from '../common/affected.type.ts';
 import type { RowInputs, TreeRow } from '../common/tree-row.type.ts';
@@ -9,6 +8,7 @@ import { AFFECTED_VIEW_STUB, CHANGED_LINE_STUB } from '../test/stubs/affected-vi
 import { ROW_INPUTS_STUB, RUNNING_COUNTS_STUB } from '../test/stubs/tree-row.stub.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { modelViewWith } from '../test/utils/row-context.spec.util.ts';
+import { dirRows, packageRow } from './dir-rows.util.ts';
 
 const taskOf = (id: string): TaskNode => {
   const task: TaskNode = { ...TASK_NODE_STUB, id };

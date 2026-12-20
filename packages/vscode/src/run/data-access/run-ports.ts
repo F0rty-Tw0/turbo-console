@@ -3,10 +3,6 @@ import { randomUUID } from 'node:crypto';
 import { matchRunTasks } from '@turbo-console/core';
 import * as vscode from 'vscode';
 
-import { canExecute } from './can-execute.ts';
-import { editorRunLogPorts } from './run-log-fs.ts';
-import { RunLogTails } from './run-log-tails.ts';
-import { executeRunAllTask, executeScriptTask, executeTurboTask, isRunAllActive, isTurboTaskActive } from './turbo-tasks.ts';
 import type { Roots } from '../../roots/common/coordinator.type.ts';
 import type { Output } from '../../shared/common/output.type.ts';
 import type { PickItem } from '../common/picker.type.ts';
@@ -15,6 +11,10 @@ import { RUN_LOG_ID_LENGTH } from '../common/run-log-tail.const.ts';
 import type { DependenciesOf } from '../common/run-progress.type.ts';
 import type { RunSessionPorts, ShowError } from '../common/run.type.ts';
 import { failedToStartNotice } from '../utils/run-notice.util.ts';
+import { canExecute } from './can-execute.ts';
+import { editorRunLogPorts } from './run-log-fs.ts';
+import { RunLogTails } from './run-log-tails.ts';
+import { executeRunAllTask, executeScriptTask, executeTurboTask, isRunAllActive, isTurboTaskActive } from './turbo-tasks.ts';
 
 const after = (delayMs: number, action: () => void): void => {
   setTimeout(action, delayMs);

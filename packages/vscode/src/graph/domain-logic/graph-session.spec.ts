@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { GraphSession } from './graph-session.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { LOAD_FAILURE_STUB } from '../../roots/test/stubs/root.stub.ts';
@@ -18,6 +17,7 @@ import {
 } from '../test/stubs/graph-model.stub.ts';
 import { feedsOf } from '../test/utils/graph-feeds.spec.util.ts';
 import { lastStateOf, portsWith, postedOf, postedStatesOf } from '../test/utils/graph-session.spec.util.ts';
+import { GraphSession } from './graph-session.ts';
 
 const OTHER_FOLDER = { root: '/other', name: 'other' };
 const STATE_CACHE = { hash: GRAPH_HASH_STUB, positions: POSITIONS_STUB, routes: {} };

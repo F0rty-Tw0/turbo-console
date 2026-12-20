@@ -1,13 +1,13 @@
 import type { PackageImportScan } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ImportScans } from './import-scans.ts';
 import type { GraphPorts } from '../common/graph.type.ts';
 import { graphPortsMock } from '../test/mocks/graph-ports.mock.ts';
 import { importScanOf } from '../test/utils/import-scan.spec.util.ts';
 import { importsReplyOf, pendingScanOf, postedOf, scansGateOf } from '../test/utils/import-scans.spec.util.ts';
 import { answerImports } from '../utils/import-answer.util.ts';
 import type * as importAnswer from '../utils/import-answer.util.ts';
+import { ImportScans } from './import-scans.ts';
 
 vi.mock('../utils/import-answer.util.ts', async (importOriginal) => {
   const original = await importOriginal<typeof importAnswer>();

@@ -1,7 +1,6 @@
 import type { GraphShowRequest, GraphState } from '@turbo-console/webview-ui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphTaskFeed } from './graph-task-feed.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
 import type { GraphFeeds, GraphPorts, TaskFeedGate } from '../common/graph.type.ts';
 import { graphPortsMock } from '../test/mocks/graph-ports.mock.ts';
@@ -9,6 +8,7 @@ import { GRAPH_STATE_STUB, GRAPH_TASKS_STUB } from '../test/stubs/graph-model.st
 import { RUN_A_BUILD_STUB } from '../test/stubs/graph-run.stub.ts';
 import { feedsOf, progressFake } from '../test/utils/graph-feeds.spec.util.ts';
 import { postedRunsOf, postedShowTasksOf, postedShowsOf, postedTypesOf } from '../test/utils/graph-session-runs.spec.util.ts';
+import { GraphTaskFeed } from './graph-task-feed.ts';
 
 type FeedFixture = {
   readonly feed: GraphTaskFeed;

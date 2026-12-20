@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphAtomGroups } from './graph-atom-groups.ts';
 import type { AtomRig } from '../test/common/graph-atom-groups.type.ts';
 import {
   BASE,
@@ -14,6 +13,7 @@ import {
   statesOf
 } from '../test/utils/graph-atom-groups.spec.util.ts';
 import { scriptOf, taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { GraphAtomGroups } from './graph-atom-groups.ts';
 
 const UMBRELLA = 'app#e2e-ci';
 

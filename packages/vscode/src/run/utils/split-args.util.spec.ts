@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { splitArgs } from './split-args.util.ts';
 import type { SplitArgsError } from '../common/run-options.type.ts';
+import { splitArgs } from './split-args.util.ts';
 
 const rule = (n: number, arg: string): SplitArgsError => {
   const result: SplitArgsError = {

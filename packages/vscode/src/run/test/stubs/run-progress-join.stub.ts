@@ -1,9 +1,9 @@
 import type { PackageNode, RunLogEvent, RunTasksMatch, TaskNode, TaskOutcome, WorkspaceModel } from '@turbo-console/core';
 
-import { RUN_REQUEST_STUB } from './run.stub.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../../../tree/test/stubs/workspace-model.stub.ts';
 import type { ProgressOwner } from '../../common/run-progress.type.ts';
 import type { RunDefinition, RunEvent, RunRequest } from '../../common/run.type.ts';
+import { RUN_REQUEST_STUB } from './run.stub.ts';
 
 const BUILD_TASK: TaskNode = { ...TASK_NODE_STUB, id: 'a#build' };
 

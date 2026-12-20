@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildModuleDetailsPanel, buildModuleDetailsView } from './module-details-elements.ts';
 import type { ImportGroupModel, ImportRowModel, ImportsViewModel } from '../common/details-imports.type.ts';
 import type { ModuleDetailsElements, ModuleDetailsView } from '../common/module-details.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
@@ -12,6 +11,7 @@ import {
   STUB_X_VIEW_STUB
 } from '../test/stubs/module-details.stub.ts';
 import { selfAndBelowOf, textsWith } from '../test/utils/class-elements.spec.util.ts';
+import { buildModuleDetailsPanel, buildModuleDetailsView } from './module-details-elements.ts';
 
 const IMG_TEXT = '<img src=x onerror=alert(1)>';
 

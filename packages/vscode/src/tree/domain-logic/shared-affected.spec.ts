@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { sharedAffectedOf } from './shared-affected.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import type { AffectedListener, SharedAffected } from '../common/affected.type.ts';
@@ -15,6 +14,7 @@ import { flush } from '../test/utils/atom-load.spec.util.ts';
 import { loadedOf } from '../test/utils/atom-tree.spec.util.ts';
 import { changeOf } from '../test/utils/prediction-load.spec.util.ts';
 import { buildModelOf } from '../test/utils/prediction-model.spec.util.ts';
+import { sharedAffectedOf } from './shared-affected.ts';
 
 describe('FEATURE: shared affected', () => {
   let h: AffectedHarness;

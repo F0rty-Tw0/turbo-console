@@ -1,10 +1,10 @@
 import type { TaskNode, WorkspaceModel } from '@turbo-console/core';
 import type { RunView } from '@turbo-console/webview-ui';
 
-import { currentTaskOf } from './current-task.util.ts';
 import type { RunEntry } from '../../run/common/run.type.ts';
 import type { IconSpec } from '../../tree/common/tree-row.type.ts';
 import { runningKindOf, taskDisplay } from '../../tree/utils/task-display.util.ts';
+import { currentTaskOf } from './current-task.util.ts';
 
 const SPIN_MODIFIER = '~spin';
 

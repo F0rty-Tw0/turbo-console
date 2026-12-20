@@ -4,14 +4,14 @@ import { join } from 'node:path';
 
 import * as vscode from 'vscode';
 
+import type { RunEntry } from '../../src/run/common/run.type.ts';
+import { CACHED_WORD, EDITED_FILE, EDIT_LINE, NOT_CACHED_WORD, QUIET_WINDOW_MS, REFRESH_COMMAND } from '../common/prediction.const.ts';
+import type { PredictionScene } from '../common/prediction.type.ts';
 import { independentIdsOf } from './prediction-burst-cases.spec.util.ts';
 import { cachedIdsOf, taintedIdsOf } from './prediction-edit.spec.util.ts';
 import { buildIdOf, filtersOf, packageOfTask, predictionRunsOf, taskWordOf, waitForWord } from './prediction-scene.spec.util.ts';
 import { endedRun, startRun, taskNodeNamed } from './run-wait.spec.util.ts';
 import { log, sleep, step } from './suite-env.spec.util.ts';
-import type { RunEntry } from '../../src/run/common/run.type.ts';
-import { CACHED_WORD, EDITED_FILE, EDIT_LINE, NOT_CACHED_WORD, QUIET_WINDOW_MS, REFRESH_COMMAND } from '../common/prediction.const.ts';
-import type { PredictionScene } from '../common/prediction.type.ts';
 
 const idsOf = (entry: RunEntry): string[] => {
   const outcomes = entry.outcomes ?? [];

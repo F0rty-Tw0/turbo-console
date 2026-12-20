@@ -1,6 +1,6 @@
+import type { MissingPackage } from '../src/bridge/common/details-state.type.ts';
 import { expect, test } from './details.fixture.ts';
 import { MISSING_PACKAGE_STUB } from './test/stubs/details-state.stub.ts';
-import type { MissingPackage } from '../src/bridge/common/details-state.type.ts';
 
 const LABELLED: MissingPackage = { ...MISSING_PACKAGE_STUB, packageName: '//', label: 'single-app' };
 

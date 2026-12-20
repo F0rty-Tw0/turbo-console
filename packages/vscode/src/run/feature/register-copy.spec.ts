@@ -2,7 +2,6 @@ import type { PackageNode, TaskNode } from '@turbo-console/core';
 import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { registerCopy } from './register-copy.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -13,6 +12,7 @@ import { loadedWith } from '../../tree/test/utils/tree-model.spec.util.ts';
 import { NAME_NOT_COPYABLE_TEXT, SHELL_NOT_COPYABLE_TEXT } from '../common/copy.const.ts';
 import type { CopyPorts } from '../common/copy.type.ts';
 import type { CommandRegistry, Disposed } from '../common/run.type.ts';
+import { registerCopy } from './register-copy.ts';
 
 const FOLDER: RootFolder = { root: '/ws', name: 'ws' };
 

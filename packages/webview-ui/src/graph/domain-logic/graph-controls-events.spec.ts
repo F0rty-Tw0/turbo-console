@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { wireControls } from './graph-controls-events.ts';
-import { renderLabels } from './graph-controls-render.ts';
 import type { ControlsElements } from '../common/controls-elements.type.ts';
 import type { ControlsActions } from '../common/graph-controls.type.ts';
 import type { DrawnGraph } from '../common/graph-page.type.ts';
 import { boardsControlsMock } from '../test/mocks/boards-controls.mock.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { BOARDS_DRAWN } from '../test/utils/folder-boards.spec.util.ts';
+import { wireControls } from './graph-controls-events.ts';
+import { renderLabels } from './graph-controls-render.ts';
 
 type ScopeRig = {
   readonly elements: ControlsElements;

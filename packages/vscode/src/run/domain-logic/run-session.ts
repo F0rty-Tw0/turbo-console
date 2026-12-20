@@ -1,7 +1,3 @@
-import { finishRun, runTask, taskEnded } from './run-flow.ts';
-import { RunProgressJoin } from './run-progress-join.ts';
-import { RunProgress } from './run-progress.ts';
-import { RunStore } from './run-store.ts';
 import type { RootChange } from '../../roots/common/coordinator.type.ts';
 import type { RunTiming } from '../../shared/common/api.type.ts';
 import { logTextOf } from '../../shared/utils/log-text.util.ts';
@@ -19,6 +15,10 @@ import type {
 import { progressOwnerOf, runKeyOf } from '../utils/run-entry.util.ts';
 import { taskIdsOf } from '../utils/run-target.util.ts';
 import { notFoundText } from '../utils/run-text.util.ts';
+import { finishRun, runTask, taskEnded } from './run-flow.ts';
+import { RunProgressJoin } from './run-progress-join.ts';
+import { RunProgress } from './run-progress.ts';
+import { RunStore } from './run-store.ts';
 
 /**
  * The runs of the window and what drives them: the run commands and the task events of runs this window launched. Each

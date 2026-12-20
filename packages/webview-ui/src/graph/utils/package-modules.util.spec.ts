@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { isPackageModules } from './package-modules.util.ts';
 import type { UnknownRecord } from '../../bridge/common/bridge.type.ts';
 import {
   MANIFEST_FILE_MAX,
@@ -10,6 +9,7 @@ import {
 } from '../../bridge/common/graph-message.const.ts';
 import type { ModuleLink } from '../../bridge/common/graph-modules.type.ts';
 import { MODULES_FOUND_STUB } from '../test/stubs/graph-host-message.stub.ts';
+import { isPackageModules } from './package-modules.util.ts';
 
 const messageOf = (result: unknown, over: object = {}): UnknownRecord => {
   const message = { type: 'packageModules', packageName: 'web', result, ...over };

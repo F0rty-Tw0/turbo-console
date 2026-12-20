@@ -2,7 +2,6 @@ import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Disposable, TreeView } from 'vscode';
 
-import { followAffectedLabel } from './affected-label.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import type { ScriptsToggleFake } from '../../shared/test/common/scripts-toggle-fake.type.ts';
@@ -13,6 +12,7 @@ import { packagesTreeApiMock } from '../test/mocks/packages-tree-api.mock.ts';
 import { sharedAffectedMock } from '../test/mocks/shared-affected.mock.ts';
 import { AFFECTED_VIEW_STUB } from '../test/stubs/affected-view.stub.ts';
 import { ROOT_FOLDER_STUB } from '../test/stubs/root-state.stub.ts';
+import { followAffectedLabel } from './affected-label.ts';
 
 type LabelView = Pick<TreeView<TreeNode>, 'description'>;
 

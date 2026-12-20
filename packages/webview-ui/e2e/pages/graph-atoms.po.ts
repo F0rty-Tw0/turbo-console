@@ -1,10 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphAtomLinks } from './graph-atom-links.po.ts';
-import { GraphCanvas } from './graph-canvas.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
-import { GraphTimings } from './graph-timings.po.ts';
 import type { Position, Positions } from '../../src/bridge/common/graph-state.type.ts';
 import type { BoxBounds } from '../../src/graph/common/atom-layout.type.ts';
 import { ATOM_BOX_PADDING_PX, ATOM_BOX_PREFIX } from '../../src/graph/common/graph-atom.const.ts';
@@ -13,6 +9,10 @@ import type { NodeSize } from '../../src/graph/common/node-size.type.ts';
 import { drawnIdsOf } from '../test/utils/graph-atom-nodes.spec.util.ts';
 import { expectMinUnder } from '../test/utils/graph-min-under.spec.util.ts';
 import { sortedNames } from '../test/utils/graph-package.spec.util.ts';
+import { GraphAtomLinks } from './graph-atom-links.po.ts';
+import { GraphCanvas } from './graph-canvas.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
+import { GraphTimings } from './graph-timings.po.ts';
 
 /** How far, in model px, a side of the drawn box may sit from the computed one: the box also wraps the border of the nodes it holds. */
 const BOX_TOLERANCE_PX = 3;

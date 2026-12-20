@@ -1,3 +1,4 @@
+import type { PackageDetails, TaskCard, ToolView } from '../src/bridge/common/details-state.type.ts';
 import { test } from './details.fixture.ts';
 import { CONTINUOUS_CHIP, FULL_TERMS, RUNNING_ICON_COLOR, SCRIPT_TERMS } from './test/common/details.const.ts';
 import {
@@ -6,7 +7,6 @@ import {
   STOPPED_RUN_VIEW_STUB,
   TASK_CARD_STUB
 } from './test/stubs/details-state.stub.ts';
-import type { PackageDetails, TaskCard, ToolView } from '../src/bridge/common/details-state.type.ts';
 
 const VITEST_TOOL: ToolView = { title: 'Vitest', iconId: 'turbo-console-vitest' };
 

@@ -1,11 +1,11 @@
 import type { RunMatch } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { taskDisplay } from './task-display.util.ts';
 import type { RunEntry } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import type { IconSpec } from '../common/tree-row.type.ts';
 import { TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { taskDisplay } from './task-display.util.ts';
 
 const NOW = 1_000_000;
 

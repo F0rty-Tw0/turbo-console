@@ -1,11 +1,11 @@
-import { statusOf } from './details-explain.ts';
-import { actionButton, lineOf } from './details-parts.ts';
-import { graphIcon } from './graph-icon.ts';
-import { iconButton } from './icon-button.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import { SCAN_AGAIN_TITLE } from '../common/details-imports.const.ts';
 import type { ImportGroupModel, ImportRowModel, ImportsStatus, ImportsViewModel } from '../common/details-imports.type.ts';
 import type { ImportGroupElements, ImportRowElements, ImportsDetails } from '../common/details-view.type.ts';
+import { statusOf } from './details-explain.ts';
+import { actionButton, lineOf } from './details-parts.ts';
+import { graphIcon } from './graph-icon.ts';
+import { iconButton } from './icon-button.ts';
 
 const tagsOf = (row: ImportRowModel): HTMLElement => {
   const tags = textElement('span', 'import-tags', '');

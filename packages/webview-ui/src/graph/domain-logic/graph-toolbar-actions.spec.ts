@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { exportImage } from './graph-toolbar-actions.ts';
 import { EXPORT_SVG_MAX } from '../../bridge/common/graph-message.const.ts';
 import type { GraphImage } from '../common/graph-image.type.ts';
 import type { TaskPanel } from '../common/graph-task.type.ts';
 import type { ExportActions } from '../common/toolbar-actions.type.ts';
+import { exportImage } from './graph-toolbar-actions.ts';
 
 type ExportRig = {
   readonly actions: ExportActions;

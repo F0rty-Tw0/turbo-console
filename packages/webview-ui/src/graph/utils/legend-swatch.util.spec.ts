@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { swatchPartsOf } from './legend-swatch.util.ts';
 import { RUN_STATES } from '../../bridge/common/graph-message.const.ts';
 import { BOX_SWATCH, LINE_SWATCH, PILL_SWATCH } from '../common/legend-swatch.const.ts';
 import { TASK_LEGEND_ROWS } from '../common/legend-task.const.ts';
 import type { LegendHalo, LegendOutline, LegendSwatch, SvgPart } from '../common/legend.type.ts';
 import type { ThemeColors } from '../common/theme-colors.type.ts';
 import { SELECTION_COLORS_STUB, THEME_COLORS_STUB } from '../test/stubs/theme-colors.stub.ts';
+import { swatchPartsOf } from './legend-swatch.util.ts';
 
 const SELECTION = SELECTION_COLORS_STUB;
 

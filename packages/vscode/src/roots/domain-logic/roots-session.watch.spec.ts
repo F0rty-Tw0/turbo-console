@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RootsSession } from './roots-session.ts';
 import { DEBOUNCE_MS } from '../../watch/common/watch.const.ts';
 import type { LoadDeps, RootFolder } from '../common/root.type.ts';
 import { stateOf } from '../test/utils/promise-state.spec.util.ts';
 import { sessionPortsWith } from '../test/utils/session-ports.spec.util.ts';
+import { RootsSession } from './roots-session.ts';
 
 const A_FOLDER: RootFolder = { root: '/a', name: 'a' };
 

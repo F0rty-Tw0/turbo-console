@@ -4,11 +4,11 @@ import { join } from 'node:path';
 
 import * as vscode from 'vscode';
 
+import type { ShownPackage } from '../common/launch.type.ts';
+import type { ParityScene } from '../common/parity.type.ts';
 import { buildId } from './parity-pick.spec.util.ts';
 import { taskNodeNamed } from './run-wait.spec.util.ts';
 import { step, waitFor } from './suite-env.spec.util.ts';
-import type { ShownPackage } from '../common/launch.type.ts';
-import type { ParityScene } from '../common/parity.type.ts';
 
 const OPEN_LIMIT_MS = 10_000;
 

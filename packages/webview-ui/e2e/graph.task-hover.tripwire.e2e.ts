@@ -1,3 +1,5 @@
+import { FLOW_IDLE_MS } from '../src/graph/common/flow.const.ts';
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import { PAN_CPU_TEST_TIMEOUT_MS } from './common/graph-tripwire.const.ts';
 import { IS_MAC_RUNNER } from './common/graph.const.ts';
 import type { QuietWindow } from './common/graph.type.ts';
@@ -9,8 +11,6 @@ import {
   targetLikeTasksState
 } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import { waitInPage } from './test/utils/page-wait.spec.util.ts';
-import { FLOW_IDLE_MS } from '../src/graph/common/flow.const.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const HOVER_FLOW = { description: 'M4-5a spec 6.8', type: 'requirement' };
 

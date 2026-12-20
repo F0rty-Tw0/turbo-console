@@ -1,10 +1,10 @@
 import type { WorkspaceModel } from '@turbo-console/core';
 
-import { AtomLoads } from './atom-loads.ts';
 import type { Roots } from '../../roots/common/coordinator.type.ts';
 import { logTextOf } from '../../shared/utils/log-text.util.ts';
 import type { AtomHostPorts, AtomListener, SharedAtoms } from '../common/atom-load.type.ts';
 import type { AtomView } from '../common/atom-view.type.ts';
+import { AtomLoads } from './atom-loads.ts';
 
 /**
  * One `AtomLoads` over `ports` and the models of `roots` (spec 3.2): every load change reaches each subscribed listener.

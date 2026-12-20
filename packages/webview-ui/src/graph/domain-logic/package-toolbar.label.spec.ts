@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PackageToolbar } from './package-toolbar.ts';
 import type { PackageToolbarDeps } from '../common/graph-widgets.type.ts';
 import type { MenuTarget, PackageMenuState } from '../common/widget.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { widgetRowViewsMock } from '../test/mocks/widget-row-views.mock.ts';
 import { labelIn } from '../utils/package-label.util.ts';
+import { PackageToolbar } from './package-toolbar.ts';
 
 type LabelRig = {
   readonly toolbar: PackageToolbar;

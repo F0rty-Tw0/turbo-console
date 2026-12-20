@@ -1,3 +1,4 @@
+import type { CacheStatus, PackageDetails, RunView, TaskCard } from '../src/bridge/common/details-state.type.ts';
 import { expect, test } from './details.fixture.ts';
 import { CONTINUOUS_CHIP, RUNNING_ICON_COLOR, SCRIPT_TERMS } from './test/common/details.const.ts';
 import {
@@ -10,7 +11,6 @@ import {
   STOPPED_RUN_VIEW_STUB,
   TASK_CARD_STUB
 } from './test/stubs/details-state.stub.ts';
-import type { CacheStatus, PackageDetails, RunView, TaskCard } from '../src/bridge/common/details-state.type.ts';
 
 const AC1 = { description: 'AC1', type: 'requirement' };
 const AC2 = { description: 'AC2', type: 'requirement' };

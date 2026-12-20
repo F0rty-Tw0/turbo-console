@@ -1,9 +1,6 @@
 import type { ConsoleMessage, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphHost } from './graph-host.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
-import { GraphPage } from './graph.po.ts';
 import { ATOM_CHIP_GLYPH_GAP_PX, ATOM_CHIP_GLYPH_PX } from '../../src/graph/common/graph-atom.const.ts';
 import { CARD_MIN_WIDTH } from '../../src/graph/common/graph-card.const.ts';
 import { CODICON_FONT, CODICON_WAIT_MS, GLYPH_CODE_POINTS, GLYPH_FALLBACK_WARNING } from '../../src/graph/common/graph-glyph.const.ts';
@@ -13,6 +10,9 @@ import { TASK_MODE_STATE_STUB } from '../test/stubs/graph-task-mode.stub.ts';
 import { fontWaitOf } from '../test/utils/graph-font-wait.spec.util.ts';
 import { TARGET_LIKE_UMBRELLA, targetLikeTasksState } from '../test/utils/graph-target-like-tasks.spec.util.ts';
 import { taskSavedState } from '../test/utils/graph-task-saved.spec.util.ts';
+import { GraphHost } from './graph-host.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
+import { GraphPage } from './graph.po.ts';
 
 /** From the codicon.ttf request to `ready`: the font wait plus room for a slow runner, far under the mock's 3 s font hold. */
 const READY_BUDGET_MS = CODICON_WAIT_MS + 500;

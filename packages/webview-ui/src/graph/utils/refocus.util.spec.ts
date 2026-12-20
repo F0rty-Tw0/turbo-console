@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { refocusOf } from './refocus.util.ts';
 import type { Refocus } from '../common/graph-details.type.ts';
+import { refocusOf } from './refocus.util.ts';
 
 type RefocusRow = {
   readonly title: string;

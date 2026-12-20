@@ -1,7 +1,6 @@
 import type { PackageNode, TaskNode } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PackagesTree } from './packages-tree.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import type { TreeNode, TreePorts } from '../common/tree-node.type.ts';
@@ -11,6 +10,7 @@ import { TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { loadedWith, packageNamed } from '../test/utils/tree-model.spec.util.ts';
 import { SCRIPTS_HIDDEN_PORTS } from '../test/utils/tree-ports.spec.util.ts';
 import { taskRunOf } from '../test/utils/tree-refresher.spec.util.ts';
+import { PackagesTree } from './packages-tree.ts';
 
 const SCOPED = packageNamed('@s/a');
 

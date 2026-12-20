@@ -1,8 +1,6 @@
 import type { DetailsState } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { refusedRunTextOf } from './details-message.util.ts';
-import { toDetailsState } from './details-state.util.ts';
 import { ALREADY_RUNNING_TEXT } from '../../run/common/run.const.ts';
 import type { CommandMessage } from '../common/details.type.ts';
 import {
@@ -13,6 +11,8 @@ import {
   DETAILS_MODEL_STUB,
   DETAILS_ROOT_STATE_STUB
 } from '../test/stubs/details-model.stub.ts';
+import { refusedRunTextOf } from './details-message.util.ts';
+import { toDetailsState } from './details-state.util.ts';
 
 const SCRIPT_PACKAGE = { ...A_PACKAGE_STUB, tasks: [BUILD_TASK_STUB, ADHOC_TASK_STUB] };
 const SCRIPT_MODEL = { ...DETAILS_MODEL_STUB, packages: [SCRIPT_PACKAGE] };

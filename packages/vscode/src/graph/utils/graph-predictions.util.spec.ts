@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { predictionsOf } from './graph-predictions.util.ts';
 import type { PredictionLookup } from '../../tree/common/prediction.type.ts';
 import { GRAPH_TASKS_STUB } from '../test/stubs/graph-model.stub.ts';
 import { predictionViewOf } from '../test/utils/prediction-view.spec.util.ts';
 import { protoNamed } from '../test/utils/proto-named.spec.util.ts';
+import { predictionsOf } from './graph-predictions.util.ts';
 
 describe('FEATURE: predictions of the listed tasks', () => {
   describe('GIVEN answers for two of three packages', () => {

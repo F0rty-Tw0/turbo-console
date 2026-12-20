@@ -1,7 +1,6 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import { vi } from 'vitest';
 
-import { frozenNow } from './frozen-clock.spec.util.ts';
 import type { Bridge } from '../../../bridge/common/bridge.type.ts';
 import type { WebviewMessage } from '../../../bridge/common/details-message.type.ts';
 import type { GraphWebviewMessage } from '../../../bridge/common/graph-message.type.ts';
@@ -15,6 +14,7 @@ import { drawnGraphOf } from '../../utils/drawn-graph.util.ts';
 import type { LayoutsRig } from '../common/graph-layouts.type.ts';
 import { layoutScreenMock, layoutViewMock } from '../mocks/graph-layouts.mock.ts';
 import { layoutRunsMock } from '../mocks/layout-runner.mock.ts';
+import { frozenNow } from './frozen-clock.spec.util.ts';
 
 const NODE_SIZE: NodeSize = { width: 100, height: 32 };
 

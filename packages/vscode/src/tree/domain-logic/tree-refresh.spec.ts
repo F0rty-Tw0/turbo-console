@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { TreeRefresher } from './tree-refresh.ts';
 import type { RefresherFixture } from '../test/common/refresher-fixture.type.ts';
 import { ATOM_FILE_TASK, refresherFixtureOf, scriptRunOf, taskRunOf } from '../test/utils/tree-refresher.spec.util.ts';
 import { rowIdOf } from '../utils/row-id.util.ts';
+import { TreeRefresher } from './tree-refresh.ts';
 
 const SCRIPT_ID = rowIdOf('task', '/ws', 's#lint');
 

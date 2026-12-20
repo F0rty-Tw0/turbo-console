@@ -1,8 +1,8 @@
+import { folderTitleOf } from '../src/graph/utils/controls-text.util.ts';
 import { test } from './graph-task-view.fixture.ts';
 import { stateNamesOf } from './test/utils/graph-package.spec.util.ts';
 import { groupedSavedState } from './test/utils/graph-saved-state.spec.util.ts';
 import { TASK_CANVAS_TASK_IDS, taskCanvasState } from './test/utils/graph-task-canvas.spec.util.ts';
-import { folderTitleOf } from '../src/graph/utils/controls-text.util.ts';
 
 const EXIT_GROUPING = { description: 'U5 spec D10 exit, §5 row 17', type: 'requirement' };
 

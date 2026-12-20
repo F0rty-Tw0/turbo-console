@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { moduleBannerOf, moduleFailedTextOf, moduleStatusOf, moduleTooltipOf, modulesTitleOf } from './module-banner.util.ts';
 import type { ModuleCounts, ModulesFound } from '../../bridge/common/graph-modules.type.ts';
 import { MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
+import { moduleBannerOf, moduleFailedTextOf, moduleStatusOf, moduleTooltipOf, modulesTitleOf } from './module-banner.util.ts';
 
 type PartialCase = Pick<ModulesFound, 'limit' | 'dropped'>;
 

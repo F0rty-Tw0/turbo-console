@@ -1,12 +1,12 @@
-import { folderTitleOf } from './controls-text.util.ts';
-import { folderIdOf } from './folder-id.util.ts';
-import { ownerTextOf } from './owner-text.util.ts';
-import { scriptPackagesOf, scriptsBoxIdOf, taskFoldersOf, taskPackagesOf } from './task-compound.util.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { NodeSizer } from '../common/graph-page.type.ts';
 import { SCRIPTS_BOX_TITLE, TITLE_WHOLE_SLACK_PX } from '../common/graph-task.const.ts';
 import type { TaskLayoutRequest, TaskNaming } from '../common/graph-task.type.ts';
 import { NODE_PADDING_X } from '../common/graph.const.ts';
+import { folderTitleOf } from './controls-text.util.ts';
+import { folderIdOf } from './folder-id.util.ts';
+import { ownerTextOf } from './owner-text.util.ts';
+import { scriptPackagesOf, scriptsBoxIdOf, taskFoldersOf, taskPackagesOf } from './task-compound.util.ts';
 
 /** The plain-text `sizeOf` width of `title` less the node padding, rounded up, plus `TITLE_WHOLE_SLACK_PX`. */
 const titleWidthOf = (title: string, sizeOf: NodeSizer): number => {

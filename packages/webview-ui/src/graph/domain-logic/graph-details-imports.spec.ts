@@ -1,7 +1,6 @@
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ImportsBlock } from './graph-details-imports.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import { IMPORTS_STATUS_DELAY_MS } from '../common/details-imports.const.ts';
 import type { ImportRowElements, ImportsDetails, LinkDetails } from '../common/details-view.type.ts';
@@ -15,6 +14,7 @@ import { selfAndBelowOf, withClass } from '../test/utils/class-elements.spec.uti
 import { stubElementClass } from '../test/utils/graph-package-side.spec.util.ts';
 import { foundOf, sitesOf } from '../test/utils/import-sites.spec.util.ts';
 import { lastReturnOf } from '../test/utils/spy-return.spec.util.ts';
+import { ImportsBlock } from './graph-details-imports.ts';
 
 const WEB_TO_UI_MODEL: LinkViewModel = { source: 'web', target: 'ui', file: 'apps/web/package.json' };
 

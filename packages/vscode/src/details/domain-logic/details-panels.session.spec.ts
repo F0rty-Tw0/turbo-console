@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DetailsPanels } from './details-panels.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { LOAD_FAILURE_STUB } from '../../roots/test/stubs/root.stub.ts';
@@ -16,6 +15,7 @@ import type { HostFakes } from '../test/common/panel-fakes.type.ts';
 import { hostMock } from '../test/mocks/panel-host.mock.ts';
 import { DETAILS_LOADED_STUB, DETAILS_MODEL_STUB } from '../test/stubs/details-model.stub.ts';
 import { deferEnsureLoaded, markStale } from '../test/utils/panels-setup.spec.util.ts';
+import { DetailsPanels } from './details-panels.ts';
 
 const WS_A: PanelKey = { root: '/ws', packageName: 'a' };
 const CACHED_MODEL = { ...DETAILS_MODEL_STUB };

@@ -1,3 +1,4 @@
+import type { FixtureFile, FixturePlan, FixtureSpec } from '../common/fixture.type.ts';
 import { planAtomGroups } from './plan-atom-groups.util.ts';
 import { planPackages } from './plan-packages.util.ts';
 import { planTasks } from './plan-tasks.util.ts';
@@ -5,7 +6,6 @@ import { createPrng } from './prng.util.ts';
 import { renderAtomGroup } from './render-atom-group.util.ts';
 import { renderPackageFiles } from './render-package-files.util.ts';
 import { renderRootFiles } from './render-root-files.util.ts';
-import type { FixtureFile, FixturePlan, FixtureSpec } from '../common/fixture.type.ts';
 
 /** The whole plan for a spec, drawing packages, then tasks, then atom groups from one PRNG seeded with `spec.seed`. */
 export const planFixture = (spec: FixtureSpec): FixturePlan => {

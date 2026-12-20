@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { cardSizerOf } from './label-measure.ts';
 import { CARD_CLOCK_SAMPLES, CARD_STATE_WORDS } from '../common/graph-card.const.ts';
 import type { TextMeasure } from '../common/graph-page.type.ts';
+import { cardSizerOf } from './label-measure.ts';
 
 describe('FEATURE: cardSizerOf', () => {
   const lengthMeasureOf = (perChar: number): Mock<TextMeasure> => vi.fn<TextMeasure>((text: string): number => text.length * perChar);

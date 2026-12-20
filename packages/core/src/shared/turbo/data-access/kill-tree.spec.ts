@@ -3,8 +3,8 @@ import { ChildProcess } from 'node:child_process';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { killTree } from './kill-tree.ts';
 import type { KillOutcome } from '../test/common/turbo.type.ts';
+import { killTree } from './kill-tree.ts';
 
 /** How the mocked taskkill ends: 'throws' (synchronously, as execFile does for ENOMEM), 'fails' or 'succeeds' (via the callback). */
 const taskkill = vi.hoisted(() => {

@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PackageModeFocus } from './package-mode-focus.ts';
 import type { LayoutScreen } from '../common/graph-layouts.type.ts';
 import type { PageElements } from '../common/page-elements.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { packageSideDepsMock } from '../test/mocks/graph-package-side.mock.ts';
 import { stubPackageSideGlobals } from '../test/utils/graph-package-side.spec.util.ts';
+import { PackageModeFocus } from './package-mode-focus.ts';
 
 describe('FEATURE: PackageModeFocus', () => {
   let page: PageElements;

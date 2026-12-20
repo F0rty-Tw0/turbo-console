@@ -1,10 +1,10 @@
 import type { RunLogEvent } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { eventRunOf } from './run-progress-event.util.ts';
 import type { ProgressRecord, ProgressState } from '../common/run-progress.type.ts';
 import { SEEN_UI } from '../test/common/run-progress.const.ts';
 import { progressRunWith, recordOf, uiRunOf } from '../test/utils/run-progress.spec.util.ts';
+import { eventRunOf } from './run-progress-event.util.ts';
 
 type EventCell = {
   readonly record: string;

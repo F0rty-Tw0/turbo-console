@@ -1,8 +1,8 @@
-import { NODE_SIZE_STUB } from './node-size.stub.ts';
 import type { ModuleCounts, ModulesFound } from '../../../bridge/common/graph-modules.type.ts';
 import type { Position, Positions } from '../../../bridge/common/graph-state.type.ts';
 import type { ModuleMeasures, ModuleShown } from '../../common/module-scene.type.ts';
 import type { NodeSize } from '../../common/node-size.type.ts';
+import { NODE_SIZE_STUB } from './node-size.stub.ts';
 
 const NO_COUNTS: ModuleCounts = { unresolved: 0, external: 0, assets: 0, self: 0 };
 

@@ -1,5 +1,3 @@
-import { showDetailsBar } from './details-bar-shown.ts';
-import { isAriaDisabled } from './graph-details-wire-parts.ts';
 import type { GraphOpenImportMessage } from '../../bridge/common/graph-imports.type.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ImportRowElements } from '../common/details-view.type.ts';
@@ -14,6 +12,8 @@ import type {
 import { closestButtonOf } from '../utils/closest-button.util.ts';
 import { modeFocusOf } from '../utils/mode-focus.util.ts';
 import { focusKeyOf, focusTargetOf, isFocusedOf, isSelectionOf, moduleRefocusOf } from '../utils/module-details-focus.util.ts';
+import { showDetailsBar } from './details-bar-shown.ts';
+import { isAriaDisabled } from './graph-details-wire-parts.ts';
 
 type RowsByButton = Map<HTMLButtonElement, ImportRowElements>;
 

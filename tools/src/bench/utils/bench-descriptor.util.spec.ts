@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { bench } from './bench-descriptor.util.ts';
 import type { BenchDescriptor } from '../common/bench.type.ts';
+import { bench } from './bench-descriptor.util.ts';
 
 describe('FEATURE: bench descriptor', () => {
   describe('GIVEN a name, a function and options', () => {

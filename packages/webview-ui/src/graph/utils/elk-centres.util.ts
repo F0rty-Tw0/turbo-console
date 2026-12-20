@@ -1,8 +1,8 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
+import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { isElkLeaf } from './elk-flat-graph.util.ts';
 import { isTitleSlotId } from './task-compound.util.ts';
-import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 
 type CentreEntry = [string, Position];
 

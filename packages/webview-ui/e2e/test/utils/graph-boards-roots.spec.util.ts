@@ -1,6 +1,6 @@
+import type { GraphEdge, GraphReady } from '../../../src/bridge/common/graph-state.type.ts';
 import { packageOf } from './graph-package.spec.util.ts';
 import { positionsOf } from './graph-positions.spec.util.ts';
-import type { GraphEdge, GraphReady } from '../../../src/bridge/common/graph-state.type.ts';
 
 /** `r` in the root folder, `p` in a real `(root)` folder and `b` in `apps`, linked `p` to `r` and `b` to `p`, on fixed grouped centres. */
 export const rootFoldersState = (): GraphReady => {

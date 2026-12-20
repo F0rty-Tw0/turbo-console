@@ -5,10 +5,10 @@ import type { GraphReady, GraphState } from '@turbo-console/webview-ui';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { answerRequest } from './graph-explain.ts';
 import type { ExplainContext, GraphPorts } from '../common/graph.type.ts';
 import { graphPortsMock } from '../test/mocks/graph-ports.mock.ts';
 import { graphPackageOf } from '../test/utils/graph-model.spec.util.ts';
+import { answerRequest } from './graph-explain.ts';
 
 const PACKAGES = [
   graphPackageOf('web', 'apps/web'),

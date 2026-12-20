@@ -1,13 +1,13 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { breadthfirstPositions } from './fallback-layout.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { FallbackLinks } from '../common/fallback-links.type.ts';
 import { oraclePositions } from '../test/utils/breadthfirst-oracle.spec.util.ts';
 import { edgeOf, fallbackGraphOf, seededGraphOf } from '../test/utils/fallback-graph.spec.util.ts';
 import { fallbackLinksOf } from '../utils/fallback-links.util.ts';
 import { fallbackRowsOf } from '../utils/fallback-rows.util.ts';
+import { breadthfirstPositions } from './fallback-layout.ts';
 
 const SEEDS = [1, 7, 42, 1234, 99991, 2026];
 

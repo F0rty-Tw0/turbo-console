@@ -1,9 +1,9 @@
 import type { PackageNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { folderTree, packageList } from './folder-tree.util.ts';
 import type { FolderDir } from '../common/folder-tree.type.ts';
 import { PACKAGE_NODE_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { folderTree, packageList } from './folder-tree.util.ts';
 
 const packageAt = (name: string, path: string): PackageNode => {
   const node: PackageNode = { ...PACKAGE_NODE_STUB, name, path };

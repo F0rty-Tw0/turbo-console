@@ -2,10 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core, EdgeSingular, ElementDefinition, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { setGhosts } from './graph-ghosts.ts';
-import { applyPaint } from './graph-paint.ts';
-import { graphStyleOf } from './graph-style.ts';
-import { showOnly } from './graph-visibility.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { GhostMarks } from '../common/ghost.type.ts';
 import { NORMAL_FOLDER_PAINT } from '../common/paint.const.ts';
@@ -13,6 +9,10 @@ import type { Paint } from '../common/paint.type.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_COLORS, canvasEdgeOf, canvasNodeOf } from '../test/utils/canvas-elements.spec.util.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
+import { setGhosts } from './graph-ghosts.ts';
+import { applyPaint } from './graph-paint.ts';
+import { graphStyleOf } from './graph-style.ts';
+import { showOnly } from './graph-visibility.ts';
 
 const NODE_IDS = ['a', 'b', 'c', 'd', '__proto__'];
 

@@ -1,6 +1,3 @@
-import { sharedAffectedOf } from './shared-affected.ts';
-import { sharedAtomsOf } from './shared-atoms.ts';
-import { sharedPredictionOf } from './shared-prediction.ts';
 import type { Roots } from '../../roots/common/coordinator.type.ts';
 import type { Output } from '../../shared/common/output.type.ts';
 import type { ScriptsToggleApi } from '../../shared/common/scripts-toggle.type.ts';
@@ -8,6 +5,9 @@ import type { SharedLoads } from '../common/shared-loads.type.ts';
 import { editorAffectedPorts } from '../data-access/affected-ports.ts';
 import { editorAtomPorts } from '../data-access/atom-ports.ts';
 import { editorPredictionPorts } from '../data-access/prediction-ports.ts';
+import { sharedAffectedOf } from './shared-affected.ts';
+import { sharedAtomsOf } from './shared-atoms.ts';
+import { sharedPredictionOf } from './shared-prediction.ts';
 
 type Followable = { readonly toggled: (shown: boolean) => void; readonly dispose: () => void };
 

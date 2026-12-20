@@ -4,9 +4,9 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { readNewestRunSummary } from './read-newest-run-summary.ts';
 import type * as runSummaryConst from '../common/run-summary.const.ts';
 import { newRunsRoot, summaryText, writeRun } from '../test/utils/run-summary.spec.util.ts';
+import { readNewestRunSummary } from './read-newest-run-summary.ts';
 
 const cap = vi.hoisted(() => {
   const state = { bytes: 4096 };
@@ -16,7 +16,7 @@ const cap = vi.hoisted(() => {
 
 vi.mock('../common/run-summary.const.ts', async (importOriginal) => {
   const real = await importOriginal<typeof runSummaryConst>();
-  // eslint-disable-next-line @typescript-eslint/naming-convention -- the mocked module's own constant name.
+   
   const mocked = { ...real, MAX_SUMMARY_BYTES: cap.bytes };
 
   return mocked;

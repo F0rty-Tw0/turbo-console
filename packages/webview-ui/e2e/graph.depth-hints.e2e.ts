@@ -1,10 +1,10 @@
+import { START_TRACE_LABEL } from '../src/graph/common/details.const.ts';
+import { DEPENDENTS_DEPTH_HINT, DEPENDENTS_DEPTH_LABEL } from '../src/graph/common/graph-task.const.ts';
+import { DEPTH_HINT, DEPTH_LABEL } from '../src/graph/common/graph.const.ts';
 import { test } from './graph-task.fixture.ts';
 import { DETAILS_STUB } from './test/stubs/graph-details.stub.ts';
 import { placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { savedWith } from './test/utils/graph-saved-state.spec.util.ts';
-import { START_TRACE_LABEL } from '../src/graph/common/details.const.ts';
-import { DEPENDENTS_DEPTH_HINT, DEPENDENTS_DEPTH_LABEL } from '../src/graph/common/graph-task.const.ts';
-import { DEPTH_HINT, DEPTH_LABEL } from '../src/graph/common/graph.const.ts';
 
 const BOARDS = placedBoardsState();
 

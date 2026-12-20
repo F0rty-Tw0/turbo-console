@@ -1,7 +1,6 @@
 import type { DryRunRequest } from '@turbo-console/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { editorAtomPorts } from './atom-ports.ts';
 import type { RootEntry, RootState, Roots } from '../../roots/common/coordinator.type.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { rootsMock } from '../../roots/test/mocks/roots.mock.ts';
@@ -9,6 +8,7 @@ import { TURBO_BINARY_STUB } from '../../roots/test/stubs/root.stub.ts';
 import type { Output } from '../../shared/common/output.type.ts';
 import { outputMock } from '../../shared/test/mocks/output.mock.ts';
 import { ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
+import { editorAtomPorts } from './atom-ports.ts';
 
 const DRY_RUN_REQUEST: DryRunRequest = { tasks: ['e2e-ci'], packages: ['@fx/e2e'], singlePackage: false };
 

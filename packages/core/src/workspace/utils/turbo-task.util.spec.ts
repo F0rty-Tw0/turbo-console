@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { turboTaskLookupOf, turboTasksOf } from './turbo-task.util.ts';
 import type {
   TaskPresence,
   TurboConfigError,
@@ -9,6 +8,7 @@ import type {
   TurboTaskLookup,
   TurboTaskPackage
 } from '../common/turbo-config.type.ts';
+import { turboTaskLookupOf, turboTasksOf } from './turbo-task.util.ts';
 
 const configOf = (path: string, tasks: Record<string, TaskPresence>, extendsNames: string[]): TurboConfigOk => {
   const config: TurboConfigOk = {

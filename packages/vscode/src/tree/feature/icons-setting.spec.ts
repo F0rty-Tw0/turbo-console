@@ -2,7 +2,6 @@ import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConfigurationChangeEvent, Disposable } from 'vscode';
 
-import { watchIcons } from './icons-setting.ts';
 import type { Output } from '../../shared/common/output.type.ts';
 import { outputMock } from '../../shared/test/mocks/output.mock.ts';
 import { NO_FILE_NAMES } from '../common/icon-theme.const.ts';
@@ -10,6 +9,7 @@ import type { IconThemeFacts, IconThemeProbe } from '../common/icon-theme.type.t
 import type { PackagesTreeApi } from '../common/tree-node.type.ts';
 import type { IconsState } from '../common/tree-row.type.ts';
 import { packagesTreeApiMock } from '../test/mocks/packages-tree-api.mock.ts';
+import { watchIcons } from './icons-setting.ts';
 
 type SettingsListener = (event: ConfigurationChangeEvent) => void;
 

@@ -1,6 +1,6 @@
-import { pickRandom } from './prng.util.ts';
 import { HUB_TAG } from '../common/fixture.const.ts';
 import type { FixtureSpec, PackagePlan } from '../common/fixture.type.ts';
+import { pickRandom } from './prng.util.ts';
 
 const HUB_NAME = '@fx/hub';
 

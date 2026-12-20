@@ -1,8 +1,8 @@
-import { test } from './graph-task-affected.fixture.ts';
-import { GraphTaskCards } from './pages/graph-task-cards.po.ts';
 import { GLYPH_CODE_POINTS } from '../src/graph/common/graph-glyph.const.ts';
 import { FALLBACK_COLORS } from '../src/graph/common/graph.const.ts';
 import { TASK_LEGEND_ROWS } from '../src/graph/common/legend-task.const.ts';
+import { test } from './graph-task-affected.fixture.ts';
+import { GraphTaskCards } from './pages/graph-task-cards.po.ts';
 
 const SPEC_7 = { description: 'M3-2 spec 7.7, 4 (Feeds: graph)', type: 'requirement' };
 const TASK_IDS = ['app#build', 'lib#build', 'ui#build'];

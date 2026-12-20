@@ -1,8 +1,8 @@
 import type { Disposable } from 'vscode';
 
+import type { ScriptsToggleApi } from '../../shared/common/scripts-toggle.type.ts';
 import type { SharedAffected } from './affected.type.ts';
 import type { IconThemeProbe } from './icon-theme.type.ts';
-import type { ScriptsToggleApi } from '../../shared/common/scripts-toggle.type.ts';
 
 /**
  * The part of `vscode.ExtensionContext` that `registerTree` uses, so a spec builds it without a cast, with the scope and

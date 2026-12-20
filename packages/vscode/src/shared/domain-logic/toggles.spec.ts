@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as vscode from 'vscode';
 
-import { togglesDisposableOf, togglesOf } from './toggles.ts';
 import type { Toggles } from '../common/scripts-toggle.type.ts';
 import { outputMock } from '../test/mocks/output.mock.ts';
+import { togglesDisposableOf, togglesOf } from './toggles.ts';
 
 type ExecuteCommand = (command: string, key: string, value: boolean) => Promise<void>;
 

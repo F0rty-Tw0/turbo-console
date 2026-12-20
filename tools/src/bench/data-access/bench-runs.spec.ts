@@ -4,9 +4,9 @@ import { dirname, join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { readRunsDir } from './bench-runs.ts';
 import type { BenchResult } from '../common/bench.type.ts';
 import { FS_SPEC_TIMEOUT_MS } from '../test/common/bench.const.ts';
+import { readRunsDir } from './bench-runs.ts';
 
 const IS_WINDOWS = process.platform === 'win32';
 

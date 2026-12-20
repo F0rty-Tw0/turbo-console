@@ -1,7 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphModuleMode } from './graph-module-mode.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphPackageModulesMessage, GraphScanModulesMessage } from '../../bridge/common/graph-modules.type.ts';
 import type { GraphViewState, ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ViewStateSaver } from '../common/graph-page.type.ts';
@@ -9,6 +7,8 @@ import type { ModuleModeRig } from '../test/common/graph-module-mode.type.ts';
 import { MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
 import { REPLY_AT, ROOT_LISTED, WEB_GONE, WEB_LISTED, moduleModeRigOf } from '../test/utils/graph-module-mode.spec.util.ts';
 import { freshModulesViewOf, freshViewStateOf } from '../utils/fresh-view-state.util.ts';
+import { GraphModuleMode } from './graph-module-mode.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const SCAN_WEB: GraphScanModulesMessage = { type: 'scanModules', packageName: 'web' };
 

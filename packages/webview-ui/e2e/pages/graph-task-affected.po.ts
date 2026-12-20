@@ -1,14 +1,14 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphHost } from './graph-host.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
-import { GraphPage } from './graph.po.ts';
 import type { GraphSetViewToggleMessage } from '../../src/bridge/common/graph-message.type.ts';
 import { SHOW_AFFECTED_LABEL } from '../../src/graph/common/graph-task.const.ts';
 import { TASK_MODE_STATE_STUB } from '../test/stubs/graph-task-mode.stub.ts';
 import { readPosted, viewTogglesPosted } from '../test/utils/graph-posted.spec.util.ts';
 import { taskSavedState } from '../test/utils/graph-task-saved.spec.util.ts';
+import { GraphHost } from './graph-host.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
+import { GraphPage } from './graph.po.ts';
 
 const CHOSEN = ['app#build'];
 

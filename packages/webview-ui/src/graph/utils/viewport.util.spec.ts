@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { isSameViewport } from './viewport.util.ts';
 import type { Viewport } from '../common/graph-page.type.ts';
+import { isSameViewport } from './viewport.util.ts';
 
 const viewportOf = (zoom: number, x: number, y: number): Viewport => {
   const pan = { x, y };

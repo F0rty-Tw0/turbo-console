@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { trackPointerFocus } from './pointer-focus.ts';
 import { POINTER_FOCUS_CLASS } from '../common/graph.const.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
+import { trackPointerFocus } from './pointer-focus.ts';
 
 describe('FEATURE: trackPointerFocus', () => {
   let body: HTMLElement;

@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock, Mocked } from 'vitest';
 
-import { GraphModuleControls } from './graph-module-controls.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { TaskModes } from '../common/graph-task.type.ts';
 import type { ModuleControlsActions, ModuleControlsDeps, ModuleControlsElements } from '../common/module-controls.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { modulePanelViewsMock } from '../test/mocks/module-panel-views.mock.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
+import { GraphModuleControls } from './graph-module-controls.ts';
 
 type ModuleControlsRig = {
   readonly deps: ModuleControlsDeps;

@@ -1,7 +1,7 @@
-import { isNameList, readCamera, readDepth } from './saved-fields.util.ts';
 import type { ModuleSelection, ModulesCamera, ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import { isRecord } from '../../bridge/utils/record.util.ts';
 import { DIR_PREFIX, FILE_PREFIX, FRESH_MODULES_SHOWN, STUB_PREFIX } from '../common/graph-module.const.ts';
+import { isNameList, readCamera, readDepth } from './saved-fields.util.ts';
 
 const readExpanded = (value: unknown): string[] | null => {
   if (!isNameList(value)) return null;

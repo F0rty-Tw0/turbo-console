@@ -1,10 +1,10 @@
+import type { AffectedScene } from '../common/affected.type.ts';
+import type { LaunchName } from '../common/launch.type.ts';
 import { affectedEditsOf } from './affected-edits.spec.util.ts';
 import { countTurboSpawns } from './spawn-counter.spec.util.ts';
 import { revealTree, rootAt, step, turboApi } from './suite-env.spec.util.ts';
 import { readManifest, readSuiteEnv } from './suite-input.spec.util.ts';
 import { whenQuiet } from './watch-wait.spec.util.ts';
-import type { AffectedScene } from '../common/affected.type.ts';
-import type { LaunchName } from '../common/launch.type.ts';
 
 /**
  * The scene of an affected launch with the view revealed and the first root quiet; the caller disposes `scene.counter` (a failed start disposes it).

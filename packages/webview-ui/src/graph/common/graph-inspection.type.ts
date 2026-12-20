@@ -1,3 +1,4 @@
+import type { Bridge } from '../../bridge/common/bridge.type.ts';
 import type { DetailsViews } from './details.type.ts';
 import type { FolderScene } from './folder-scene.type.ts';
 import type { DetailsContext, ShownInspection } from './graph-details.type.ts';
@@ -6,7 +7,6 @@ import type { Inspection, InspectionInput, LinkInspection } from './inspection.t
 import type { AnchorBox } from './keep-clear.type.ts';
 import type { PageElements } from './page-elements.type.ts';
 import type { TraceCandidates, TraceResult } from './trace.type.ts';
-import type { Bridge } from '../../bridge/common/bridge.type.ts';
 
 /** What a same-hash state does: relabel the shown package in place, and ask again for the shown link's entry (`null`: none). */
 export type SameHashPlan = {

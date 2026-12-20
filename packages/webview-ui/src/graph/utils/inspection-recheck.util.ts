@@ -1,9 +1,9 @@
-import { folderLinkOf } from './folder-links.util.ts';
-import { isLinkKept } from './link-kept.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
 import { NO_INSPECTION } from '../common/inspection.const.ts';
 import type { BundleInspection, FolderInspection, Inspection, LinkInspection, TraceInspection } from '../common/inspection.type.ts';
+import { folderLinkOf } from './folder-links.util.ts';
+import { isLinkKept } from './link-kept.util.ts';
 
 const recheckLink = (current: LinkInspection, visible: ReadonlySet<string>, edges: GraphEdge[]): Inspection => {
   const isKept = isLinkKept(current, visible, edges);

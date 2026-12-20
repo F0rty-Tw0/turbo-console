@@ -1,6 +1,6 @@
-import { DETAILS_NAMES_STUB } from './graph-details.stub.ts';
 import type { EdgeStates, NodeStates } from '../../common/graph.type.ts';
 import { dimmedExcept } from '../utils/graph-states.spec.util.ts';
+import { DETAILS_NAMES_STUB } from './graph-details.stub.ts';
 
 const EDGE_KEYS = ['config>base', 'core>config', 'data>core', 'ui>core', 'web>data', 'web>ui', 'admin>ui', 'docs>web'];
 

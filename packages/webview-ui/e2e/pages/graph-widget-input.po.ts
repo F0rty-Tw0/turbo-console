@@ -1,14 +1,14 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 
-import { GraphFoldersPage } from './graph-folders.po.ts';
-import { GraphMenusPage } from './graph-menus.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { Position } from '../../src/bridge/common/graph-state.type.ts';
 import { CLEAR_FOCUS_LABEL, FOCUS_FOLDER_LABEL } from '../../src/graph/common/details.const.ts';
 import type { ViewportPoint } from '../common/playwright.type.ts';
 import { endCentreOf, linkPointAtY } from '../test/utils/graph-folder-points.spec.util.ts';
 import { focusFolderNameOf, isHitAtCentre, isHitWithin } from '../test/utils/graph-widgets.spec.util.ts';
+import { GraphFoldersPage } from './graph-folders.po.ts';
+import { GraphMenusPage } from './graph-menus.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** How far below a header row's bottom edge a tap lands: clear of the row, still inside its box. */
 const BELOW_ROW_PX = 3;

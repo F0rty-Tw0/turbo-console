@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { compareBenches, reduceRuns } from './bench-compare.util.ts';
 import { THRESHOLD } from '../common/bench.const.ts';
 import type { BenchResult } from '../common/bench.type.ts';
+import { compareBenches, reduceRuns } from './bench-compare.util.ts';
 
 const runsOf = (name: string, medians: number[]): BenchResult[][] => {
   const runs = medians.map((medianNs) => [{ name, medianNs, samples: 25, gate: true }]);

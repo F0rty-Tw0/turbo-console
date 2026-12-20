@@ -1,7 +1,7 @@
+import { ELK_THOROUGH_MAX_LEAVES } from '../src/graph/common/graph-layout.const.ts';
 import { IS_WINDOWS_RUNNER } from './common/graph.const.ts';
 import { test } from './graph-task.fixture.ts';
 import { uncachedLargeState } from './test/utils/graph-large.spec.util.ts';
-import { ELK_THOROUGH_MAX_LEAVES } from '../src/graph/common/graph-layout.const.ts';
 
 /** Mostly the ELK run at thoroughness 7; Windows gets 3 s like the grouped 300 cold open (see `IS_WINDOWS_RUNNER`). */
 const THOROUGH_FIRST_FRAME_MS = IS_WINDOWS_RUNNER ? 3000 : 2000;

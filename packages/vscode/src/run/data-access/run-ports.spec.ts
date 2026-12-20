@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 
-import { editorRunAllPorts } from './run-ports.ts';
 import type { Roots } from '../../roots/common/coordinator.type.ts';
 import type { Output } from '../../shared/common/output.type.ts';
 import { SHOW_OUTPUT_ACTION } from '../common/run.const.ts';
+import { editorRunAllPorts } from './run-ports.ts';
 
 /** `vscode` exists only inside the editor, so the module is replaced here by the calls `run-ports.ts` makes. */
 const editor = vi.hoisted(() => {

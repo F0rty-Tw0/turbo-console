@@ -1,7 +1,5 @@
 import { vi } from 'vitest';
 
-import { fakeRunLogTail } from './run-log-tail-fake.spec.util.ts';
-import { dependenciesOfMap } from './run-progress.spec.util.ts';
 import type { ProgressOwner } from '../../common/run-progress.type.ts';
 import type { JoinHarness, JoinParts } from '../common/run-progress-join-harness.type.ts';
 import {
@@ -11,6 +9,8 @@ import {
   JOIN_REQUEST_STUB,
   SEEN_B_STUB
 } from '../stubs/run-progress-join.stub.ts';
+import { fakeRunLogTail } from './run-log-tail-fake.spec.util.ts';
+import { dependenciesOfMap } from './run-progress.spec.util.ts';
 
 export const joinHarnessOf = (parts: JoinParts): JoinHarness => {
   const { runs, progress, join } = parts;

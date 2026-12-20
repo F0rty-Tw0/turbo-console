@@ -1,8 +1,8 @@
 import type { PackageManager } from '@turbo-console/core';
 
+import type { RunState } from '../../run/common/run.type.ts';
 import type { AffectedView } from './affected.type.ts';
 import type { ModelView } from './model-view.type.ts';
-import type { RunState } from '../../run/common/run.type.ts';
 
 export type IconSpec = {
   readonly id: string;

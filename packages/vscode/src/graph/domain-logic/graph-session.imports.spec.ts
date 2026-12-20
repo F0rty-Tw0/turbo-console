@@ -3,7 +3,6 @@ import { join } from 'node:path';
 import type { GraphHostMessage } from '@turbo-console/webview-ui';
 import { describe, expect, it, vi } from 'vitest';
 
-import { GraphSession } from './graph-session.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
@@ -14,6 +13,7 @@ import { feedsOf } from '../test/utils/graph-feeds.spec.util.ts';
 import { portsWith, postedOf } from '../test/utils/graph-session.spec.util.ts';
 import { importScanOf, scannedFileOf, sourceImportOf } from '../test/utils/import-scan.spec.util.ts';
 import { pendingScanOf, scanInputsOf } from '../test/utils/import-scans.spec.util.ts';
+import { GraphSession } from './graph-session.ts';
 
 type ShownSession = {
   readonly session: GraphSession;

@@ -1,4 +1,3 @@
-import { TaskGrid } from './task-grid.ts';
 import type { TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import { TASK_CONTROLS_ID } from '../common/graph-task.const.ts';
 import { CONTROLS_ID } from '../common/graph.const.ts';
@@ -6,6 +5,7 @@ import type { TaskControlsDeps, TaskControlsElements, TaskViewChecks } from '../
 import type { TaskGridFacts } from '../common/task-grid.type.ts';
 import { modeFocusOf } from '../utils/mode-focus.util.ts';
 import { taskDepthOf } from '../utils/task-choice.util.ts';
+import { TaskGrid } from './task-grid.ts';
 
 /**
  * The task Controls panel. It replaces the package panel while task mode is on and keeps its own open state, which the

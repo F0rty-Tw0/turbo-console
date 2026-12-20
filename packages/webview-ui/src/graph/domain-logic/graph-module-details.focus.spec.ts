@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphModuleDetails } from './graph-module-details.ts';
 import type { ModuleDetailsView } from '../common/module-details.type.ts';
 import type { ModuleDetailsRig } from '../test/common/graph-module-details.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { FILE_A_VIEW_STUB, STUB_X_VIEW_STUB } from '../test/stubs/module-details.stub.ts';
 import { firstRowOf, latestOf, moduleDetailsRigOf } from '../test/utils/graph-module-details.spec.util.ts';
 import { stubElementClass } from '../test/utils/graph-package-side.spec.util.ts';
+import { GraphModuleDetails } from './graph-module-details.ts';
 
 const EMPTY: ModuleDetailsView = { kind: 'empty' };
 

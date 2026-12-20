@@ -1,11 +1,11 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
-import { GraphTaskProbe } from './graph-task-probe.po.ts';
 import type { Position, Positions } from '../../src/bridge/common/graph-state.type.ts';
 import { drawnIdsOf } from '../test/utils/graph-atom-nodes.spec.util.ts';
 import { sortedNames } from '../test/utils/graph-package.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
+import { GraphTaskProbe } from './graph-task-probe.po.ts';
 
 const stayingOf = (positions: Positions, movable: string[]): Positions => {
   const isStaying = ([id]: [string, Position]): boolean => !movable.includes(id);

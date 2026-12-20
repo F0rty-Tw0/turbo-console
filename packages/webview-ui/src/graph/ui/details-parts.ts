@@ -1,11 +1,11 @@
-import { graphIcon } from './graph-icon.ts';
-import { iconButton } from './icon-button.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { DetailsViewBase, DetailsViewKind } from '../common/details-view.type.ts';
 import { CLOSE_DETAILS_LABEL, DEPENDS_ON_TEXT, EXPLAIN_LABEL, HIDDEN_TEXT } from '../common/details.const.ts';
 import type { KeyedPart } from '../common/details.type.ts';
 import { DETAILS_ID } from '../common/graph.const.ts';
 import { keyedPartsOf } from '../utils/keyed-text.util.ts';
+import { graphIcon } from './graph-icon.ts';
+import { iconButton } from './icon-button.ts';
 
 const closeButton = (isOverlay: boolean): HTMLButtonElement => {
   const button = iconButton('close', CLOSE_DETAILS_LABEL, CLOSE_DETAILS_LABEL);

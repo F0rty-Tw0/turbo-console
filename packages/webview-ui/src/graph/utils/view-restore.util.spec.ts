@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { restorePlanOf } from './view-restore.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { RestorePlan } from '../common/restore-plan.type.ts';
+import { restorePlanOf } from './view-restore.util.ts';
 
 const PAN: Position = { x: -10, y: 20 };
 

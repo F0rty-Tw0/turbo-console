@@ -5,13 +5,13 @@ import { PRESETS } from '@turbo-console/repo-gen';
 import { describe, expect, it } from 'vitest';
 import { object, record, string, unknown } from 'zod/mini';
 
+import { dryRunArgs } from '../../dry-run/utils/dry-run.util.ts';
 import { SKIP_INFER } from './common/turbo-args.const.ts';
 import { PACKAGE_GRAPH_QUERY } from './common/turbo-query.const.ts';
 import { daemonReport } from './test/utils/daemon-report.spec.util.ts';
 import { devTurboPath } from './test/utils/dev-turbo.spec.util.ts';
 import { fixtureHook } from './test/utils/fixture-hook.spec.util.ts';
 import { execveChildCount, logMeasurement, peakRssBytes } from './test/utils/peak-rss.spec.util.ts';
-import { dryRunArgs } from '../../dry-run/utils/dry-run.util.ts';
 
 type MeasuredCommand = {
   readonly name: string;

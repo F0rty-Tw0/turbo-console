@@ -1,4 +1,3 @@
-import { savePanelToggle } from './graph-task-panel.ts';
 import type { GraphViewToggle } from '../../bridge/common/graph-message.type.ts';
 import type { TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { UmbrellaSizers } from '../common/graph-page.type.ts';
@@ -6,6 +5,7 @@ import type { TaskLayoutDeps, TaskMemoryPort, TaskModeDeps, UmbrellaFacts } from
 import type { ControlsEdits, TaskControlsActions } from '../common/task-controls.type.ts';
 import type { TaskSelectionDeps } from '../common/task-details.type.ts';
 import { chosenAfter } from '../utils/task-check.util.ts';
+import { savePanelToggle } from './graph-task-panel.ts';
 
 type LayoutHooks = Pick<TaskLayoutDeps, 'onPlaced' | 'onDrawn'>;
 

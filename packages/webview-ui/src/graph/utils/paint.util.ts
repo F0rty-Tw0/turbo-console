@@ -1,7 +1,3 @@
-import { closureOf } from './closure.util.ts';
-import { edgeIdOf } from './edge-id.util.ts';
-import { bundlePaintOf, folderPaintOf, folderRowPaintOf } from './folder-paint.util.ts';
-import { edgeStateOf, nodeStateOf } from './highlight.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
 import type { ProbeState } from '../common/graph-probe.type.ts';
@@ -9,6 +5,10 @@ import type { Inspection, LinkInspection, TraceInspection } from '../common/insp
 import { NORMAL_FOLDER_PAINT } from '../common/paint.const.ts';
 import type { Paint } from '../common/paint.type.ts';
 import type { TraceResult } from '../common/trace.type.ts';
+import { closureOf } from './closure.util.ts';
+import { edgeIdOf } from './edge-id.util.ts';
+import { bundlePaintOf, folderPaintOf, folderRowPaintOf } from './folder-paint.util.ts';
+import { edgeStateOf, nodeStateOf } from './highlight.util.ts';
 
 /** What a paint reads of the graph on screen: every link, the walked trace, the lit path candidates and the folder scene. */
 type PaintContext = {

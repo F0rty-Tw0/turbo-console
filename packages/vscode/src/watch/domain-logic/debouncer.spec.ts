@@ -1,8 +1,8 @@
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { Debouncer } from './debouncer.ts';
 import { stateOf } from '../../roots/test/utils/promise-state.spec.util.ts';
+import { Debouncer } from './debouncer.ts';
 
 const DELAY_MS = 300;
 

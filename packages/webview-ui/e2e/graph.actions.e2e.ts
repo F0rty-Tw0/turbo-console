@@ -1,3 +1,5 @@
+import type { ProbeEdgeLine, ProbeNode } from '../src/graph/common/graph-probe.type.ts';
+import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 import type { ElementRect, ViewportPoint } from './common/playwright.type.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { DETAILS_NAMES_STUB, DETAILS_STUB } from './test/stubs/graph-details.stub.ts';
@@ -5,8 +7,6 @@ import { without } from './test/utils/graph-controls.spec.util.ts';
 import { emptySpotOf, freeSpotOf, nodeAt } from './test/utils/graph-geometry.spec.util.ts';
 import { linkInspection, packageInspection } from './test/utils/graph-inspection.spec.util.ts';
 import { lineThrough, midpointsUnderCountOf, throughNodeCountOf } from './test/utils/graph-lines.spec.util.ts';
-import type { ProbeEdgeLine, ProbeNode } from '../src/graph/common/graph-probe.type.ts';
-import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 
 const AC1 = { description: 'M4-3 AC1', type: 'requirement' };
 

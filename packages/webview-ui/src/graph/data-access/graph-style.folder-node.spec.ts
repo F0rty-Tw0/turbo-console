@@ -2,10 +2,10 @@ import cytoscape from 'cytoscape';
 import type { Core, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
 import { EXPORTING_CLASS, FOLDER_NODE_CLASS, ROW_LESS_CLASS } from '../common/graph.const.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_COLORS, CANVAS_ELEMENTS } from '../test/utils/canvas-elements.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 const LABEL = 'apps\n2 packages';
 

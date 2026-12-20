@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { shownSetOf } from './shown-set.util.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import { arrayReadsOf, depsOf, fanOf, inputOf, mixOf, taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { shownSetOf } from './shown-set.util.ts';
 
 const HIDDEN_SCRIPT = 'app#dev';
 

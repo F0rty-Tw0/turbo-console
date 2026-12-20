@@ -1,8 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { GraphCanvas } from './graph-canvas.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { Position } from '../../src/bridge/common/graph-state.type.ts';
 import { CPU_RUNS } from '../common/graph-tripwire.const.ts';
 import type { CpuSteps } from '../common/graph.type.ts';
@@ -11,6 +9,8 @@ import { isPanNear } from '../test/utils/graph-camera.spec.util.ts';
 import { medianCpuOf } from '../test/utils/graph-cpu-median.spec.util.ts';
 import { dragBy } from '../test/utils/graph-scripted-pan.spec.util.ts';
 import { recordPanCpu } from '../test/utils/graph-thread-time.spec.util.ts';
+import { GraphCanvas } from './graph-canvas.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** The pan CPU tripwires: three scripted pans from one camera, asserted on their medians. */
 export class GraphPanCpu {

@@ -1,3 +1,5 @@
+import { TASKS_MODE_LABEL } from '../src/graph/common/graph-task.const.ts';
+import { FIT_LABEL, RELAYOUT_LABEL } from '../src/graph/common/graph.const.ts';
 import type { PngBounds } from './common/graph.type.ts';
 import { test } from './graph-task.fixture.ts';
 import {
@@ -7,8 +9,6 @@ import {
   TASK_MODE_STATE_STUB
 } from './test/stubs/graph-task-mode.stub.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import { TASKS_MODE_LABEL } from '../src/graph/common/graph-task.const.ts';
-import { FIT_LABEL, RELAYOUT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const RF3 = { description: 'M4-5a RF3', type: 'requirement' };
 

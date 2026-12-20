@@ -1,5 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { CLEAR_FOCUS_LABEL, FOCUS_FOLDER_LABEL } from '../common/details.const.ts';
+import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
+import { faceOf, iconTextButtonOf } from '../test/utils/button-face.spec.util.ts';
 import {
   setButtonIcon,
   setButtonLabel,
@@ -9,9 +12,6 @@ import {
   setFocusToggle,
   setIconTextButton
 } from './button-title.ts';
-import { CLEAR_FOCUS_LABEL, FOCUS_FOLDER_LABEL } from '../common/details.const.ts';
-import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
-import { faceOf, iconTextButtonOf } from '../test/utils/button-face.spec.util.ts';
 
 const FOCUS_CASES = [
   { title: 'focused', isFocused: true, icon: 'codicon codicon-close', text: 'Clear focus' },

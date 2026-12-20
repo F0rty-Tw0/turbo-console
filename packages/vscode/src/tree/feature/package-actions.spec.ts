@@ -4,7 +4,6 @@ import type { PackageNode, TaskNode } from '@turbo-console/core';
 import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { registerPackageActions } from './package-actions.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -15,6 +14,7 @@ import { TASK_TREE_NODE_STUB, TREE_NODE_STUB } from '../test/stubs/tree-node.stu
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { selectionOnLine } from '../test/utils/text-selection.spec.util.ts';
 import { loadedWith } from '../test/utils/tree-model.spec.util.ts';
+import { registerPackageActions } from './package-actions.ts';
 
 const FOLDER: RootFolder = { root: '/ws', name: 'ws' };
 

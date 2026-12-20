@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { arrivalOf, fallbackNoticeOf, groupingOf, progressNoticeOf, switchPlanOf } from './layout-plan.util.ts';
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { LayoutNotice } from '../common/graph-layouts.type.ts';
 import type { FallbackCause } from '../common/layout.type.ts';
+import { arrivalOf, fallbackNoticeOf, groupingOf, progressNoticeOf, switchPlanOf } from './layout-plan.util.ts';
 
 type ArrivalCase = {
   readonly resultHash: string;

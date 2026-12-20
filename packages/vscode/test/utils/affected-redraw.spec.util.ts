@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 
-import { packageNodeNamed } from './tree-walk.spec.util.ts';
 import type { AffectedScene } from '../common/affected.type.ts';
+import { packageNodeNamed } from './tree-walk.spec.util.ts';
 
 const SHOW_LIST_COMMAND = 'turboConsole.showList';
 

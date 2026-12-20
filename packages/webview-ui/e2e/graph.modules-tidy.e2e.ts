@@ -1,3 +1,4 @@
+import { FIT_LABEL, TIDY_LABEL } from '../src/graph/common/graph.const.ts';
 import {
   BACK_LABEL,
   DENSE_CARD_IDS,
@@ -10,7 +11,6 @@ import {
 import { test } from './graph-modules.fixture.ts';
 import { MODULES_DENSE_STUB } from './test/stubs/graph-modules.stub.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
-import { FIT_LABEL, TIDY_LABEL } from '../src/graph/common/graph.const.ts';
 
 const TIDY = { description: '2026-12-15-modules-tidy-lines', type: 'requirement' };
 

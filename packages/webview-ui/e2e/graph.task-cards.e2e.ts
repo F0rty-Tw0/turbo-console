@@ -1,7 +1,7 @@
-import { test } from './graph-task.fixture.ts';
-import { GraphTaskCards } from './pages/graph-task-cards.po.ts';
 import type { GraphRunState } from '../src/bridge/common/graph-state.type.ts';
 import { GLYPH_CODE_POINTS } from '../src/graph/common/graph-glyph.const.ts';
+import { test } from './graph-task.fixture.ts';
+import { GraphTaskCards } from './pages/graph-task-cards.po.ts';
 
 const SIZE = { description: 'G2-5a spec F1, AC1', type: 'requirement' };
 

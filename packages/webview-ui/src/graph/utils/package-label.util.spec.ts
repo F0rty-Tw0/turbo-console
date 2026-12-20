@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { labelIn, labelledSizeOf, labelsOf, packageLabelOf, sizeTextsOf } from './package-label.util.ts';
 import type { GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
 import { lengthSizeOf } from '../test/utils/length-size.spec.util.ts';
+import { labelIn, labelledSizeOf, labelsOf, packageLabelOf, sizeTextsOf } from './package-label.util.ts';
 
 const SCOPED: GraphPackage = { name: '@org/x', bareName: 'x', path: 'packages/x', tags: [], taskCount: 0 };
 

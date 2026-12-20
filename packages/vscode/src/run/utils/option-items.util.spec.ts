@@ -1,9 +1,9 @@
 import type { TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { optionItemsOf } from './option-items.util.ts';
 import { TASK_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import type { OptionItem, RunOption } from '../common/run-options.type.ts';
+import { optionItemsOf } from './option-items.util.ts';
 
 const item = (label: string, description: string, option: RunOption): OptionItem => {
   const result: OptionItem = { label, description, option };

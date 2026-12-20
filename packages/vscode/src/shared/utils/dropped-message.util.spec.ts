@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { droppedMessageText } from './dropped-message.util.ts';
 import { DROPPED_MESSAGE_MAX, UNPRINTABLE_MESSAGE } from '../common/panel.const.ts';
+import { droppedMessageText } from './dropped-message.util.ts';
 
 describe('FEATURE: dropped message log text', () => {
   describe('GIVEN a plain object', () => {

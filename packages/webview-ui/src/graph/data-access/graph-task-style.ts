@@ -1,6 +1,5 @@
 import type { Css, NodeSingular, StylesheetJsonBlock } from 'cytoscape';
 
-import { UMBRELLA_EXPORT, UMBRELLA_NODE, umbrellaExportTextOf } from './graph-task-umbrella-style.ts';
 import type { GraphAffectedMark } from '../../bridge/common/graph-affected.type.ts';
 import { AFFECTED_MARKS, RUN_STATES } from '../../bridge/common/graph-message.const.ts';
 import type { GraphRunState } from '../../bridge/common/graph-state.type.ts';
@@ -31,6 +30,7 @@ import { DASHED_BORDER_PX, EXPORTING_CLASS, FOLDER_PADDING_PX } from '../common/
 import type { ThemeColors } from '../common/theme-colors.type.ts';
 import { affectedClassOf } from '../utils/affected-class.util.ts';
 import { glyphOf } from '../utils/glyph.util.ts';
+import { UMBRELLA_EXPORT, UMBRELLA_NODE, umbrellaExportTextOf } from './graph-task-umbrella-style.ts';
 
 /** A task node shows its task name; its id is `package#name`. */
 const TASK_NODE = { label: 'data(label)' } as const;

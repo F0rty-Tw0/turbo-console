@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { coveredMs } from './timing.spec.util.ts';
 import type { TimeRange } from '../common/launch.type.ts';
+import { coveredMs } from './timing.spec.util.ts';
 
 const WINDOW: TimeRange = { start: 100, end: 200 };
 

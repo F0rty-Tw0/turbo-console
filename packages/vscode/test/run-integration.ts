@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 
 import { runTests, runVSCodeCommand } from '@vscode/test-electron';
 
+import { VSIX_PATH } from '../scripts/common/vsix.const.ts';
 import { BACKDATE_MS, LAUNCHES, MAX_TIMING_ATTEMPTS, SUITE_ENV_KEY } from './common/launch.const.ts';
 import type { Launch, PreparedWorkspace, RunScratch, SuiteEnv } from './common/launch.type.ts';
 import { VSCODE_TEST_VERSION } from './integration.const.ts';
@@ -11,7 +12,6 @@ import { backdateTree } from './utils/backdate.spec.util.ts';
 import { shouldRelaunch } from './utils/relaunch.spec.util.ts';
 import { TURBO_PATHS, WORKSPACES } from './utils/workspace-kinds.spec.util.ts';
 import { createRunScratch, runEach, snapshotDir, userDataDirFor } from './utils/workspace.spec.util.ts';
-import { VSIX_PATH } from '../scripts/common/vsix.const.ts';
 
 const CI_BUDGET_FACTOR = 3;
 

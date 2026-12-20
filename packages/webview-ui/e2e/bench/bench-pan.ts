@@ -1,8 +1,5 @@
 import type { Browser } from '@playwright/test';
 
-import { withSession } from './bench-session.ts';
-import { NOTHING_SAVED, PAN_FRAMES, WARM_UP_FRAMES } from './common/bench.const.ts';
-import type { BenchSession, PanSample } from './common/bench.type.ts';
 import { FIT_LABEL } from '../../src/graph/common/graph.const.ts';
 import { GraphAtoms } from '../pages/graph-atoms.po.ts';
 import {
@@ -13,6 +10,9 @@ import {
 import { targetLikeState } from '../test/utils/graph-target-like.spec.util.ts';
 import { taskSavedState } from '../test/utils/graph-task-saved.spec.util.ts';
 import { p95 } from '../test/utils/stats.spec.util.ts';
+import { withSession } from './bench-session.ts';
+import { NOTHING_SAVED, PAN_FRAMES, WARM_UP_FRAMES } from './common/bench.const.ts';
+import type { BenchSession, PanSample } from './common/bench.type.ts';
 
 const pannedAfterElk = async (session: BenchSession): Promise<PanSample> => {
   const { canvas, host, probe, recorder } = session;

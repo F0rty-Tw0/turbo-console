@@ -1,5 +1,5 @@
-import { selfAndBelowOf, textsWith } from './class-elements.spec.util.ts';
 import type { ImportsDetails } from '../../common/details-view.type.ts';
+import { selfAndBelowOf, textsWith } from './class-elements.spec.util.ts';
 
 /** For each import row of `view`, the text of every `className` element inside its button. */
 export const rowTextsWith = (view: ImportsDetails, className: string): (string | null)[][] => {

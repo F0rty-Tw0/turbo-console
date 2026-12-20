@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { elkGraphOf } from './elk-graph.util.ts';
-import { groupedElkGraphOf } from './elk-grouped-graph.util.ts';
 import {
   chainEdgesOf,
   foldersOfPackages,
@@ -14,6 +12,8 @@ import {
 } from '../test/utils/elk-options.spec.util.ts';
 import { wrapperIdOf } from '../test/utils/elk-pack.spec.util.ts';
 import { childrenOf, idsOf } from '../test/utils/folder-boards.spec.util.ts';
+import { elkGraphOf } from './elk-graph.util.ts';
+import { groupedElkGraphOf } from './elk-grouped-graph.util.ts';
 
 const THOROUGHNESS = 'elk.layered.thoroughness';
 

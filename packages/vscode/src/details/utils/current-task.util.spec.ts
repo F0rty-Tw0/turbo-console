@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { currentTaskOf } from './current-task.util.ts';
 import { BUILD_TASK_STUB, DETAILS_MODEL_STUB } from '../test/stubs/details-model.stub.ts';
+import { currentTaskOf } from './current-task.util.ts';
 
 describe('FEATURE: the current node of a task', () => {
   describe('GIVEN a model that holds the package and the task', () => {

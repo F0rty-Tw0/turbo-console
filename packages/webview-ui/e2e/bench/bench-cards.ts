@@ -1,9 +1,5 @@
 import type { Browser } from '@playwright/test';
 
-import { recordNote } from './bench-record.ts';
-import { withSession } from './bench-session.ts';
-import { PAN_FRAMES, WARM_UP_FRAMES } from './common/bench.const.ts';
-import type { BenchSession } from './common/bench.type.ts';
 import { CONTROLS_LABEL, DETAILS_LABEL, FIT_LABEL } from '../../src/graph/common/graph.const.ts';
 import type { GraphOptions } from '../common/graph.type.ts';
 import { LARGE_LAYOUT_SETTLE_MS, LARGE_LAYOUT_TIMEOUT_MS } from '../common/large-layout.const.ts';
@@ -18,6 +14,10 @@ import {
   layeredTasksState
 } from '../test/utils/graph-layered-tasks.spec.util.ts';
 import { taskSavedState } from '../test/utils/graph-task-saved.spec.util.ts';
+import { recordNote } from './bench-record.ts';
+import { withSession } from './bench-session.ts';
+import { PAN_FRAMES, WARM_UP_FRAMES } from './common/bench.const.ts';
+import type { BenchSession } from './common/bench.type.ts';
 
 /** The zoom at which a card reads: below it row 2 is too small to read. */
 const READABLE_ZOOM = 0.8;

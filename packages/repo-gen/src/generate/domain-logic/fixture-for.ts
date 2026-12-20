@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 
-import { commitBaseRepo } from './fixture-generation.ts';
 import { FIXTURE_CACHE_VERSION } from '../common/fixture.const.ts';
 import type { FixtureFile, FixtureHandle, FixtureSpec } from '../common/fixture.type.ts';
 import { copyFixture, createTempDir, pathExists, privateTempDir, removeDir, renameDir } from '../data-access/fixture-files.ts';
 import { buildManifest } from '../utils/build-manifest.util.ts';
 import { fixtureKey } from '../utils/fixture-key.util.ts';
 import { planFixture, renderFixtureFiles } from '../utils/render-fixture.util.ts';
+import { commitBaseRepo } from './fixture-generation.ts';
 
 const CACHE_ROOT_NAME = 'turbo-console-fixtures';
 

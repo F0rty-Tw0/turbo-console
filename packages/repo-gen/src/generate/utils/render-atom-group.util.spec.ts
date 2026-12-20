@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { renderAtomGroup } from './render-atom-group.util.ts';
 import { ATOM_GROUP_PLAN_STUB } from '../test/stubs/fixture.stub.ts';
 import { fixturePath } from '../test/utils/fixture-path.spec.util.ts';
+import { renderAtomGroup } from './render-atom-group.util.ts';
 
 const DEFINITIONS_TURBO_JSON = 'tools/e2e-1-atoms/turbo.json';
 

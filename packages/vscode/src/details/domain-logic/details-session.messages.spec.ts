@@ -1,7 +1,6 @@
 import { TurboException } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DetailsSession } from './details-session.ts';
 import type { Coordinator } from '../../roots/common/coordinator.type.ts';
 import type { LoadFailure } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
@@ -26,6 +25,7 @@ import {
   TEST_TASK_STUB
 } from '../test/stubs/details-model.stub.ts';
 import { deferDryRuns } from '../test/utils/deferred-dry-runs.spec.util.ts';
+import { DetailsSession } from './details-session.ts';
 
 const BUILD_ROW = { kind: 'task', root: '/ws', key: 'a#build', packageName: 'a' };
 const LOAD_FAILED: LoadFailure = loadFailureOf('load', new TurboException('failed', 'turbo exited 1'));

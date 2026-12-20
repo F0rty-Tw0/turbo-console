@@ -1,8 +1,3 @@
-import { classifyPackages } from './classify-tasks.util.ts';
-import { toPackageNode } from './package-node.util.ts';
-import { dependencyResolverOf } from './phantom-dependencies.util.ts';
-import { affectedModeOf, okConfigsByDir } from './task-description.util.ts';
-import { turboTaskLookupOf } from './turbo-task.util.ts';
 import { plainLine } from '../../shared/errors/utils/plain-text.util.ts';
 import { compareText } from '../../shared/text/utils/compare-text.util.ts';
 import type { PackageGraph } from '../../shared/turbo/common/turbo.type.ts';
@@ -15,6 +10,11 @@ import type {
   PackageNode,
   WorkspaceModel
 } from '../common/workspace-model.type.ts';
+import { classifyPackages } from './classify-tasks.util.ts';
+import { toPackageNode } from './package-node.util.ts';
+import { dependencyResolverOf } from './phantom-dependencies.util.ts';
+import { affectedModeOf, okConfigsByDir } from './task-description.util.ts';
+import { turboTaskLookupOf } from './turbo-task.util.ts';
 
 type GraphEdge = PackageGraph['data']['packageGraph']['edges']['items'][number];
 

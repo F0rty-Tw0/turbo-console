@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { PredictionLoads } from './prediction-loads.ts';
 import { ROOT } from '../test/common/atom-load.const.ts';
 import { PKG_A, PKG_B } from '../test/common/prediction-load.const.ts';
 import type { PredictionHarness, PredictionState } from '../test/common/prediction-load.type.ts';
 import { dryRunAt, dryStateOf, flush } from '../test/utils/atom-load.spec.util.ts';
 import { changeOf, predictionHarness, toState } from '../test/utils/prediction-load.spec.util.ts';
 import { buildModelOf, packageNamesOf } from '../test/utils/prediction-model.spec.util.ts';
+import { PredictionLoads } from './prediction-loads.ts';
 
 type StoreAction = (store: PredictionLoads) => void;
 

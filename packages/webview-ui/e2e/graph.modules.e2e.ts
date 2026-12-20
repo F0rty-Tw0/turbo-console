@@ -1,3 +1,4 @@
+import type { GraphOpenImportMessage } from '../src/bridge/common/graph-imports.type.ts';
 import {
   BACK_LABEL,
   D9_EDGES,
@@ -14,7 +15,6 @@ import {
 import { expect, test } from './graph-modules.fixture.ts';
 import { MODULES_APP_STUB } from './test/stubs/graph-modules.stub.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
-import type { GraphOpenImportMessage } from '../src/bridge/common/graph-imports.type.ts';
 
 const MODULES = { description: '2026-11-22-package-modules-graph spec 7, 9', type: 'requirement' };
 

@@ -1,6 +1,6 @@
+import { edgeIdOf } from '../src/graph/utils/edge-id.util.ts';
 import { test } from './graph-routes.fixture.ts';
 import { BOARD_FOLDER_KEYS, boardsState, boardsTreeState } from './test/utils/graph-boards.spec.util.ts';
-import { edgeIdOf } from '../src/graph/utils/edge-id.util.ts';
 
 const BOARDS = boardsState();
 

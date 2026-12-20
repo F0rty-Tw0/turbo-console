@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
+import type { DetailsScene } from '../common/details.type.ts';
 import { openFromRow } from './details-cases.spec.util.ts';
 import { rootAt, step, waitFor } from './suite-env.spec.util.ts';
-import type { DetailsScene } from '../common/details.type.ts';
 
 /**
  * `panels.pruneRoots()` runs in `onRoots`: removing a workspace folder closes the panels of its root and no other.

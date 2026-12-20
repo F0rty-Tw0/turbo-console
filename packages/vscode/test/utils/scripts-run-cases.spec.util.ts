@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { relative } from 'node:path';
 
+import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import type { SpawnCounter } from '../common/launch.type.ts';
+import { FAIL_EXIT_CODE, FAIL_TASK_ID, OK_SCRIPT, OK_TASK_ID, SCRIPTS_PACKAGE } from '../common/scripts.const.ts';
 import { packageDirOf } from './package-edit.spec.util.ts';
 import { endedRun, startRun } from './run-wait.spec.util.ts';
 import { logPnpmVersion, watchShell } from './scripts-shell.spec.util.ts';
@@ -8,9 +11,6 @@ import { scriptNodeNamed } from './scripts-tree.spec.util.ts';
 import { log, step } from './suite-env.spec.util.ts';
 import { logExit } from './tree-polish-run.spec.util.ts';
 import { descriptionOf } from './tree-polish-tree.spec.util.ts';
-import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
-import type { SpawnCounter } from '../common/launch.type.ts';
-import { FAIL_EXIT_CODE, FAIL_TASK_ID, OK_SCRIPT, OK_TASK_ID, SCRIPTS_PACKAGE } from '../common/scripts.const.ts';
 
 /**
  * Case 3: a script that exits 0 ends `passed`; VS Code was asked for `pnpm run zz-ok` as a shell execution in the package

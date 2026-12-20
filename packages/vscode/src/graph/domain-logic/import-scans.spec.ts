@@ -4,7 +4,6 @@ import type { EdgeImportsResult, GraphState, ImportSite } from '@turbo-console/w
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { ImportScans } from './import-scans.ts';
 import type { GraphPorts } from '../common/graph.type.ts';
 import { IMPORT_ROOT } from '../test/common/import-edge.const.ts';
 import { graphPortsMock } from '../test/mocks/graph-ports.mock.ts';
@@ -12,6 +11,7 @@ import { GRAPH_STATE_STUB } from '../test/stubs/graph-model.stub.ts';
 import { graphPackageOf } from '../test/utils/graph-model.spec.util.ts';
 import { importScanOf, scannedFileOf, sourceImportOf } from '../test/utils/import-scan.spec.util.ts';
 import { importsReplyOf, pendingScanOf, postedOf, scanInputsOf, scansGateOf } from '../test/utils/import-scans.spec.util.ts';
+import { ImportScans } from './import-scans.ts';
 
 const WEB_DIR = join(IMPORT_ROOT, 'apps', 'web');
 const A_DIR = join(IMPORT_ROOT, 'packages', 'a');

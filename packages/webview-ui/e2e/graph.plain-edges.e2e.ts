@@ -1,3 +1,4 @@
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import type { PlainEdgeState } from './common/graph-folder-links.type.ts';
 import { U0_GROUPED_VIEWPORT } from './common/graph.const.ts';
 import { test as base } from './graph.fixture.ts';
@@ -7,7 +8,6 @@ import { U0_STATE_STUB } from './test/stubs/graph-u0.stub.ts';
 import { linkInspection } from './test/utils/graph-inspection.spec.util.ts';
 import { rgbOfHex } from './test/utils/graph-title-chip.spec.util.ts';
 import { GROUPED_SAVED, LIBS_UI } from './test/utils/graph-u0-routes.spec.util.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 type PlainEdgesFixtures = {
   readonly graphPlainEdges: GraphPlainEdges;

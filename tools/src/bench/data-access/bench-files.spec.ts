@@ -4,8 +4,8 @@ import { dirname, join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { findBenchFiles, importBenchFile } from './bench-files.ts';
 import { FS_SPEC_TIMEOUT_MS } from '../test/common/bench.const.ts';
+import { findBenchFiles, importBenchFile } from './bench-files.ts';
 
 const BENCH_SOURCE = "export default [{ name: 'one', fn: () => 1, gate: true }];\n";
 

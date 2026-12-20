@@ -2,8 +2,8 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition } from 'cytoscape';
 import { describe, expect, it } from 'vitest';
 
-import { labelPackages, packageWritersOf } from './graph-package-nodes.ts';
 import { lengthSizeOf } from '../test/utils/length-size.spec.util.ts';
+import { labelPackages, packageWritersOf } from './graph-package-nodes.ts';
 
 const PACKAGE_DATA = { id: '@org/x', label: '@org/x', width: 0, height: 32 };
 

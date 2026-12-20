@@ -2,13 +2,13 @@ import cytoscape from 'cytoscape';
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
+import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
+import { largeGroupedElementsOf } from '../test/utils/open-scenes.spec.util.ts';
 import { createFittedCamera } from './graph-fitted.ts';
 import { graphStyleOf } from './graph-style.ts';
 import { fitVisible, openViewportOf } from './graph-visibility.ts';
 import type * as visibility from './graph-visibility.ts';
-import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
-import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
-import { largeGroupedElementsOf } from '../test/utils/open-scenes.spec.util.ts';
 
 vi.mock('./graph-visibility.ts', async (importOriginal) => {
   const real = await importOriginal<typeof visibility>();

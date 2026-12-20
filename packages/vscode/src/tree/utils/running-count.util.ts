@@ -1,8 +1,8 @@
-import { segmentsOf } from './folder-tree.util.ts';
 import type { FolderDir } from '../common/folder-tree.type.ts';
 import type { ModelView } from '../common/model-view.type.ts';
 import type { RowContext } from '../common/tree-node.type.ts';
 import type { RowInputs, RunningCounts } from '../common/tree-row.type.ts';
+import { segmentsOf } from './folder-tree.util.ts';
 
 /** UB5a §3.3: ` · N running` after the description, `N running` alone when it is empty, and nothing at 0. */
 export const withRunningSuffix = (description: string, count: number): string => {

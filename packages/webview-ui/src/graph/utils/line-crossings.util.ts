@@ -1,5 +1,5 @@
-import { valueAt } from './typed-array.util.ts';
 import type { LeafLayout } from '../common/clear-lines.type.ts';
+import { valueAt } from './typed-array.util.ts';
 
 /** The leaf boxes of one state, grown by the margin, by leaf index. */
 type Boxes = {

@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphStateRouting } from './graph-state-routing.ts';
 import type { GraphReady } from '../../bridge/common/graph-state.type.ts';
 import type { RoutingRig } from '../test/common/state-routing.type.ts';
 import { TASK_STATE_STUB } from '../test/stubs/graph-task.stub.ts';
 import { EXIT_AT, LOADING, NEW_HASH, SINGLE, routingRigOf } from '../test/utils/state-routing.spec.util.ts';
+import { GraphStateRouting } from './graph-state-routing.ts';
 
 describe('FEATURE: GraphStateRouting', () => {
   let rig: RoutingRig;

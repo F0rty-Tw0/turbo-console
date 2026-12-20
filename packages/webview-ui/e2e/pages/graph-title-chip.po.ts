@@ -1,12 +1,12 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphWidgetsPage } from './graph-widgets.po.ts';
 import type { ProbeEdgeLine } from '../../src/graph/common/graph-probe.type.ts';
 import type { ChipSpot, Rgb } from '../common/graph-title-chip.type.ts';
 import type { ElementRect } from '../common/playwright.type.ts';
 import { readEdgeLines } from '../test/utils/graph-lines.spec.util.ts';
 import { pixelOfPng, spotUnderTextOf, textRectOf } from '../test/utils/graph-title-chip.spec.util.ts';
+import { GraphWidgetsPage } from './graph-widgets.po.ts';
 
 /** The pixel a package line leaves under a folder title's text. */
 export class GraphTitleChip {

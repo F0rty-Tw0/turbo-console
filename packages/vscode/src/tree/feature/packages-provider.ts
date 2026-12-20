@@ -1,6 +1,5 @@
 import * as vscode from 'vscode';
 
-import { toTreeItem } from './tree-item.ts';
 import type { RootChange, Roots } from '../../roots/common/coordinator.type.ts';
 import type { RunEntry } from '../../run/common/run.type.ts';
 import type { ScriptsToggleApi } from '../../shared/common/scripts-toggle.type.ts';
@@ -11,6 +10,7 @@ import { PackagesTree } from '../domain-logic/packages-tree.ts';
 import { trackRootsKey } from '../domain-logic/roots-key.ts';
 import { hasScriptsOf } from '../utils/has-scripts.util.ts';
 import { isSinglePackageWindow } from '../utils/single-package-key.util.ts';
+import { toTreeItem } from './tree-item.ts';
 
 /**
  * The Packages view's data provider: `PackagesTree` decides the nodes, their rows and what to refresh; this class turns

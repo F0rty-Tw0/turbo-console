@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/naming-convention -- VSCE_PRE_RELEASE is an environment variable name */
+ 
 import { describe, expect, it } from 'vitest';
 
 import { VSIX_PATH } from './common/vsix.const.ts';

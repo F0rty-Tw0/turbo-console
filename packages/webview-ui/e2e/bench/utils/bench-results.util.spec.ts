@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { noteAnnotation, noteOf, resultsOf, sampleAnnotation, sampleOf } from './bench-results.util.ts';
 import type { BenchSample } from '../common/bench.type.ts';
 import { BENCH_SAMPLE_STUB } from '../test/stubs/bench.stub.ts';
+import { noteAnnotation, noteOf, resultsOf, sampleAnnotation, sampleOf } from './bench-results.util.ts';
 
 const GATED: BenchSample = { ...BENCH_SAMPLE_STUB, gate: true };
 

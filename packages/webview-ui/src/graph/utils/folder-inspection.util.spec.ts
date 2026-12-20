@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { collapsedIdOf } from './folder-id.util.ts';
-import { collapsedInspectionOf, foldersToExpandOf, shownFoldersOf } from './folder-inspection.util.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
 import { NO_INSPECTION } from '../common/inspection.const.ts';
 import type { TraceResult } from '../common/trace.type.ts';
 import { BOARDS_EDGES, BOARDS_INFOS, THREE, THREE_EDGES, sceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { bundle, folderInspection, link, pick, pkg, trace } from '../test/utils/inspections.spec.util.ts';
+import { collapsedIdOf } from './folder-id.util.ts';
+import { collapsedInspectionOf, foldersToExpandOf, shownFoldersOf } from './folder-inspection.util.ts';
 
 const UI = '@acme/ui';
 

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { codiconReadyOf } from './codicon-ready.util.ts';
 import { CODICON_WAIT_MS } from '../common/graph-glyph.const.ts';
+import { codiconReadyOf } from './codicon-ready.util.ts';
 
 /** One loaded face; the wait only counts faces. */
 const FACES: unknown[] = [{}];

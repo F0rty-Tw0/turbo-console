@@ -1,7 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphTaskMode } from './graph-task-mode.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphReady, GraphTask, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ViewStateSaver } from '../common/graph-page.type.ts';
@@ -22,6 +20,8 @@ import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { TASK_CAMERA, taskModeRigOf, taskSavedOf } from '../test/utils/graph-task-mode.spec.util.ts';
 import { taskLayoutKeyOf } from '../utils/elk-task-graph.util.ts';
 import { droppedTasksText } from '../utils/task-text.util.ts';
+import { GraphTaskMode } from './graph-task-mode.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const NO_COUNTS = new Map<string, number>();
 

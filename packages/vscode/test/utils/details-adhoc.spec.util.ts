@@ -5,11 +5,11 @@ import { join } from 'node:path';
 import type { TaskCard } from '@turbo-console/webview-ui';
 import * as vscode from 'vscode';
 
+import type { DetailsScene } from '../common/details.type.ts';
 import { lastPackageState, packageStates } from './details-posted.spec.util.ts';
 import { packageDirOf, setScript, writeEdited } from './package-edit.spec.util.ts';
 import { loadsOf, step, waitFor } from './suite-env.spec.util.ts';
 import { whenLoadedAfter } from './watch-wait.spec.util.ts';
-import type { DetailsScene } from '../common/details.type.ts';
 
 /** A package.json script no turbo.json names: `turbo run` of it exits 1, so the dry run must leave it out. */
 const ADHOC = 'zz-adhoc';

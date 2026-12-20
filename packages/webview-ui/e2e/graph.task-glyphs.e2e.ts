@@ -1,5 +1,5 @@
-import { test } from './graph-task.fixture.ts';
 import { GLYPH_CODE_POINTS, PACKAGE_GLYPH } from '../src/graph/common/graph-glyph.const.ts';
+import { test } from './graph-task.fixture.ts';
 
 const D11 = { description: 'G2-1 spec D11, D5', type: 'requirement' };
 

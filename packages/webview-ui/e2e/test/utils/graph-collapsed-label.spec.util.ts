@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
-import { measuredWidthsOf } from './graph-title-measure.spec.util.ts';
 import { collapsedLabelOf } from '../../../src/graph/utils/collapsed-label.util.ts';
+import { measuredWidthsOf } from './graph-title-measure.spec.util.ts';
 
 const ELLIPSIS = '…';
 

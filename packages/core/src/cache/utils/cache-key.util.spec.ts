@@ -2,16 +2,6 @@ import { createHash } from 'node:crypto';
 
 import { describe, expect, it } from 'vitest';
 
-import {
-  cacheFileName,
-  cacheKeyOf,
-  hasChangedRootFile,
-  hasVanishedManifest,
-  hostileRootFile,
-  isEditedSince,
-  isKeyedPath,
-  keyedPathsOf
-} from './cache-key.util.ts';
 import type { GraphPackage } from '../../shared/turbo/common/turbo.type.ts';
 import { graphPackage } from '../../workspace/test/utils/graph.spec.util.ts';
 import {
@@ -22,6 +12,16 @@ import {
   UNREADABLE_DIGEST
 } from '../common/cache.const.ts';
 import type { KeyedFile } from '../common/cache.type.ts';
+import {
+  cacheFileName,
+  cacheKeyOf,
+  hasChangedRootFile,
+  hasVanishedManifest,
+  hostileRootFile,
+  isEditedSince,
+  isKeyedPath,
+  keyedPathsOf
+} from './cache-key.util.ts';
 
 const VERSION = '2.11.7';
 

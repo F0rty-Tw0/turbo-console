@@ -3,8 +3,8 @@ import type { ManifestContext, ManifestEntry, ManifestField } from '@turbo-conso
 import { parseTree } from 'jsonc-parser';
 import type { Node } from 'jsonc-parser';
 
-import { cutEntryText } from './entry-text.util.ts';
 import { lineAt, linesOf } from '../../shared/utils/text-line.util.ts';
+import { cutEntryText } from './entry-text.util.ts';
 
 type ManifestQuery = {
   readonly root: Node;

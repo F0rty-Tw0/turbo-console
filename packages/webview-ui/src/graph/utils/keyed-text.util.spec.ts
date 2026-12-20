@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { keyedPartsOf } from './keyed-text.util.ts';
 import type { KeyedPart } from '../common/details.type.ts';
+import { keyedPartsOf } from './keyed-text.util.ts';
 
 const plainOf = (text: string): KeyedPart => {
   const part: KeyedPart = { text, isKey: false };

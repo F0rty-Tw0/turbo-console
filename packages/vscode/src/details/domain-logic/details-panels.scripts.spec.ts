@@ -1,8 +1,6 @@
 import type { HostMessage, StateMessage } from '@turbo-console/webview-ui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DetailsPanels } from './details-panels.ts';
-import { DetailsSession } from './details-session.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
@@ -13,6 +11,8 @@ import type { PanelKey } from '../common/details.type.ts';
 import type { HostFakes } from '../test/common/panel-fakes.type.ts';
 import { hostMock } from '../test/mocks/panel-host.mock.ts';
 import { ADHOC_TASK_STUB, A_PACKAGE_STUB, DETAILS_LOADED_STUB, DETAILS_MODEL_STUB } from '../test/stubs/details-model.stub.ts';
+import { DetailsPanels } from './details-panels.ts';
+import { DetailsSession } from './details-session.ts';
 
 const WS_A: PanelKey = { root: '/ws', packageName: 'a' };
 const WS_WEB: PanelKey = { root: '/ws', packageName: 'web' };

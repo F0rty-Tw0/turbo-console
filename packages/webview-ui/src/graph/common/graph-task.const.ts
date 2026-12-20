@@ -1,8 +1,8 @@
+import type { GraphAffectedMark } from '../../bridge/common/graph-affected.type.ts';
+import type { GraphRunState } from '../../bridge/common/graph-state.type.ts';
 import type { RunStateIconId } from './graph-icon.type.ts';
 import type { TaskAffectedMarks, TaskPredictions } from './task-canvas.type.ts';
 import type { TaskOwners } from './task-details.type.ts';
-import type { GraphAffectedMark } from '../../bridge/common/graph-affected.type.ts';
-import type { GraphRunState } from '../../bridge/common/graph-state.type.ts';
 
 /** The most tasks task mode draws before it cuts dependent and dependency hops. */
 export const TASK_CAP = 300;

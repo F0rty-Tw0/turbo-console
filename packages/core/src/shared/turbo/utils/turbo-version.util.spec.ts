@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { isSupportedTurboVersion } from './turbo-version.util.ts';
 import { SUPPORTED_TURBO_RANGE } from '../common/turbo-version.const.ts';
 import type { TurboVersionRange } from '../common/turbo.type.ts';
+import { isSupportedTurboVersion } from './turbo-version.util.ts';
 
 describe('FEATURE: supported turbo version check', () => {
   describe('GIVEN the supported range 2.11.7 up to 2.12.0', () => {

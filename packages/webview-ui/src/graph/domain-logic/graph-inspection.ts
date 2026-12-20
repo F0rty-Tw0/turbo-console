@@ -1,10 +1,3 @@
-import { GraphDetails } from './graph-details.ts';
-import { detailsDepsOf, folderActionsOf, postOpenDetails, wireInspectionKeys } from './graph-inspection-details.ts';
-import { GraphInspectionFolders } from './graph-inspection-folders.ts';
-import { keepClearInspection } from './graph-keep-clear.ts';
-import { InspectionCanvas } from './inspection-canvas.ts';
-import { scheduleSave } from './inspection-save.ts';
-import { recheckedOf, restoredOf, showInspectionBar, shownPartsOf } from './inspection-shown.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { FolderActions } from '../common/folder-actions.type.ts';
 import type { LookupReply } from '../common/graph-details.type.ts';
@@ -13,6 +6,13 @@ import { NO_INSPECTION } from '../common/inspection.const.ts';
 import type { Inspection, InspectionInput } from '../common/inspection.type.ts';
 import { focusInputOf, inputPlanOf, sameHashPlanOf } from '../utils/inspection-flow.util.ts';
 import { selectedOf } from '../utils/inspection-parts.util.ts';
+import { GraphDetails } from './graph-details.ts';
+import { detailsDepsOf, folderActionsOf, postOpenDetails, wireInspectionKeys } from './graph-inspection-details.ts';
+import { GraphInspectionFolders } from './graph-inspection-folders.ts';
+import { keepClearInspection } from './graph-keep-clear.ts';
+import { InspectionCanvas } from './inspection-canvas.ts';
+import { scheduleSave } from './inspection-save.ts';
+import { recheckedOf, restoredOf, showInspectionBar, shownPartsOf } from './inspection-shown.ts';
 
 /**
  * The live inspection and everything that shows it: the details panel, the canvas, the status line and

@@ -1,6 +1,6 @@
-import { isRgba, rgbaOf } from './colour-parse.util.ts';
 import { FALLBACK_COLORS } from '../common/graph.const.ts';
 import type { Rgba } from '../common/theme-colors.type.ts';
+import { isRgba, rgbaOf } from './colour-parse.util.ts';
 
 /** The 3:1 WCAG floor for non-text contrast, with a margin for anti-aliasing and rounding. */
 const DIMMED_MIN_RATIO = 3.3;

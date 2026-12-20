@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphFolders } from './graph-folders.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
 import type { FoldersRig } from '../test/common/graph-folders.type.ts';
 import { foldersRigMock } from '../test/mocks/graph-folders.mock.ts';
+import { GraphFolders } from './graph-folders.ts';
 
 type LabelOf = (folder: string) => string;
 

@@ -1,7 +1,7 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 
-import { isVisibleTask } from './task-filter.util.ts';
 import type { PredictionBatch } from '../common/prediction.type.ts';
+import { isVisibleTask } from './task-filter.util.ts';
 
 type PackageTasks = { readonly name: string; readonly tasks: TaskNode[] };
 

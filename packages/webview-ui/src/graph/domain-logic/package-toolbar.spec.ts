@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PackageToolbar } from './package-toolbar.ts';
 import { CLEAR_FOCUS_LABEL } from '../common/details.const.ts';
 import type { PackageToolbarDeps } from '../common/graph-widgets.type.ts';
 import { FOCUS_PACKAGE_TITLE } from '../common/graph.const.ts';
@@ -9,6 +8,7 @@ import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { widgetRowViewsMock } from '../test/mocks/widget-row-views.mock.ts';
 import { pressKey } from '../test/utils/key-events.spec.util.ts';
 import { rectOf } from '../test/utils/rect.spec.util.ts';
+import { PackageToolbar } from './package-toolbar.ts';
 
 type ToolbarRig = {
   readonly toolbar: PackageToolbar;

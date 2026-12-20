@@ -1,8 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
-import { PageClock } from './page-clock.po.ts';
 import { FLOW_CLASS } from '../../src/graph/common/flow.const.ts';
 import type { ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
 import { FALLBACK_COLORS, GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
@@ -12,6 +10,8 @@ import { readRect } from '../test/utils/element-rect.spec.util.ts';
 import { readEdgeColours, readFlowInk } from '../test/utils/graph-flow-ink.spec.util.ts';
 import { edgeSampleOf } from '../test/utils/graph-flow-samples.spec.util.ts';
 import { emptySpotOn, lineOf, readEdgeLines } from '../test/utils/graph-lines.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
+import { PageClock } from './page-clock.po.ts';
 
 const FRAME_MS = 16;
 

@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { focusingModeSwitchesOf, packageActionsOf } from './package-actions.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { packageActionsDepsMock, packageActionsMock, packageInspectionActionsMock } from '../test/mocks/widget-menu.mock.ts';
 import { callCountOf } from '../test/utils/widget-menu.spec.util.ts';
+import { focusingModeSwitchesOf, packageActionsOf } from './package-actions.ts';
 
 describe('FEATURE: package actions', () => {
   describe('GIVEN web is the focused package', () => {

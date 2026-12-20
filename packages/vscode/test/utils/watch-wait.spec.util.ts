@@ -1,7 +1,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
 
-import { loadsOf, log, waitFor } from './suite-env.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import { loadsOf, log, waitFor } from './suite-env.spec.util.ts';
 
 /** Long enough for VS Code's file watcher to report a write, so a `whenIdle` after it sees the debounce. */
 const EVENT_WINDOW_MS = 1000;

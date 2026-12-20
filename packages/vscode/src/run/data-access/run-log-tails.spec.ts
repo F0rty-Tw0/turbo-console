@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RunLogTails } from './run-log-tails.ts';
 import { flush } from '../../tree/test/utils/atom-load.spec.util.ts';
 import { RUN_LOG_CHANGE_WINDOW_MS, RUN_LOG_POLL_MS } from '../common/run-log-tail.const.ts';
 import type { RunLogPorts } from '../common/run-log-tail.type.ts';
@@ -12,6 +11,7 @@ import { endChangeWindow, fakeChangeWindows } from '../test/utils/run-log-change
 import { logPathOf, tailsHarnessOf } from '../test/utils/run-log-tails.spec.util.ts';
 import { runLogDirOf } from '../utils/run-log-dir.util.ts';
 import { runLogWatchErrorText } from '../utils/run-text.util.ts';
+import { RunLogTails } from './run-log-tails.ts';
 
 const tailsOf = (ports: RunLogPorts): RunLogTails => new RunLogTails(ports);
 

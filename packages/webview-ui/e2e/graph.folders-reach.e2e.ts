@@ -1,3 +1,6 @@
+import type { Position } from '../src/bridge/common/graph-state.type.ts';
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 import { OVERLAY_WIDTH_PX } from './common/graph.const.ts';
 import type { GraphOptions } from './common/graph.type.ts';
 import { test } from './graph.fixture.ts';
@@ -5,9 +8,6 @@ import { threeFoldersState } from './test/utils/graph-boards-roots.spec.util.ts'
 import { placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { packageInspection, traceInspection } from './test/utils/graph-inspection.spec.util.ts';
 import { savedWith } from './test/utils/graph-saved-state.spec.util.ts';
-import type { Position } from '../src/bridge/common/graph-state.type.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 
 const C6 = { description: 'M4-4 C6', type: 'requirement' };
 

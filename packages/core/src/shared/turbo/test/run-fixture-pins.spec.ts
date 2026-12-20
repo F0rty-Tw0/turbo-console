@@ -2,9 +2,9 @@ import { FIXTURE_PACKAGE_MANAGER, PNPM_ENV_LOCKFILE } from '@turbo-console/repo-
 import type { FixtureFile } from '@turbo-console/repo-gen';
 import { describe, expect, it } from 'vitest';
 
-import { SINGLE_PACKAGE_FILES_STUB } from './stubs/single-package-files.stub.ts';
 import { FORCE_FIXTURE_FILES_STUB } from '../../../run-summary/test/stubs/force-fixture.stub.ts';
 import { PERSISTENT_ROOT_FILES } from '../../../workspace/test/utils/persistent-fixture.spec.util.ts';
+import { SINGLE_PACKAGE_FILES_STUB } from './stubs/single-package-files.stub.ts';
 
 const contentOf = (files: FixtureFile[], path: string): string => files.find((file) => file.path === path)?.content ?? '';
 

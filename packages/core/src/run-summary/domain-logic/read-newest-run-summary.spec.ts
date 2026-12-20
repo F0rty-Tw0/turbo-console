@@ -5,10 +5,10 @@ import { join } from 'node:path';
 
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { readNewestRunSummary } from './read-newest-run-summary.ts';
 import { TurboException } from '../../shared/errors/common/turbo.exception.ts';
 import { MAX_SUMMARY_TRIES, SUMMARY_MTIME_SLACK_MS } from '../common/run-summary.const.ts';
 import { newRunsRoot, runsDirOf, summaryText, writeRun } from '../test/utils/run-summary.spec.util.ts';
+import { readNewestRunSummary } from './read-newest-run-summary.ts';
 
 /** chmod has no effect on Windows, and root reads any directory. */
 const CAN_DENY_READ = process.platform !== 'win32' && process.getuid?.() !== 0;

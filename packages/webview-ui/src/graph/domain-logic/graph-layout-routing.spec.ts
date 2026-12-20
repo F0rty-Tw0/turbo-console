@@ -1,8 +1,8 @@
 import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { layoutRoutingOf } from './graph-layout-routing.ts';
 import type { LayoutRouting } from '../common/toolbar-actions.type.ts';
+import { layoutRoutingOf } from './graph-layout-routing.ts';
 
 /** The modes a click finds on screen. */
 type ActiveModes = {

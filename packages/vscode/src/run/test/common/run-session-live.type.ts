@@ -1,9 +1,9 @@
 import type { Mock, MockInstance } from 'vitest';
 
-import type { FakeLogFs } from './run-log-fs.type.ts';
 import type { RunLogPorts, RunLogs } from '../../common/run-log-tail.type.ts';
 import type { ProgressChanges, ProgressRecord, ProgressRuns } from '../../common/run-progress.type.ts';
 import type { RunControl, RunPorts } from '../../common/run.type.ts';
+import type { FakeLogFs } from './run-log-fs.type.ts';
 
 type ProgressReads = {
   readonly recordsOf: (root: string, taskId: string) => ProgressRecord[];

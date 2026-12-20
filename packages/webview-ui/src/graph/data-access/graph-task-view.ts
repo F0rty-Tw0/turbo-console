@@ -1,11 +1,5 @@
 import type { Core, ElementDefinition } from 'cytoscape';
 
-import { setCountLabels, taskClassesOf } from './graph-atom-view.ts';
-import { centresOf, moveNodes, positionOf } from './graph-place.ts';
-import { boxesOf } from './graph-task-boxes.ts';
-import { applyBoxFrames, refitBoxFrames } from './graph-task-frames.ts';
-import { markAffected, markClocks, markPredictions, markRuns, taskNodes } from './graph-task-marks.ts';
-import { paintTasks } from './graph-task-paint.ts';
 import type { GraphAtomCounts } from '../../bridge/common/graph-atoms-message.type.ts';
 import type { GraphEdge, GraphTask, Positions } from '../../bridge/common/graph-state.type.ts';
 import { atomCountsText } from '../../bridge/utils/atom-counts-text.util.ts';
@@ -15,6 +9,12 @@ import type { TaskRuns } from '../common/task-details.type.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
 import { taskEdgesOf } from '../utils/elk-task-graph.util.ts';
 import { parentIdOf } from '../utils/task-compound.util.ts';
+import { setCountLabels, taskClassesOf } from './graph-atom-view.ts';
+import { centresOf, moveNodes, positionOf } from './graph-place.ts';
+import { boxesOf } from './graph-task-boxes.ts';
+import { applyBoxFrames, refitBoxFrames } from './graph-task-frames.ts';
+import { markAffected, markClocks, markPredictions, markRuns, taskNodes } from './graph-task-marks.ts';
+import { paintTasks } from './graph-task-paint.ts';
 
 /** An umbrella's counts text as node data; a task with no counts adds none. */
 const countsDataOf = (counts: GraphAtomCounts | undefined): Record<string, string> => {

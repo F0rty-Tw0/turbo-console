@@ -1,7 +1,7 @@
-import { endOf } from './module-end.util.ts';
 import { SCAN_AGAIN_TITLE } from '../common/details-imports.const.ts';
 import { MODULE_NO_FOCUS_TEXT } from '../common/graph-module.const.ts';
 import type { ModuleLeaf } from '../common/module-scene.type.ts';
+import { endOf } from './module-end.util.ts';
 
 /** `count` is `null` while no found list with sites is known. */
 export const sitesHeadingOf = (heading: string, count: number | null): string => {

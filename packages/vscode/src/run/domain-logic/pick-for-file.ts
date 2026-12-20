@@ -1,6 +1,5 @@
 import type { PackageNode } from '@turbo-console/core';
 
-import { runNamed } from './pick-and-run.ts';
 import type { RootState, Roots } from '../../roots/common/coordinator.type.ts';
 import { LABEL_MAX } from '../../shared/common/text.const.ts';
 import { cleanText } from '../../shared/utils/clean-text.util.ts';
@@ -12,6 +11,7 @@ import type { FileLookupPorts, FilePackage, FileTasks, NamedTask, PickerPorts, T
 import { packageForManifest, relativePathOf } from '../utils/package-lookup.util.ts';
 import { taskItemsOf } from '../utils/picker-items.util.ts';
 import { emptyTasksText } from '../utils/picker-text.util.ts';
+import { runNamed } from './pick-and-run.ts';
 
 const refused = (ports: FileLookupPorts, text: string): null => {
   ports.info(text);

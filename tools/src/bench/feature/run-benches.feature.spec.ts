@@ -4,8 +4,8 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { runBenchesCli } from './run-benches.feature.ts';
 import { FS_SPEC_TIMEOUT_MS } from '../test/common/bench.const.ts';
+import { runBenchesCli } from './run-benches.feature.ts';
 
 const writeBench = async (packageDir: string, source: string): Promise<void> => {
   const testDir = join(packageDir, 'src', 'test');

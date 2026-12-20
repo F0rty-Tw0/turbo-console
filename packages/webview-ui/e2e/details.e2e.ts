@@ -1,3 +1,6 @@
+import type { WebviewMessage } from '../src/bridge/common/details-message.type.ts';
+import type { PackageDetails, RunView, TaskCard } from '../src/bridge/common/details-state.type.ts';
+import { RUN_SWAP_HOLD_MS } from '../src/details/common/run-view.const.ts';
 import { expect, test } from './details.fixture.ts';
 import { CONTINUOUS_CHIP, FULL_TERMS, RUNNING_ICON_COLOR } from './test/common/details.const.ts';
 import {
@@ -10,9 +13,6 @@ import {
   TASK_CARD_STUB
 } from './test/stubs/details-state.stub.ts';
 import { packageWithTasks, taskNames } from './test/utils/details-state.spec.util.ts';
-import type { WebviewMessage } from '../src/bridge/common/details-message.type.ts';
-import type { PackageDetails, RunView, TaskCard } from '../src/bridge/common/details-state.type.ts';
-import { RUN_SWAP_HOLD_MS } from '../src/details/common/run-view.const.ts';
 
 const AC1 = { description: 'AC1', type: 'requirement' };
 const AC4 = { description: 'AC4', type: 'requirement' };

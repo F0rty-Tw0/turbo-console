@@ -1,10 +1,10 @@
-import type { DrawnGraph, GraphView, NodeSizer } from './graph-page.type.ts';
-import type { LayoutEngine } from './graph-probe.type.ts';
-import type { FallbackCause, LayoutRunner } from './layout.type.ts';
 import type { Bridge } from '../../bridge/common/bridge.type.ts';
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { Positions, Routes } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
+import type { DrawnGraph, GraphView, NodeSizer } from './graph-page.type.ts';
+import type { LayoutEngine } from './graph-probe.type.ts';
+import type { FallbackCause, LayoutRunner } from './layout.type.ts';
 
 type NoNotice = {
   readonly kind: 'none';

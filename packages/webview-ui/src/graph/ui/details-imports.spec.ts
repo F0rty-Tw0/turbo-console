@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { importsStatusView, importsView } from './details-imports.ts';
 import type { ImportSite } from '../../bridge/common/graph-imports.type.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { ImportsViewModel } from '../common/details-imports.type.ts';
@@ -12,6 +11,7 @@ import { childrenOf, textOf, textsWith, withClass, withClassIn } from '../test/u
 import { foundOf, noneOf, sitesOf } from '../test/utils/import-sites.spec.util.ts';
 import { blockOrderOf, rowTextsWith, statusAndLinesOf } from '../test/utils/imports-view.spec.util.ts';
 import { importsModelOf } from '../utils/imports-model.util.ts';
+import { importsStatusView, importsView } from './details-imports.ts';
 
 type Built = {
   readonly model: ImportsViewModel;

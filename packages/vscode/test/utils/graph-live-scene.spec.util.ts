@@ -3,6 +3,9 @@ import { dirname, join } from 'node:path';
 
 import type { GraphRunState, GraphRunsMessage } from '@turbo-console/webview-ui';
 
+import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
+import type { GraphLiveScene, GraphScene } from '../common/graph.type.ts';
+import type { ShownTask } from '../common/launch.type.ts';
 import { buildPair } from './build-pair.spec.util.ts';
 import { postedRuns, postedRunsAfter } from './graph-posted.spec.util.ts';
 import { packageDirOf, setScript, writeEdited } from './package-edit.spec.util.ts';
@@ -10,9 +13,6 @@ import { GO_FILES, goScriptOf } from './run-live-case.spec.util.ts';
 import { startGraphRun, taskNodeNamed } from './run-wait.spec.util.ts';
 import { log, waitFor } from './suite-env.spec.util.ts';
 import { whenQuiet } from './watch-wait.spec.util.ts';
-import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
-import type { GraphLiveScene, GraphScene } from '../common/graph.type.ts';
-import type { ShownTask } from '../common/launch.type.ts';
 
 const BUILD_TASK = 'build';
 

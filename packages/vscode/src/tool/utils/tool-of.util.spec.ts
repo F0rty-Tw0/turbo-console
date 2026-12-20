@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { resolveTool, toolIconIdOf } from './tool-of.util.ts';
 import { TOOLS } from '../common/tool.const.ts';
 import type { PackageScripts, ToolMatch } from '../common/tool.type.ts';
 import { NO_SCRIPTS_STUB } from '../test/stubs/package-scripts.stub.ts';
 import { seededNext } from '../test/utils/seeded-next.spec.util.ts';
+import { resolveTool, toolIconIdOf } from './tool-of.util.ts';
 
 const idOf = (command: string | null): string | null => resolveTool(command, NO_SCRIPTS_STUB)?.tool.id ?? null;
 

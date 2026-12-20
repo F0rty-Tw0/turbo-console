@@ -1,10 +1,3 @@
-import { canShowRow, excludeRow, focusRow, showRow } from './graph-controls-rows.ts';
-import { GraphControls } from './graph-controls.ts';
-import { filteringFactsOf } from './graph-filtering-facts.ts';
-import { inspectionFoldersOf, widgetsOf } from './graph-filtering-hooks.ts';
-import { GraphFolders } from './graph-folders.ts';
-import { GraphInspection } from './graph-inspection.ts';
-import { setFitAndExportDisabled } from './graph-page-states.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { GraphControlsDeps, GraphFilteringDeps, WidgetHostDeps } from '../common/graph-controls.type.ts';
 import type { GraphFoldersDeps } from '../common/graph-folders.type.ts';
@@ -17,6 +10,13 @@ import type { AnchorBox } from '../common/keep-clear.type.ts';
 import { focusNameOf } from '../utils/controls-rules.util.ts';
 import { folderKeysOf } from '../utils/folder-group.util.ts';
 import { freshViewStateOf } from '../utils/fresh-view-state.util.ts';
+import { canShowRow, excludeRow, focusRow, showRow } from './graph-controls-rows.ts';
+import { GraphControls } from './graph-controls.ts';
+import { filteringFactsOf } from './graph-filtering-facts.ts';
+import { inspectionFoldersOf, widgetsOf } from './graph-filtering-hooks.ts';
+import { GraphFolders } from './graph-folders.ts';
+import { GraphInspection } from './graph-inspection.ts';
+import { setFitAndExportDisabled } from './graph-page-states.ts';
 
 /**
  * The controls panel, the inspection it drives, the collapsed folders and the widget layer over them; the only place

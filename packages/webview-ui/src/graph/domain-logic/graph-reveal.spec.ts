@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PackageReveal } from './graph-reveal.ts';
 import type { GraphPackage, Position } from '../../bridge/common/graph-state.type.ts';
 import type { GraphFilters } from '../common/graph-filters.type.ts';
 import type { DrawnGraph, Viewport } from '../common/graph-page.type.ts';
@@ -8,6 +7,7 @@ import type { RevealDepsMock } from '../test/common/graph-reveal.type.ts';
 import { revealDepsMock } from '../test/mocks/graph-reveal.mock.ts';
 import { stubPackageSideGlobals } from '../test/utils/graph-package-side.spec.util.ts';
 import { labelsOf } from '../utils/package-label.util.ts';
+import { PackageReveal } from './graph-reveal.ts';
 
 const WEB_INFO: GraphPackage = { name: 'web', bareName: 'web', path: 'apps/web', tags: [], taskCount: 0 };
 

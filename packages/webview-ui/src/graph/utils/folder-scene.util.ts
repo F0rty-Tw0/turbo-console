@@ -1,7 +1,7 @@
-import { folderOf } from './folder-group.util.ts';
-import { folderLinksOf } from './folder-links.util.ts';
 import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
+import { folderOf } from './folder-group.util.ts';
+import { folderLinksOf } from './folder-links.util.ts';
 
 /** The sets a scene is built over: the folders asked to collapse, known to the graph or not, the visible packages and the ghosts. */
 type FolderSceneSets = {

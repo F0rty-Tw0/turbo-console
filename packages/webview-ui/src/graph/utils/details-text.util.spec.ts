@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ManifestEntry } from '../../bridge/common/graph-message.type.ts';
+import type { CandidateKey } from '../common/details.type.ts';
+import type { TraceDirection } from '../common/trace.type.ts';
+import { MANIFEST_ENTRY_STUB } from '../test/stubs/manifest-entry.stub.ts';
 import {
   candidateTitleOf,
   dependenciesTitleOf,
@@ -23,10 +27,6 @@ import {
   traceSummaryOf,
   unreadableTextOf
 } from './details-text.util.ts';
-import type { ManifestEntry } from '../../bridge/common/graph-message.type.ts';
-import type { CandidateKey } from '../common/details.type.ts';
-import type { TraceDirection } from '../common/trace.type.ts';
-import { MANIFEST_ENTRY_STUB } from '../test/stubs/manifest-entry.stub.ts';
 
 const ENTRY: ManifestEntry = { ...MANIFEST_ENTRY_STUB, field: 'devDependencies' };
 

@@ -4,14 +4,6 @@ import { join } from 'node:path';
 
 import * as vscode from 'vscode';
 
-import { packageDirOf } from './package-edit.spec.util.ts';
-import { runScriptWithText, runWithPicks, runWithText } from './run-options-drive.spec.util.ts';
-import { endedRun, startRun, taskNodeNamed } from './run-wait.spec.util.ts';
-import { watchShell } from './scripts-shell.spec.util.ts';
-import { scriptNodeNamed } from './scripts-tree.spec.util.ts';
-import { step } from './suite-env.spec.util.ts';
-import { watchStartedArgs } from './tree-polish-cache.spec.util.ts';
-import { tooltipLinesOf } from './tree-polish-tree.spec.util.ts';
 import type { RunEntry } from '../../src/run/common/run.type.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
@@ -25,6 +17,14 @@ import {
   PICK_ROW,
   SCRIPT_ARGS
 } from '../common/run-options.const.ts';
+import { packageDirOf } from './package-edit.spec.util.ts';
+import { runScriptWithText, runWithPicks, runWithText } from './run-options-drive.spec.util.ts';
+import { endedRun, startRun, taskNodeNamed } from './run-wait.spec.util.ts';
+import { watchShell } from './scripts-shell.spec.util.ts';
+import { scriptNodeNamed } from './scripts-tree.spec.util.ts';
+import { step } from './suite-env.spec.util.ts';
+import { watchStartedArgs } from './tree-polish-cache.spec.util.ts';
+import { tooltipLinesOf } from './tree-polish-tree.spec.util.ts';
 
 type StartedRun = { readonly args: string[]; readonly starts: number; readonly ended: RunEntry };
 

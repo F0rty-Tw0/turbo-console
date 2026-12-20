@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { renderRootFiles } from './render-root-files.util.ts';
-import { renderTurboJson } from './render-turbo-json.util.ts';
 import type { FixturePlan, FixtureSpec, PackagePlan } from '../common/fixture.type.ts';
 import { ATOM_GROUP_PLAN_STUB, FIXTURE_SPEC_STUB, PACKAGE_PLAN_STUB } from '../test/stubs/fixture.stub.ts';
+import { renderRootFiles } from './render-root-files.util.ts';
+import { renderTurboJson } from './render-turbo-json.util.ts';
 
 describe('FEATURE: root file rendering', () => {
   describe('GIVEN a plan with the hub and one regular package that depends on it, and no atom groups', () => {

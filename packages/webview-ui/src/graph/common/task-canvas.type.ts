@@ -1,13 +1,13 @@
+import type { GraphAffectedMark } from '../../bridge/common/graph-affected.type.ts';
+import type { GraphAtomCounts, GraphAtomOutcome } from '../../bridge/common/graph-atoms-message.type.ts';
+import type { GraphPrediction } from '../../bridge/common/graph-message.type.ts';
+import type { GraphTask, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { AtomChipBox } from './atom-chips.type.ts';
 import type { AtomDrawSpec } from './atom-layout.type.ts';
 import type { TaskNaming } from './graph-task.type.ts';
 import type { BoxFrames } from './layout.type.ts';
 import type { NodeSize } from './node-size.type.ts';
 import type { TaskRuns } from './task-details.type.ts';
-import type { GraphAffectedMark } from '../../bridge/common/graph-affected.type.ts';
-import type { GraphAtomCounts, GraphAtomOutcome } from '../../bridge/common/graph-atoms-message.type.ts';
-import type { GraphPrediction } from '../../bridge/common/graph-message.type.ts';
-import type { GraphTask, Positions } from '../../bridge/common/graph-state.type.ts';
 
 /** The cache prediction word of each predicted task, by task id; a task not named has none. */
 export type TaskPredictions = Readonly<Record<string, GraphPrediction>>;

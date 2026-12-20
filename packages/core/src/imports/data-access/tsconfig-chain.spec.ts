@@ -5,11 +5,11 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { readTsconfigPaths } from './tsconfig-chain.ts';
 import type { OpenArgs } from '../../shared/fs/test/common/open-args.type.ts';
 import type { TsconfigPaths } from '../common/import-scan.type.ts';
 import { writeImportTree } from '../test/utils/import-tree.spec.util.ts';
 import { openedNamesOf } from '../test/utils/opened-names.spec.util.ts';
+import { readTsconfigPaths } from './tsconfig-chain.ts';
 
 const reads = vi.hoisted(() => {
   const opened: string[] = [];

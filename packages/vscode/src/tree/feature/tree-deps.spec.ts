@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type * as vscode from 'vscode';
 
-import { contextOf, treeDepsOf } from './tree-deps.ts';
 import type { Timings } from '../../shared/common/api.type.ts';
 import { scriptsToggleMock } from '../../shared/test/mocks/scripts-toggle.mock.ts';
 import type { SharedLoads } from '../common/shared-loads.type.ts';
@@ -11,6 +10,7 @@ import { SHARED_AFFECTED_STUB } from '../test/stubs/shared-affected.stub.ts';
 import { SHARED_ATOMS_STUB } from '../test/stubs/shared-atoms.stub.ts';
 import { SHARED_PREDICTION_STUB } from '../test/stubs/shared-prediction.stub.ts';
 import { TIMINGS_STUB } from '../test/stubs/timings.stub.ts';
+import { contextOf, treeDepsOf } from './tree-deps.ts';
 
 /** The `executeCommand` the hoisted `vscode` mock hands out, so a case reads what the context-key sends asked for. */
 const executeCommand = vi.hoisted(() => vi.fn(async (): Promise<void> => Promise.resolve()));

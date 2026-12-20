@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildToolbar } from './toolbar-elements.ts';
 import {
   MODE_LABEL,
   PACKAGES_MODE_LABEL,
@@ -24,6 +23,7 @@ import {
 } from '../common/graph.const.ts';
 import { LEGEND_TITLE } from '../common/legend.const.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
+import { buildToolbar } from './toolbar-elements.ts';
 
 describe('FEATURE: buildToolbar', () => {
   let elements: ToolbarElements;

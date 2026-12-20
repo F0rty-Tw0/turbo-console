@@ -2,8 +2,8 @@ import { getEventListeners } from 'node:events';
 
 import { describe, expect, it } from 'vitest';
 
-import { LoadSlots } from './load-slots.ts';
 import { stateOf } from '../test/utils/promise-state.spec.util.ts';
+import { LoadSlots } from './load-slots.ts';
 
 const LIVE = new AbortController().signal;
 

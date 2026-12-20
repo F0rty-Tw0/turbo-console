@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { qualifyingIdsOf, viewKeyOf } from './view-key.util.ts';
 import { WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { SCRIPT_PACKAGE } from '../test/utils/tree-refresher.spec.util.ts';
+import { qualifyingIdsOf, viewKeyOf } from './view-key.util.ts';
 
 const live = (...ids: string[]): ReadonlySet<string> => new Set(ids);
 

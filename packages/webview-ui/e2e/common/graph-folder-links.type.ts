@@ -1,5 +1,5 @@
-import type { ElementRect, ViewportPoint } from './playwright.type.ts';
 import type { ProbeEdgeLine, ProbeFolder, ProbeFolderLink, ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
+import type { ElementRect, ViewportPoint } from './playwright.type.ts';
 
 /** One probe read of the folder links, their lines, the folders they end on and the nodes they must clear. */
 export type LinkRead = {

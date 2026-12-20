@@ -1,6 +1,5 @@
 import { vi } from 'vitest';
 
-import { taskOf } from './shown-set.spec.util.ts';
 import type { GraphAtomCounts, GraphAtomGroupState } from '../../../bridge/common/graph-atoms-message.type.ts';
 import type { GraphAtomGroup, GraphTask, Position, Positions } from '../../../bridge/common/graph-state.type.ts';
 import type { AtomGroupsDeps, AtomLayout } from '../../common/graph-atom.type.ts';
@@ -9,6 +8,7 @@ import type { NodeSize } from '../../common/node-size.type.ts';
 import type { AtomRig } from '../common/graph-atom-groups.type.ts';
 import { atomChipsMock } from '../mocks/atom-chips.mock.ts';
 import { atomCanvasMock, taskCanvasMock } from '../mocks/graph-view.mock.ts';
+import { taskOf } from './shown-set.spec.util.ts';
 
 export const SIZE: NodeSize = { width: 200, height: 48 };
 

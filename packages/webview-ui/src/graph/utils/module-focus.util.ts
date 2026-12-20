@@ -1,7 +1,7 @@
-import { endOf } from './module-end.util.ts';
 import type { ModuleLink, ModulesFound } from '../../bridge/common/graph-modules.type.ts';
 import type { ModulesShown } from '../../bridge/common/graph-view-state.type.ts';
 import type { ModuleFocus, ModuleFocusSet } from '../common/module-scene.type.ts';
+import { endOf } from './module-end.util.ts';
 
 /** Each node's neighbours over the shown links, both ways; a file is its index, a stub `files.length` plus its index. */
 type FocusLinks = Map<number, number[]>;

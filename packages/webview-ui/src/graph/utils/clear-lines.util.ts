@@ -1,11 +1,5 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { constraintsOf } from './clear-lines-constraints.util.ts';
-import { leafLayoutOf, movedPositionsOf, widthCapOf, widthOf } from './leaf-layout.util.ts';
-import { crossingsByLeafOf, crossingsOf } from './line-crossings.util.ts';
-import { fanSidesOf, lineSidesOf } from './line-sides.util.ts';
-import { pullBack, sweep } from './projection-sweep.util.ts';
-import { valueAt } from './typed-array.util.ts';
 import type { Positions } from '../../bridge/common/graph-state.type.ts';
 import {
   CLEAR_BUDGET_MS,
@@ -18,6 +12,12 @@ import {
   CLEAR_SWEEPS_MAX
 } from '../common/clear-lines.const.ts';
 import type { LeafConstraints, LeafLayout } from '../common/clear-lines.type.ts';
+import { constraintsOf } from './clear-lines-constraints.util.ts';
+import { leafLayoutOf, movedPositionsOf, widthCapOf, widthOf } from './leaf-layout.util.ts';
+import { crossingsByLeafOf, crossingsOf } from './line-crossings.util.ts';
+import { fanSidesOf, lineSidesOf } from './line-sides.util.ts';
+import { pullBack, sweep } from './projection-sweep.util.ts';
+import { valueAt } from './typed-array.util.ts';
 
 /** One state of the leaf x's, kept or not by the keep-best selection. */
 type Candidate = {

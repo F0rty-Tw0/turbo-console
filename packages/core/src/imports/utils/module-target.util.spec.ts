@@ -2,10 +2,10 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { memoTargetOf } from './module-target.util.ts';
 import type { ModuleTarget } from '../common/module-graph.type.ts';
 import { A_DIR } from '../test/common/module-dirs.const.ts';
 import { contextOf } from '../test/utils/module-context.spec.util.ts';
+import { memoTargetOf } from './module-target.util.ts';
 
 describe('FEATURE: memoise module targets per importing dir and specifier', () => {
   describe('GIVEN an empty memo and package a with src/b.ts walked', () => {

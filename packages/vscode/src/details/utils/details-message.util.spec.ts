@@ -1,8 +1,8 @@
 import type { WebviewMessage } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { checkedTaskMessage, parseWebviewMessage } from './details-message.util.ts';
 import type { CardTaskIds } from '../common/details.type.ts';
+import { checkedTaskMessage, parseWebviewMessage } from './details-message.util.ts';
 
 const TASK_IDS: CardTaskIds = { all: new Set(['a#build', 'a#test', 'a#adhoc']) };
 const THROWING_TYPE = {

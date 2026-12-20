@@ -1,11 +1,11 @@
+import type { GraphWebviewMessage } from '../src/bridge/common/graph-message.type.ts';
+import type { GraphReady, Position } from '../src/bridge/common/graph-state.type.ts';
 import type { NodeStates } from './common/graph.type.ts';
 import { expect, test } from './graph-task-projects.fixture.ts';
 import { GraphTaskCards } from './pages/graph-task-cards.po.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { THEME_DARK_STUB, THEME_HC_STUB, THEME_LIGHT_STUB } from './test/stubs/graph-theme.stub.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import type { GraphWebviewMessage } from '../src/bridge/common/graph-message.type.ts';
-import type { GraphReady, Position } from '../src/bridge/common/graph-state.type.ts';
 
 const RUNS = { description: 'M4-5a spec 3.2 side panel, 6.4-6.5', type: 'requirement' };
 

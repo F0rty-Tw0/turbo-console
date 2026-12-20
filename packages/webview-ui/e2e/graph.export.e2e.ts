@@ -1,5 +1,6 @@
 import { mergeTests } from '@playwright/test';
 
+import { EXPORT_LABEL } from '../src/graph/common/graph.const.ts';
 import { LARGE_PACKAGE_COUNT } from './common/graph.const.ts';
 import type { PngBounds } from './common/graph.type.ts';
 import { test as svgTest } from './graph-svg.fixture.ts';
@@ -9,7 +10,6 @@ import { WIDE_TITLE_STUB } from './test/stubs/graph-export.stub.ts';
 import { largeState, wideLargeState } from './test/utils/graph-large.spec.util.ts';
 import { groupedSavedState } from './test/utils/graph-saved-state.spec.util.ts';
 import { targetLikeState } from './test/utils/graph-target-like.spec.util.ts';
-import { EXPORT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const test = mergeTests(taskTest, svgTest);
 

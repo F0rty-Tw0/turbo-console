@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { bundleModelOf, folderModelOf, linkModelOf, packageModelOf, pickingModelOf, traceModelOf } from './details-model.util.ts';
-import { collapsedIdOf } from './folder-id.util.ts';
-import { labelsOf } from './package-label.util.ts';
 import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type {
   BundleEndModel,
@@ -20,6 +17,9 @@ import type { DrawnGraph } from '../common/graph-page.type.ts';
 import type { TraceInspection } from '../common/inspection.type.ts';
 import type { TraceCandidate, TraceCandidates, TraceResult } from '../common/trace.type.ts';
 import { BOARDS_EDGES, BOARDS_INFOS, sceneOf } from '../test/utils/folder-boards.spec.util.ts';
+import { bundleModelOf, folderModelOf, linkModelOf, packageModelOf, pickingModelOf, traceModelOf } from './details-model.util.ts';
+import { collapsedIdOf } from './folder-id.util.ts';
+import { labelsOf } from './package-label.util.ts';
 
 const infoOf = (name: string, path: string): GraphPackage => {
   const info: GraphPackage = { name, bareName: name, path, tags: [], taskCount: 0 };

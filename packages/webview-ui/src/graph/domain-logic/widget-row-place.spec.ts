@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { placeRow } from './widget-row-place.ts';
 import type { FolderRowElements, RowButtonKind, RowEntry, RowPlan } from '../common/widget.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { widgetRowViewsMock } from '../test/mocks/widget-row-views.mock.ts';
 import { accessLogOf } from '../test/utils/access-log.spec.util.ts';
 import { ROW_ORDER } from '../utils/row-stop.util.ts';
+import { placeRow } from './widget-row-place.ts';
 
 type PlanFlags = Pick<RowPlan, 'isChevronShown' | 'isFocusShown' | 'isEllipsisShown'>;
 

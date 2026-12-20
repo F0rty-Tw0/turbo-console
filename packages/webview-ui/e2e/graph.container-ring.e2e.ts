@@ -1,7 +1,7 @@
+import { GRAPH_LABEL } from '../src/graph/common/graph.const.ts';
 import { test } from './graph-task.fixture.ts';
 import { DETAILS_STUB } from './test/stubs/graph-details.stub.ts';
 import { THEME_DARK_STUB } from './test/stubs/graph-theme.stub.ts';
-import { GRAPH_LABEL } from '../src/graph/common/graph.const.ts';
 
 const N4 = { description: 'U1 phase 2, N4', type: 'requirement' };
 

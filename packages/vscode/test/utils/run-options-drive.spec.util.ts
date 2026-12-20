@@ -1,12 +1,12 @@
 import * as vscode from 'vscode';
 
+import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
+import { RUN_OPTIONS_COMMAND } from '../common/run-options.const.ts';
 import { driveCommand } from './quick-input-drive.spec.util.ts';
 import { startRunBy } from './run-wait.spec.util.ts';
 import { sleep } from './suite-env.spec.util.ts';
 import { readSuiteEnv } from './suite-input.spec.util.ts';
-import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
-import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
-import { RUN_OPTIONS_COMMAND } from '../common/run-options.const.ts';
 
 type Step = (factor: number) => Promise<void>;
 

@@ -1,4 +1,3 @@
-import { isFocusAway, isOwnPress } from './widget-menu-focus.ts';
 import type { Viewport } from '../common/graph-page.type.ts';
 import type { GraphWidgetMenusDeps } from '../common/graph-widgets.type.ts';
 import type { MenuItem } from '../common/widget-menu.type.ts';
@@ -8,6 +7,7 @@ import { menuIndexOf } from '../utils/menu-keys.util.ts';
 import { menuPlaceOf, targetRectOf, uncoveredAreaOf } from '../utils/menu-place.util.ts';
 import { isSameViewport } from '../utils/viewport.util.ts';
 import { isMenuItem } from '../utils/widget-menu-model.util.ts';
+import { isFocusAway, isOwnPress } from './widget-menu-focus.ts';
 
 type OpenMenu = {
   readonly target: MenuTarget;

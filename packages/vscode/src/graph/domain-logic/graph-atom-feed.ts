@@ -1,10 +1,10 @@
 import type { GraphState } from '@turbo-console/webview-ui';
 
-import { Coalescer } from './coalescer.ts';
 import type { SharedAtoms } from '../../tree/common/atom-load.type.ts';
 import { RUNS_COALESCE_MS } from '../common/graph.const.ts';
 import type { GraphPorts, TaskFeedGate } from '../common/graph.type.ts';
 import { atomsMessageOf } from '../utils/graph-atoms-message.util.ts';
+import { Coalescer } from './coalescer.ts';
 
 type AtomFeedDeps = {
   readonly root: string;

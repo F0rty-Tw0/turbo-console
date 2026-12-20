@@ -2,10 +2,10 @@ import cytoscape from 'cytoscape';
 import type { ElementDefinition, NodeSingular } from 'cytoscape';
 import { describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
 import { BOX_FRAMED_CLASS, TASK_BOX_CLASS, TASK_NODE_CLASS } from '../common/graph-task.const.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 /** Frame data as `applyBoxFrames` writes it. */
 const FRAME_DATA = {

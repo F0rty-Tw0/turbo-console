@@ -1,12 +1,12 @@
 import type { GraphHostMessage, LayoutGrouping } from '@turbo-console/webview-ui';
 import { describe, expect, it, vi } from 'vitest';
 
-import { graphApiOf } from './graph-api.ts';
 import { viewMock } from '../../shared/test/mocks/panel-view.mock.ts';
 import type { GraphLayoutCacheEntry } from '../common/graph-cache.type.ts';
 import type { GraphHost, OpenGraphPanel } from '../common/graph-panel.type.ts';
 import { GRAPH_HASH_STUB, GRAPH_STATE_STUB, POSITIONS_STUB } from '../test/stubs/graph-model.stub.ts';
 import { cacheKeyOf } from '../utils/graph-cache.util.ts';
+import { graphApiOf } from './graph-api.ts';
 
 const STATE_POSTED: GraphHostMessage = { type: 'state', state: GRAPH_STATE_STUB };
 const READY = { type: 'ready' };

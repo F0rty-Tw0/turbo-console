@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { collapsedIdOf } from './folder-id.util.ts';
-import { folderSceneOf } from './folder-scene.util.ts';
 import type { GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import { BOARDS_EDGES, BOARDS_INFOS, boardsSceneOf } from '../test/utils/folder-boards.spec.util.ts';
+import { collapsedIdOf } from './folder-id.util.ts';
+import { folderSceneOf } from './folder-scene.util.ts';
 
 const packageOf = (name: string, path: string): GraphPackage => {
   const pkg: GraphPackage = { name, bareName: name, path, tags: [], taskCount: 0 };

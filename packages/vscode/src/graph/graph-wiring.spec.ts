@@ -2,11 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 import * as vscode from 'vscode';
 
-import type { GraphContext, GraphDetails, GraphWiring } from './common/graph-panel.type.ts';
-import { createGraph } from './graph-wiring.ts';
-import { GRAPH_LOADED_STUB, SCRIPT_MODEL_STUB } from './test/stubs/graph-model.stub.ts';
-import { feedsOf, feedsWithToggles, togglesOf } from './test/utils/graph-feeds.spec.util.ts';
-import { copyGraphPageRoot } from './test/utils/page-root.spec.util.ts';
 import type { PanelRoots } from '../roots/common/panel-roots.type.ts';
 import { RootStore } from '../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../roots/test/mocks/coordinator.mock.ts';
@@ -16,6 +11,11 @@ import type { PageRoot } from '../shared/test/common/page-root.type.ts';
 import type { PanelFake, UriFake } from '../shared/test/common/vscode-fakes.type.ts';
 import { webviewPanelMock } from '../shared/test/mocks/webview-panel.mock.ts';
 import { ROOT_FOLDER_STUB } from '../tree/test/stubs/root-state.stub.ts';
+import type { GraphContext, GraphDetails, GraphWiring } from './common/graph-panel.type.ts';
+import { createGraph } from './graph-wiring.ts';
+import { GRAPH_LOADED_STUB, SCRIPT_MODEL_STUB } from './test/stubs/graph-model.stub.ts';
+import { feedsOf, feedsWithToggles, togglesOf } from './test/utils/graph-feeds.spec.util.ts';
+import { copyGraphPageRoot } from './test/utils/page-root.spec.util.ts';
 
 type Registration = { readonly dispose: () => void };
 

@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildAtomChipRow } from './atom-chips-elements.ts';
 import type { GraphAtomCounts } from '../../bridge/common/graph-atoms-message.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { layerRowsOf } from '../test/utils/atom-chips.spec.util.ts';
+import { buildAtomChipRow } from './atom-chips-elements.ts';
 
 const ALL_THREE: GraphAtomCounts = { files: 10, cached: 3, failed: 1 };
 

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildLocation, renderLocation, renderLocationLines } from './location-elements.ts';
 import type { LocationBarElements, LocationCrumb } from '../common/location.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
+import { buildLocation, renderLocation, renderLocationLines } from './location-elements.ts';
 
 const crumbOf = (kind: LocationCrumb['kind'], label: string, isCurrent: boolean): LocationCrumb => {
   const crumb: LocationCrumb = { kind, label, name: label, isCurrent };

@@ -1,12 +1,12 @@
 import type { TurboBinary } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { whenRunnable } from './runnable.util.ts';
 import type { Coordinator, RootChange, RootEntry, RootState, Roots } from '../../roots/common/coordinator.type.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { TURBO_BINARY_STUB } from '../../roots/test/stubs/root.stub.ts';
 import { flushSettles, settledFlag } from '../../roots/test/utils/deferred-ports.spec.util.ts';
 import { ROOT_STATE_STUB } from '../../tree/test/stubs/root-state.stub.ts';
+import { whenRunnable } from './runnable.util.ts';
 
 const CHANGE: RootChange = { root: '/ws', before: null, after: null, errorBefore: null, errorAfter: null };
 

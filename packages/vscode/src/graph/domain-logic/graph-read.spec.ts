@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { openReadable, textOf } from './graph-read.ts';
 import type { ExplainContext, GraphPorts } from '../common/graph.type.ts';
 import { graphPortsMock } from '../test/mocks/graph-ports.mock.ts';
 import { GRAPH_STATE_STUB } from '../test/stubs/graph-model.stub.ts';
+import { openReadable, textOf } from './graph-read.ts';
 
 describe('FEATURE: graph read helpers', () => {
   let ports: GraphPorts;

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { runText, safeColorVar, safeIconId, safeToolIconId } from './run-view.util.ts';
 import type { RunView } from '../../bridge/common/details-state.type.ts';
 import { RUN_VIEW_STUB } from '../test/stubs/details.stub.ts';
+import { runText, safeColorVar, safeIconId, safeToolIconId } from './run-view.util.ts';
 
 const NOT_IDLE_VIEW: RunView = { ...RUN_VIEW_STUB, isIdle: false };
 

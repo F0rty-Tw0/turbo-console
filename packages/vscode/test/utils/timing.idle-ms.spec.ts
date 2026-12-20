@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { idleMs } from './timing.spec.util.ts';
 import type { TimeRange, TurboRun } from '../common/launch.type.ts';
+import { idleMs } from './timing.spec.util.ts';
 
 const WINDOW: TimeRange = { start: 100, end: 200 };
 

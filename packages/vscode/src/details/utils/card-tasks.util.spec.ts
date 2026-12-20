@@ -1,7 +1,6 @@
 import type { TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { cardTasksOf } from './card-tasks.util.ts';
 import type { RunLookup } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import {
@@ -12,6 +11,7 @@ import {
   FILE_TASK_STUB,
   TEST_TASK_STUB
 } from '../test/stubs/details-model.stub.ts';
+import { cardTasksOf } from './card-tasks.util.ts';
 
 const PACKAGE = { ...A_PACKAGE_STUB, tasks: [TEST_TASK_STUB, ADHOC_TASK_STUB, FILE_TASK_STUB, BUILD_TASK_STUB] };
 const RUNNING_ADHOC = { ...RUN_ENTRY_STUB, taskId: 'a#adhoc', task: ADHOC_TASK_STUB };

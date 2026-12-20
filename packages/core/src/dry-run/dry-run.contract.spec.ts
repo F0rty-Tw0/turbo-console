@@ -9,11 +9,11 @@ import { array, object, string } from 'zod/mini';
 
 import { TurboException, readDryRun, resolveTurbo } from '../index.ts';
 import type { DryRunState, TurboBinary } from '../index.ts';
-import type { FilterPair } from './test/common/filter-pair.type.ts';
-import { filterPairOf } from './test/utils/filter-pair.spec.util.ts';
 import { devTurboPath } from '../shared/turbo/test/utils/dev-turbo.spec.util.ts';
 import { fixtureHook } from '../shared/turbo/test/utils/fixture-hook.spec.util.ts';
 import { manifestTaskNames, packageWithRole } from '../shared/turbo/test/utils/manifest.spec.util.ts';
+import type { FilterPair } from './test/common/filter-pair.type.ts';
+import { filterPairOf } from './test/utils/filter-pair.spec.util.ts';
 
 const spawns = vi.hoisted(() => {
   const files: string[] = [];

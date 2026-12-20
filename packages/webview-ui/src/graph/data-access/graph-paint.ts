@@ -1,10 +1,10 @@
 import type { Core, EdgeSingular, NodeSingular } from 'cytoscape';
 
-import { packageEdges, packageNodes } from './graph-boxes.ts';
-import { setClassesAmong } from './graph-classes.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import { FOCUS_TARGET_CLASS, STATE_CLASS_NAMES } from '../common/graph.const.ts';
 import type { Paint } from '../common/paint.type.ts';
+import { packageEdges, packageNodes } from './graph-boxes.ts';
+import { setClassesAmong } from './graph-classes.ts';
 
 const FOCUS_TARGET: string[] = [FOCUS_TARGET_CLASS];
 

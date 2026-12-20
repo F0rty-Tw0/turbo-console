@@ -1,12 +1,12 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
-import { flatElkGraphOf } from './elk-flat-graph.util.ts';
-import { elkGraphOf } from './elk-graph.util.ts';
-import { titledRowOf } from './task-compound.util.ts';
 import { BOARDS_SIZE_STUB } from '../test/stubs/folder-boards.stub.ts';
 import { PACKED_EDGES_STUB, PACKED_GRAPH_STUB } from '../test/stubs/packed-graph.stub.ts';
 import { boardsGraphOf, boardsSizeOf, childrenOf, idsOf } from '../test/utils/folder-boards.spec.util.ts';
+import { flatElkGraphOf } from './elk-flat-graph.util.ts';
+import { elkGraphOf } from './elk-graph.util.ts';
+import { titledRowOf } from './task-compound.util.ts';
 
 describe('FEATURE: flatElkGraphOf', () => {
   describe('GIVEN the grouped boards graph', () => {

@@ -1,7 +1,7 @@
-import { packageNodes } from './tree-polish-tree.spec.util.ts';
-import { packageNodeNamed } from './tree-walk.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
+import { packageNodes } from './tree-polish-tree.spec.util.ts';
+import { packageNodeNamed } from './tree-walk.spec.util.ts';
 
 const isGroup = (node: TreeNode): boolean => node.kind === 'scripts';
 

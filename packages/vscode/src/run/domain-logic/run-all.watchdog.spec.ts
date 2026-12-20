@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RunAllGuard, runAll } from './run-all.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { PACKAGE_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
@@ -12,6 +11,7 @@ import type { RunAllFakes } from '../test/common/run-all-fakes.type.ts';
 import { runAllFakes } from '../test/utils/run-all-ports.spec.util.ts';
 import { runAllKey } from '../utils/run-all-task.util.ts';
 import { startTimeoutText } from '../utils/run-text.util.ts';
+import { RunAllGuard, runAll } from './run-all.ts';
 
 const EVERYWHERE: RunAllRequest = { affected: false };
 

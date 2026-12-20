@@ -1,9 +1,9 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import { packageScanOf } from './package-scan.util.ts';
 import type { CachedFile, TsconfigPaths } from '../common/import-scan.type.ts';
 import type { FileOutcome, ImportWalk, WalkedFile } from '../common/import-walk.type.ts';
 import { CACHED_FILE_STUB, SOURCE_IMPORT_STUB } from '../test/stubs/import-scan.stub.ts';
+import { packageScanOf } from './package-scan.util.ts';
 
 const NO_IMPORTS: CachedFile = { mtimeMs: 2, size: 2, imports: [] };
 

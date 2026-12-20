@@ -1,7 +1,7 @@
-import { glyphOf } from './glyph.util.ts';
 import { RUN_STATES } from '../../bridge/common/graph-message.const.ts';
 import { CARD_IDLE_TEXT, CARD_PADDING_X } from '../common/graph-card.const.ts';
 import { LIVE_RUN_STATES, RUN_CLASS_PREFIX, RUN_STATE_TEXT } from '../common/graph-task.const.ts';
+import { glyphOf } from './glyph.util.ts';
 
 /**
  * The `text-margin-x` that starts a centred label block on the card's left padding: the block is as wide as its widest

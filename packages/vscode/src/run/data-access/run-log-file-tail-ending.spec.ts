@@ -1,7 +1,6 @@
 import type { RunLogEvent } from '@turbo-console/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RunLogFileTail } from './run-log-file-tail.ts';
 import { flush } from '../../tree/test/utils/atom-load.spec.util.ts';
 import type { RunLogListener, RunLogRead } from '../common/run-log-tail.type.ts';
 import { LOG_PATH, SEEN_A } from '../test/common/run-log-fs.const.ts';
@@ -10,6 +9,7 @@ import { ENTRY_A, ENTRY_B, INVALID_OBJECT } from '../test/common/run-log-step.co
 import { afterHops } from '../test/utils/microtask-hops.spec.util.ts';
 import { endChangeWindow, fakeChangeWindows, fireChangeWindow } from '../test/utils/run-log-change-window.spec.util.ts';
 import { fakeLogFs } from '../test/utils/run-log-fs.spec.util.ts';
+import { RunLogFileTail } from './run-log-file-tail.ts';
 
 const HOPS_AFTER_READ = [0, 1, 2, 3, 4, 5, 6];
 

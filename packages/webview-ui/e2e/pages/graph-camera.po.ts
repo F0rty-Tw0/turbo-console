@@ -1,7 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
 import { GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
 import type { Camera, WidthChange } from '../common/graph.type.ts';
@@ -10,6 +9,7 @@ import { isInside, pointBoxOf, readRect } from '../test/utils/element-rect.spec.
 import { isPanNear, isZoomNear } from '../test/utils/graph-camera.spec.util.ts';
 import { toggleControlsMeasured } from '../test/utils/graph-controls.spec.util.ts';
 import { sortedNames } from '../test/utils/graph-package.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 const CENTRE_TOLERANCE_PX = 3;
 

@@ -1,9 +1,9 @@
-import { overlaps } from './element-rect.spec.util.ts';
-import { nodeBoxOf } from './graph-geometry.spec.util.ts';
 import { DIR_PREFIX, STUB_PREFIX } from '../../../src/graph/common/graph-module.const.ts';
 import type { ProbeNode } from '../../../src/graph/common/graph-probe.type.ts';
 import { FOLDER_PADDING_PX } from '../../../src/graph/common/graph.const.ts';
 import type { ElementRect } from '../../common/playwright.type.ts';
+import { overlaps } from './element-rect.spec.util.ts';
+import { nodeBoxOf } from './graph-geometry.spec.util.ts';
 
 /** A drawn node with what it covers on screen: a card's box, or an open folder's frame. */
 type Drawn = {

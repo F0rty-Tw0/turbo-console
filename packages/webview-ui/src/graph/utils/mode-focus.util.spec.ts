@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { modeFocusOf } from './mode-focus.util.ts';
 import type { PageElements } from '../common/page-elements.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
+import { modeFocusOf } from './mode-focus.util.ts';
 
 type ModePage = Pick<PageElements, 'modeGroup' | 'controls' | 'packagesMode'>;
 

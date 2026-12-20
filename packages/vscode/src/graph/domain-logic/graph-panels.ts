@@ -1,10 +1,10 @@
-import { graphApiOf } from './graph-api.ts';
-import { graphPortsOf } from './graph-panel-ports.ts';
-import { GraphSession } from './graph-session.ts';
 import type { GraphApi } from '../../shared/common/api.type.ts';
 import { wirePanel } from '../../shared/domain-logic/panel-wiring.ts';
 import type { GraphOpener, GraphPanelsDeps, OpenGraphPanel } from '../common/graph-panel.type.ts';
 import { graphTitleOf } from '../utils/graph-webview.util.ts';
+import { graphApiOf } from './graph-api.ts';
+import { graphPortsOf } from './graph-panel-ports.ts';
+import { GraphSession } from './graph-session.ts';
 
 /**
  * The open Package Graph panels, one per root. A root with no entry opens nothing; a throw from `host.open` leaves no

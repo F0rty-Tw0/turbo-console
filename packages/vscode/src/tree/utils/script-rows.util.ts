@@ -1,15 +1,15 @@
 import type { PackageNode, TaskNode } from '@turbo-console/core';
 
-import { liveOf } from './live-of.util.ts';
-import { rowIdOf } from './row-id.util.ts';
-import { isLiveScript, isVisibleScript } from './script-task.util.ts';
-import { byName } from './task-filter.util.ts';
-import { taskRow } from './task-row.util.ts';
 import { sourceText } from '../../run/utils/source-text.util.ts';
 import { SCRIPTS_ICON } from '../common/icon.const.ts';
 import { SCRIPTS_LABEL } from '../common/task-text.const.ts';
 import type { RowContext } from '../common/tree-node.type.ts';
 import type { RowScope, TreeRow } from '../common/tree-row.type.ts';
+import { liveOf } from './live-of.util.ts';
+import { rowIdOf } from './row-id.util.ts';
+import { isLiveScript, isVisibleScript } from './script-task.util.ts';
+import { byName } from './task-filter.util.ts';
+import { taskRow } from './task-row.util.ts';
 
 /** Spec 1c-b §4.6: every visible script while scripts are shown; while hidden, only those with a live run under the folder root. */
 const heldScripts = (scope: RowScope, pkg: PackageNode, context: RowContext): TaskNode[] => {

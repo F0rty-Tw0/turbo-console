@@ -1,9 +1,6 @@
 import type { Core } from 'cytoscape';
 import { describe, expect, it } from 'vitest';
 
-import { createFoldersView } from './graph-folders-view.ts';
-import { setGhosts } from './graph-ghosts.ts';
-import { showOnly } from './graph-visibility.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { GhostMarks } from '../common/ghost.type.ts';
 import type { FoldersView } from '../common/graph-page.type.ts';
@@ -11,6 +8,9 @@ import type { ElementSnapshot, FolderStep } from '../test/common/folder-history.
 import { boardsCyMock } from '../test/mocks/folder-boards.mock.ts';
 import { boardsSceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { elementSnapshotsOf, folderStepsOf } from '../test/utils/folder-history.spec.util.ts';
+import { createFoldersView } from './graph-folders-view.ts';
+import { setGhosts } from './graph-ghosts.ts';
+import { showOnly } from './graph-visibility.ts';
 
 const STEP_COUNT = 60;
 

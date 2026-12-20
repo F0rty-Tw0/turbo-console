@@ -1,12 +1,12 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { GraphHover } from './graph-hover.po.ts';
 import { CANVAS_QUIET_MS, CANVAS_QUIET_TIMEOUT_MS, NEXT_FRAME } from '../common/graph.const.ts';
 import type { PressPngs, QuietWindow } from '../common/graph.type.ts';
 import type { ScreenClip, ViewportPoint } from '../common/playwright.type.ts';
 import { maxChannelDeltaOf } from '../test/utils/graph-press-delta.spec.util.ts';
 import { drawsWithoutLayers, settlesQuiet } from '../test/utils/graph-quiet-canvas.spec.util.ts';
+import { GraphHover } from './graph-hover.po.ts';
 
 /** Half the side, in px, of the square around the pointer that a press must leave unchanged. */
 const PRESS_HALF_PX = 60;

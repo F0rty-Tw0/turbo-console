@@ -1,4 +1,3 @@
-import { depthEdited, focusCleared, focusToggled } from './graph-module-view-edits.ts';
 import type { GraphModuleSitesMessage, GraphScanModuleSitesMessage } from '../../bridge/common/graph-module-sites.type.ts';
 import type { ModulesFound } from '../../bridge/common/graph-modules.type.ts';
 import type { ModuleSelection, ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
@@ -9,6 +8,7 @@ import { askOf, isSameAsk, isSameSelection, lastStateOf, scanningStateOf, sitesS
 import { detailsViewOf } from '../utils/module-details-view.util.ts';
 import { keepsSelection } from '../utils/module-painted.util.ts';
 import { keptViewOf } from '../utils/module-selection.util.ts';
+import { depthEdited, focusCleared, focusToggled } from './graph-module-view-edits.ts';
 
 const EMPTY: ModuleDetailsView = { kind: 'empty' };
 

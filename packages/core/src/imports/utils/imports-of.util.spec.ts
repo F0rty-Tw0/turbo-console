@@ -1,12 +1,12 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { importsOf } from './imports-of.util.ts';
 import type { SourceImport } from '../common/import-scan.type.ts';
 import { BOM_CODE, SOURCE_LINE_MAX } from '../common/source-text.const.ts';
 import { GENERATED_BLOCK_IMPORTS } from '../test/common/generated-source.const.ts';
 import { ONE_MIB } from '../test/common/source-size.const.ts';
 import { SOURCE_IMPORT_STUB } from '../test/stubs/import-scan.stub.ts';
 import { generatedBlocksOf, generatedSourceOf } from '../test/utils/generated-source.spec.util.ts';
+import { importsOf } from './imports-of.util.ts';
 
 type Kind = SourceImport['kind'];
 

@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 import * as vscode from 'vscode';
 
-import { editorPanelHost } from './details-ports.ts';
 import type { Output } from '../../shared/common/output.type.ts';
 import type { PageRoot } from '../../shared/test/common/page-root.type.ts';
 import type { PanelFake, PanelFakes, UriFake } from '../../shared/test/common/vscode-fakes.type.ts';
@@ -13,6 +12,7 @@ import { CSP_SOURCE_STUB } from '../../shared/test/stubs/csp-source.stub.ts';
 import { DETAILS_VIEW_TYPE } from '../common/details.const.ts';
 import type { PanelHost, PanelView } from '../common/panel.type.ts';
 import { copyPageRoot } from '../test/utils/page-root.spec.util.ts';
+import { editorPanelHost } from './details-ports.ts';
 
 type CreatePanel = (viewType: string, title: string, column: number, options: unknown) => PanelFake;
 

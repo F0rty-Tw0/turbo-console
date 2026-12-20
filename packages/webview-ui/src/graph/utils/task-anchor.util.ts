@@ -1,6 +1,6 @@
-import { ellipsisSlotOf } from './widget-geometry.util.ts';
 import type { MenuAnchor } from '../common/graph-widgets.type.ts';
 import type { MenuTarget, RectPx } from '../common/widget.type.ts';
+import { ellipsisSlotOf } from './widget-geometry.util.ts';
 
 /** The "…" slot of the task toolbar of `toolbarId` placed at `rect`, and its "…" `opener`; `null` while `target` is another task or the toolbar is not placed. */
 export const taskAnchorOf = (

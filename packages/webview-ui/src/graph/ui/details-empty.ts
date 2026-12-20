@@ -1,10 +1,10 @@
-import { keyedLine, leadOf, viewBase } from './details-parts.ts';
-import { graphIcon } from './graph-icon.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { EmptyDetails } from '../common/details-view.type.ts';
 import { EMPTY_FOOTER_TEXT, EMPTY_GUIDE, EMPTY_LEAD_TEXT } from '../common/details.const.ts';
 import type { GuideItem } from '../common/details.type.ts';
 import { DETAILS_LABEL } from '../common/graph.const.ts';
+import { keyedLine, leadOf, viewBase } from './details-parts.ts';
+import { graphIcon } from './graph-icon.ts';
 
 const guideItem = (item: GuideItem): HTMLLIElement => {
   const li = textElement('li', '', '');

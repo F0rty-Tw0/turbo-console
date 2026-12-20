@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { glyphOf } from './glyph.util.ts';
 import { GLYPH_CODE_POINTS } from '../common/graph-glyph.const.ts';
+import { glyphOf } from './glyph.util.ts';
 
 const QUESTION = String.fromCodePoint(0xeb32);
 const HISTORY = String.fromCodePoint(0xea82);

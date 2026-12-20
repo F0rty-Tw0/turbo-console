@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { moduleTreeOf } from './module-tree.util.ts';
 import type { ModuleDir } from '../common/module-tree.type.ts';
+import { moduleTreeOf } from './module-tree.util.ts';
 
 type DirRow = [path: string, name: string, files: string[], fileCount: number];
 

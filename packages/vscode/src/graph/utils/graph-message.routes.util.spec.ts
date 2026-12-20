@@ -1,8 +1,8 @@
 import type { EdgeRoute, GraphWebviewMessage, Position, Routes } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { droppedGraphText, parseGraphMessage } from './graph-message.util.ts';
 import { POSITIONS_MAX } from '../common/graph.const.ts';
+import { droppedGraphText, parseGraphMessage } from './graph-message.util.ts';
 
 /** `count` references to one bend. */
 const bendsOf = (count: number): Position[] => {

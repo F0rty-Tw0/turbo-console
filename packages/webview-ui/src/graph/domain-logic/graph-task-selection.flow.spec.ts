@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock, Mocked } from 'vitest';
 
-import { GraphTaskSelection } from './graph-task-selection.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { FlowEdgeGeometry } from '../common/flow.type.ts';
@@ -9,6 +8,7 @@ import type { TaskCanvas } from '../common/task-canvas.type.ts';
 import { taskDetailsMock, taskWidgetsMock } from '../test/mocks/graph-task-mode.mock.ts';
 import { taskCanvasMock } from '../test/mocks/graph-view.mock.ts';
 import { TASK_CHAIN_STUB, TASK_VIEW_STUB } from '../test/stubs/graph-task.stub.ts';
+import { GraphTaskSelection } from './graph-task-selection.ts';
 
 const ORIGIN: Position = { x: 0, y: 0 };
 

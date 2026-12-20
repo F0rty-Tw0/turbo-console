@@ -1,5 +1,5 @@
-import { packagesOf } from './graph-package.spec.util.ts';
 import type { GraphEdge, GraphReady } from '../../../src/bridge/common/graph-state.type.ts';
+import { packagesOf } from './graph-package.spec.util.ts';
 
 const LIB_COUNT = 4;
 

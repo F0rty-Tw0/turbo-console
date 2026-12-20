@@ -2,10 +2,10 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { labelPackages } from './graph-package-nodes.ts';
 import { FOLDER_NODE_CLASS } from '../common/graph.const.ts';
 import { lengthSizeOf } from '../test/utils/length-size.spec.util.ts';
 import { collapsedIdOf } from '../utils/folder-id.util.ts';
+import { labelPackages } from './graph-package-nodes.ts';
 
 const NO_SIZE_TEXTS: ReadonlyMap<string, string> = new Map();
 

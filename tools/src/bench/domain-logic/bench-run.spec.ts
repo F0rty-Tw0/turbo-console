@@ -5,8 +5,8 @@ import { dirname, join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { runBenches } from './bench-run.ts';
 import { FS_SPEC_TIMEOUT_MS } from '../test/common/bench.const.ts';
+import { runBenches } from './bench-run.ts';
 
 const writeSource = async (root: string, path: string, source: string): Promise<void> => {
   const file = join(root, path);

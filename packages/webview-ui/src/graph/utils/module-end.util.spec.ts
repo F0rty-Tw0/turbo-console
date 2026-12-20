@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { endOf } from './module-end.util.ts';
 import type { ModuleEnd } from '../../bridge/common/graph-module-sites.type.ts';
+import { endOf } from './module-end.util.ts';
 
 describe('FEATURE: endOf', () => {
   describe('GIVEN a scene id', () => {

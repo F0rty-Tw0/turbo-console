@@ -1,12 +1,12 @@
 import { atomGroupsOf } from '@turbo-console/core';
 import type { AtomGroup, AtomResult, DryRunRequest, DryRunState, TurboBinary, WorkspaceModel } from '@turbo-console/core';
 
-import { AtomWaits } from './atom-waits.ts';
 import { logTextOf } from '../../shared/utils/log-text.util.ts';
 import type { AtomLoadPorts } from '../common/atom-load.type.ts';
 import type { AtomCache, AtomLookup, AtomView } from '../common/atom-view.type.ts';
 import { atomFileIds, atomIdsKey, packageAtomIdsKey } from '../utils/atom-ids.util.ts';
 import { staticAtomLookup } from '../utils/static-atoms.util.ts';
+import { AtomWaits } from './atom-waits.ts';
 
 type Part = 'dry-run' | 'scan';
 

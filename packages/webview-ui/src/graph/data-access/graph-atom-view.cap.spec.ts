@@ -2,9 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createAtomCanvas } from './graph-atom-view.ts';
-import { graphStyleOf } from './graph-style.ts';
-import { createTaskCanvas } from './graph-task-view.ts';
 import type { GraphAtomGroup, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { AtomDrawSpec } from '../common/atom-layout.type.ts';
 import type { AtomPlacement } from '../common/graph-atom.type.ts';
@@ -17,6 +14,9 @@ import { fileOf } from '../test/utils/atom-file.spec.util.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
 import { taskOf } from '../test/utils/shown-set.spec.util.ts';
 import { atomSpecOf } from '../utils/atom-spec.util.ts';
+import { createAtomCanvas } from './graph-atom-view.ts';
+import { graphStyleOf } from './graph-style.ts';
+import { createTaskCanvas } from './graph-task-view.ts';
 
 const UMBRELLA_SIZE: NodeSize = { width: 160, height: 52 };
 

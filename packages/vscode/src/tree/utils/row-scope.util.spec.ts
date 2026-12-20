@@ -1,9 +1,9 @@
 import type { WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { rowScopeOf } from './row-scope.util.ts';
 import type { RowScope } from '../common/tree-row.type.ts';
 import { PACKAGE_MANAGER_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { rowScopeOf } from './row-scope.util.ts';
 
 describe('FEATURE: the scope of a root over its model', () => {
   describe('GIVEN a root key that differs from the resolved model root', () => {

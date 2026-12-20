@@ -1,3 +1,5 @@
+import type { GraphEdgeImportsMessage } from '../../bridge/common/graph-imports.type.ts';
+import type { GraphEdgeExplainedMessage } from '../../bridge/common/graph-message.type.ts';
 import type {
   BundleDetails,
   EmptyDetails,
@@ -14,8 +16,6 @@ import type { DrawnGraph } from './graph-page.type.ts';
 import type { Inspection, InspectionInput, PickingInspection, TraceInspection } from './inspection.type.ts';
 import type { PageElements } from './page-elements.type.ts';
 import type { TraceCandidates, TraceResult } from './trace.type.ts';
-import type { GraphEdgeImportsMessage } from '../../bridge/common/graph-imports.type.ts';
-import type { GraphEdgeExplainedMessage } from '../../bridge/common/graph-message.type.ts';
 
 /** A host reply about one link: its manifest entry or its imports. */
 export type LookupReply = GraphEdgeExplainedMessage | GraphEdgeImportsMessage;

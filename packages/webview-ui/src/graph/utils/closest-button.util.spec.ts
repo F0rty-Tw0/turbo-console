@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { closestButtonOf } from './closest-button.util.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { stubElementClass } from '../test/utils/graph-package-side.spec.util.ts';
+import { closestButtonOf } from './closest-button.util.ts';
 
 /** A click event aimed at `target`, as a delegated listener receives it. */
 const clickOn = (target: EventTarget | null): Event => {

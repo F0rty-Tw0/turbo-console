@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { number, object, readonly } from 'zod/mini';
 
-import { runTurboJson } from './turbo-json.ts';
 import { TurboException } from '../../errors/common/turbo.exception.ts';
 import type { TurboResult } from '../common/turbo.type.ts';
+import { runTurboJson } from './turbo-json.ts';
 
 const COMMAND = 'query packageGraph';
 

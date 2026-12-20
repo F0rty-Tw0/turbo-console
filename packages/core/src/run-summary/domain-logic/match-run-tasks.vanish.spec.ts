@@ -4,12 +4,12 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { matchRunTasks } from './match-run-tasks.ts';
 import type { RunMatch, RunTasksMatch, RunToMatch, TaskOutcome } from '../common/run-match.type.ts';
 import type { RunSummaryFile } from '../common/run-summary-file.type.ts';
 import type * as runSummaryFiles from '../data-access/run-summary-files.ts';
 import { TASK_NODE_STUB } from '../test/stubs/task-node.stub.ts';
 import { newRunsRoot, runsDirOf, summaryJson, taskEntry, writeRun } from '../test/utils/run-summary.spec.util.ts';
+import { matchRunTasks } from './match-run-tasks.ts';
 
 const listing = vi.hoisted(() => {
   const proceed = async (): Promise<void> => Promise.resolve();

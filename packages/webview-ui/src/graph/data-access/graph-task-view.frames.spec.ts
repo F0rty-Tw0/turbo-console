@@ -4,8 +4,6 @@ import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import elkConstructor from 'elkjs/lib/elk.bundled.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
-import { createTaskCanvas } from './graph-task-view.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
 import type { TaskCanvas, TaskDrawing } from '../common/task-canvas.type.ts';
@@ -18,6 +16,8 @@ import { taskOf } from '../test/utils/shown-set.spec.util.ts';
 import { nestedCentresOf } from '../utils/elk-centres.util.ts';
 import { boxFramesOf } from '../utils/elk-frames.util.ts';
 import { elkTaskGraphOf } from '../utils/elk-task-graph.util.ts';
+import { graphStyleOf } from './graph-style.ts';
+import { createTaskCanvas } from './graph-task-view.ts';
 
 const NODE_SIZE: NodeSize = { width: 80, height: 32 };
 

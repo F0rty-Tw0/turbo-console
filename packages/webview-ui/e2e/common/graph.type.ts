@@ -1,9 +1,9 @@
-import type { ViewportSize } from './playwright.type.ts';
 import type { EdgeExplainResult, GraphWebviewMessage } from '../../src/bridge/common/graph-message.type.ts';
 import type { Position, Positions, Routes } from '../../src/bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../src/bridge/common/graph-view-state.type.ts';
 import type { GraphIconId } from '../../src/graph/common/graph-icon.type.ts';
 import type { ProbeState } from '../../src/graph/common/graph-probe.type.ts';
+import type { ViewportSize } from './playwright.type.ts';
 
 export type WorkerStub = 'real' | 'held' | 'throwOnce' | 'error' | 'silent' | 'malformed';
 

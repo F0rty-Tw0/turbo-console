@@ -1,7 +1,7 @@
-import { dotOf, offsetOf, scaledOf, sumOf } from './vector.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import { LABEL_GAP_PX, ROUTE_RADIUS_PX } from '../common/graph-layout.const.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
+import { dotOf, offsetOf, scaledOf, sumOf } from './vector.util.ts';
 
 type Segment = { readonly from: Position; readonly to: Position };
 

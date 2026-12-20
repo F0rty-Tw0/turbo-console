@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RunLogPolls } from './run-log-polls.ts';
 import { RUN_LOG_POLL_MS } from '../common/run-log-tail.const.ts';
+import { RunLogPolls } from './run-log-polls.ts';
 
 describe('FEATURE: the per-root run log polls', () => {
   let polls: RunLogPolls;

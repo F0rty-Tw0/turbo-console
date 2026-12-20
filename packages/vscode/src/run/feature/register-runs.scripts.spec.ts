@@ -1,7 +1,6 @@
 import type { PackageNode, TaskNode } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { registerRuns } from './register-runs.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -14,6 +13,7 @@ import type { CommandRegistry, Disposed, RunPorts, RunRequest } from '../common/
 import { RunSession } from '../domain-logic/run-session.ts';
 import { RUN_REQUEST_STUB } from '../test/stubs/run.stub.ts';
 import { fakeRunPorts } from '../test/utils/fake-run-ports.spec.util.ts';
+import { registerRuns } from './register-runs.ts';
 
 const FOLDER: RootFolder = { root: '/ws', name: 'ws' };
 

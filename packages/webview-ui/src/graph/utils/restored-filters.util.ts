@@ -1,9 +1,9 @@
-import { folderOf, tagsOf } from './folder-group.util.ts';
 import type { GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { GraphFocus, GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { RestoredControls } from '../common/graph-controls.type.ts';
 import type { GraphFilters } from '../common/graph-filters.type.ts';
 import type { ControlsViewFields, DrawnGraph } from '../common/graph-page.type.ts';
+import { folderOf, tagsOf } from './folder-group.util.ts';
 
 const isFocusKnown = (focus: GraphFocus, infos: GraphPackage[]): boolean => {
   if (focus.kind === 'package') return infos.some((info) => info.name === focus.name);

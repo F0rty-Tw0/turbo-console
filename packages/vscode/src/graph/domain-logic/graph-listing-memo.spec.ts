@@ -1,9 +1,9 @@
 import type { WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { GraphListingMemo } from './graph-listing-memo.ts';
 import { GRAPH_MODEL_STUB } from '../test/stubs/graph-model.stub.ts';
 import { graphListingOf } from '../utils/graph-tasks.util.ts';
+import { GraphListingMemo } from './graph-listing-memo.ts';
 
 const NEXT_MODEL: WorkspaceModel = { ...GRAPH_MODEL_STUB };
 

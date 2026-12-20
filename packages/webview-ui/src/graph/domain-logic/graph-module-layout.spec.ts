@@ -1,7 +1,6 @@
 import type { Mock, Mocked } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphModuleLayout } from './graph-module-layout.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { LayoutScreen } from '../common/graph-layouts.type.ts';
@@ -19,6 +18,7 @@ import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { folderGridOf } from '../utils/folder-grid.util.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
+import { GraphModuleLayout } from './graph-module-layout.ts';
 
 const PAN: Position = { x: 10, y: 20 };
 

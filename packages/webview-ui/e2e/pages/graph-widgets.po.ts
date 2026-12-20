@@ -1,9 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphCanvas } from './graph-canvas.po.ts';
-import { GraphFoldersPage } from './graph-folders.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
 import { DETAILS_LABEL, GRAPH_LABEL } from '../../src/graph/common/graph.const.ts';
 import { folderTitleOf } from '../../src/graph/utils/controls-text.util.ts';
 import type { RowFrame } from '../common/graph-folders.type.ts';
@@ -21,6 +18,9 @@ import {
   nodeRectNamed,
   rectOf
 } from '../test/utils/graph-widgets.spec.util.ts';
+import { GraphCanvas } from './graph-canvas.po.ts';
+import { GraphFoldersPage } from './graph-folders.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** Where a box or collapsed node's row buttons sit at a camera zoom. */
 type RowFrameOf = (zoom: number) => RowFrame;

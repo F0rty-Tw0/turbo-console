@@ -1,10 +1,10 @@
 import type { RunExtras, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { runOptionsLineOf } from './run-options-line.util.ts';
 import type { RunEntry } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import { TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { runOptionsLineOf } from './run-options-line.util.ts';
 
 const entryOf = (overrides: Partial<RunEntry>): RunEntry => {
   const entry: RunEntry = { ...RUN_ENTRY_STUB, ...overrides };

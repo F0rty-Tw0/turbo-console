@@ -1,6 +1,3 @@
-import { bundleViewOf } from './graph-details-bundle.ts';
-import { namedButtonOf, wirePicking } from './graph-details-picking.ts';
-import { explainInput, onClick, selectInput, wired } from './graph-details-wire-parts.ts';
 import type {
   EmptyDetails,
   ExplainDetails,
@@ -20,6 +17,9 @@ import type {
 } from '../common/graph-details.type.ts';
 import type { InspectionInput, LinkInspection } from '../common/inspection.type.ts';
 import { folderModelOf, linkModelOf, packageModelOf, pickingModelOf, traceModelOf } from '../utils/details-model.util.ts';
+import { bundleViewOf } from './graph-details-bundle.ts';
+import { namedButtonOf, wirePicking } from './graph-details-picking.ts';
+import { explainInput, onClick, selectInput, wired } from './graph-details-wire-parts.ts';
 
 /** Builds the input a neighbour's Explain posts; a link always names its dependent first. */
 type ExplainInputOf = (neighbour: string) => InspectionInput;

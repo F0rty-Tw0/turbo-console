@@ -1,7 +1,5 @@
 import type { Browser } from '@playwright/test';
 
-import type { BenchSession } from './common/bench.type.ts';
-import { PanRecorder } from './pan-recorder.ts';
 import type { GraphOptions } from '../common/graph.type.ts';
 import { GraphCanvas } from '../pages/graph-canvas.po.ts';
 import { GraphFoldersPage } from '../pages/graph-folders.po.ts';
@@ -10,6 +8,8 @@ import { GraphHost } from '../pages/graph-host.po.ts';
 import { GraphProbePage } from '../pages/graph-probe.po.ts';
 import { GraphTimings } from '../pages/graph-timings.po.ts';
 import { GraphPage } from '../pages/graph.po.ts';
+import type { BenchSession } from './common/bench.type.ts';
+import { PanRecorder } from './pan-recorder.ts';
 
 /** The Desktop Chrome size the tripwires use. */
 const VIEWPORT = { width: 1280, height: 720 };

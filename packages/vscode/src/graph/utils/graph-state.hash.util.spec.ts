@@ -1,8 +1,8 @@
 import type { GraphEdge } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { graphHashOf } from './graph-state.util.ts';
 import { graphPackageOf } from '../test/utils/graph-model.spec.util.ts';
+import { graphHashOf } from './graph-state.util.ts';
 
 const EDGE_A: GraphEdge = { source: 'a', target: 'b' };
 const EDGE_B: GraphEdge = { source: 'b', target: 'a' };

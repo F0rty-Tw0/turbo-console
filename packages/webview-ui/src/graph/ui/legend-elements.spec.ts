@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildLegend, renderLegend } from './legend-elements.ts';
 import { FALLBACK_COLORS } from '../common/graph.const.ts';
 import { LEGEND_HEADING_ID, LEGEND_ID, LEGEND_LABEL, LEGEND_ROWS, LEGEND_TITLE } from '../common/legend.const.ts';
 import type { LegendElements, LegendMode } from '../common/legend.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
+import { buildLegend, renderLegend } from './legend-elements.ts';
 
 type ToggleState = 'open' | 'closed';
 

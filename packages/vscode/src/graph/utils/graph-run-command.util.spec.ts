@@ -1,8 +1,8 @@
 import type { GraphTask } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { runCommandOf } from './graph-run-command.util.ts';
 import type { GraphRunRequest } from '../common/graph.type.ts';
+import { runCommandOf } from './graph-run-command.util.ts';
 
 const A_BUILD_TASK: GraphTask = {
   id: 'a#build',

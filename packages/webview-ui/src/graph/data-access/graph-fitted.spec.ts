@@ -2,9 +2,9 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createFittedCamera } from './graph-fitted.ts';
 import type { FittedCamera } from '../common/fitted-camera.type.ts';
 import type { GraphViewHandlers } from '../common/graph-page.type.ts';
+import { createFittedCamera } from './graph-fitted.ts';
 
 type FittedHandlers = Pick<GraphViewHandlers, 'onViewport' | 'onRefit'>;
 

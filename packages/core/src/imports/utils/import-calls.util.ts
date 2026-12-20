@@ -1,6 +1,6 @@
-import { isPunct, isWord, startOf } from './source-token-match.util.ts';
 import type { ImportForm } from '../common/import-scan.type.ts';
 import type { SourceToken } from '../common/source-token.type.ts';
+import { isPunct, isWord, startOf } from './source-token-match.util.ts';
 
 export const requireSpecifierAt = (tokens: SourceToken[], index: number): SourceToken | null => {
   const specifier = tokens[index + 2];

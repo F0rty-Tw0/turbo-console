@@ -3,7 +3,6 @@ import type { GraphHostMessage } from '@turbo-console/webview-ui';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { showAllTaskGraphs } from './show-all-task-graphs.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { viewMock } from '../../shared/test/mocks/panel-view.mock.ts';
@@ -14,6 +13,7 @@ import { SCRIPTS_HIDDEN_TEXT } from '../common/graph.const.ts';
 import { GRAPH_LOADED_STUB, GRAPH_MODEL_STUB } from '../test/stubs/graph-model.stub.ts';
 import { taskGraphItemsOf } from '../utils/graph-task-items.util.ts';
 import { graphTasksOf } from '../utils/graph-tasks.util.ts';
+import { showAllTaskGraphs } from './show-all-task-graphs.ts';
 
 const ROOT = '/ws';
 const PICK_TASKS = 'Pick tasks…';

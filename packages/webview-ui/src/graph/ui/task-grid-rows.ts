@@ -1,6 +1,6 @@
+import type { GroupLine, ProjectLine, TaskGridRow, TaskLine } from '../common/task-grid.type.ts';
 import { gridCell, gridLine, listButton, listCheck } from './controls-list-parts.ts';
 import { graphIcon } from './graph-icon.ts';
-import type { GroupLine, ProjectLine, TaskGridRow, TaskLine } from '../common/task-grid.type.ts';
 
 const checkOf = (line: ProjectLine): HTMLInputElement => {
   const check = listCheck(line.label);

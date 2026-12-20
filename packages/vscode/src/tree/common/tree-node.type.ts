@@ -1,16 +1,16 @@
 import type { Event, TreeItem } from 'vscode';
 
+import type { RootChange } from '../../roots/common/coordinator.type.ts';
+import type { LiveIds, RunEntry, RunLookup, Runs } from '../../run/common/run.type.ts';
+import type { ScriptsToggleApi } from '../../shared/common/scripts-toggle.type.ts';
+import type { Span } from '../../shared/common/span.type.ts';
+import type { ToolLookup } from '../../tool/common/tool.type.ts';
 import type { SharedAffected } from './affected.type.ts';
 import type { SharedAtoms } from './atom-load.type.ts';
 import type { AtomLookup } from './atom-view.type.ts';
 import type { ModelViewsOf } from './model-view.type.ts';
 import type { PredictionLookup, SharedPrediction } from './prediction.type.ts';
 import type { IconsState, RunningCountsMemo, TreeMode, TreeRow } from './tree-row.type.ts';
-import type { RootChange } from '../../roots/common/coordinator.type.ts';
-import type { LiveIds, RunEntry, RunLookup, Runs } from '../../run/common/run.type.ts';
-import type { ScriptsToggleApi } from '../../shared/common/scripts-toggle.type.ts';
-import type { Span } from '../../shared/common/span.type.ts';
-import type { ToolLookup } from '../../tool/common/tool.type.ts';
 
 /**
  * The element VS Code holds for one row. One object per row id for as long as the row exists, so a `fire` with it

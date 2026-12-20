@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { isEdgeExplained } from './edge-explained.util.ts';
 import type { UnknownRecord } from '../../bridge/common/bridge.type.ts';
 import { MANIFEST_FIELDS } from '../../bridge/common/graph-message.const.ts';
+import { isEdgeExplained } from './edge-explained.util.ts';
 
 const entryOf = (over: object = {}): object => {
   const entry = { field: 'dependencies', key: 'core', spec: '^1', line: 3, context: {}, ...over };

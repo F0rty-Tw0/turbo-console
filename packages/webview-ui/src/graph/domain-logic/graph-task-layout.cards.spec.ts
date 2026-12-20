@@ -1,8 +1,6 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphTaskLayout } from './graph-task-layout.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphAtomGroup } from '../../bridge/common/graph-state.type.ts';
 import type { UmbrellaSizers, ViewStateSaver } from '../common/graph-page.type.ts';
 import type { TaskLayoutRequest } from '../common/graph-task.type.ts';
@@ -12,6 +10,8 @@ import { CARD_SIZE_STUB } from '../test/stubs/node-size.stub.ts';
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { taskModeRigOf, taskSavedOf } from '../test/utils/graph-task-mode.spec.util.ts';
 import { umbrellaSizeOf } from '../utils/atom-size.util.ts';
+import { GraphTaskLayout } from './graph-task-layout.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const SHOWN = new Set(['api#build', 'web#build']);
 

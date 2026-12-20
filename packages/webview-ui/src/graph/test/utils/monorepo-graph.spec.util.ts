@@ -1,12 +1,12 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { seededRandomOf } from './seeded-random.spec.util.ts';
 import type { LayoutGrouping } from '../../../bridge/common/graph-message.type.ts';
 import type { GraphEdge, GraphPackage, GraphReady } from '../../../bridge/common/graph-state.type.ts';
 import type { NodeSize } from '../../common/node-size.type.ts';
 import { drawnGraphOf } from '../../utils/drawn-graph.util.ts';
 import { layoutGraphOf } from '../../utils/elk-graph.util.ts';
 import { TASK_STATE_STUB } from '../stubs/graph-task.stub.ts';
+import { seededRandomOf } from './seeded-random.spec.util.ts';
 
 const MONOREPO_SEED = 11;
 

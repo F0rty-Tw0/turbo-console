@@ -1,9 +1,9 @@
+import type { GraphState } from '../src/bridge/common/graph-state.type.ts';
+import { CONTROLS_LABEL, DETAILS_LABEL, LOADING_TEXT } from '../src/graph/common/graph.const.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { ERROR_STUB, LOADING_STUB } from './test/stubs/graph-state.stub.ts';
 import { TASK_MODE_DOCS_TASK_STUB, TASK_MODE_NEW_HASH_STUB, TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import type { GraphState } from '../src/bridge/common/graph-state.type.ts';
-import { CONTROLS_LABEL, DETAILS_LABEL, LOADING_TEXT } from '../src/graph/common/graph.const.ts';
 
 const STATES = { description: 'M4-5a slice 2 review P1', type: 'requirement' };
 

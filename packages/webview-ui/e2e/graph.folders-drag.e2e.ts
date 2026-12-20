@@ -1,8 +1,8 @@
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import { test } from './graph.fixture.ts';
 import { BOARD_FOLDER_KEYS, PACKAGES_FOLDER_MEMBERS, bothCachedBoardsState } from './test/utils/graph-boards.spec.util.ts';
 import { placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { groupedSavedState } from './test/utils/graph-saved-state.spec.util.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const BOTH_CACHED = bothCachedBoardsState();
 

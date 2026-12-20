@@ -1,6 +1,6 @@
-import { savedWith } from './graph-saved-state.spec.util.ts';
 import type { Position } from '../../../src/bridge/common/graph-state.type.ts';
 import type { GraphViewState, TaskViewState } from '../../../src/bridge/common/graph-view-state.type.ts';
+import { savedWith } from './graph-saved-state.spec.util.ts';
 
 const ORIGIN: Position = { x: 0, y: 0 };
 

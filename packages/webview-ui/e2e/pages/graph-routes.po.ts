@@ -1,15 +1,15 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphGroupingPage } from './graph-grouping.po.ts';
-import { GraphHost } from './graph-host.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { GraphReady } from '../../src/bridge/common/graph-state.type.ts';
 import type { ProbeEdge, ProbeEdgeLine } from '../../src/graph/common/graph-probe.type.ts';
 import { isInside, readRect } from '../test/utils/element-rect.spec.util.ts';
 import { nodeBoxOf } from '../test/utils/graph-geometry.spec.util.ts';
 import { readEdgeLines } from '../test/utils/graph-lines.spec.util.ts';
 import { positionsPosted, readPosted } from '../test/utils/graph-posted.spec.util.ts';
+import { GraphGroupingPage } from './graph-grouping.po.ts';
+import { GraphHost } from './graph-host.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** A straight line is one segment: its two ends and no bend. */
 const STRAIGHT_POINTS = 2;

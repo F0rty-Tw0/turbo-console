@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphLayouts } from './graph-layouts.ts';
 import type { GraphWebviewMessage, LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { GraphReady, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
@@ -18,6 +17,7 @@ import {
 } from '../test/stubs/graph-layouts.stub.ts';
 import { isGroupedGraph, layoutsRigOf, resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { folderGroupsOf } from '../utils/folder-group.util.ts';
+import { GraphLayouts } from './graph-layouts.ts';
 
 type HarnessParts = {
   readonly layouts: GraphLayouts;

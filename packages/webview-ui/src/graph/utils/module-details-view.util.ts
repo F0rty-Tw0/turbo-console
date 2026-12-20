@@ -1,10 +1,10 @@
-import { endOf } from './module-end.util.ts';
-import { moduleSitesModelOf } from './module-sites-model.util.ts';
-import { moduleIdLabelOf } from './module-text.util.ts';
 import type { ModuleSelection } from '../../bridge/common/graph-view-state.type.ts';
 import { MODULE_IMPORTED_BY_HEADING, MODULE_IMPORTS_HEADING } from '../common/graph-module.const.ts';
 import type { ModuleDetailsView, ModuleSitesState } from '../common/module-details.type.ts';
 import type { ModuleFolds } from '../common/module-selection.type.ts';
+import { endOf } from './module-end.util.ts';
+import { moduleSitesModelOf } from './module-sites-model.util.ts';
+import { moduleIdLabelOf } from './module-text.util.ts';
 
 /**
  * What Details shows for `sel` with its lookup in `state`: a file's two lists, a stub's importers, or a link's lines under

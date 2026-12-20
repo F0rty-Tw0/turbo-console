@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { planPackages } from './plan-packages.util.ts';
-import { createPrng } from './prng.util.ts';
 import { PRESETS } from '../common/fixture.const.ts';
 import type { FixtureSpec, PresetName } from '../common/fixture.type.ts';
 import { FIXTURE_SPEC_STUB } from '../test/stubs/fixture.stub.ts';
 import { dependentsOf, leafPackages, upwardEdges } from '../test/utils/package-graph.spec.util.ts';
+import { planPackages } from './plan-packages.util.ts';
+import { createPrng } from './prng.util.ts';
 
 const PRESET_NAMES: PresetName[] = ['target-like', 'stretch-300', 'stress'];
 

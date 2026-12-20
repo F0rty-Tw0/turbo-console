@@ -1,7 +1,7 @@
-import { GRAPH_TASK_STUB } from './graph-task.stub.ts';
 import type { GraphTask } from '../../../bridge/common/graph-state.type.ts';
 import type { TaskNaming } from '../../common/graph-task.type.ts';
 import type { TaskGridFacts } from '../../common/task-grid.type.ts';
+import { GRAPH_TASK_STUB } from './graph-task.stub.ts';
 
 const taskOf = (packageName: string, name: string): GraphTask => {
   const task: GraphTask = { ...GRAPH_TASK_STUB, id: `${packageName}#${name}`, packageName, name };

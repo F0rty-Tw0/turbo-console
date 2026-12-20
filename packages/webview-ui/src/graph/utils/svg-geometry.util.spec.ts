@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { composed, decimalsOf, sweepOf, transformed, untransformed } from './svg-geometry.util.ts';
 import type { Matrix } from '../common/svg-context.type.ts';
+import { composed, decimalsOf, sweepOf, transformed, untransformed } from './svg-geometry.util.ts';
 
 const FULL_TURN = Math.PI * 2;
 

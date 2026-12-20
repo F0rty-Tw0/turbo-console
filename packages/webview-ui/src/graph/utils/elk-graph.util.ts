@@ -1,15 +1,15 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { edgeIdOf } from './edge-id.util.ts';
-import { groupedElkGraphOf } from './elk-grouped-graph.util.ts';
-import { layeredOptionsOf } from './elk-options.util.ts';
-import { folderGroupsOf } from './folder-group.util.ts';
-import { labelIn, labelledSizeOf, sizeTextsOf } from './package-label.util.ts';
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import { LAYERING_DEFAULT } from '../common/graph-layout.const.ts';
 import type { DrawnGraph } from '../common/graph-page.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
+import { edgeIdOf } from './edge-id.util.ts';
+import { groupedElkGraphOf } from './elk-grouped-graph.util.ts';
+import { layeredOptionsOf } from './elk-options.util.ts';
+import { folderGroupsOf } from './folder-group.util.ts';
+import { labelIn, labelledSizeOf, sizeTextsOf } from './package-label.util.ts';
 
 const elkEdgeOf = (edge: GraphEdge): ElkEdge => {
   const elkEdge: ElkEdge = { id: edgeIdOf(edge), sources: [edge.source], targets: [edge.target] };

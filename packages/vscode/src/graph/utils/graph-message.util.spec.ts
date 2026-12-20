@@ -2,8 +2,8 @@ import { EXPORT_SVG_MAX } from '@turbo-console/webview-ui';
 import type { GraphWebviewMessage, Positions } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { droppedGraphText, parseGraphMessage } from './graph-message.util.ts';
 import { UNPRINTABLE_MESSAGE } from '../../shared/common/panel.const.ts';
+import { droppedGraphText, parseGraphMessage } from './graph-message.util.ts';
 
 const HASH = 'dc7e01eb';
 const LONG_NAME = 'n'.repeat(215);

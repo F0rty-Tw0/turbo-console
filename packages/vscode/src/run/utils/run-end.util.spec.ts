@@ -1,9 +1,9 @@
 import type { RunExtras, RunToMatch } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { endStateOf, isMatchedEnd, runToMatchOf } from './run-end.util.ts';
 import type { RunEntry, RunState } from '../common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../test/stubs/run.stub.ts';
+import { endStateOf, isMatchedEnd, runToMatchOf } from './run-end.util.ts';
 
 const ENDED: RunEntry = { ...RUN_ENTRY_STUB, state: 'failed', endedAt: 4000, exitCode: 1 };
 

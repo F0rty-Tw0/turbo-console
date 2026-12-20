@@ -1,9 +1,9 @@
 import workerText from 'elkjs/lib/elk-worker.min.js';
 
-import { createElkClient } from './elk-worker-client.ts';
-import { createScriptUrlPolicy } from './script-url-policy.ts';
 import type { ElkLike } from '../common/layout.type.ts';
 import type { ScriptUrlPolicy } from '../common/script-url-policy.type.ts';
+import { createElkClient } from './elk-worker-client.ts';
+import { createScriptUrlPolicy } from './script-url-policy.ts';
 
 const pagePolicyOf = (): ScriptUrlPolicy | null => {
   try {

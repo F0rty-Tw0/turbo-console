@@ -1,7 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { GraphTaskMode } from './graph-task-mode.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphShownTaskPackagesMessage } from '../../bridge/common/graph-message.type.ts';
 import type { GraphReady, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
@@ -11,6 +9,8 @@ import { GROUPED_NAMING_STUB, TASK_CHAIN_STUB, TASK_STATE_STUB } from '../test/s
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { taskModeRigOf, taskSavedOf } from '../test/utils/graph-task-mode.spec.util.ts';
 import { taskLayoutKeyOf } from '../utils/elk-task-graph.util.ts';
+import { GraphTaskMode } from './graph-task-mode.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const API_AT: Position = { x: 10, y: 20 };
 

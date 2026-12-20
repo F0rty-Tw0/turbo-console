@@ -1,3 +1,15 @@
+import type { GraphHostMessage, GraphRunsMessage } from '../../bridge/common/graph-message.type.ts';
+import type { GraphViewMode } from '../../bridge/common/graph-view-state.type.ts';
+import type { FlowControl } from '../common/flow.type.ts';
+import type { GraphController, GraphControllerDeps, GraphView } from '../common/graph-page.type.ts';
+import type { ProbeFacts } from '../common/graph-probe.type.ts';
+import type { PageReveal } from '../common/graph-reveal.type.ts';
+import { NO_OWNERS } from '../common/graph-task.const.ts';
+import type { GraphLocation } from '../common/location.type.ts';
+import type { PageModuleMode } from '../common/module-mode.type.ts';
+import type { PageTaskMode } from '../common/page-task-mode.type.ts';
+import { isGraphHostMessage } from '../utils/graph-host-message.util.ts';
+import { hasSavedGrouping, readGraphViewState } from '../utils/graph-view-state.util.ts';
 import { GraphCardClock } from './graph-card-clock.ts';
 import { probeFactsOf } from './graph-controller-facts.ts';
 import { GraphFrames } from './graph-frames.ts';
@@ -14,18 +26,6 @@ import { packageTasksOf, taskModeOf } from './graph-task-wiring.ts';
 import { wireToolbar } from './graph-toolbar-actions.ts';
 import { viewHandlersOf } from './graph-view-handlers.ts';
 import { ViewStateModes } from './view-state-modes.ts';
-import type { GraphHostMessage, GraphRunsMessage } from '../../bridge/common/graph-message.type.ts';
-import type { GraphViewMode } from '../../bridge/common/graph-view-state.type.ts';
-import type { FlowControl } from '../common/flow.type.ts';
-import type { GraphController, GraphControllerDeps, GraphView } from '../common/graph-page.type.ts';
-import type { ProbeFacts } from '../common/graph-probe.type.ts';
-import type { PageReveal } from '../common/graph-reveal.type.ts';
-import { NO_OWNERS } from '../common/graph-task.const.ts';
-import type { GraphLocation } from '../common/location.type.ts';
-import type { PageModuleMode } from '../common/module-mode.type.ts';
-import type { PageTaskMode } from '../common/page-task-mode.type.ts';
-import { isGraphHostMessage } from '../utils/graph-host-message.util.ts';
-import { hasSavedGrouping, readGraphViewState } from '../utils/graph-view-state.util.ts';
 
 /**
  * Routes the host's messages and the view's events by mode: the package side shows the states and draws the package

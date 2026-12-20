@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { bundleView } from './details-bundle.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { BundleDetails } from '../common/details-view.type.ts';
 import type { BundleEndModel, BundleViewModel } from '../common/details.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { textsOf } from '../test/utils/details-names.spec.util.ts';
+import { bundleView } from './details-bundle.ts';
 
 const SOURCE_END: BundleEndModel = { text: 'docs', folder: null };
 

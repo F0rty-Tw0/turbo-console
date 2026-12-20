@@ -4,9 +4,9 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { queryTurbo } from './query-turbo.ts';
 import { SINGLE_PACKAGE, SKIP_INFER } from '../common/turbo-args.const.ts';
 import type { QueryTurboOptions } from '../common/turbo.type.ts';
+import { queryTurbo } from './query-turbo.ts';
 
 /** Never exits on its own; the default SIGTERM action stops it. */
 const HANGING_STUB = '#!/bin/sh\nwhile :; do sleep 0.1; done\n';

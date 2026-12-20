@@ -1,5 +1,3 @@
-import { wireWidgets } from './graph-widgets-wire.ts';
-import { focusingModeSwitchesOf, packageActionsOf } from './package-actions.ts';
 import type { FolderActions } from '../common/folder-actions.type.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
 import type { WidgetHostDeps } from '../common/graph-controls.type.ts';
@@ -21,6 +19,8 @@ import type { MenuTarget, PackageMenuState } from '../common/widget.type.ts';
 import { focusFolderOf } from '../utils/folder-rules.util.ts';
 import { labelIn } from '../utils/package-label.util.ts';
 import { folderMenuOf, folderMenuStateOf, menuTargetOf, packageMenuOf, packageMenuStateOf } from '../utils/widget-menu-model.util.ts';
+import { wireWidgets } from './graph-widgets-wire.ts';
+import { focusingModeSwitchesOf, packageActionsOf } from './package-actions.ts';
 
 type FolderSource = Pick<WidgetSources, 'scene'>;
 

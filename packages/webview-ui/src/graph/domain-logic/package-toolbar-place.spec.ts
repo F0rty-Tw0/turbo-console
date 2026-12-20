@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { placeToolbar } from './package-toolbar-place.ts';
 import type { PackageMenuState, PackageToolbarElements, ToolbarEntry } from '../common/widget.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { widgetRowViewsMock } from '../test/mocks/widget-row-views.mock.ts';
 import { accessLogOf } from '../test/utils/access-log.spec.util.ts';
 import { isShownButton, packageButtonsOf } from '../test/utils/node-toolbar.spec.util.ts';
 import { rectOf } from '../test/utils/rect.spec.util.ts';
+import { placeToolbar } from './package-toolbar-place.ts';
 
 const WITH_TASKS: PackageMenuState = { isFocus: false, hasTasks: true };
 const NO_TASKS: PackageMenuState = { isFocus: false, hasTasks: false };

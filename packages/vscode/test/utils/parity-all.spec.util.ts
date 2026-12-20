@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { turboRunAllArgs } from '@turbo-console/core';
 import { applyEdit } from '@turbo-console/repo-gen';
 
+import { BUILD_TASK } from '../common/parity.const.ts';
+import type { ParityScene } from '../common/parity.type.ts';
 import { affectedTaskIds } from './parity-affected.spec.util.ts';
 import { buildId, buildStepOf, runPicked } from './parity-pick.spec.util.ts';
 import { finishedAllRun, watchAllRun } from './parity-run.spec.util.ts';
 import { log, step } from './suite-env.spec.util.ts';
-import { BUILD_TASK } from '../common/parity.const.ts';
-import type { ParityScene } from '../common/parity.type.ts';
 
 /** Runs `command` (a run all entry point) with `build` picked; asserts its task's process args and a clean exit. */
 const allRunCase = async (scene: ParityScene, command: string, affected: boolean): Promise<void> => {

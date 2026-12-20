@@ -2,10 +2,10 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphImageSaver } from './graph-image-saver.ts';
 import type { GraphPorts } from '../common/graph.type.ts';
 import { graphPortsMock } from '../test/mocks/graph-ports.mock.ts';
 import { PNG_STUB, SVG_STUB } from '../test/stubs/graph-image.stub.ts';
+import { GraphImageSaver } from './graph-image-saver.ts';
 
 const PNG_BYTES = Uint8Array.from(Buffer.from(PNG_STUB, 'base64'));
 const SVG_BYTES = Uint8Array.from(Buffer.from(SVG_STUB, 'utf8'));

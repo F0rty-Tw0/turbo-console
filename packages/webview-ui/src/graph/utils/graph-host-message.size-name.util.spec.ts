@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { isGraphHostMessage } from './graph-host-message.util.ts';
 import { HOST_GRAPH_STUB } from '../test/stubs/graph-host-message.stub.ts';
 import { stateMessageOf } from '../test/utils/graph-host-message.spec.util.ts';
+import { isGraphHostMessage } from './graph-host-message.util.ts';
 
 const rootWithSizeName = (sizeName: unknown): unknown[] => {
   const root = { name: '//', bareName: '(root) savings', sizeName, path: '', tags: [], taskCount: 0 };

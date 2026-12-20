@@ -1,6 +1,6 @@
+import { MODULE_LAZIES_LABEL, MODULE_TESTS_LABEL, MODULE_TYPES_LABEL } from '../src/graph/common/graph-module.const.ts';
 import { test } from './graph-modules.fixture.ts';
 import { THEME_HC_STUB } from './test/stubs/graph-theme.stub.ts';
-import { MODULE_LAZIES_LABEL, MODULE_TESTS_LABEL, MODULE_TYPES_LABEL } from '../src/graph/common/graph-module.const.ts';
 
 const MODULES = { description: '2026-11-22-package-modules-graph spec 7.4', type: 'requirement' };
 

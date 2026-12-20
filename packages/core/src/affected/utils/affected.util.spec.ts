@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import { affectedVariables, toAffectedResult } from './affected.util.ts';
 import type { AffectedTasks } from '../../shared/turbo/common/turbo.type.ts';
 import type { AffectedTask } from '../common/affected.type.ts';
+import { affectedVariables, toAffectedResult } from './affected.util.ts';
 
 type ChangedTask = AffectedTasks['data']['affectedTasks']['items'][number];
 
-// eslint-disable-next-line @typescript-eslint/naming-convention -- GraphQL's own `__typename` key, copied from turbo's output.
+ 
 const FILE_CHANGED = { __typename: 'TaskFileChanged' };
 
-// eslint-disable-next-line @typescript-eslint/naming-convention -- GraphQL's own `__typename` key, copied from turbo's output.
+ 
 const ALL_CHANGED = { __typename: 'TaskAllChanged' };
 
 const INVALID_ARGUMENT = { kind: 'invalid-argument' };

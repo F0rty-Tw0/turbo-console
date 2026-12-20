@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { isSameBundleView } from './graph-details-bundle.ts';
 import type { BundleDetails } from '../common/details-view.type.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
 import type { DetailsContext } from '../common/graph-details.type.ts';
@@ -10,6 +9,7 @@ import { detailsViewsMock } from '../test/mocks/graph-package-side.mock.ts';
 import { BOARDS_DRAWN, BOARDS_NAMES, boardsSceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { bundleModelOf } from '../utils/details-model.util.ts';
 import { collapsedIdOf } from '../utils/folder-id.util.ts';
+import { isSameBundleView } from './graph-details-bundle.ts';
 
 const PACKAGES_ID = collapsedIdOf('packages');
 

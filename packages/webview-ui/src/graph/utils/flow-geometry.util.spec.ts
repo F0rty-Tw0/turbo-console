@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { flowPhaseOf, flowSegmentsOf } from './flow-geometry.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { FlowEdgeGeometry, FlowSegment } from '../common/flow.type.ts';
+import { flowPhaseOf, flowSegmentsOf } from './flow-geometry.util.ts';
 
 const pointOf = (x: number, y: number): Position => {
   const point: Position = { x, y };

@@ -1,9 +1,5 @@
 import { join } from 'node:path';
 
-import { backdateTree } from './backdate.spec.util.ts';
-import { packageDirOf, setScript } from './package-edit.spec.util.ts';
-import { editJson, writePackage } from './tree-polish-fixture.spec.util.ts';
-import { whenQuiet } from './watch-wait.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import { BACKDATE_MS } from '../common/launch.const.ts';
 import {
@@ -24,6 +20,10 @@ import {
   SCRIPTS_ONLY_PACKAGE,
   SCRIPTS_PACKAGE
 } from '../common/scripts.const.ts';
+import { backdateTree } from './backdate.spec.util.ts';
+import { packageDirOf, setScript } from './package-edit.spec.util.ts';
+import { editJson, writePackage } from './tree-polish-fixture.spec.util.ts';
+import { whenQuiet } from './watch-wait.spec.util.ts';
 
 /**
  * Spec 1c-b §6.3: edits the launch's own fixture copy (six scripts on `SCRIPTS_PACKAGE`, a package of scripts only, a root

@@ -1,10 +1,10 @@
 import { ROUTE_BENDS_MAX, edgeIdOf } from '@turbo-console/webview-ui';
 import type { EdgeRoute, GraphState, LayoutGrouping, Position, Positions, Routes } from '@turbo-console/webview-ui';
 
-import { packageNamesOf } from './graph-package.util.ts';
-import { isRecord } from './record.util.ts';
 import type { GraphLayoutCacheEntry } from '../common/graph-cache.type.ts';
 import { COORDINATE_MAX, GRAPH_CACHE_KEY_PREFIX, GRAPH_FOLDERS_CACHE_KEY_PREFIX, PACKAGE_NAME_MAX } from '../common/graph.const.ts';
+import { packageNamesOf } from './graph-package.util.ts';
+import { isRecord } from './record.util.ts';
 
 type RoutesMessage = {
   readonly routes: Routes;

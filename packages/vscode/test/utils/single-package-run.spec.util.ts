@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 
+import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
+import { ROOT_BUILD_ID, ROOT_PACKAGE } from '../common/single-package.const.ts';
 import { assertTerminalKept } from './run-terminal.spec.util.ts';
 import { endedRun, startRun, taskNodeNamed } from './run-wait.spec.util.ts';
 import { step } from './suite-env.spec.util.ts';
 import { whenQuiet } from './watch-wait.spec.util.ts';
-import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
-import { ROOT_BUILD_ID, ROOT_PACKAGE } from '../common/single-package.const.ts';
 
 /**
  * L11-2 (spec §2.2, §4.5): running `//#build` from its row passes, the run is matched to its summary (`endedRun` reads it

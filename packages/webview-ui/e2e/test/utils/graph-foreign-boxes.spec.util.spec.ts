@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { folderAt, foreignBoxHitsOf } from './graph-foreign-boxes.spec.util.ts';
-import { lineThrough } from './graph-lines.spec.util.ts';
 import type { ProbeEdgeLine, ProbeFolder } from '../../../src/graph/common/graph-probe.type.ts';
 import { FOLDER_ID_PREFIX } from '../../../src/graph/common/graph.const.ts';
+import { folderAt, foreignBoxHitsOf } from './graph-foreign-boxes.spec.util.ts';
+import { lineThrough } from './graph-lines.spec.util.ts';
 
 const ZOOM = 1;
 

@@ -1,8 +1,8 @@
-import { folderTitleOf } from './controls-text.util.ts';
-import { ownerTextOf } from './owner-text.util.ts';
 import { ROOT_TASK_PACKAGE } from '../common/graph-task.const.ts';
 import { PACKAGES_CRUMB, TASKS_CRUMB_STEM } from '../common/location.const.ts';
 import type { LocationCrumb, LocationState } from '../common/location.type.ts';
+import { folderTitleOf } from './controls-text.util.ts';
+import { ownerTextOf } from './owner-text.util.ts';
 
 const crumbOf = (kind: LocationCrumb['kind'], label: string, name: string): LocationCrumb => {
   const crumb: LocationCrumb = { kind, label, name, isCurrent: false };

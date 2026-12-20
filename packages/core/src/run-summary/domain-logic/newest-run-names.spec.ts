@@ -4,10 +4,10 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { newestRunNames } from './newest-run-names.ts';
 import type { RunSummaryFile } from '../common/run-summary-file.type.ts';
 import { MAX_SUMMARY_TRIES } from '../common/run-summary.const.ts';
 import { newRunsRoot, writeRun } from '../test/utils/run-summary.spec.util.ts';
+import { newestRunNames } from './newest-run-names.ts';
 
 /** Seconds since the epoch of the oldest file. */
 const OLDEST = 1_760_000_000;

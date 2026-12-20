@@ -1,6 +1,6 @@
-import { ROOT_NAME } from './turbo-task-lookup.util.ts';
 import type { PackageGraph } from '../../shared/turbo/common/turbo.type.ts';
 import type { PackageManagerName } from '../common/workspace-model.type.ts';
+import { ROOT_NAME } from './turbo-task-lookup.util.ts';
 
 const isNonEmptyList = (value: unknown): value is unknown[] => Array.isArray(value) && value.length > 0;
 

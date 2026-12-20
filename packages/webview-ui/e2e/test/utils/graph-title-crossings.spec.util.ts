@@ -1,10 +1,10 @@
 import type { Page } from '@playwright/test';
 
-import { lineSegmentsOf } from './graph-geometry.spec.util.ts';
-import { crossesBox } from './graph-lines.spec.util.ts';
 import type { ProbeLink, ProbeTitle } from '../../../src/graph/common/graph-probe-titles.type.ts';
 import type { ProbeEdgeLine } from '../../../src/graph/common/graph-probe.type.ts';
 import type { LinkEnds } from '../../common/playwright.type.ts';
+import { lineSegmentsOf } from './graph-geometry.spec.util.ts';
+import { crossesBox } from './graph-lines.spec.util.ts';
 
 /** The task mode package boxes and their titles the probe reports, in page pixels; runs in the page through `evaluate`. */
 export const readBoxTitles = async (page: Page): Promise<ProbeTitle[]> =>

@@ -1,6 +1,7 @@
 import type { Browser } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
+import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
 import { largeGroupedOptions, largeGroupedPan, largeToggleMs } from './bench/bench-large.ts';
 import { cachedOpen, cachedState, coldFirstFrameMs } from './bench/bench-open.ts';
 import { targetLikePan } from './bench/bench-pan.ts';
@@ -11,7 +12,6 @@ import { noteAnnotation } from './bench/utils/bench-results.util.ts';
 import { largeState } from './test/utils/graph-large.spec.util.ts';
 import { targetLikeState } from './test/utils/graph-target-like.spec.util.ts';
 import { median } from './test/utils/stats.spec.util.ts';
-import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
 
 const SAMPLE_COUNT = BENCH_ROWS.panCpu.samples;
 

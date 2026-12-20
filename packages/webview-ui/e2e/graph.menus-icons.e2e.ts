@@ -1,7 +1,7 @@
+import type { GraphIconId } from '../src/graph/common/graph-icon.type.ts';
 import { test } from './graph.fixture.ts';
 import { placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { savedWith } from './test/utils/graph-saved-state.spec.util.ts';
-import type { GraphIconId } from '../src/graph/common/graph-icon.type.ts';
 
 const BOARDS = placedBoardsState();
 

@@ -1,8 +1,8 @@
-import { indexesOf, largeState, nameOf } from './graph-large.spec.util.ts';
-import { taskSavedState } from './graph-task-saved.spec.util.ts';
 import type { GraphAtomFile, GraphAtomGroup, GraphEdge, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../../src/bridge/common/graph-view-state.type.ts';
 import { LARGE_PACKAGE_COUNT } from '../../common/graph.const.ts';
+import { indexesOf, largeState, nameOf } from './graph-large.spec.util.ts';
+import { taskSavedState } from './graph-task-saved.spec.util.ts';
 
 /** Every 15th package of the 300 owns an Atomizer umbrella: 20 groups. */
 const UMBRELLA_STRIDE = 15;

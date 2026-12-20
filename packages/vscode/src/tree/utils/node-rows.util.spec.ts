@@ -2,10 +2,6 @@ import { TurboException } from '@turbo-console/core';
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { allRows } from './all-rows.util.ts';
-import { nodeFor } from './node-cache.util.ts';
-import { childRowsOf, currentRowOf } from './node-rows.util.ts';
-import { rootRowOf } from './root-rows.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { LoadFailure } from '../../roots/common/root.type.ts';
 import { loadFailureOf } from '../../roots/test/utils/load-failure.spec.util.ts';
@@ -19,6 +15,10 @@ import { ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
 import { TASK_TREE_NODE_STUB, TREE_NODE_STUB } from '../test/stubs/tree-node.stub.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { ROW_NOW, rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { allRows } from './all-rows.util.ts';
+import { nodeFor } from './node-cache.util.ts';
+import { childRowsOf, currentRowOf } from './node-rows.util.ts';
+import { rootRowOf } from './root-rows.util.ts';
 
 const RUNNING: RunEntry = { ...RUN_ENTRY_STUB, taskId: 'build', launchedAt: ROW_NOW - 12_345 };
 

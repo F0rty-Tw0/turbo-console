@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphLayouts } from './graph-layouts.ts';
 import type { GraphReady } from '../../bridge/common/graph-state.type.ts';
 import type { LayoutsRig } from '../test/common/graph-layouts.type.ts';
 import { GROUPED_POSITIONS_STUB, SAVED_FLAT_STUB, STATE_STUB } from '../test/stubs/graph-layouts.stub.ts';
 import { isGroupedGraph, layoutsRigOf, resultOf } from '../test/utils/graph-layouts.spec.util.ts';
+import { GraphLayouts } from './graph-layouts.ts';
 
 const CACHED_BOTH: GraphReady = { ...STATE_STUB, folderPositions: GROUPED_POSITIONS_STUB };
 

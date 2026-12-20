@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { PackagesTree } from './packages-tree.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import type { LiveIds, RunEntry } from '../../run/common/run.type.ts';
@@ -13,6 +12,7 @@ import { SHARED_ATOMS_STUB } from '../test/stubs/shared-atoms.stub.ts';
 import { SHARED_PREDICTION_STUB } from '../test/stubs/shared-prediction.stub.ts';
 import { loadedWith, packageNamed } from '../test/utils/tree-model.spec.util.ts';
 import { SCRIPT_PACKAGE, SCRIPT_TASK, scriptRunOf } from '../test/utils/tree-refresher.spec.util.ts';
+import { PackagesTree } from './packages-tree.ts';
 
 const LIVE: ReadonlySet<string> = new Set([SCRIPT_TASK.id]);
 

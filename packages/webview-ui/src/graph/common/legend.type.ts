@@ -1,7 +1,7 @@
-import type { ThemeColors } from './theme-colors.type.ts';
 import type { GraphAffected } from '../../bridge/common/graph-affected.type.ts';
 import type { GraphRunState } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewMode } from '../../bridge/common/graph-view-state.type.ts';
+import type { ThemeColors } from './theme-colors.type.ts';
 
 /** A theme colour a swatch is drawn in; `run-<state>` is the outline of a file or the bar of a card in that run state. */
 export type LegendColour =

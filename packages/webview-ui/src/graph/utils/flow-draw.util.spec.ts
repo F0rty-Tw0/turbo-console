@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { drawFlow } from './flow-draw.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import { FLOW_DASH_PX, FLOW_LINE_PX } from '../common/flow.const.ts';
 import type { FlowSegment } from '../common/flow.type.ts';
 import type { FlowPenMock } from '../test/common/graph-flow.type.ts';
 import { flowPenMock } from '../test/mocks/graph-flow-pen.mock.ts';
+import { drawFlow } from './flow-draw.util.ts';
 
 const pointOf = (x: number, y: number): Position => {
   const point: Position = { x, y };

@@ -1,6 +1,6 @@
+import type { RunEntry } from '../../src/run/common/run.type.ts';
 import { readSummary, summaryNames } from './run-wait.spec.util.ts';
 import { log, sleep } from './suite-env.spec.util.ts';
-import type { RunEntry } from '../../src/run/common/run.type.ts';
 
 /** Roadmap C49d: a missed fail run reads the summaries again after at least this long. */
 const SUMMARY_SETTLE_MS = 2000;

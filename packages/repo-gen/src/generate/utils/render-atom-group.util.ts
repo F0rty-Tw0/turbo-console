@@ -1,5 +1,3 @@
-import { toJsonFile } from './json-file.util.ts';
-import { atomPackages, carrierTaskName, fileTaskName } from './plan-atom-groups.util.ts';
 import {
   ATOM_AGGREGATE_TASK,
   ATOM_TASK,
@@ -11,6 +9,8 @@ import {
   NOOP_SCRIPT
 } from '../common/fixture.const.ts';
 import type { AtomGroupPlan, FixtureFile, SpecFile } from '../common/fixture.type.ts';
+import { toJsonFile } from './json-file.util.ts';
+import { atomPackages, carrierTaskName, fileTaskName } from './plan-atom-groups.util.ts';
 
 type AtomPackageJson = {
   readonly name: string;

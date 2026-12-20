@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { commandOf } from './details-command.util.ts';
 import type { RunDefinition, TaskTarget } from '../../run/common/run.type.ts';
 import { taskTargetOf } from '../../run/utils/run-target.util.ts';
 import type { PackageTarget } from '../../tree/common/package-action.type.ts';
 import { packageTargetOf } from '../../tree/utils/package-target.util.ts';
 import type { PanelKey } from '../common/details.type.ts';
+import { commandOf } from './details-command.util.ts';
 
 const KEY: PanelKey = { root: '/ws', packageName: 'a' };
 const BUILD_DEFINITION: RunDefinition = { root: '/ws', id: 'a#build' };

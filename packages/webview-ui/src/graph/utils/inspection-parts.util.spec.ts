@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { collapsedIdOf } from './folder-id.util.ts';
-import { litOf, selectedOf, shownOf } from './inspection-parts.util.ts';
 import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { ShownInspection } from '../common/graph-details.type.ts';
 import { NO_INSPECTION } from '../common/inspection.const.ts';
 import type { TraceCandidate, TraceCandidates, TraceResult } from '../common/trace.type.ts';
 import { bundle, link, pick, pkg, trace } from '../test/utils/inspections.spec.util.ts';
+import { collapsedIdOf } from './folder-id.util.ts';
+import { litOf, selectedOf, shownOf } from './inspection-parts.util.ts';
 
 const E: GraphEdge[] = [
   { source: 'web', target: 'ui' },

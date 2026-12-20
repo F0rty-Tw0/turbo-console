@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { DetailsPanels } from './details-panels.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
@@ -14,6 +13,7 @@ import type { HostFakes } from '../test/common/panel-fakes.type.ts';
 import { hostMock } from '../test/mocks/panel-host.mock.ts';
 import { DETAILS_LOADED_STUB } from '../test/stubs/details-model.stub.ts';
 import { statesPostedOf } from '../test/utils/panels-setup.spec.util.ts';
+import { DetailsPanels } from './details-panels.ts';
 
 const WS_A: PanelKey = { root: '/ws', packageName: 'a' };
 const READY = { type: 'ready' };

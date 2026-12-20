@@ -1,9 +1,9 @@
 import { TurboException } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { copyText, quoteArg, shellKindOf } from './shell-quote.util.ts';
 import { TASK_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import type { ShellKind } from '../common/shell.type.ts';
+import { copyText, quoteArg, shellKindOf } from './shell-quote.util.ts';
 
 const BARE_ARGS = ['turbo', 'run', 'build', '--filter=@scope/pkg', 'a.b_c-d:e=f+g', 'x/y'];
 

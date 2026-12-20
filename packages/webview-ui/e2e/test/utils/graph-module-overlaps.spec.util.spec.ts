@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ProbeNode } from '../../../src/graph/common/graph-probe.type.ts';
 import { nodeAt } from './graph-geometry.spec.util.ts';
 import { moduleOverlapsOf } from './graph-module-overlaps.spec.util.ts';
-import type { ProbeNode } from '../../../src/graph/common/graph-probe.type.ts';
 
 /** A 60 × 32 px card inside `src`, at x 0-60. */
 const A: ProbeNode = nodeAt('file:src/a.ts', 30, 16);

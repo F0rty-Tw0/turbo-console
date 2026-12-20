@@ -2,11 +2,11 @@ import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core'
 import type { GraphState } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { graphStateOf } from './graph-state.util.ts';
-import { graphTasksOf } from './graph-tasks.util.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import { ATOM_UMBRELLA_TASK_STUB, GRAPH_ATOM_MODEL_STUB } from '../test/stubs/graph-atom-model.stub.ts';
 import { GRAPH_SHOWN_STUB, NO_LAYOUT_CACHES_STUB } from '../test/stubs/graph-model.stub.ts';
+import { graphStateOf } from './graph-state.util.ts';
+import { graphTasksOf } from './graph-tasks.util.ts';
 
 const GEN: TaskNode = { ...TASK_NODE_STUB, id: '//#gen', name: 'gen', isTurboTask: true };
 const LINT: TaskNode = { ...TASK_NODE_STUB, id: '//#lint', name: 'lint', command: 'eslint .' };

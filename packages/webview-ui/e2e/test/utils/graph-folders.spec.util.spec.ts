@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { findFolder, outOfViewOf } from './graph-folders.spec.util.ts';
-import { folderAt } from './graph-foreign-boxes.spec.util.ts';
 import type { ProbeFolder } from '../../../src/graph/common/graph-probe.type.ts';
 import type { ElementRect } from '../../common/playwright.type.ts';
+import { findFolder, outOfViewOf } from './graph-folders.spec.util.ts';
+import { folderAt } from './graph-foreign-boxes.spec.util.ts';
 
 /** Spans x 0-400, y 0-300. */
 const CANVAS: ElementRect = { left: 0, top: 0, width: 400, height: 300 };

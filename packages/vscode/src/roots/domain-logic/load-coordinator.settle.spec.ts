@@ -2,12 +2,12 @@ import { TurboException } from '@turbo-console/core';
 import type { WorkspaceModel } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LoadCoordinator } from './load-coordinator.ts';
 import type { LoadFailure, LoadedModel } from '../common/root.type.ts';
 import type { DeferredPorts } from '../test/common/coordinator.type.ts';
 import { LOADED_MODEL_STUB, LOAD_FAILURE_STUB } from '../test/stubs/root.stub.ts';
 import { deferredPorts, flushSettles, runAt } from '../test/utils/deferred-ports.spec.util.ts';
 import { loadFailureOf } from '../test/utils/load-failure.spec.util.ts';
+import { LoadCoordinator } from './load-coordinator.ts';
 
 const STALE_CACHED: LoadedModel = { ...LOADED_MODEL_STUB, fromCache: true, isFresh: false };
 /** What `loadRoot` publishes before the freshness check, and what it returns once the check passed. */

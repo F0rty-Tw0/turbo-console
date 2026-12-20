@@ -5,14 +5,14 @@ import { join } from 'node:path';
 
 import * as vscode from 'vscode';
 
-import { packageDirOf } from './package-edit.spec.util.ts';
-import { endedRun, startRun } from './run-wait.spec.util.ts';
-import { waitFor } from './suite-env.spec.util.ts';
 import type { RunEntry } from '../../src/run/common/run.type.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
 import { DEV_PID_PATH, DEV_TASK_ID, POLISH_PACKAGE } from '../common/tree-polish.const.ts';
 import type { Launch, LiveRun } from '../common/tree-polish.type.ts';
+import { packageDirOf } from './package-edit.spec.util.ts';
+import { endedRun, startRun } from './run-wait.spec.util.ts';
+import { waitFor } from './suite-env.spec.util.ts';
 
 /** The pid `DEV_SCRIPT` wrote, or `null` while the file is missing or half written. */
 export const pidIn = (file: string): number | null => {

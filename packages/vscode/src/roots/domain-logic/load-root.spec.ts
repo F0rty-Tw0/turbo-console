@@ -1,10 +1,10 @@
 import { TurboException } from '@turbo-console/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { loadRoot } from './load-root.ts';
 import type { LoadedModel } from '../common/root.type.ts';
 import { loadDepsMock } from '../test/mocks/load-deps.mock.ts';
 import { STALE_CACHED_WORKSPACE_STUB, TURBO_BINARY_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/root.stub.ts';
+import { loadRoot } from './load-root.ts';
 
 const LOADED: LoadedModel = {
   kind: 'model',

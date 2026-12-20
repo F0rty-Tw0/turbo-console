@@ -1,13 +1,13 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { sizeOf } from './elk-options.spec.util.ts';
-import { scriptOf, taskOf } from './shown-set.spec.util.ts';
 import type { GraphEdge, GraphTask, Position, Positions, Routes } from '../../../bridge/common/graph-state.type.ts';
 import type { NodeSize } from '../../common/node-size.type.ts';
 import { edgeIdOf } from '../../utils/edge-id.util.ts';
 import { nestedCentresOf } from '../../utils/elk-centres.util.ts';
 import { elkTaskGraphOf } from '../../utils/elk-task-graph.util.ts';
 import { NAMING_STUB } from '../stubs/graph-task.stub.ts';
+import { sizeOf } from './elk-options.spec.util.ts';
+import { scriptOf, taskOf } from './shown-set.spec.util.ts';
 
 /** Two components: a script of web (apps) needing a task of ui (packages), and a task of cli (tools) needing another of cli. */
 const PACKED_LINKS: GraphEdge[] = [

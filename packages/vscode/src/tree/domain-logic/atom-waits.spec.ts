@@ -1,10 +1,10 @@
 import { atomGroupsOf } from '@turbo-console/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { AtomWaits } from './atom-waits.ts';
 import { BASE_SPEC_PATHS, OTHER_ROOT, PKG, ROOT } from '../test/common/atom-load.const.ts';
 import { ATOM_GROUP_STUB } from '../test/stubs/atom-view.stub.ts';
 import { atomModelOf } from '../test/utils/atom-model.spec.util.ts';
+import { AtomWaits } from './atom-waits.ts';
 
 const BASE_GROUPS = atomGroupsOf(atomModelOf(BASE_SPEC_PATHS));
 

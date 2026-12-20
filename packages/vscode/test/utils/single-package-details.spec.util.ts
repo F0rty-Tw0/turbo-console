@@ -4,12 +4,12 @@ import { join } from 'node:path';
 import type { PackageDetails, TaskCard } from '@turbo-console/webview-ui';
 import * as vscode from 'vscode';
 
-import { lastPackageState, packageStates } from './details-posted.spec.util.ts';
-import { lensCountOf, lensTitlesOf } from './scripts-lens.spec.util.ts';
-import { step, waitFor } from './suite-env.spec.util.ts';
 import type { TurboConsoleApi } from '../../src/shared/common/api.type.ts';
 import { OPEN_COMMAND } from '../common/details.const.ts';
 import { ROOT_PACKAGE, SINGLE_APP_NAME, SINGLE_TASK_IDS } from '../common/single-package.const.ts';
+import { lastPackageState, packageStates } from './details-posted.spec.util.ts';
+import { lensCountOf, lensTitlesOf } from './scripts-lens.spec.util.ts';
+import { step, waitFor } from './suite-env.spec.util.ts';
 
 const isUnresolved = (card: TaskCard): boolean => card.definition === null || card.cacheStatus === null;
 

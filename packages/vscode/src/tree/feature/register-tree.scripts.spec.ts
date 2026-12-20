@@ -2,8 +2,6 @@ import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Disposable } from 'vscode';
 
-import { PackagesTreeProvider } from './packages-provider.ts';
-import { registerTree } from './register-tree.ts';
 import type { Session } from '../../roots/common/coordinator.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import type { Output } from '../../shared/common/output.type.ts';
@@ -17,6 +15,8 @@ import { iconThemeProbeMock } from '../test/mocks/icon-theme-probe.mock.ts';
 import { ICONS_STATE_STUB } from '../test/stubs/icons-state.stub.ts';
 import { SHARED_AFFECTED_STUB } from '../test/stubs/shared-affected.stub.ts';
 import { providerDepsOf } from '../test/utils/provider-deps.spec.util.ts';
+import { PackagesTreeProvider } from './packages-provider.ts';
+import { registerTree } from './register-tree.ts';
 
 type CommandCallback = () => unknown;
 

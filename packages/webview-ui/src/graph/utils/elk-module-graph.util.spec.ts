@@ -2,18 +2,18 @@ import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import elkConstructor from 'elkjs/lib/elk.bundled.js';
 import { describe, expect, it } from 'vitest';
 
-import { edgeIdOf } from './edge-id.util.ts';
-import { elkModuleGraphOf } from './elk-module-graph.util.ts';
-import { groupedRootOptionsOf, paddedOptionsOf } from './elk-options.util.ts';
-import { moduleSceneOf } from './module-scene.util.ts';
-import { moduleTreeOf } from './module-tree.util.ts';
-import { compoundOptionsOf } from './task-compound.util.ts';
 import type { ModulesFound } from '../../bridge/common/graph-modules.type.ts';
 import { LAYERING_DEFAULT } from '../common/graph-layout.const.ts';
 import type { ModuleMeasures, ModuleScene } from '../common/module-scene.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
 import { REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
 import { ALL_SHOWN_STUB, MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
+import { edgeIdOf } from './edge-id.util.ts';
+import { elkModuleGraphOf } from './elk-module-graph.util.ts';
+import { groupedRootOptionsOf, paddedOptionsOf } from './elk-options.util.ts';
+import { moduleSceneOf } from './module-scene.util.ts';
+import { moduleTreeOf } from './module-tree.util.ts';
+import { compoundOptionsOf } from './task-compound.util.ts';
 
 type Shape = string | [string, Shape[]];
 

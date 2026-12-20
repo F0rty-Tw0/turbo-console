@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { pullBack, sweep } from './projection-sweep.util.ts';
 import { ONE_GAP_CONSTRAINTS_STUB } from '../test/stubs/leaf-constraints.stub.ts';
+import { pullBack, sweep } from './projection-sweep.util.ts';
 
 describe('FEATURE: projection sweeps', () => {
   describe('GIVEN two leaves at x 0 and one constraint keeping them 10 px apart', () => {

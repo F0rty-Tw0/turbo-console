@@ -2,7 +2,6 @@ import { TurboException } from '@turbo-console/core';
 import type { CachedWorkspace } from '@turbo-console/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DetailsPanels } from './details-panels.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { RootsSession } from '../../roots/domain-logic/roots-session.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -19,6 +18,7 @@ import type { HostFakes } from '../test/common/panel-fakes.type.ts';
 import { hostMock } from '../test/mocks/panel-host.mock.ts';
 import { A_PACKAGE_STUB, DETAILS_LOADED_STUB, DETAILS_MODEL_STUB } from '../test/stubs/details-model.stub.ts';
 import { A_MANIFEST, deferEnsureLoaded, ensureLoadedOf } from '../test/utils/panels-setup.spec.util.ts';
+import { DetailsPanels } from './details-panels.ts';
 
 const WS_A: PanelKey = { root: '/ws', packageName: 'a' };
 const GONE: PanelKey = { root: '/ws', packageName: 'gone' };

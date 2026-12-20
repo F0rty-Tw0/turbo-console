@@ -1,7 +1,6 @@
 import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { registerRunOptions } from './register-run-options.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { ROOT_FOLDER_STUB } from '../../tree/test/stubs/root-state.stub.ts';
@@ -12,6 +11,7 @@ import type { CommandRegistry, Disposed } from '../common/run.type.ts';
 import type { RunOptionsFakes } from '../test/common/run-options-fakes.type.ts';
 import { PLAIN_REQUEST } from '../test/common/run-options.const.ts';
 import { runOptionsFakes } from '../test/utils/run-options-fakes.spec.util.ts';
+import { registerRunOptions } from './register-run-options.ts';
 
 const COMMAND = 'turboConsole.runTaskWithOptions';
 

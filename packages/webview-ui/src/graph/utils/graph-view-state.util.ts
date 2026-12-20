@@ -1,5 +1,3 @@
-import { readModules } from './modules-view-state.util.ts';
-import { depthWithin, isFiniteNumber, isNameList, readCamera, readDepth } from './saved-fields.util.ts';
 import type {
   GraphFocus,
   GraphLinkRef,
@@ -12,6 +10,8 @@ import type {
 } from '../../bridge/common/graph-view-state.type.ts';
 import { isRecord } from '../../bridge/utils/record.util.ts';
 import { DEFAULT_TASK_DEPTH, MAX_TASK_DEPTH, MIN_TASK_DEPTH } from '../common/graph-task.const.ts';
+import { readModules } from './modules-view-state.util.ts';
+import { depthWithin, isFiniteNumber, isNameList, readCamera, readDepth } from './saved-fields.util.ts';
 
 const readControlsOpen = (value: unknown): boolean => (typeof value === 'boolean' ? value : true);
 

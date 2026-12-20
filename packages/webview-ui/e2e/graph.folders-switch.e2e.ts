@@ -1,3 +1,5 @@
+import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
+import { LAYING_OUT_FOLDERS_TEXT } from '../src/graph/common/graph.const.ts';
 import { test } from './graph.fixture.ts';
 import {
   BOARDS_FLAT_POSITIONS,
@@ -8,8 +10,6 @@ import {
 } from './test/utils/graph-boards.spec.util.ts';
 import { flatCollapsedSavedState, wideRowFolderState } from './test/utils/graph-folder-states.spec.util.ts';
 import { packageOf, stateNamesOf } from './test/utils/graph-package.spec.util.ts';
-import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
-import { LAYING_OUT_FOLDERS_TEXT } from '../src/graph/common/graph.const.ts';
 
 const C3 = { description: 'M4-4 C3', type: 'requirement' };
 

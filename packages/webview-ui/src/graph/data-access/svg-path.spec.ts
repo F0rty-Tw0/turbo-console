@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { SvgPath } from './svg-path.ts';
 import type { Matrix } from '../common/svg-context.type.ts';
 import type { Point } from '../common/widget.type.ts';
 import { IDENTITY_MATRIX } from '../utils/svg-geometry.util.ts';
+import { SvgPath } from './svg-path.ts';
 
 /** Twice as large, then moved by 10 and 20. */
 const DOUBLED_AND_MOVED: Matrix = [2, 0, 0, 2, 10, 20];

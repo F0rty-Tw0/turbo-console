@@ -1,12 +1,12 @@
 import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GraphLegend } from './graph-legend.ts';
 import type { GraphAffected } from '../../bridge/common/graph-affected.type.ts';
 import type { LegendRender } from '../common/legend.type.ts';
 import type { ThemeColors } from '../common/theme-colors.type.ts';
 import { HOST_GRAPH_STUB } from '../test/stubs/graph-host-message.stub.ts';
 import { THEME_COLORS_STUB } from '../test/stubs/theme-colors.stub.ts';
+import { GraphLegend } from './graph-legend.ts';
 
 const COLORS = THEME_COLORS_STUB;
 

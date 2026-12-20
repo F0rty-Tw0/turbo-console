@@ -1,9 +1,9 @@
 import { TASK_CAP } from '@turbo-console/webview-ui';
 
-import { chosenRequestOf, openWith } from './show-task-graph.ts';
 import type { RootPickPorts, ShowTaskGraphDeps, TaskChoice } from '../common/graph-panel.type.ts';
 import { PICK_TASKS_LABEL, TASK_PICK_PLACEHOLDER } from '../common/graph.const.ts';
 import { manyTasksTextOf, showAllLabelOf } from '../utils/task-choice-text.util.ts';
+import { chosenRequestOf, openWith } from './show-task-graph.ts';
 
 /**
  * Every pooled task of the root (turbo tasks, plus scripts while shown), in item order. Past `TASK_CAP` the user is warned and chooses: all of them, a pick of

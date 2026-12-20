@@ -2,12 +2,12 @@ import type { PackageNode, RunMatch, TaskNode, WorkspaceModel } from '@turbo-con
 import type { RunView } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { liveRunViewOf, toRunView } from './run-view.util.ts';
 import type { RunEntry, RunState } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import { IDLE_ICON, RUNNING_ICON } from '../../tree/common/icon.const.ts';
 import { TASK_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import { A_PACKAGE_STUB, BUILD_TASK_STUB, DETAILS_MODEL_STUB } from '../test/stubs/details-model.stub.ts';
+import { liveRunViewOf, toRunView } from './run-view.util.ts';
 
 /** The patterns the webview enforces before it uses either field (webview-ui `run-view.const.ts`). */
 const ICON_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

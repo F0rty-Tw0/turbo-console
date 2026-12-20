@@ -4,8 +4,6 @@ import { pathToFileURL } from 'node:url';
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { GraphPointer } from './graph-pointer.po.ts';
-import { GraphPage } from './graph.po.ts';
 import { NEXT_FRAME } from '../common/graph.const.ts';
 import type { PressPngs } from '../common/graph.type.ts';
 import { pngInfoOf } from '../test/utils/graph-png.spec.util.ts';
@@ -19,6 +17,8 @@ import {
   exportedSvgOf,
   firstIconClipOf
 } from '../test/utils/graph-svg.spec.util.ts';
+import { GraphPointer } from './graph-pointer.po.ts';
+import { GraphPage } from './graph.po.ts';
 
 /** A pixel counts as different when some channel is more than this many levels off: text is anti-aliased otherwise in a canvas than in an SVG. */
 const CHANNEL_TOLERANCE = 32;

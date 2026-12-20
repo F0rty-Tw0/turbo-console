@@ -1,14 +1,14 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 
+import { LABEL_MAX } from '../../shared/common/text.const.ts';
+import { cleanText } from '../../shared/utils/clean-text.util.ts';
+import type { FolderDir, FolderTree } from '../common/folder-tree.type.ts';
+import type { ModelView } from '../common/model-view.type.ts';
 import { folderTree } from './folder-tree.util.ts';
 import { packageMapOf } from './package-map.util.ts';
 import { hasOtherPackagesOf, prefixedRootTextOf } from './root-prefix.util.ts';
 import { restOf } from './scope-rest.util.ts';
 import { isListedTask, isLiveScript } from './script-task.util.ts';
-import { LABEL_MAX } from '../../shared/common/text.const.ts';
-import { cleanText } from '../../shared/utils/clean-text.util.ts';
-import type { FolderDir, FolderTree } from '../common/folder-tree.type.ts';
-import type { ModelView } from '../common/model-view.type.ts';
 
 /** The text a package row and the places beside it show: its label (the single-package root), else its name. */
 export const packageTextOf = (pkg: PackageNode): string => pkg.label ?? pkg.name;

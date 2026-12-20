@@ -2,7 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createTaskCanvas } from './graph-task-view.ts';
 import type { GraphAffectedMark } from '../../bridge/common/graph-affected.type.ts';
 import type { GraphTask, Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { AFFECTED_CLASS_PREFIX, BOX_FRAMED_CLASS, NO_AFFECTED } from '../common/graph-task.const.ts';
@@ -10,6 +9,7 @@ import type { NodeSize } from '../common/node-size.type.ts';
 import type { TaskAffectedMarks, TaskCanvas, TaskDrawing } from '../common/task-canvas.type.ts';
 import { NAMING_STUB } from '../test/stubs/graph-task.stub.ts';
 import { taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { createTaskCanvas } from './graph-task-view.ts';
 
 const FRAMED_SELECTOR = `.${BOX_FRAMED_CLASS}`;
 

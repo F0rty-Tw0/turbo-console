@@ -2,10 +2,10 @@ import { TurboException } from '@turbo-console/core';
 import type { TurboBinary, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it, vi } from 'vitest';
 
-import { RootsSession } from './roots-session.ts';
 import type { LoadDeps, RootFolder } from '../common/root.type.ts';
 import { TURBO_BINARY_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/root.stub.ts';
 import { sessionPortsWith } from '../test/utils/session-ports.spec.util.ts';
+import { RootsSession } from './roots-session.ts';
 
 const A_FOLDER: RootFolder = { root: '/a', name: 'a' };
 

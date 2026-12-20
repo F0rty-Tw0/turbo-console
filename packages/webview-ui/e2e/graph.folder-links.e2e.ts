@@ -1,10 +1,10 @@
 import { expect } from '@playwright/test';
 
+import type { ProbeFolderLink } from '../src/graph/common/graph-probe.type.ts';
 import { test as base } from './graph-routes.fixture.ts';
 import { GraphFolderLinks } from './pages/graph-folder-links.po.ts';
 import { U0_STATE_STUB } from './test/stubs/graph-u0.stub.ts';
 import { GROUPED_SAVED, LIBS_UI } from './test/utils/graph-u0-routes.spec.util.ts';
-import type { ProbeFolderLink } from '../src/graph/common/graph-probe.type.ts';
 
 type FolderLinksFixtures = {
   readonly graphFolderLinks: GraphFolderLinks;

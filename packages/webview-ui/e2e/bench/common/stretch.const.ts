@@ -1,5 +1,5 @@
-import type { BenchRowDef } from './bench.type.ts';
 import { WIDGET_BUTTON_PX } from '../../../src/graph/common/graph.const.ts';
+import type { BenchRowDef } from './bench.type.ts';
 
 type StretchRowKey = 'smallOpen' | 'smallPan' | 'mediumPan' | 'mediumToggle' | 'largePan';
 

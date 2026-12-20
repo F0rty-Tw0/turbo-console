@@ -1,11 +1,11 @@
 import type { Mocked } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { applyRunMarks } from './graph-run-marks.ts';
 import type { GraphAffected } from '../../bridge/common/graph-affected.type.ts';
 import type { GraphRunsMessage } from '../../bridge/common/graph-message.type.ts';
 import { NO_AFFECTED } from '../common/graph-task.const.ts';
 import type { TaskAffectedMarks, TaskCanvas, TaskPredictions } from '../common/task-canvas.type.ts';
+import { applyRunMarks } from './graph-run-marks.ts';
 
 type RunMarksCanvas = Pick<TaskCanvas, 'predictions' | 'affected'>;
 

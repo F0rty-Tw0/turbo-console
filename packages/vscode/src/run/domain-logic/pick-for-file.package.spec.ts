@@ -2,7 +2,6 @@ import { TurboException } from '@turbo-console/core';
 import type { TurboErrorKind } from '@turbo-console/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { packageOfFile } from './pick-for-file.ts';
 import type { LoadFailure, RootFolder } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -13,6 +12,7 @@ import { loadedWith } from '../../tree/test/utils/tree-model.spec.util.ts';
 import { NOT_PACKAGE_TEXT } from '../common/picker.const.ts';
 import type { PickerFakes } from '../test/common/picker-fakes.type.ts';
 import { pickerFakes } from '../test/utils/picker-ports.spec.util.ts';
+import { packageOfFile } from './pick-for-file.ts';
 
 const ONE: RootFolder = { root: '/one', name: 'one' };
 const TWO: RootFolder = { root: '/two', name: 'two' };

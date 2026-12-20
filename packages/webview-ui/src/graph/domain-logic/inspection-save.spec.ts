@@ -1,12 +1,12 @@
 import type { Mocked } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { scheduleSave } from './inspection-save.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { GraphInspectionDeps, InspectionSave } from '../common/graph-inspection.type.ts';
 import type { ControlsViewFields, DrawnGraph, GraphView, PackageSaver, Viewport } from '../common/graph-page.type.ts';
 import { NO_INSPECTION } from '../common/inspection.const.ts';
 import { graphViewMock } from '../test/mocks/graph-view.mock.ts';
+import { scheduleSave } from './inspection-save.ts';
 
 type SaveDeps = Pick<GraphInspectionDeps, 'drawn' | 'view' | 'controls' | 'saver'>;
 

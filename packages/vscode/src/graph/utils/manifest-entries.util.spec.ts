@@ -1,7 +1,6 @@
 import type { ManifestContext, ManifestEntry } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { manifestEntriesOf } from './manifest-entries.util.ts';
 import {
   BIDI_CASES_STUB,
   BOM_STUB,
@@ -11,6 +10,7 @@ import {
   PLAIN_STUB
 } from '../test/stubs/manifest-entries.stub.ts';
 import { entry, rows } from '../test/utils/manifest-entry.spec.util.ts';
+import { manifestEntriesOf } from './manifest-entries.util.ts';
 
 const around = (lines: string[], line: number): ManifestContext => {
   const before = lines[line - 1];

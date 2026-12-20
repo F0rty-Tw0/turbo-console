@@ -1,9 +1,9 @@
 import type { TaskKind } from '@turbo-console/repo-gen';
 import { describe, expect, it } from 'vitest';
 
-import { expectedAffected } from './affected-oracle.spec.util.ts';
 import type { AffectedEdit } from '../common/affected.type.ts';
 import type { ShownManifest, ShownPackage, ShownTask } from '../common/launch.type.ts';
+import { expectedAffected } from './affected-oracle.spec.util.ts';
 
 const packageOf = (name: string, dependencies: string[]): ShownPackage => {
   const pkg: ShownPackage = { name, path: `packages/${name}`, role: 'regular', dependencies, tags: [] };

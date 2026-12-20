@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { isTaskOf, runEventOf, taskDefinitionOf } from './run-event.util.ts';
 import type { RunDefinition, RunEvent, RunTaskDefinition } from '../common/run.type.ts';
 import { RUN_REQUEST_STUB } from '../test/stubs/run.stub.ts';
+import { isTaskOf, runEventOf, taskDefinitionOf } from './run-event.util.ts';
 
 const DEFINITION: RunTaskDefinition = { type: 'turbo-console', root: '/ws', id: 'build', launchedAt: 1000 };
 

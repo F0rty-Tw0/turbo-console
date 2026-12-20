@@ -1,9 +1,9 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import { PLAIN_LINE } from '../common/graph-plain-lines.const.ts';
 import { drawnStyleOf, isDrawn } from '../test/utils/graph-plain-lines.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** How the drawn module links run: as plain beziers from card to card, like package edges. */
 export class GraphModulesLinks {

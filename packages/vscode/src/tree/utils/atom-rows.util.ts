@@ -1,11 +1,5 @@
 import type { AtomFile, AtomGroup, AtomResult, PackageNode } from '@turbo-console/core';
 
-import { withAffectedWord } from './affected-word.util.ts';
-import { fileDescription, fileTooltip, umbrellaCounts } from './atom-text.util.ts';
-import { rowAffectedOf } from './row-affected.util.ts';
-import { rowIdOf } from './row-id.util.ts';
-import { taskDisplay } from './task-display.util.ts';
-import { taskRow } from './task-row.util.ts';
 import type { RunEntry } from '../../run/common/run.type.ts';
 import { DESCRIPTION_MAX, LABEL_MAX } from '../../shared/common/text.const.ts';
 import { cleanText } from '../../shared/utils/clean-text.util.ts';
@@ -24,6 +18,12 @@ import type {
   TaskRowArg,
   TreeRow
 } from '../common/tree-row.type.ts';
+import { withAffectedWord } from './affected-word.util.ts';
+import { fileDescription, fileTooltip, umbrellaCounts } from './atom-text.util.ts';
+import { rowAffectedOf } from './row-affected.util.ts';
+import { rowIdOf } from './row-id.util.ts';
+import { taskDisplay } from './task-display.util.ts';
+import { taskRow } from './task-row.util.ts';
 
 const PLAIN_FILE_CONTEXT: AtomFileContextValue = 'turboTask.atomFile';
 

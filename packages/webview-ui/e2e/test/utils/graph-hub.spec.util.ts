@@ -1,7 +1,7 @@
-import { indexesOf, largeEntryOf, nameOf } from './graph-large.spec.util.ts';
-import { packageOf } from './graph-package.spec.util.ts';
 import type { GraphEdge, GraphPackage, GraphReady, Positions } from '../../../src/bridge/common/graph-state.type.ts';
 import { LARGE_PACKAGE_COUNT } from '../../common/graph.const.ts';
+import { indexesOf, largeEntryOf, nameOf } from './graph-large.spec.util.ts';
+import { packageOf } from './graph-package.spec.util.ts';
 
 const TASK_COUNT_CYCLE = 7;
 

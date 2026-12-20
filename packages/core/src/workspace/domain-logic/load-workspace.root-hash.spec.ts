@@ -4,12 +4,12 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { loadWorkspace } from './load-workspace.ts';
 import { TurboBinary } from '../../binary/common/index.ts';
 import { getMemoryEntry } from '../../cache/data-access/workspace-memory.ts';
 import { newRoot } from '../../cache/test/utils/root-fixture.spec.util.ts';
 import type { TurboResult } from '../../shared/turbo/common/turbo.type.ts';
 import { graphPackage, packageGraph } from '../test/utils/graph.spec.util.ts';
+import { loadWorkspace } from './load-workspace.ts';
 
 const turbo = vi.hoisted(() => {
   const proceed = async (): Promise<void> => Promise.resolve();

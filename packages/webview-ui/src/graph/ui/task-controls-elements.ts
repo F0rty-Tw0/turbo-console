@@ -1,15 +1,3 @@
-import {
-  affectedField,
-  checkbox,
-  controlsSection,
-  field,
-  groupingField,
-  hintedField,
-  predictionField,
-  scopeField,
-  scriptsField,
-  searchInput
-} from './controls-fields.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import {
   DEFAULT_TASK_DEPTH,
@@ -23,6 +11,18 @@ import {
 } from '../common/graph-task.const.ts';
 import { PROJECTS_SECTION_TITLE, SEARCH_SECTION_TITLE, VIEW_SECTION_TITLE } from '../common/graph.const.ts';
 import type { TaskControlsElements } from '../common/task-controls.type.ts';
+import {
+  affectedField,
+  checkbox,
+  controlsSection,
+  field,
+  groupingField,
+  hintedField,
+  predictionField,
+  scopeField,
+  scriptsField,
+  searchInput
+} from './controls-fields.ts';
 
 const taskDepthInput = (): HTMLInputElement => {
   const depth = document.createElement('input');

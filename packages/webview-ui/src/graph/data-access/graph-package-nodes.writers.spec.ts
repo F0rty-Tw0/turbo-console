@@ -2,8 +2,8 @@ import cytoscape from 'cytoscape';
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { packageWritersOf } from './graph-package-nodes.ts';
 import { lengthSizeOf } from '../test/utils/length-size.spec.util.ts';
+import { packageWritersOf } from './graph-package-nodes.ts';
 
 const NO_SIZE_TEXTS: ReadonlyMap<string, string> = new Map();
 

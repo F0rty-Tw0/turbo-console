@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { visibleOf } from './visibility.util.ts';
 import type { GraphEdge, GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { GraphFocus } from '../../bridge/common/graph-view-state.type.ts';
 import type { GraphFilters } from '../common/graph-filters.type.ts';
+import { visibleOf } from './visibility.util.ts';
 
 type FilterSpec = {
   readonly hidden?: string[];

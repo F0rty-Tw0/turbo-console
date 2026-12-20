@@ -1,8 +1,8 @@
-import { importOf, moduleScanOf } from './module-scan.spec.util.ts';
 import type { SourceImport } from '../../common/import-scan.type.ts';
 import type { ModuleGraphInput, WorkspaceTarget } from '../../common/module-graph.type.ts';
 import type { ModuleEnd, ModuleSitesQuery } from '../../common/module-sites.type.ts';
 import { A_DIR, Y_DIR } from '../common/module-dirs.const.ts';
+import { importOf, moduleScanOf } from './module-scan.spec.util.ts';
 
 export const fileEndOf = (path: string): ModuleEnd => {
   const end: ModuleEnd = { kind: 'file', path };

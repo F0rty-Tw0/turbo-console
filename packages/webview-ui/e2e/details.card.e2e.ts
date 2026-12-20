@@ -1,5 +1,6 @@
 import type { TaskDefinition } from '@turbo-console/core';
 
+import type { PackageDetails, TaskCard, ToolView } from '../src/bridge/common/details-state.type.ts';
 import { expect, test } from './details.fixture.ts';
 import { CONTINUOUS_CHIP, FULL_TERMS } from './test/common/details.const.ts';
 import {
@@ -9,7 +10,6 @@ import {
   TASK_CARD_STUB,
   TASK_DEFINITION_STUB
 } from './test/stubs/details-state.stub.ts';
-import type { PackageDetails, TaskCard, ToolView } from '../src/bridge/common/details-state.type.ts';
 
 const AC2 = { description: 'AC2', type: 'requirement' };
 const AC6 = { description: 'AC6', type: 'requirement' };

@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock, Mocked } from 'vitest';
 
-import { GraphTaskSelection } from './graph-task-selection.ts';
 import type { TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { FlowEdgeGeometry } from '../common/flow.type.ts';
 import type { TaskCanvas } from '../common/task-canvas.type.ts';
@@ -9,6 +8,7 @@ import type { TaskDetails, TaskDetailsActions, TaskDetailsModel, TaskRuns, TaskW
 import { taskDetailsMock, taskWidgetsMock } from '../test/mocks/graph-task-mode.mock.ts';
 import { taskCanvasMock } from '../test/mocks/graph-view.mock.ts';
 import { API_BUILD_STUB, TASK_CHAIN_STUB, TASK_VIEW_STUB, WEB_BUILD_STUB } from '../test/stubs/graph-task.stub.ts';
+import { GraphTaskSelection } from './graph-task-selection.ts';
 
 type SelectionRig = {
   readonly canvas: Mocked<TaskCanvas>;

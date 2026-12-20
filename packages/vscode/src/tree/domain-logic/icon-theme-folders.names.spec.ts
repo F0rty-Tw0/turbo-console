@@ -2,9 +2,9 @@ import { resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { IconThemeFolders } from './icon-theme-folders.ts';
 import { NO_FILE_NAMES, UNKNOWN_FACTS } from '../common/icon-theme.const.ts';
 import type { IconThemePorts, ThemeExtension } from '../common/icon-theme.type.ts';
+import { IconThemeFolders } from './icon-theme-folders.ts';
 
 const EXTENSION = '/ext/theme';
 const THEME_FILE = resolve(EXTENSION, 'theme.json');

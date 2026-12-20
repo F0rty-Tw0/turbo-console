@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as vscode from 'vscode';
 
-import { editorTogglePorts } from './scripts-toggle-ports.ts';
 import { outputMock } from '../test/mocks/output.mock.ts';
+import { editorTogglePorts } from './scripts-toggle-ports.ts';
 
 type ExecuteCommand = (command: string, key: string, value: boolean) => Promise<void>;
 

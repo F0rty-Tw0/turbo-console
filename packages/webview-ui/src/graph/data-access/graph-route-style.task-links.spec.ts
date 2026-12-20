@@ -2,10 +2,10 @@ import cytoscape from 'cytoscape';
 import type { Core, EdgeDataDefinition, ElementDefinition } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
 import { TASK_LINK_CLASS } from '../common/graph-task.const.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_COLORS, canvasNodeOf } from '../test/utils/canvas-elements.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 const LINK_DATA: EdgeDataDefinition = { id: 'link', source: 'a', target: 'b' };
 

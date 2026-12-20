@@ -2,7 +2,6 @@ import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createLayoutRunner } from './layout-runner.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { ELK_NODES_MAX } from '../common/graph.const.ts';
 import type { ElkLike, LayoutRunner } from '../common/layout.type.ts';
@@ -10,6 +9,7 @@ import type { ElkMock } from '../test/common/elk-mock.type.ts';
 import { elkMock, fallbackMock } from '../test/mocks/elk.mock.ts';
 import { ELK_GRAPH_STUB, FALLBACK_POSITIONS_STUB, LAID_OUT_STUB } from '../test/stubs/layout.stub.ts';
 import { runnerDepsOf } from '../test/utils/layout-runner.spec.util.ts';
+import { createLayoutRunner } from './layout-runner.ts';
 
 const OWN_APP: Position = { x: 7, y: 8 };
 

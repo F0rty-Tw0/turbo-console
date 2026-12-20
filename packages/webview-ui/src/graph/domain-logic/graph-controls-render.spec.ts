@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { renderControls, renderLabels } from './graph-controls-render.ts';
 import type { GraphFocus } from '../../bridge/common/graph-view-state.type.ts';
 import type { ControlsElements } from '../common/controls-elements.type.ts';
 import { CLEAR_FOCUS_LABEL, FOCUS_FOLDER_LABEL } from '../common/details.const.ts';
@@ -12,6 +11,7 @@ import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { groupOf, iconClassOf, rowOf } from '../test/utils/controls-elements.spec.util.ts';
 import { BOARDS_DRAWN } from '../test/utils/folder-boards.spec.util.ts';
 import { menuFiltersOf } from '../test/utils/widget-menu.spec.util.ts';
+import { renderControls, renderLabels } from './graph-controls-render.ts';
 
 const ALL = ['docs', 'web', '@acme/config', '@acme/ui', '@acme/utils'];
 

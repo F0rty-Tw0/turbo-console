@@ -1,6 +1,3 @@
-import { byCodeUnit } from './folder-group.util.ts';
-import { foundTextOf, openImportLabelOf, showMoreTextOf, showingTextOf } from './imports-text.util.ts';
-import { sitesHeadingOf, sitesScanLabelOf } from './module-text.util.ts';
 import type { ModuleSite, ModuleSitesFound } from '../../bridge/common/graph-module-sites.type.ts';
 import {
   IMPORTS_FOLD_AT,
@@ -15,6 +12,9 @@ import {
 } from '../common/details-imports.const.ts';
 import type { ImportGroupModel, ImportRowModel, ImportsStatus, ImportsViewModel } from '../common/details-imports.type.ts';
 import type { ModuleSitesState } from '../common/module-details.type.ts';
+import { byCodeUnit } from './folder-group.util.ts';
+import { foundTextOf, openImportLabelOf, showMoreTextOf, showingTextOf } from './imports-text.util.ts';
+import { sitesHeadingOf, sitesScanLabelOf } from './module-text.util.ts';
 
 type SitesList = 'imports' | 'importedBy' | 'link';
 

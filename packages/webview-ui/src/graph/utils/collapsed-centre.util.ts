@@ -1,7 +1,7 @@
 import type { BoundingBox12 } from 'cytoscape';
 
-import { unionBoxOf } from './folder-box.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
+import { unionBoxOf } from './folder-box.util.ts';
 
 const ORIGIN: Position = { x: 0, y: 0 };
 

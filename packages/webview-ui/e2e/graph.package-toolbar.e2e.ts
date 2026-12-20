@@ -1,10 +1,10 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 import { IS_SHIFT_F10_SILENT, SHIFT_F10_SILENT_REASON } from './common/graph.const.ts';
 import type { GraphOptions } from './common/graph.type.ts';
 import { test } from './graph-task.fixture.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { groupedSavedState, savedWith } from './test/utils/graph-saved-state.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 
 const D1 = { description: 'U4 D1', type: 'requirement' };
 

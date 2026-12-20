@@ -1,10 +1,10 @@
 import type { TaskDefinition } from '@turbo-console/core';
 
+import type { PackageDetails, TaskCard } from '../src/bridge/common/details-state.type.ts';
 import type { FactPlacement } from './common/playwright.type.ts';
 import { test } from './details.fixture.ts';
 import { PACKAGE_DETAILS_STUB, RUNNING_RUN_VIEW_STUB, TASK_CARD_STUB, TASK_DEFINITION_STUB } from './test/stubs/details-state.stub.ts';
 import { packageWithTasks, taskNames } from './test/utils/details-state.spec.util.ts';
-import type { PackageDetails, TaskCard } from '../src/bridge/common/details-state.type.ts';
 
 const MONO_FONT = 'TC Mono Test';
 

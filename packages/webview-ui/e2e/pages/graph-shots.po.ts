@@ -1,6 +1,14 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
+import type { GraphAtomGroupState } from '../../src/bridge/common/graph-atoms-message.type.ts';
+import { FIT_LABEL } from '../../src/graph/common/graph.const.ts';
+import type { TaskRuns } from '../../src/graph/common/task-details.type.ts';
+import type { ShotSetup, TaskShotSetup } from '../common/graph-shots.type.ts';
+import type { ThemeStub } from '../common/graph-theme.type.ts';
+import { NEXT_FRAME } from '../common/graph.const.ts';
+import type { PostedLayout } from '../common/graph.type.ts';
+import { cachedShotState } from '../test/utils/graph-shot-state.spec.util.ts';
 import { GraphAtoms } from './graph-atoms.po.ts';
 import { GraphControlsPage } from './graph-controls.po.ts';
 import { GraphDetailsPage } from './graph-details.po.ts';
@@ -16,14 +24,6 @@ import { GraphToolbar } from './graph-toolbar.po.ts';
 import { GraphWidgetsPage } from './graph-widgets.po.ts';
 import { GraphPage } from './graph.po.ts';
 import { PageClock } from './page-clock.po.ts';
-import type { GraphAtomGroupState } from '../../src/bridge/common/graph-atoms-message.type.ts';
-import { FIT_LABEL } from '../../src/graph/common/graph.const.ts';
-import type { TaskRuns } from '../../src/graph/common/task-details.type.ts';
-import type { ShotSetup, TaskShotSetup } from '../common/graph-shots.type.ts';
-import type { ThemeStub } from '../common/graph-theme.type.ts';
-import { NEXT_FRAME } from '../common/graph.const.ts';
-import type { PostedLayout } from '../common/graph.type.ts';
-import { cachedShotState } from '../test/utils/graph-shot-state.spec.util.ts';
 
 /** The bottom-right pixel of the 1280 x 800 viewport, where no graph, box or button sits. */
 const PARKED_MOUSE = { x: 1279, y: 799 };

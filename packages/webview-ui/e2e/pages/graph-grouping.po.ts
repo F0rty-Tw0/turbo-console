@@ -1,8 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphBoxesPage } from './graph-boxes.po.ts';
-import { GraphFoldersPage } from './graph-folders.po.ts';
 import type { LayoutGrouping } from '../../src/bridge/common/graph-message.type.ts';
 import { GROUP_BY_FOLDER_LABEL, LOADING_TEXT } from '../../src/graph/common/graph.const.ts';
 import { readGraphViewState } from '../../src/graph/utils/graph-view-state.util.ts';
@@ -13,6 +11,8 @@ import { readRect } from '../test/utils/element-rect.spec.util.ts';
 import { boxGrabOf, clipFaultsOf, inViewCountOf } from '../test/utils/graph-folders.spec.util.ts';
 import { sortedNames } from '../test/utils/graph-package.spec.util.ts';
 import { positionsPosted, readPosted } from '../test/utils/graph-posted.spec.util.ts';
+import { GraphBoxesPage } from './graph-boxes.po.ts';
+import { GraphFoldersPage } from './graph-folders.po.ts';
 
 const CANVAS_TOLERANCE_PX = 1;
 

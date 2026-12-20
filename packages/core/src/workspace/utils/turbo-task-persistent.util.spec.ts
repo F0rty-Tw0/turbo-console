@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { parseTurboConfig } from './turbo-config.util.ts';
-import { turboTaskLookupOf, turboTasksOf } from './turbo-task.util.ts';
 import type { TurboConfigFile, TurboTaskFacts, TurboTaskLookup, TurboTaskPackage } from '../common/turbo-config.type.ts';
 import type { PersistentFixturePackage } from '../test/common/persistent-fixture.type.ts';
 import { P1D_ROOT_TURBO_STUB, P1_ROOT_TURBO_STUB, PERSISTENT_PACKAGES_STUB } from '../test/stubs/persistent-fixture.stub.ts';
+import { parseTurboConfig } from './turbo-config.util.ts';
+import { turboTaskLookupOf, turboTasksOf } from './turbo-task.util.ts';
 
 type PersistentRow = [string, boolean];
 

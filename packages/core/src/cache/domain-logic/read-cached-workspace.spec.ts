@@ -4,7 +4,6 @@ import { join, sep } from 'node:path';
 
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { readCachedWorkspace } from './read-cached-workspace.ts';
 import { TurboBinary } from '../../binary/common/index.ts';
 import { TurboException } from '../../shared/errors/common/turbo.exception.ts';
 import type { WorkspaceModel } from '../../workspace/common/workspace-model.type.ts';
@@ -18,6 +17,7 @@ import { backdateTree } from '../test/utils/backdate.spec.util.ts';
 import { settledRead } from '../test/utils/settled-read.spec.util.ts';
 import { markAt } from '../test/utils/spawn-mark.spec.util.ts';
 import { cacheFileName } from '../utils/cache-key.util.ts';
+import { readCachedWorkspace } from './read-cached-workspace.ts';
 
 const hashing = vi.hoisted(() => {
   const state = { isFailing: false, calls: 0 };

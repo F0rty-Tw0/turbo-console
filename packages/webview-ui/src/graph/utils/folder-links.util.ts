@@ -1,8 +1,8 @@
-import { collapsedIdOf } from './folder-id.util.ts';
-import { mergedLinksOf } from './merged-links.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { FolderLink, FolderScene } from '../common/folder-scene.type.ts';
 import type { DrawnEnds, MergedLink } from '../common/merged-links.type.ts';
+import { collapsedIdOf } from './folder-id.util.ts';
+import { mergedLinksOf } from './merged-links.util.ts';
 
 const endOf = (name: string, folder: string, collapsed: ReadonlySet<string>): string => {
   const isCollapsed = collapsed.has(folder);

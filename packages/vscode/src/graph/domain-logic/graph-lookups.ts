@@ -1,10 +1,10 @@
 import type { GraphWebviewMessage } from '@turbo-console/webview-ui';
 
+import type { ExplainContext, ExplainRequest, LookupGate, LookupRequest } from '../common/graph.type.ts';
 import { answerRequest } from './graph-explain.ts';
 import { openImport } from './graph-import-open.ts';
 import { ImportScans } from './import-scans.ts';
 import { LatestWins } from './latest-wins.ts';
-import type { ExplainContext, ExplainRequest, LookupGate, LookupRequest } from '../common/graph.type.ts';
 
 type LookupJob = {
   readonly request: ExplainRequest;

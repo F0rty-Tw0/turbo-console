@@ -1,8 +1,8 @@
+import type { GraphEdge, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
+import type { GraphViewState } from '../../../src/bridge/common/graph-view-state.type.ts';
 import { tenKNameOf, tenKPackageStateOf } from './graph-10k.spec.util.ts';
 import { indexesOf } from './graph-large.spec.util.ts';
 import { taskSavedState } from './graph-task-saved.spec.util.ts';
-import type { GraphEdge, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
-import type { GraphViewState } from '../../../src/bridge/common/graph-view-state.type.ts';
 
 /** 2000 packages of five tasks each: 10,000 tasks. */
 const TASK_PACKAGE_COUNT = 2000;

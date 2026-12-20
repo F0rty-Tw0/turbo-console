@@ -1,9 +1,9 @@
 import type { WorkspaceModel } from '@turbo-console/core';
 
-import { affectedListenersOf } from './affected-listeners.ts';
-import { AffectedLoads } from './affected-loads.ts';
 import type { RootChange, Roots } from '../../roots/common/coordinator.type.ts';
 import type { AffectedHostPorts, SharedAffected } from '../common/affected.type.ts';
+import { affectedListenersOf } from './affected-listeners.ts';
+import { AffectedLoads } from './affected-loads.ts';
 
 /**
  * One `AffectedLoads` over `ports` and the models of `roots`, as `sharedPredictionOf` is for the cache prediction: every

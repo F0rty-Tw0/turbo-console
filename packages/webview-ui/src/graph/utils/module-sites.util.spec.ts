@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { isModuleSitesMessage } from './module-sites.util.ts';
 import type { UnknownRecord } from '../../bridge/common/bridge.type.ts';
 import {
   ENTRY_TEXT_MAX,
@@ -10,6 +9,7 @@ import {
   MODULE_STUB_NAME_MAX
 } from '../../bridge/common/graph-message.const.ts';
 import { MODULE_SITES_FOUND_STUB } from '../test/stubs/graph-host-message.stub.ts';
+import { isModuleSitesMessage } from './module-sites.util.ts';
 
 const FROM_FILE = { kind: 'file', path: 'src/a.ts' };
 

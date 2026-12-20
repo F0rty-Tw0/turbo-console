@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { Disposable } from 'vscode';
 
-import { ElapsedTicker } from './elapsed-ticker.ts';
 import type { RunEntry, RunState } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import { tickerPortsOf } from '../data-access/ticker-ports.ts';
 import type { RunChangesFake, VisibleViewFake } from '../test/common/ticker-fakes.type.ts';
 import { runChangesFake, visibleViewFake } from '../test/utils/ticker-fakes.spec.util.ts';
+import { ElapsedTicker } from './elapsed-ticker.ts';
 
 const entryOf = (taskId: string, state: RunState, root = '/ws'): RunEntry => {
   const entry: RunEntry = { ...RUN_ENTRY_STUB, root, taskId, state };

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { askedImportsOf, repliedImportsOf } from './imports-state.util.ts';
 import type { EdgeImportsResult, ImportSite } from '../../bridge/common/graph-imports.type.ts';
 import type { ImportsState } from '../common/imports-state.type.ts';
 import { IMPORT_SITE_STUB } from '../test/stubs/graph-host-message.stub.ts';
+import { askedImportsOf, repliedImportsOf } from './imports-state.util.ts';
 
 const SITES: ImportSite[] = [IMPORT_SITE_STUB];
 

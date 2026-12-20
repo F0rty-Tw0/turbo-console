@@ -1,7 +1,7 @@
-import { recordPosted } from './posted-cap.ts';
-import { safePost } from './safe-post.ts';
 import type { EditorPanelView, WiredSession } from '../common/panel-view.type.ts';
 import { logTextOf } from '../utils/log-text.util.ts';
+import { recordPosted } from './posted-cap.ts';
+import { safePost } from './safe-post.ts';
 
 /**
  * Binds a new panel's view to its session: the view's dispose runs `onClose`, a message goes to `receive` (a rejection

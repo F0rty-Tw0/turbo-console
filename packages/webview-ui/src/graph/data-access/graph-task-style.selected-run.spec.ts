@@ -2,7 +2,6 @@ import cytoscape from 'cytoscape';
 import type { Core, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
 import { RUN_STATES } from '../../bridge/common/graph-message.const.ts';
 import { ATOM_FILE_CLASS } from '../common/graph-atom.const.ts';
 import { TASK_CARD_CLASS } from '../common/graph-card.const.ts';
@@ -11,6 +10,7 @@ import { RUN_CLASS_PREFIX, RUN_STATE_ICONS, TASK_NODE_CLASS } from '../common/gr
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
 import { SELECTED_RING, classedNodeOf, outlineWidthOf, ringOf } from '../test/utils/task-ring.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 const TASK_ID = 'web#build';
 const FILE_ID = 'web#build--a.ts';

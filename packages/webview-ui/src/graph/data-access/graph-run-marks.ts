@@ -1,13 +1,13 @@
 import type { Core, NodeSingular } from 'cytoscape';
 
-import { packageNodes } from './graph-boxes.ts';
-import { setClassesAmong } from './graph-classes.ts';
 import { RUN_STATES } from '../../bridge/common/graph-message.const.ts';
 import type { PackageRuns } from '../common/graph-page.type.ts';
 import { PACKAGE_RUN_CLASS } from '../common/graph-task.const.ts';
 import { FOLDER_NODE_CLASS } from '../common/graph.const.ts';
 import { folderOfElementId } from '../utils/folder-id.util.ts';
 import { folderRunOf, runClassOf, runMarkClassesOf } from '../utils/package-run.util.ts';
+import { packageNodes } from './graph-boxes.ts';
+import { setClassesAmong } from './graph-classes.ts';
 
 const RUN_CLASS_NAMES: string[] = RUN_STATES.map(runClassOf);
 

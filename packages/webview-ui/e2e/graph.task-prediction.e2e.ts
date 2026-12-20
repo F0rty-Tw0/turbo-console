@@ -1,5 +1,5 @@
-import { test } from './graph-task-prediction.fixture.ts';
 import { GLYPH_CODE_POINTS } from '../src/graph/common/graph-glyph.const.ts';
+import { test } from './graph-task-prediction.fixture.ts';
 
 const SPEC_7 = { description: 'M3-1 spec 7.7, 4 (Feeds: graph)', type: 'requirement' };
 const BLANK = GLYPH_CODE_POINTS.blank;

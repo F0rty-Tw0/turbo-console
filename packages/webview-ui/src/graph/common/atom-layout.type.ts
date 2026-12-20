@@ -1,5 +1,5 @@
-import type { NodeSize } from './node-size.type.ts';
 import type { GraphAtomFile, Position, Positions } from '../../bridge/common/graph-state.type.ts';
+import type { NodeSize } from './node-size.type.ts';
 
 /**
  * One group to expand: its umbrella's id and size, and the ids that fill the grid in order: its drawn files, then the count

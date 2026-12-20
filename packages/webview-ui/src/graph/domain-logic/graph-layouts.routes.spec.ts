@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphLayouts } from './graph-layouts.ts';
 import type { GraphWebviewMessage, LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { EdgeRoute, GraphReady, Routes } from '../../bridge/common/graph-state.type.ts';
 import { ROUTE_BENDS_MAX } from '../common/graph-layout.const.ts';
@@ -18,6 +17,7 @@ import {
 import { layoutsRigOf, resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { routeWithBends } from '../test/utils/route-bends.spec.util.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
+import { GraphLayouts } from './graph-layouts.ts';
 
 const WEB_UI = edgeIdOf({ source: 'web', target: 'ui' });
 

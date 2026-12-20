@@ -1,8 +1,3 @@
-import { ControlsKeyboard, keyboardDepsOf } from './controls-keyboard.ts';
-import { mountRestoredPanel } from './controls-panel-mount.ts';
-import { controlsActionsOf } from './graph-controls-actions.ts';
-import { wireControls } from './graph-controls-events.ts';
-import { relabelPanel, renderControls, renderSearch, revealSelected } from './graph-controls-render.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { ControlsMounted, ControlsView, GraphControlsDeps } from '../common/graph-controls.type.ts';
 import type { GraphFilters } from '../common/graph-filters.type.ts';
@@ -13,6 +8,11 @@ import { folderGroupsOf, tagsOf } from '../utils/folder-group.util.ts';
 import { clearFolderFocusOf, excludeFolderOf, focusFolderOf, showFolderOf } from '../utils/folder-rules.util.ts';
 import { controlsFieldsOf, restoredFilters } from '../utils/restored-filters.util.ts';
 import { visibleOf } from '../utils/visibility.util.ts';
+import { ControlsKeyboard, keyboardDepsOf } from './controls-keyboard.ts';
+import { mountRestoredPanel } from './controls-panel-mount.ts';
+import { controlsActionsOf } from './graph-controls-actions.ts';
+import { wireControls } from './graph-controls-events.ts';
+import { relabelPanel, renderControls, renderSearch, revealSelected } from './graph-controls-render.ts';
 
 const NO_FILTERS: GraphFilters = { hidden: new Set(), focus: null, depth: DEFAULT_DEPTH, tags: new Set() };
 

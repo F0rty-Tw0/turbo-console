@@ -2,11 +2,11 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { resolveSpecifierOf } from './module-resolve.util.ts';
 import type { TsconfigPaths } from '../common/import-scan.type.ts';
 import type { ModuleResolveContext, ModuleTarget, WorkspaceTarget } from '../common/module-graph.type.ts';
 import { A_DIR, Y_DIR } from '../test/common/module-dirs.const.ts';
 import { contextOf, targetOf } from '../test/utils/module-context.spec.util.ts';
+import { resolveSpecifierOf } from './module-resolve.util.ts';
 
 type ResolveRow = {
   readonly label: string;

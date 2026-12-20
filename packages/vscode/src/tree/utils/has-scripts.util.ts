@@ -1,7 +1,7 @@
 import type { PackageNode } from '@turbo-console/core';
 
-import { isVisibleScript } from './script-task.util.ts';
 import type { RootEntry } from '../../roots/common/coordinator.type.ts';
+import { isVisibleScript } from './script-task.util.ts';
 
 const hasScriptTask = (pkg: PackageNode): boolean => pkg.tasks.some(isVisibleScript);
 

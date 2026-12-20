@@ -1,6 +1,6 @@
+import type { GraphTask } from '../src/bridge/common/graph-state.type.ts';
 import { test } from './graph-task.fixture.ts';
 import { SCRIPT_CAP_ROOT_TASK, scriptCapState } from './test/utils/graph-scripts.spec.util.ts';
-import type { GraphTask } from '../src/bridge/common/graph-state.type.ts';
 
 const CAP_SCRIPTS = { description: 'U5d spec D9', type: 'requirement' };
 

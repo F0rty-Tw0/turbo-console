@@ -1,11 +1,11 @@
 import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 
-import { graphRootOf } from './graph-root.ts';
 import type { PickItem } from '../../run/common/picker.type.ts';
 import { logTextOf } from '../../shared/utils/log-text.util.ts';
 import { packageTargetOf } from '../../tree/utils/package-target.util.ts';
 import type { ShowTaskGraphDeps } from '../common/graph-panel.type.ts';
 import { GRAPH_OPEN_FAILED_TEXT, MODULES_PICK_PLACEHOLDER } from '../common/graph.const.ts';
+import { graphRootOf } from './graph-root.ts';
 
 const itemOf = (pkg: PackageNode, root: string): PickItem => {
   const item: PickItem = { label: pkg.name, description: pkg.path, root, value: pkg.name };

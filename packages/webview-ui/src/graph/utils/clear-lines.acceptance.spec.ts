@@ -2,8 +2,6 @@ import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import elkConstructor from 'elkjs/lib/elk.bundled.js';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { clearLinesOf } from './clear-lines.util.ts';
-import { nestedCentresOf } from './elk-centres.util.ts';
 import type { LayoutGrouping } from '../../bridge/common/graph-message.type.ts';
 import type { Positions } from '../../bridge/common/graph-state.type.ts';
 import { REAL_ELK_HOOK_TIMEOUT_MS, REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
@@ -13,6 +11,8 @@ import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { monorepoInputOf } from '../test/utils/monorepo-graph.spec.util.ts';
 import { leafWidthOf, repoInputOf, straightCrossingsOf } from '../test/utils/straight-lines.spec.util.ts';
 import { u0InputOf } from '../test/utils/u0-layout.spec.util.ts';
+import { clearLinesOf } from './clear-lines.util.ts';
+import { nestedCentresOf } from './elk-centres.util.ts';
 
 /**
  * Crossing caps for the U0 package views after the clear-lines pass. pkgGrouped keeps 14 of its 27 baseline crossings:

@@ -1,10 +1,10 @@
-import { descriptionOf, rootDescriptionOf } from './task-description.util.ts';
-import { ROOT_NAME } from './turbo-task-lookup.util.ts';
-import { turboTasksOf } from './turbo-task.util.ts';
 import { compareText } from '../../shared/text/utils/compare-text.util.ts';
 import { toPosixPath } from '../../shared/turbo/utils/posix-path.util.ts';
 import type { TurboTaskFacts } from '../common/turbo-config.type.ts';
 import type { ClassifiedPackage, ClassifiedTask, PackageContext, PackageNode, TaskNode } from '../common/workspace-model.type.ts';
+import { descriptionOf, rootDescriptionOf } from './task-description.util.ts';
+import { ROOT_NAME } from './turbo-task-lookup.util.ts';
+import { turboTasksOf } from './turbo-task.util.ts';
 
 const UNKNOWN_FACTS: TurboTaskFacts = { persistent: false };
 

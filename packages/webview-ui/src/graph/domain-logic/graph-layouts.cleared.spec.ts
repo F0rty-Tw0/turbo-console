@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { GraphLayouts } from './graph-layouts.ts';
 import type { WebviewMessage } from '../../bridge/common/details-message.type.ts';
 import type { GraphWebviewMessage } from '../../bridge/common/graph-message.type.ts';
 import type { GraphReady } from '../../bridge/common/graph-state.type.ts';
@@ -15,6 +14,7 @@ import {
   SAVED_FLAT_STUB
 } from '../test/stubs/graph-layouts.stub.ts';
 import { layoutsRigOf, resultOf } from '../test/utils/graph-layouts.spec.util.ts';
+import { GraphLayouts } from './graph-layouts.ts';
 
 const CROSSED_ELK: LayoutResult = resultOf('h1', CROSSED_POSITIONS_STUB);
 

@@ -1,6 +1,6 @@
-import { isRealDuration, outcomeOf } from './run-match.util.ts';
 import type { RunSummaryTask } from '../../shared/turbo/common/turbo.type.ts';
 import type { AtomResult } from '../common/atom-result.type.ts';
+import { isRealDuration, outcomeOf } from './run-match.util.ts';
 
 /** What `entry` says about its file task. `durationMs` is `null` when the span is not a real duration. */
 export const atomResultOf = (entry: RunSummaryTask): AtomResult => {

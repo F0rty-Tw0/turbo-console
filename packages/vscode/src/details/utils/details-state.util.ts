@@ -1,9 +1,6 @@
 import type { DryRunState, PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import type { DetailsState, PackageDetails, TaskCard, ToolView } from '@turbo-console/webview-ui';
 
-import { cardTasksOf } from './card-tasks.util.ts';
-import { dependentsOf } from './dependents.util.ts';
-import { toRunView } from './run-view.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import { hasScriptBody } from '../../run/utils/run-refusal.util.ts';
 import { scriptCommandOf } from '../../run/utils/script-name.util.ts';
@@ -16,6 +13,9 @@ import { MESSAGE_TEXTS } from '../../tree/common/message.const.ts';
 import { packagePathTextOf, packageTextOf } from '../../tree/utils/model-view.util.ts';
 import { binaryMessageOf } from '../../tree/utils/root-rows.util.ts';
 import type { CardSources, DetailsInput } from '../common/details.type.ts';
+import { cardTasksOf } from './card-tasks.util.ts';
+import { dependentsOf } from './dependents.util.ts';
+import { toRunView } from './run-view.util.ts';
 
 const dryRunStatesById = (states: DryRunState[]): Map<string, DryRunState> => {
   const entries = states.map((state): [string, DryRunState] => [state.id, state]);

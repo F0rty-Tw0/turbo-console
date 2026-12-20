@@ -4,8 +4,8 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { runTurbo } from './run-turbo.ts';
 import { toTurboException } from '../../errors/utils/turbo-error.util.ts';
+import { runTurbo } from './run-turbo.ts';
 
 const STUB_SCRIPT = '#!/bin/sh\necho "FATAL: daemon socket gone" >&2\nkill -9 $$\n';
 

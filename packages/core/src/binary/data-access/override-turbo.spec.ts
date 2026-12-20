@@ -4,10 +4,10 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { overrideVersion } from './override-turbo.ts';
 import type { ExitStallCheck, RunTurboOptions, TurboResult } from '../../shared/turbo/common/turbo.type.ts';
 import type * as runTurboModule from '../../shared/turbo/data-access/run-turbo.ts';
 import { isVersionEnd, versionExitCode } from '../../shared/turbo/utils/stalled-exit-code.util.ts';
+import { overrideVersion } from './override-turbo.ts';
 
 const runTurbo = vi.hoisted(() => vi.fn<typeof runTurboModule.runTurbo>());
 

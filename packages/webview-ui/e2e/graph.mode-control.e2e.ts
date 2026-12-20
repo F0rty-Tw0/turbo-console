@@ -1,8 +1,8 @@
+import { UNKNOWN_TASKS_TEXT } from '../src/graph/common/graph-task.const.ts';
 import type { FocusStep } from './common/graph.type.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { tabStopsOf } from './test/utils/graph-focus-steps.spec.util.ts';
-import { UNKNOWN_TASKS_TEXT } from '../src/graph/common/graph-task.const.ts';
 
 const U3_T1 = { description: 'U3 spec D1, T1', type: 'requirement' };
 

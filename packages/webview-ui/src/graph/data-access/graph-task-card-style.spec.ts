@@ -2,9 +2,9 @@ import cytoscape from 'cytoscape';
 import type { Core, NodeSingular } from 'cytoscape';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
 import type { CardMeasures } from '../common/graph-card.type.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 const BLANK = String.fromCodePoint(0xec03);
 const SYNC = String.fromCodePoint(0xea77);

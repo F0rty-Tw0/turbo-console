@@ -1,11 +1,11 @@
 import type { Core, EventObject } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { syncCollapsedNodes, syncFolderLinks } from './graph-folder-elements.ts';
 import type { FolderLink, FolderScene } from '../common/folder-scene.type.ts';
 import { boardsCyMock } from '../test/mocks/folder-boards.mock.ts';
 import { boardsSceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { collapsedIdOf, folderLinkIdOf } from '../utils/folder-id.util.ts';
+import { syncCollapsedNodes, syncFolderLinks } from './graph-folder-elements.ts';
 
 const UI = '@acme/ui';
 

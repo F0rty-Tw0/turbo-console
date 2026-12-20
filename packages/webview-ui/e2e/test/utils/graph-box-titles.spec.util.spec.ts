@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildOnlyStretchState, repoGenLikeTasksState } from './graph-box-titles.spec.util.ts';
 import type { GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
+import { buildOnlyStretchState, repoGenLikeTasksState } from './graph-box-titles.spec.util.ts';
 
 const dependenciesOf = (tasks: GraphTask[], id: string): string[] | undefined =>
   tasks.find((task): boolean => task.id === id)?.dependencies;

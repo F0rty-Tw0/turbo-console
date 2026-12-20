@@ -1,10 +1,10 @@
 import type { Locator } from '@playwright/test';
 
-import { expect, test } from './graph-task.fixture.ts';
-import { TASK_MODE_NEW_HASH_STUB, TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { EXCLUDE_LABEL, FOCUS_LABEL, START_TRACE_LABEL } from '../src/graph/common/details.const.ts';
 import { SHOW_MODULES_LABEL } from '../src/graph/common/graph-module.const.ts';
 import { SHOW_TASKS_LABEL } from '../src/graph/common/graph-task.const.ts';
+import { expect, test } from './graph-task.fixture.ts';
+import { TASK_MODE_NEW_HASH_STUB, TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 
 const D5 = { description: 'M5-1 U3d1 D5', type: 'requirement' };
 

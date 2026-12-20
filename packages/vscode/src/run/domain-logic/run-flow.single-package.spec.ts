@@ -3,8 +3,6 @@ import { join } from 'node:path';
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { runTask } from './run-flow.ts';
-import { RunStore } from './run-store.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import { TURBO_BINARY_STUB } from '../../roots/test/stubs/root.stub.ts';
 import { ROOT_STATE_STUB } from '../../tree/test/stubs/root-state.stub.ts';
@@ -13,6 +11,8 @@ import type { RunDefinition, RunPorts, RunRequest, TaskTarget, Terminable } from
 import { LOG_ENV_STUB, RUN_REQUEST_STUB } from '../test/stubs/run.stub.ts';
 import { fakeRunPorts } from '../test/utils/fake-run-ports.spec.util.ts';
 import { runRequestOf } from '../utils/run-target.util.ts';
+import { runTask } from './run-flow.ts';
+import { RunStore } from './run-store.ts';
 
 const SINGLE: RunRequest = { ...RUN_REQUEST_STUB, packageName: '//', singlePackage: true };
 

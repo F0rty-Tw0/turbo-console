@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { runTask, taskEnded } from './run-flow.ts';
-import { RunStore } from './run-store.ts';
 import { START_TIMEOUT_MS } from '../common/run.const.ts';
 import type { RunDefinition, RunPorts, Terminable } from '../common/run.type.ts';
 import { RUN_REQUEST_STUB } from '../test/stubs/run.stub.ts';
 import { fakeRunPorts } from '../test/utils/fake-run-ports.spec.util.ts';
 import { startWaitText } from '../utils/run-text.util.ts';
+import { runTask, taskEnded } from './run-flow.ts';
+import { RunStore } from './run-store.ts';
 
 const RUN: RunDefinition = { root: '/ws', id: 'build' };
 

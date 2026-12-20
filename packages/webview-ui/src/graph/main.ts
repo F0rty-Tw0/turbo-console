@@ -1,5 +1,6 @@
 import iconFont from '@vscode/codicons/dist/codicon.ttf';
 
+import { createBridge } from '../bridge/data-access/create-bridge.ts';
 import { REDUCED_MOTION_QUERY } from './common/flow.const.ts';
 import type { FlowControl, FlowEdgeGeometry } from './common/flow.type.ts';
 import { ATOM_CHIP_FONT_PX } from './common/graph-atom.const.ts';
@@ -29,7 +30,6 @@ import { buildPage } from './ui/page-elements.ts';
 import { codiconReadyOf } from './utils/codicon-ready.util.ts';
 import { layoutTimeoutOf } from './utils/layout-timeout.util.ts';
 import { themeColorsOf } from './utils/theme-colors.util.ts';
-import { createBridge } from '../bridge/data-access/create-bridge.ts';
 
 // Canvas `ctx.font` cannot resolve `var(--vscode-font-family)`, so labels are measured in the body's computed family.
 const fontFamily = getComputedStyle(document.body).fontFamily;

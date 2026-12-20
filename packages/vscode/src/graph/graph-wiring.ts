@@ -1,16 +1,16 @@
 import * as vscode from 'vscode';
 
+import type { PanelKey } from '../details/common/details.type.ts';
+import type { PanelRoots } from '../roots/common/panel-roots.type.ts';
+import { manifestFile, rootOf } from '../run/feature/register-pickers.ts';
+import type { Output } from '../shared/common/output.type.ts';
+import type { SharedLoads } from '../tree/common/shared-loads.type.ts';
 import type { GraphContext, GraphDetails, GraphWiring } from './common/graph-panel.type.ts';
 import type { GraphFeeds } from './common/graph.type.ts';
 import { editorGraphCommandPorts } from './data-access/graph-command-ports.ts';
 import { editorGraphHost } from './data-access/graph-ports.ts';
 import { GraphPanels } from './domain-logic/graph-panels.ts';
 import { registerGraph } from './feature/register-graph.ts';
-import type { PanelKey } from '../details/common/details.type.ts';
-import type { PanelRoots } from '../roots/common/panel-roots.type.ts';
-import { manifestFile, rootOf } from '../run/feature/register-pickers.ts';
-import type { Output } from '../shared/common/output.type.ts';
-import type { SharedLoads } from '../tree/common/shared-loads.type.ts';
 
 /** What `activate` built that the graph panels are wired over: the extension context, the root session, the Details registry, the output and the feeds. */
 type GraphParts = {

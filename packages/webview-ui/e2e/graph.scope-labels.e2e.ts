@@ -1,8 +1,8 @@
+import type { ProbeNode } from '../src/graph/common/graph-probe.type.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { BARE_TEXTS_STUB, FULL_TEXTS_STUB, ROOT_LABEL_STUB } from './test/stubs/graph-scope-names.stub.ts';
 import { rootNamedState, scopedNamesState, textsOf } from './test/utils/graph-scope-names.spec.util.ts';
 import { measuredWidthsOf } from './test/utils/graph-title-measure.spec.util.ts';
-import type { ProbeNode } from '../src/graph/common/graph-probe.type.ts';
 
 const SCOPE_LABELS = { description: 'U5 spec D7, §5 rows 11-14', type: 'requirement' };
 

@@ -1,11 +1,11 @@
 import type { Mock, Mocked } from 'vitest';
 
-import type { LayoutRuns } from './graph-layouts.type.ts';
 import type { BundleDetails, PackageDetails } from '../../common/details-view.type.ts';
 import type { GraphControllerDeps, GraphView, ViewStateSaver } from '../../common/graph-page.type.ts';
 import type { PackageSideHooks } from '../../common/graph-task.type.ts';
 import type { ModuleControlsElements } from '../../common/module-controls.type.ts';
 import type { PageElements } from '../../common/page-elements.type.ts';
+import type { LayoutRuns } from './graph-layouts.type.ts';
 
 /**
  * The deps of a `GraphPackageSide` under test: the page and the view it shows on, its layout runs, the saver, the hooks it

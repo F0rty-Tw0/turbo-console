@@ -2,12 +2,12 @@ import cytoscape from 'cytoscape';
 import type { Core, ElementDefinition } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { svgOf } from './graph-svg.ts';
 import { PACKAGE_GLYPH } from '../common/graph-glyph.const.ts';
 import type { FontMetrics } from '../common/svg-context.type.ts';
 import type { GraphRendererMock, RendererDraw } from '../test/common/graph-renderer.type.ts';
 import { graphRendererMock } from '../test/mocks/graph-renderer.mock.ts';
 import { FONT_MEASURE_STUB } from '../test/stubs/svg-context.stub.ts';
+import { svgOf } from './graph-svg.ts';
 
 type FontSetting = Pick<CanvasRenderingContext2D, 'font' | 'textBaseline'>;
 

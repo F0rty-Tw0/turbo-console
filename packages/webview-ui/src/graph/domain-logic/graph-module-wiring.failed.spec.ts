@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createGraphController } from './graph-controller.ts';
 import type { GraphPackageModulesMessage, ModulesResult } from '../../bridge/common/graph-modules.type.ts';
 import type { GraphState } from '../../bridge/common/graph-state.type.ts';
 import { MODULES_MODE_CLASS, MODULE_DETAILS_EMPTY_TEXT } from '../common/graph-module.const.ts';
@@ -12,6 +11,7 @@ import { textOf, withClassIn } from '../test/utils/class-elements.spec.util.ts';
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { WEB_LISTED } from '../test/utils/graph-module-mode.spec.util.ts';
 import { moduleControlsOf, stubPackageSideGlobals } from '../test/utils/graph-package-side.spec.util.ts';
+import { createGraphController } from './graph-controller.ts';
 
 const WEB_FOUND: GraphPackageModulesMessage = { type: 'packageModules', packageName: 'web', result: MODULES_FOUND_STUB };
 

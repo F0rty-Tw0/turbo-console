@@ -1,6 +1,6 @@
+import type { GraphEdge, GraphPackage, GraphReady, Positions } from '../../../src/bridge/common/graph-state.type.ts';
 import { packageOf } from './graph-package.spec.util.ts';
 import { positionsOf } from './graph-positions.spec.util.ts';
-import type { GraphEdge, GraphPackage, GraphReady, Positions } from '../../../src/bridge/common/graph-state.type.ts';
 
 /** The folders of the boards graph. */
 export const BOARD_FOLDER_KEYS = ['apps', 'packages'];

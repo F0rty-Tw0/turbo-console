@@ -1,11 +1,11 @@
 import type { Core } from 'cytoscape';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { markRowLess } from './graph-rects.ts';
 import { FOLDER_NODE_CLASS, ROW_LESS_CLASS } from '../common/graph.const.ts';
 import type { RowKind, RowPlacement, RowPlan } from '../common/widget.type.ts';
 import { boardsCyMock } from '../test/mocks/folder-boards.mock.ts';
 import { collapsedIdOf } from '../utils/folder-id.util.ts';
+import { markRowLess } from './graph-rects.ts';
 
 const addCollapsed = (cy: Core, folder: string): void => {
   const data = { id: collapsedIdOf(folder), width: 180, height: 56 };

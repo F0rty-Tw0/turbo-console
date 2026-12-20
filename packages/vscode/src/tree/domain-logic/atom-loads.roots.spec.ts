@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { AtomLoads } from './atom-loads.ts';
 import { BASE_SPEC_PATHS, FILE_A, OTHER_ROOT, PKG, ROOT } from '../test/common/atom-load.const.ts';
 import { dryRunAt, dryStateOf, flush, loadsHarness, toLoaded, toLoading } from '../test/utils/atom-load.spec.util.ts';
 import { atomModelOf } from '../test/utils/atom-model.spec.util.ts';
+import { AtomLoads } from './atom-loads.ts';
 
 describe('FEATURE: atom loads of roots that are gone', () => {
   describe('GIVEN a loading package in a root that is no longer kept', () => {

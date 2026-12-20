@@ -2,10 +2,10 @@ import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createElkClient } from './elk-worker-client.ts';
 import type { ScriptUrlPolicy } from '../common/script-url-policy.type.ts';
 import type { WorkerDouble } from '../test/common/elk-mock.type.ts';
 import { workerConstructorMock, workerMock } from '../test/mocks/elk.mock.ts';
+import { createElkClient } from './elk-worker-client.ts';
 
 const POLICY: ScriptUrlPolicy = { urlFor: (url: string): string => url };
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { edgeIdOf } from './edge-id.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
+import { edgeIdOf } from './edge-id.util.ts';
 
 const A_B: GraphEdge = { source: 'a', target: 'b' };
 

@@ -1,6 +1,5 @@
 import { expect } from '@playwright/test';
 
-import { GraphWidgetsPage } from './graph-widgets.po.ts';
 import { folderFocusLabelOf, folderTitleOf } from '../../src/graph/utils/controls-text.util.ts';
 import { WIDGET_MIN_BOX_PX } from '../common/graph.const.ts';
 import { readRect, readRects } from '../test/utils/element-rect.spec.util.ts';
@@ -13,6 +12,7 @@ import {
   setRootVars,
   titleFaultsOf
 } from '../test/utils/graph-widgets.spec.util.ts';
+import { GraphWidgetsPage } from './graph-widgets.po.ts';
 
 const ZOOM_OUT_NOTCH = 100;
 

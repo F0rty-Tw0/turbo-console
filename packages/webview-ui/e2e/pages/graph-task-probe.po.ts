@@ -1,7 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { Position, Positions } from '../../src/bridge/common/graph-state.type.ts';
 import { ATOM_BOX_PREFIX } from '../../src/graph/common/graph-atom.const.ts';
 import { PACKAGE_GLYPH } from '../../src/graph/common/graph-glyph.const.ts';
@@ -14,6 +13,7 @@ import { sortedNames } from '../test/utils/graph-package.spec.util.ts';
 import { withoutSpaces } from '../test/utils/graph-theme.spec.util.ts';
 import { readBoxTitles, unreadableTitlesOf } from '../test/utils/graph-title-crossings.spec.util.ts';
 import { expectTitlesFit } from '../test/utils/graph-title-measure.spec.util.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 const BOX_PREFIX = 'pkg:';
 

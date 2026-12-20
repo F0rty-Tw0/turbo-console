@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
+import { LABEL_PACKAGE, LABEL_TASK, SHOW_AFFECTED_COMMAND, WORD_CHANGED, WORD_DEPENDENCY } from '../common/affected.const.ts';
+import type { AffectedScene, OracleMode } from '../common/affected.type.ts';
+import type { ShownManifest, ShownPackage } from '../common/launch.type.ts';
+import { QUIET_WINDOW_MS } from '../common/prediction.const.ts';
 import { baseEditsOf } from './affected-edit-set.spec.util.ts';
 import { expectedAffected } from './affected-oracle.spec.util.ts';
 import {
@@ -15,10 +19,6 @@ import {
   waitForDescription
 } from './affected-scene.spec.util.ts';
 import { sleep, step } from './suite-env.spec.util.ts';
-import { LABEL_PACKAGE, LABEL_TASK, SHOW_AFFECTED_COMMAND, WORD_CHANGED, WORD_DEPENDENCY } from '../common/affected.const.ts';
-import type { AffectedScene, OracleMode } from '../common/affected.type.ts';
-import type { ShownManifest, ShownPackage } from '../common/launch.type.ts';
-import { QUIET_WINDOW_MS } from '../common/prediction.const.ts';
 
 /** What `listCase` reads: turbo's level, the description that names it, and how many tasks seed 1 `target-like` lists in it (probed on turbo 2.11.7). */
 type ListLevel = {

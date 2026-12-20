@@ -2,7 +2,6 @@ import type { GraphState } from '@turbo-console/webview-ui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { GraphAtomFeed } from './graph-atom-feed.ts';
 import { RUNS_COALESCE_MS } from '../common/graph.const.ts';
 import type { GraphPorts, TaskFeedGate } from '../common/graph.type.ts';
 import type { AtomsFake } from '../test/common/graph.type.ts';
@@ -12,6 +11,7 @@ import { GRAPH_SHOWN_STUB, GRAPH_STATE_STUB, NO_LAYOUT_CACHES_STUB } from '../te
 import { atomsFake } from '../test/utils/graph-feeds.spec.util.ts';
 import { postedAtomsOf } from '../test/utils/graph-session-runs.spec.util.ts';
 import { graphStateOf } from '../utils/graph-state.util.ts';
+import { GraphAtomFeed } from './graph-atom-feed.ts';
 
 const ATOM_STATE = graphStateOf(GRAPH_ATOM_MODEL_STUB, NO_LAYOUT_CACHES_STUB, GRAPH_SHOWN_STUB);
 

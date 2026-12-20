@@ -1,9 +1,3 @@
-import { layoutScreenOf, showFailure } from './graph-page-states.ts';
-import { GraphTaskControls } from './graph-task-controls.ts';
-import { GraphTaskDetails } from './graph-task-details.ts';
-import { GraphTaskMode } from './graph-task-mode.ts';
-import { saveDetailsToggle, taskPanelOf } from './graph-task-panel.ts';
-import { GraphTaskWidgets } from './graph-task-widgets.ts';
 import type { DetailsElements } from '../common/details-view.type.ts';
 import type { GraphControllerDeps, GraphView } from '../common/graph-page.type.ts';
 import type {
@@ -20,6 +14,12 @@ import type { PageModuleMode } from '../common/module-mode.type.ts';
 import type { PageTaskMode } from '../common/page-task-mode.type.ts';
 import type { TaskControls, TaskControlsActions } from '../common/task-controls.type.ts';
 import type { TaskDetails, TaskDetailsActions, TaskWidgets } from '../common/task-details.type.ts';
+import { layoutScreenOf, showFailure } from './graph-page-states.ts';
+import { GraphTaskControls } from './graph-task-controls.ts';
+import { GraphTaskDetails } from './graph-task-details.ts';
+import { GraphTaskMode } from './graph-task-mode.ts';
+import { saveDetailsToggle, taskPanelOf } from './graph-task-panel.ts';
+import { GraphTaskWidgets } from './graph-task-widgets.ts';
 
 /** Escape on the graph container, not a held repeat, clears the task selection in task mode, as it clears the package one. */
 export const onTaskKey = (event: Pick<KeyboardEvent, 'key' | 'repeat'>, mode: TaskKeyMode): void => {

@@ -1,11 +1,11 @@
+import type { GraphTraceRef, GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import { IS_SHIFT_F10_SILENT, SHIFT_F10_SILENT_REASON } from './common/graph.const.ts';
 import type { GraphOptions } from './common/graph.type.ts';
 import { test } from './graph.fixture.ts';
 import { THEME_DARK_STUB } from './test/stubs/graph-theme.stub.ts';
 import { ghostFolderState, placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { savedWith } from './test/utils/graph-saved-state.spec.util.ts';
-import type { GraphTraceRef, GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const C9 = { description: 'M4-4 C9', type: 'requirement' };
 

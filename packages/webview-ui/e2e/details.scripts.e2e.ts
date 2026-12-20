@@ -1,3 +1,5 @@
+import type { PackageDetails, TaskCard } from '../src/bridge/common/details-state.type.ts';
+import { RUN_SWAP_HOLD_MS } from '../src/details/common/run-view.const.ts';
 import { expect, test } from './details.fixture.ts';
 import { SCRIPT_TERMS } from './test/common/details.const.ts';
 import {
@@ -7,8 +9,6 @@ import {
   STOPPED_RUN_VIEW_STUB,
   TASK_CARD_STUB
 } from './test/stubs/details-state.stub.ts';
-import type { PackageDetails, TaskCard } from '../src/bridge/common/details-state.type.ts';
-import { RUN_SWAP_HOLD_MS } from '../src/details/common/run-view.const.ts';
 
 const AC6 = { description: 'AC6', type: 'requirement' };
 

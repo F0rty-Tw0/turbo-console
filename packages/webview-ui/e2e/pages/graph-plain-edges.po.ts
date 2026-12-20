@@ -1,8 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { GraphFoldersPage } from './graph-folders.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { ProbeEdge } from '../../src/graph/common/graph-probe.type.ts';
 import type { FolderLinksShown } from '../common/graph-folder-links.type.ts';
 import { PLAIN_LINE } from '../common/graph-plain-lines.const.ts';
@@ -12,6 +10,8 @@ import { foreignBoxHitsOf, readFolders } from '../test/utils/graph-foreign-boxes
 import { clipAround, inkTowardOf, pixelsOfPng } from '../test/utils/graph-line-ink.spec.util.ts';
 import { lineMidpointOf, readEdgeLines } from '../test/utils/graph-lines.spec.util.ts';
 import { drawnStyleOf, isDrawn } from '../test/utils/graph-plain-lines.spec.util.ts';
+import { GraphFoldersPage } from './graph-folders.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** How far around a line's midpoint the screen is read, so a rounding of the midpoint cannot miss a 1 px line. */
 const INK_RADIUS_PX = 2;

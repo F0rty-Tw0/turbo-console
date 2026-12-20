@@ -2,11 +2,11 @@ import cytoscape from 'cytoscape';
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { listen } from './graph-listen.ts';
 import type { GraphViewHandlers } from '../common/graph-page.type.ts';
 import { handlersMock } from '../test/mocks/graph-handlers.mock.ts';
 import { CANVAS_ELEMENTS } from '../test/utils/canvas-elements.spec.util.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
+import { listen } from './graph-listen.ts';
 
 describe('FEATURE: listen hover', () => {
   let cy: Core;

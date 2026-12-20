@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { edgeSampleOf } from './graph-flow-samples.spec.util.ts';
-import { lineSegmentsOf, segmentDistanceOf } from './graph-geometry.spec.util.ts';
-import { lineThrough } from './graph-lines.spec.util.ts';
 import type { ProbeEdgeLine } from '../../../src/graph/common/graph-probe.type.ts';
 import type { EdgeSample } from '../../common/graph-flow.type.ts';
 import type { LinkEnds, ViewportPoint } from '../../common/playwright.type.ts';
+import { edgeSampleOf } from './graph-flow-samples.spec.util.ts';
+import { lineSegmentsOf, segmentDistanceOf } from './graph-geometry.spec.util.ts';
+import { lineThrough } from './graph-lines.spec.util.ts';
 
 const STRAIGHT: ProbeEdgeLine = lineThrough('a', 'b', [
   { x: 100, y: 100 },

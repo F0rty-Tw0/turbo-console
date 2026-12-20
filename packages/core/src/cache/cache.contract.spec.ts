@@ -9,12 +9,12 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 
 import { loadWorkspace, readCachedWorkspace, resolveTurbo } from '../index.ts';
 import type { CachedWorkspace, TurboBinary, WorkspaceModel } from '../index.ts';
+import { devTurboPath } from '../shared/turbo/test/utils/dev-turbo.spec.util.ts';
+import { fixtureHook } from '../shared/turbo/test/utils/fixture-hook.spec.util.ts';
 import type { SettledRead } from './test/common/cache.type.ts';
 import { backdateTree } from './test/utils/backdate.spec.util.ts';
 import { settledRead } from './test/utils/settled-read.spec.util.ts';
 import { cacheFileName } from './utils/cache-key.util.ts';
-import { devTurboPath } from '../shared/turbo/test/utils/dev-turbo.spec.util.ts';
-import { fixtureHook } from '../shared/turbo/test/utils/fixture-hook.spec.util.ts';
 
 type CacheReader = (root: string, cacheDir: string) => Promise<CachedWorkspace | null>;
 

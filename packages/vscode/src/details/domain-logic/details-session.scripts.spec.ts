@@ -1,7 +1,6 @@
 import type { TaskNode } from '@turbo-console/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DetailsSession } from './details-session.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import type { RunDefinition, RunRequest } from '../../run/common/run.type.ts';
@@ -21,6 +20,7 @@ import {
   WEB_PACKAGE_STUB
 } from '../test/stubs/details-model.stub.ts';
 import { deferDryRuns, postedOf, postedStatesOf } from '../test/utils/deferred-dry-runs.spec.util.ts';
+import { DetailsSession } from './details-session.ts';
 
 const WEB_SCRIPT: TaskNode = { ...ADHOC_TASK_STUB, id: 'web#adhoc' };
 const SCRIPT_PACKAGE = { ...A_PACKAGE_STUB, tasks: [BUILD_TASK_STUB, ADHOC_TASK_STUB] };

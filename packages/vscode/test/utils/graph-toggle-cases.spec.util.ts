@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 
 import * as vscode from 'vscode';
 
-import { lastGraphState } from './graph-posted.spec.util.ts';
-import { step, waitFor } from './suite-env.spec.util.ts';
 import { ROOT_PACKAGE_NAME, ROOT_TASK_ID } from '../common/graph.const.ts';
 import type { GraphScene } from '../common/graph.type.ts';
+import { lastGraphState } from './graph-posted.spec.util.ts';
+import { step, waitFor } from './suite-env.spec.util.ts';
 
 type Flags = [scopeShown: boolean, scriptsShown: boolean];
 

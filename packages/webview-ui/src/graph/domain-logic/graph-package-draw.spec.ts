@@ -1,7 +1,6 @@
 import type { Mocked } from 'vitest';
 import { describe, expect, it, vi } from 'vitest';
 
-import { refreshedDrawn, restoreAfterDraw } from './graph-package-draw.ts';
 import type { GraphPackage, GraphReady, Position } from '../../bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { DrawnGraph, GraphView, Viewport } from '../common/graph-page.type.ts';
@@ -9,6 +8,7 @@ import { graphViewMock } from '../test/mocks/graph-view.mock.ts';
 import { BARE_HIDDEN_STUB, BARE_SHOWN_STUB } from '../test/stubs/scope-labels.stub.ts';
 import { drawnGraphOf } from '../utils/drawn-graph.util.ts';
 import { freshViewStateOf } from '../utils/fresh-view-state.util.ts';
+import { refreshedDrawn, restoreAfterDraw } from './graph-package-draw.ts';
 
 const recountOf = (pkg: GraphPackage): GraphPackage => {
   const recounted: GraphPackage = { ...pkg, taskCount: pkg.taskCount + 1 };

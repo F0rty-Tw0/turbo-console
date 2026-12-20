@@ -1,7 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { PackagesTree } from './packages-tree.ts';
-import { sharedAffectedOf } from './shared-affected.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import type { SharedAffected } from '../common/affected.type.ts';
@@ -14,6 +12,8 @@ import { affectedResultOf } from '../test/utils/affected-result.spec.util.ts';
 import { flush } from '../test/utils/atom-load.spec.util.ts';
 import { loadedWith, packageNamed } from '../test/utils/tree-model.spec.util.ts';
 import { SCRIPTS_HIDDEN_PORTS } from '../test/utils/tree-ports.spec.util.ts';
+import { PackagesTree } from './packages-tree.ts';
+import { sharedAffectedOf } from './shared-affected.ts';
 
 /** The real shared affected store and the real tree over one store, and every refresh the tree fired. */
 type LoopFixture = {

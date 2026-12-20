@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { isLinkKept } from './link-kept.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { GraphLinkRef } from '../../bridge/common/graph-view-state.type.ts';
+import { isLinkKept } from './link-kept.util.ts';
 
 const EDGES: GraphEdge[] = [
   { source: 'web', target: 'ui' },

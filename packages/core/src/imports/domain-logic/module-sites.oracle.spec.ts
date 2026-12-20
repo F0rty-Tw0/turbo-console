@@ -2,7 +2,6 @@ import { resolve } from 'node:path';
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { scanPackageImports } from './scan-package-imports.ts';
 import type { PackageImportScan } from '../common/import-scan.type.ts';
 import type { ModuleGraph, ModuleGraphInput, ModuleLink } from '../common/module-graph.type.ts';
 import { ImportFileCache } from '../data-access/import-file-cache.ts';
@@ -11,6 +10,7 @@ import { capsOf } from '../test/utils/scan-caps.spec.util.ts';
 import { inputOf } from '../test/utils/scan-input.spec.util.ts';
 import { moduleGraphOf } from '../utils/module-graph.util.ts';
 import { moduleSitesOf } from '../utils/module-sites.util.ts';
+import { scanPackageImports } from './scan-package-imports.ts';
 
 type FileIncoming = {
   readonly path: string;

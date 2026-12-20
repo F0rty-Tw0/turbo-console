@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildWorkspaceModel } from './workspace-model.util.ts';
 import type { GraphPackage, PackageGraph } from '../../shared/turbo/common/turbo.type.ts';
 import type { TurboConfigError, TurboConfigFile, TurboConfigOk } from '../common/turbo-config.type.ts';
 import type { PackageEdge, PackageNode, TaskNode, WorkspaceModel } from '../common/workspace-model.type.ts';
@@ -8,6 +7,7 @@ import { MODEL_SOURCE_STUB } from '../test/stubs/model-source.stub.ts';
 import { configError, manyErrors } from '../test/utils/config-error.spec.util.ts';
 import { graphEdge, graphPackage, graphTask, packageGraph } from '../test/utils/graph.spec.util.ts';
 import { taskOf } from '../test/utils/model-task.spec.util.ts';
+import { buildWorkspaceModel } from './workspace-model.util.ts';
 
 type GraphEdge = PackageGraph['data']['packageGraph']['edges']['items'][number];
 

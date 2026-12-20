@@ -2,12 +2,12 @@ import cytoscape from 'cytoscape';
 import type { Core, EdgeDataDefinition, ElementDefinition } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { moduleRulesOf } from './graph-module-style.ts';
-import { graphStyleOf } from './graph-style.ts';
 import { MODULE_LAZY_CLASS, MODULE_LINK_CLASS, MODULE_TYPE_CLASS } from '../common/graph-module.const.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { THEME_COLORS_STUB } from '../test/stubs/theme-colors.stub.ts';
 import { CANVAS_COLORS, canvasNodeOf } from '../test/utils/canvas-elements.spec.util.ts';
+import { moduleRulesOf } from './graph-module-style.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 /** A link with this class still draws plain. */
 const OLD_ROUTED_CLASS = 'module-routed';

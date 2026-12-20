@@ -9,11 +9,11 @@ import { looseObject, record, string } from 'zod/mini';
 
 import { TurboException, loadWorkspace, resolveTurbo } from '../index.ts';
 import type { TaskNode, TurboBinary, WorkspaceModel } from '../index.ts';
-import { PNPM_BY_FIELD_STUB } from './test/stubs/package-manager.stub.ts';
-import { expectedModelOf, misplacedTaskIds, projectModel } from './test/utils/manifest-model.spec.util.ts';
 import { devTurboPath } from '../shared/turbo/test/utils/dev-turbo.spec.util.ts';
 import { fixtureHook } from '../shared/turbo/test/utils/fixture-hook.spec.util.ts';
 import { manifestTaskNames } from '../shared/turbo/test/utils/manifest.spec.util.ts';
+import { PNPM_BY_FIELD_STUB } from './test/stubs/package-manager.stub.ts';
+import { expectedModelOf, misplacedTaskIds, projectModel } from './test/utils/manifest-model.spec.util.ts';
 
 const spawns = vi.hoisted(() => {
   const files: string[] = [];

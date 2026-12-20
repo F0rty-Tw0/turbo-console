@@ -1,11 +1,11 @@
 import { MANIFEST_FILE_MAX, MANIFEST_LINE_MAX } from '@turbo-console/webview-ui';
 import type { EdgeExplainResult, GraphEdgeExplainedMessage, GraphReady } from '@turbo-console/webview-ui';
 
-import { openReadable, textOf } from './graph-read.ts';
 import { MANIFEST_FILE } from '../common/graph.const.ts';
 import type { ExplainContext, ExplainRequest } from '../common/graph.type.ts';
 import { hasEdge, manifestFilesOf, packagesByName } from '../utils/graph-package.util.ts';
 import { manifestEntriesOf } from '../utils/manifest-entries.util.ts';
+import { openReadable, textOf } from './graph-read.ts';
 
 const resultOf = (text: string | null, shown: string, target: string): EdgeExplainResult => {
   const isShownTooLong = shown.length > MANIFEST_FILE_MAX;

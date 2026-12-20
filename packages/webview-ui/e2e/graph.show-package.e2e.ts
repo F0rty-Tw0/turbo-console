@@ -1,10 +1,10 @@
+import { FIT_LABEL, RELAYOUT_LABEL, REVEAL_ZOOM, REVEAL_ZOOM_MIN } from '../src/graph/common/graph.const.ts';
 import { test } from './graph-task.fixture.ts';
 import { APPS_FOLDER_STUB, PACKAGES_FOLDER_STUB } from './test/stubs/graph-folder-facts.stub.ts';
 import { placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { largeState } from './test/utils/graph-large.spec.util.ts';
 import { savedWith } from './test/utils/graph-saved-state.spec.util.ts';
 import { taskViewOf } from './test/utils/graph-task-saved.spec.util.ts';
-import { FIT_LABEL, RELAYOUT_LABEL, REVEAL_ZOOM, REVEAL_ZOOM_MIN } from '../src/graph/common/graph.const.ts';
 
 const U2_D7 = { description: 'U2 spec D7', type: 'requirement' };
 

@@ -1,16 +1,16 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphCamera } from './graph-camera.po.ts';
-import { GraphHost } from './graph-host.po.ts';
-import { GraphProbePage } from './graph-probe.po.ts';
-import { GraphPage } from './graph.po.ts';
 import type { GraphState } from '../../src/bridge/common/graph-state.type.ts';
 import { OPEN_ZOOM_FLOOR } from '../../src/graph/common/graph-layout.const.ts';
 import type { ProbeNode } from '../../src/graph/common/graph-probe.type.ts';
 import { FIT_LABEL } from '../../src/graph/common/graph.const.ts';
 import type { GraphOptions } from '../common/graph.type.ts';
 import { readRect } from '../test/utils/element-rect.spec.util.ts';
+import { GraphCamera } from './graph-camera.po.ts';
+import { GraphHost } from './graph-host.po.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
+import { GraphPage } from './graph.po.ts';
 
 const ANCHOR_TOLERANCE_PX = 3;
 

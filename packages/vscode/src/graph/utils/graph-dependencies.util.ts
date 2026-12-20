@@ -1,8 +1,8 @@
 import type { WorkspaceModel } from '@turbo-console/core';
 
-import { graphListingOf } from './graph-tasks.util.ts';
 import type { Roots } from '../../roots/common/coordinator.type.ts';
 import type { DependenciesOf } from '../../run/common/run-progress.type.ts';
+import { graphListingOf } from './graph-tasks.util.ts';
 
 /** A fresh list per call, so a caller that edits its answer cannot change the next one. */
 const noDependencies = (): string[] => [];

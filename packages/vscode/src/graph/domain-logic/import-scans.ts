@@ -2,8 +2,6 @@ import { ImportFileCache } from '@turbo-console/core';
 import type { ImportScanInput } from '@turbo-console/core';
 import type { EdgeImportsResult, GraphEdgeImportsMessage, ModuleEnd } from '@turbo-console/webview-ui';
 
-import { textOf } from './graph-read.ts';
-import { askModuleSites, askModules } from './module-asks.ts';
 import { logTextOf } from '../../shared/utils/log-text.util.ts';
 import type { ExplainContext, ScanGate } from '../common/graph.type.ts';
 import type { AnsweredOutcome, ImportEdge, ModuleAskPort, ScanDirs, ScanOutcome, ScanRun } from '../common/import-match.type.ts';
@@ -11,6 +9,8 @@ import { hasEdge, manifestFilesOf, packagesByName } from '../utils/graph-package
 import { answerImports } from '../utils/import-answer.util.ts';
 import { namesOf } from '../utils/manifest-entries.util.ts';
 import { scanDirsOf } from '../utils/scan-dirs.util.ts';
+import { textOf } from './graph-read.ts';
+import { askModuleSites, askModules } from './module-asks.ts';
 
 const ABORTED: ScanOutcome = { kind: 'aborted' };
 const FAILED_SCAN: ScanOutcome = { kind: 'failed' };

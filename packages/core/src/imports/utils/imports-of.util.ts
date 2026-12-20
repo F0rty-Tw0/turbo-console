@@ -1,11 +1,11 @@
+import type { ImportClause } from '../common/import-clause.type.ts';
+import type { ImportForm, SourceImport } from '../common/import-scan.type.ts';
+import type { SourceToken } from '../common/source-token.type.ts';
 import { dynamicImportAt, requireAt } from './import-calls.util.ts';
 import { importClauseOf } from './import-clause.util.ts';
 import { lineIndexOf, lineStartsOf, lineTextOf } from './source-lines.util.ts';
 import { isAnyWord, isPunct, isWord, startOf } from './source-token-match.util.ts';
 import { sourceTokensOf } from './source-tokens.util.ts';
-import type { ImportClause } from '../common/import-clause.type.ts';
-import type { ImportForm, SourceImport } from '../common/import-scan.type.ts';
-import type { SourceToken } from '../common/source-token.type.ts';
 
 type ClauseKind = Extract<ImportForm['kind'], 'static' | 'reexport'>;
 

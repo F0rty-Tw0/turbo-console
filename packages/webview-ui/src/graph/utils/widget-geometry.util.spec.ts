@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { COLLAPSED_NODE_WIDTH } from '../common/graph.const.ts';
+import type { FolderRect, LayerBounds, RectPx, RowButtonRects, RowPlacement } from '../common/widget.type.ts';
+import { rectOf } from '../test/utils/rect.spec.util.ts';
 import {
   buttonRectsOf,
   ellipsisSlotOf,
@@ -12,9 +15,6 @@ import {
   rowRectOf,
   shownNodeToolbarOf
 } from './widget-geometry.util.ts';
-import { COLLAPSED_NODE_WIDTH } from '../common/graph.const.ts';
-import type { FolderRect, LayerBounds, RectPx, RowButtonRects, RowPlacement } from '../common/widget.type.ts';
-import { rectOf } from '../test/utils/rect.spec.util.ts';
 
 const boundsOf = (overlayLeft: number | null): LayerBounds => {
   const bounds: LayerBounds = { width: 800, height: 600, overlayLeft };

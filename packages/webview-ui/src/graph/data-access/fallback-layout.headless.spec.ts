@@ -1,9 +1,9 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { breadthfirstPositions } from './fallback-layout.ts';
 import { FALLBACK_SPACING_FACTOR, NODE_HEIGHT } from '../common/graph.const.ts';
 import { edgeOf, fallbackGraphOf } from '../test/utils/fallback-graph.spec.util.ts';
+import { breadthfirstPositions } from './fallback-layout.ts';
 
 const ROW_PITCH = NODE_HEIGHT * FALLBACK_SPACING_FACTOR;
 

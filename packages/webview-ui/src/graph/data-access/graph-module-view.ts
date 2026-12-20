@@ -1,8 +1,5 @@
 import type { Core, ElementDefinition, NodeCollection, NodeSingular } from 'cytoscape';
 
-import { moduleLinkDefinitionOf } from './graph-module-links.ts';
-import { paintModules } from './graph-module-paint.ts';
-import { centresOf, moveNodes, positionOf } from './graph-place.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { ModuleSelection } from '../../bridge/common/graph-view-state.type.ts';
 import { MODULE_BOX_CLASS, MODULE_DIR_CLASS, MODULE_FILE_CLASS, MODULE_STUB_CLASS } from '../common/graph-module.const.ts';
@@ -11,6 +8,9 @@ import type { ModuleCanvas, ModuleDrawing, ModuleElementKind } from '../common/m
 import type { ModuleBox, ModuleLeaf, ModuleScene } from '../common/module-scene.type.ts';
 import { keepsSelection, paintTargetOf } from '../utils/module-painted.util.ts';
 import { moduleLeafLabelOf } from '../utils/module-text.util.ts';
+import { moduleLinkDefinitionOf } from './graph-module-links.ts';
+import { paintModules } from './graph-module-paint.ts';
+import { centresOf, moveNodes, positionOf } from './graph-place.ts';
 
 type KindClass = [ModuleElementKind, string];
 

@@ -1,6 +1,6 @@
-import { cardRectOf, frameRectOf } from './nested-frames.util.ts';
 import { CLASH_SLACK_PX } from '../common/clear-lines.const.ts';
 import type { FrameRect, LeafLayout, NestedNode } from '../common/clear-lines.type.ts';
+import { cardRectOf, frameRectOf } from './nested-frames.util.ts';
 
 /** A node's rectangle in a list where children come before their folder: the nodes inside it sit from `first` up to itself. */
 type PlacedRect = {

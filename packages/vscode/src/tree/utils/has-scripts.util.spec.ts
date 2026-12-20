@@ -1,13 +1,13 @@
 import type { PackageNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { hasScriptsOf } from './has-scripts.util.ts';
 import type { RootEntry, RootState } from '../../roots/common/coordinator.type.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
 import { PACKAGE_NODE_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { packageNamed, scriptPackageNamed } from '../test/utils/tree-model.spec.util.ts';
 import { ATOM_FILE_TASK } from '../test/utils/tree-refresher.spec.util.ts';
+import { hasScriptsOf } from './has-scripts.util.ts';
 
 const entryWith = (state: RootState): RootEntry => {
   const entry: RootEntry = { state, coordinator: coordinatorMock() };

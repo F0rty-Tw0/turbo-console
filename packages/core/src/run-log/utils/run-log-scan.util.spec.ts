@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { isUnknownRunLog, scanRunLog } from './run-log-scan.util.ts';
 import { RUN_LOG_OBJECT_MAX } from '../common/run-log.const.ts';
 import type { RunLogEntry } from '../common/run-log.type.ts';
 import { runLogFixtureBytes } from '../test/utils/run-log-fixture.spec.util.ts';
@@ -11,6 +10,7 @@ import {
   runLogBytes,
   runLogEntryOf
 } from '../test/utils/run-log-source.spec.util.ts';
+import { isUnknownRunLog, scanRunLog } from './run-log-scan.util.ts';
 
 const E1 = runLogEntryOf(1);
 const E2 = runLogEntryOf(2);

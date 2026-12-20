@@ -1,7 +1,7 @@
 import type { Core } from 'cytoscape';
 
-import { styleNumber } from './graph-probe-state.ts';
 import type { ProbeLabelFit } from '../common/graph-probe-label.type.ts';
+import { styleNumber } from './graph-probe-state.ts';
 
 /** `value[key]` when `value` is an object, else `undefined`: Cytoscape's internals are untyped. */
 const fieldOf = (value: unknown, key: string): unknown => {

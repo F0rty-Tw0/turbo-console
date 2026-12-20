@@ -1,8 +1,6 @@
 import type { ElkNode } from 'elkjs/lib/elk-api.js';
 import elkConstructor from 'elkjs/lib/elk.bundled.js';
 
-import { edgesUnder, placementOf } from './layout-geometry.spec.util.ts';
-import { qualityOf } from './layout-quality.spec.util.ts';
 import type { LayoutGrouping } from '../../../bridge/common/graph-message.type.ts';
 import type { GraphReady, GraphTask } from '../../../bridge/common/graph-state.type.ts';
 import { NO_NAMES } from '../../common/graph-task.const.ts';
@@ -17,6 +15,8 @@ import type { LayoutQuality } from '../common/layout-quality.type.ts';
 import type { U0PackageRecord, U0TaskInput, U0TaskRecord, U0TaskView, U0View } from '../common/u0-workspace.type.ts';
 import { TASK_STATE_STUB } from '../stubs/graph-task.stub.ts';
 import { U0_CANVAS_STUB, U0_EDGES_STUB, U0_PACKAGES_STUB, U0_WORKSPACE_STUB } from '../stubs/u0-workspace.stub.ts';
+import { edgesUnder, placementOf } from './layout-geometry.spec.util.ts';
+import { qualityOf } from './layout-quality.spec.util.ts';
 
 const { packages, tasks, titleWidths, views, capturedEdgeIds } = U0_WORKSPACE_STUB;
 

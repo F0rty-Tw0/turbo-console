@@ -1,3 +1,5 @@
+import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import {
   FLAT_FIRST_FRAME_MS,
   GROUPED_PAN_STEP_MS,
@@ -15,8 +17,6 @@ import { largeState } from './test/utils/graph-large.spec.util.ts';
 import { groupedSavedState } from './test/utils/graph-saved-state.spec.util.ts';
 import { targetLikeState } from './test/utils/graph-target-like.spec.util.ts';
 import { groupedToolbarLabelsOf } from './test/utils/graph-toolbar-pan.spec.util.ts';
-import type { GraphReady } from '../src/bridge/common/graph-state.type.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const AC6 = { description: 'M4-2 AC6', type: 'requirement' };
 

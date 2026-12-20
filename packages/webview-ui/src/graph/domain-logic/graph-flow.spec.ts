@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { GraphFlow } from './graph-flow.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import { FLOW_CYCLE_MS, FLOW_DASH_PX, FLOW_EDGE_LIMIT, FLOW_IDLE_MS } from '../common/flow.const.ts';
 import type { FlowEdgeGeometry } from '../common/flow.type.ts';
@@ -10,6 +9,7 @@ import type { FlowClockMock, FlowPenMock } from '../test/common/graph-flow.type.
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { flowClockMock } from '../test/mocks/graph-flow-clock.mock.ts';
 import { flowPenMock } from '../test/mocks/graph-flow-pen.mock.ts';
+import { GraphFlow } from './graph-flow.ts';
 
 const SOURCE: Position = { x: 0, y: 0 };
 

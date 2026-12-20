@@ -1,6 +1,3 @@
-import { graphIcon } from './graph-icon.ts';
-import { iconButton, iconTextButton } from './icon-button.ts';
-import { buildLegend } from './legend-elements.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { GraphIconId } from '../common/graph-icon.type.ts';
 import { SHOW_MODULES_LABEL } from '../common/graph-module.const.ts';
@@ -31,6 +28,9 @@ import {
   TIDY_TITLE,
   VIEW_LABEL
 } from '../common/graph.const.ts';
+import { graphIcon } from './graph-icon.ts';
+import { iconButton, iconTextButton } from './icon-button.ts';
+import { buildLegend } from './legend-elements.ts';
 
 /** A disabled toolbar button: its icon, then its label. */
 const labelledButton = (id: GraphIconId, label: string, title: string): HTMLButtonElement => {

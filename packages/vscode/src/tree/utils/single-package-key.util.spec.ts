@@ -1,11 +1,11 @@
 import type { WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { isSinglePackageWindow } from './single-package-key.util.ts';
 import type { RootEntry, RootState } from '../../roots/common/coordinator.type.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
 import { WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
+import { isSinglePackageWindow } from './single-package-key.util.ts';
 
 const SINGLE: WorkspaceModel = { ...WORKSPACE_MODEL_STUB, singlePackage: true };
 

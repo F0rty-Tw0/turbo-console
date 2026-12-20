@@ -1,6 +1,3 @@
-import { GraphWidgetMenus } from './graph-widget-menus.ts';
-import { GraphWidgets } from './graph-widgets.ts';
-import { watchLayerBounds } from './layer-bounds-watch.ts';
 import type {
   GraphWidgetMenusDeps,
   GraphWidgetsDeps,
@@ -14,6 +11,9 @@ import type { AnchorBox } from '../common/keep-clear.type.ts';
 import type { LayerBounds, MenuTarget } from '../common/widget.type.ts';
 import { isMenuOpenKey } from '../utils/menu-keys.util.ts';
 import { wheelInitOf } from '../utils/wheel-init.util.ts';
+import { GraphWidgetMenus } from './graph-widget-menus.ts';
+import { GraphWidgets } from './graph-widgets.ts';
+import { watchLayerBounds } from './layer-bounds-watch.ts';
 
 /** The Details aside, a direct child of the body; `children` is what the specs' fake elements answer. */
 const asideOf = (body: HTMLElement): HTMLElement | null => {

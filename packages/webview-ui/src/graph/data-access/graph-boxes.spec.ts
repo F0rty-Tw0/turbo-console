@@ -1,11 +1,11 @@
 import type { Core, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { packageNodes, setBoxes } from './graph-boxes.ts';
 import { boxedCyMock } from '../test/mocks/folder-boxes.mock.ts';
 import { BOX_GROUPS_STUB, BOX_IDS_STUB, GONE_GROUP_STUB, PROTO_NAMES_GROUP_STUB } from '../test/stubs/folder-boxes.stub.ts';
 import { CANVAS_FRAME_RGB } from '../test/utils/canvas-elements.spec.util.ts';
 import { moveSpyOf, styleTextOf } from '../test/utils/folder-boxes.spec.util.ts';
+import { packageNodes, setBoxes } from './graph-boxes.ts';
 
 const BOUNDS = { includeLabels: false, includeOverlays: false };
 

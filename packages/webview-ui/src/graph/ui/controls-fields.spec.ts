@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { affectedField, checkbox, depthInput, hintedField, predictionField, scriptsField } from './controls-fields.ts';
 import { SHOW_AFFECTED_LABEL, SHOW_PREDICTION_LABEL, SHOW_SCRIPTS_LABEL } from '../common/graph-task.const.ts';
 import { DEPTH_HINT, DEPTH_HINT_ID, DEPTH_LABEL } from '../common/graph.const.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { childAt } from '../test/utils/html-child.spec.util.ts';
+import { affectedField, checkbox, depthInput, hintedField, predictionField, scriptsField } from './controls-fields.ts';
 
 describe('FEATURE: controls fields', () => {
   beforeEach(() => {

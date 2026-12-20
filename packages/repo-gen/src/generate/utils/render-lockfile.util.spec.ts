@@ -2,10 +2,10 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { renderLockfile } from './render-lockfile.util.ts';
 import type { PackagePlan } from '../common/fixture.type.ts';
 import { PACKAGE_PLAN_STUB } from '../test/stubs/fixture.stub.ts';
 import { fixturePath } from '../test/utils/fixture-path.spec.util.ts';
+import { renderLockfile } from './render-lockfile.util.ts';
 
 describe('FEATURE: pnpm lockfile rendering', () => {
   describe('GIVEN the three-package workspace of the hand-written verify-first lockfile, out of path order', () => {

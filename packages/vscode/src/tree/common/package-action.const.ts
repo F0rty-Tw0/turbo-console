@@ -1,5 +1,5 @@
-import type { TextSelection } from './package-action.type.ts';
 import type { TextPosition } from '../../shared/common/text-position.type.ts';
+import type { TextSelection } from './package-action.type.ts';
 
 const FIRST_CHARACTER: TextPosition = { line: 0, character: 0 };
 

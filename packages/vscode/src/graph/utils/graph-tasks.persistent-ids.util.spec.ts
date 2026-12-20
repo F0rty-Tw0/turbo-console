@@ -1,8 +1,8 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { persistentIdsOf } from './graph-tasks.util.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
+import { persistentIdsOf } from './graph-tasks.util.ts';
 
 const packageOf = (name: string, tasks: TaskNode[]): PackageNode => {
   const node: PackageNode = { ...PACKAGE_NODE_STUB, name, tasks };

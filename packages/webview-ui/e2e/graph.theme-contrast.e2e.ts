@@ -1,10 +1,10 @@
+import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 import { test } from './graph-task.fixture.ts';
 import { THEME_DARK_STUB, THEME_HC_STUB } from './test/stubs/graph-theme.stub.ts';
 import { closedPanelsSavedState } from './test/utils/graph-shot-state.spec.util.ts';
 import { TARGET_LIKE_CHOSEN_TASK, targetLikeTasksState } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import { targetLikeState } from './test/utils/graph-target-like.spec.util.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
 
 const HC_FLOOR = { description: 'M4-5a Task 3.4, WCAG 1.4.11 non-text contrast', type: 'requirement' };
 

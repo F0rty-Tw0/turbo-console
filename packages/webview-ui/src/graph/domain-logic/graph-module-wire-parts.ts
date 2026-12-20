@@ -1,4 +1,3 @@
-import { expandAll, resetView, toggleShown } from './graph-module-view-edits.ts';
 import type { GraphModuleSitesMessage } from '../../bridge/common/graph-module-sites.type.ts';
 import type { GraphPackageModulesMessage, GraphShowModulesMessage } from '../../bridge/common/graph-modules.type.ts';
 import { isRecord } from '../../bridge/utils/record.util.ts';
@@ -13,6 +12,7 @@ import type { ModulePanelSelection, ModuleSitesReceiver } from '../common/module
 import type { NodeSize } from '../common/node-size.type.ts';
 import type { PageElements } from '../common/page-elements.type.ts';
 import { moduleLeafLabelOf } from '../utils/module-text.util.ts';
+import { expandAll, resetView, toggleShown } from './graph-module-view-edits.ts';
 
 /** A card is sized from its drawn label, a box title from its folder name. */
 export const measuresOf = (deps: GraphControllerDeps): ModuleMeasures => {

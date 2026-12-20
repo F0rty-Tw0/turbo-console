@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { assertRunExtras } from './run-extras.util.ts';
 import type { RunExtras } from '../common/run-args.type.ts';
+import { assertRunExtras } from './run-extras.util.ts';
 
 const VALID: RunExtras[] = [
   {},

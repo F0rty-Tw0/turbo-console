@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { LABEL_MAX } from '../../shared/common/text.const.ts';
 import {
   failedToStartText,
   noScriptText,
@@ -9,7 +10,6 @@ import {
   startWaitText,
   unsafeScriptText
 } from './run-text.util.ts';
-import { LABEL_MAX } from '../../shared/common/text.const.ts';
 
 describe('FEATURE: run texts', () => {
   describe('GIVEN a process name', () => {

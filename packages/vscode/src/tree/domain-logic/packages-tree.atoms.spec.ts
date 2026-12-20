@@ -1,8 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { PackagesTree } from './packages-tree.ts';
-import { sharedAtomsOf } from './shared-atoms.ts';
 import type { LoadedModel } from '../../roots/common/root.type.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
@@ -18,6 +16,8 @@ import { dryRunAt, dryStateOf, flush, loadsHarness, settleFailed, settleOk } fro
 import { atomModelOf } from '../test/utils/atom-model.spec.util.ts';
 import { cachedOf, expandAll, loadedOf, runOf, umbrellaNodeOf } from '../test/utils/atom-tree.spec.util.ts';
 import { SCRIPTS_HIDDEN_PORTS } from '../test/utils/tree-ports.spec.util.ts';
+import { PackagesTree } from './packages-tree.ts';
+import { sharedAtomsOf } from './shared-atoms.ts';
 
 describe('FEATURE: packages tree Atomizer loads', () => {
   let h: LoadsHarness;

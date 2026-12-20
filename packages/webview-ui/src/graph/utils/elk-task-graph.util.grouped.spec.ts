@@ -1,10 +1,6 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
-import { elkEdgeOf } from './elk-grouped-graph.util.ts';
-import { paddedOptionsOf } from './elk-options.util.ts';
-import { elkTaskGraphOf } from './elk-task-graph.util.ts';
-import { folderIdOf } from './folder-id.util.ts';
 import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
 import { LAYERING_DEFAULT } from '../common/graph-layout.const.ts';
 import type { TaskNaming } from '../common/graph-task.type.ts';
@@ -22,6 +18,10 @@ import {
 import { childrenOf, idsOf } from '../test/utils/folder-boards.spec.util.ts';
 import { packedEdgeIds, packedTaskGraphOf } from '../test/utils/packed-routes.spec.util.ts';
 import { taskOf } from '../test/utils/shown-set.spec.util.ts';
+import { elkEdgeOf } from './elk-grouped-graph.util.ts';
+import { paddedOptionsOf } from './elk-options.util.ts';
+import { elkTaskGraphOf } from './elk-task-graph.util.ts';
+import { folderIdOf } from './folder-id.util.ts';
 
 const NO_SIZES = new Map<string, NodeSize>();
 

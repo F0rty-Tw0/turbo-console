@@ -1,5 +1,3 @@
-import { GraphAtomGroups } from './graph-atom-groups.ts';
-import { GraphPredictionPosts } from './graph-prediction-posts.ts';
 import type { GraphReady } from '../../bridge/common/graph-state.type.ts';
 import type { TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { LayoutEngine } from '../common/graph-probe.type.ts';
@@ -9,6 +7,8 @@ import type { FallbackCause, LayoutResult } from '../common/layout.type.ts';
 import { elkTaskGraphOf } from '../utils/elk-task-graph.util.ts';
 import { fallbackNoticeOf } from '../utils/layout-plan.util.ts';
 import { titleWidthsOf } from '../utils/task-title-width.util.ts';
+import { GraphAtomGroups } from './graph-atom-groups.ts';
+import { GraphPredictionPosts } from './graph-prediction-posts.ts';
 
 /**
  * Whether a layout for `key` with no camera saved for it opens: not when the saved camera is a regroup's pending choice

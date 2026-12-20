@@ -1,13 +1,13 @@
 import type { Locator } from '@playwright/test';
 
+import type { GraphWebviewMessage } from '../src/bridge/common/graph-message.type.ts';
+import { START_TRACE_LABEL } from '../src/graph/common/details.const.ts';
+import { PACKAGES_MODE_LABEL, SHOW_TASKS_LABEL, SLOW_TASKS_TEXT } from '../src/graph/common/graph-task.const.ts';
 import { expect, test } from './graph-toolbar.fixture.ts';
 import { TASK_MODE_NEW_HASH_STUB, TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { groupedSavedState } from './test/utils/graph-saved-state.spec.util.ts';
 import { overCapTasksState } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import type { GraphWebviewMessage } from '../src/bridge/common/graph-message.type.ts';
-import { START_TRACE_LABEL } from '../src/graph/common/details.const.ts';
-import { PACKAGES_MODE_LABEL, SHOW_TASKS_LABEL, SLOW_TASKS_TEXT } from '../src/graph/common/graph-task.const.ts';
 
 const SHOW_TASKS = { description: 'M4-5a spec 3.2.1', type: 'requirement' };
 

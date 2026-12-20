@@ -1,7 +1,7 @@
-import { traceOf } from './trace.util.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
 import type { Inspection } from '../common/inspection.type.ts';
 import type { TraceResult } from '../common/trace.type.ts';
+import { traceOf } from './trace.util.ts';
 
 const traceMembersOf = (start: string, end: string, trace: TraceResult | null): string[] => {
   const path = trace?.path ?? [];

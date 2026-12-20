@@ -1,8 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { PageDiagnostics } from './page-diagnostics.po.ts';
-import { ShellNavigation } from './shell-navigation.po.ts';
 import {
   FALLBACK_NOTICE_TEXT,
   GRAPH_LABEL,
@@ -19,6 +17,8 @@ import { FLAT_SAVED_STUB } from '../test/stubs/graph-saved.stub.ts';
 import { layoutTimeoutScript } from '../test/utils/graph-layout-timeout.spec.util.ts';
 import { savedStateScript } from '../test/utils/graph-saved-state.spec.util.ts';
 import { pollutedBuiltins, trustedTypesEscapes } from '../test/utils/graph-trusted-types.spec.util.ts';
+import { PageDiagnostics } from './page-diagnostics.po.ts';
+import { ShellNavigation } from './shell-navigation.po.ts';
 
 /** Where the page's own buttons live, so a location crumb with a toolbar button's name never matches. */
 const BUTTON_HOSTS = 'header.graph-toolbar, .details-bar, .graph-notice, .graph-message';

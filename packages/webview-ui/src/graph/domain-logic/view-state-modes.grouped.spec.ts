@@ -1,10 +1,10 @@
 import type { Mocked } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ViewStateModes } from './view-state-modes.ts';
 import type { GraphViewState, PanelWidths } from '../../bridge/common/graph-view-state.type.ts';
 import type { ViewStateSaver } from '../common/graph-page.type.ts';
 import { freshViewStateOf } from '../utils/fresh-view-state.util.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 const WIDTHS: PanelWidths = { controls: 320, details: 300 };
 

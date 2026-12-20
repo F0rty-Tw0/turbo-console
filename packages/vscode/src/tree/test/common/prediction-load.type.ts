@@ -1,9 +1,9 @@
 import type { DryRunRequest, DryRunState, TurboBinary, WorkspaceModel } from '@turbo-console/core';
 import type { Mock } from 'vitest';
 
+import type { PredictionListener, PredictionLoadPorts, SharedPrediction } from '../../common/prediction.type.ts';
 import type { DeferredDryRun } from './atom-load.type.ts';
 import type { FakeClock } from './prediction-clock.type.ts';
-import type { PredictionListener, PredictionLoadPorts, SharedPrediction } from '../../common/prediction.type.ts';
 
 /** What a fake adds to `SharedPrediction`: `emit` tells every subscribed listener that the view of `root` changed. */
 type PredictionEmitter = {

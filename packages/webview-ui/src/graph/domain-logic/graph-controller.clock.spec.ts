@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createGraphController } from './graph-controller.ts';
 import type { GraphController } from '../common/graph-page.type.ts';
 import type { PackageSideDepsMock } from '../test/common/graph-package-side.type.ts';
 import { packageSideDepsMock } from '../test/mocks/graph-package-side.mock.ts';
 import { SINGLE_TASK_STATE_STUB } from '../test/stubs/graph-task.stub.ts';
 import { stubPackageSideGlobals } from '../test/utils/graph-package-side.spec.util.ts';
+import { createGraphController } from './graph-controller.ts';
 
 const RUNS = { 'web#build': 'running' };
 

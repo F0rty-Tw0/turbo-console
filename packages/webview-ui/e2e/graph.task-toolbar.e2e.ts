@@ -1,9 +1,9 @@
+import type { GraphWebviewMessage } from '../src/bridge/common/graph-message.type.ts';
 import { IS_SHIFT_F10_SILENT, SHIFT_F10_SILENT_REASON } from './common/graph.const.ts';
 import { test } from './graph-toolbar.fixture.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { TASK_ROOT_STATE_STUB } from './test/stubs/graph-task-root.stub.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import type { GraphWebviewMessage } from '../src/bridge/common/graph-message.type.ts';
 
 const D6 = { description: 'U4 D6', type: 'requirement' };
 

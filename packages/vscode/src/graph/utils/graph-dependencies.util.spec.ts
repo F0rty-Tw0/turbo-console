@@ -1,12 +1,12 @@
 import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { dependenciesOfModel, runDependenciesOf } from './graph-dependencies.util.ts';
 import type { RootEntry, RootState, Roots } from '../../roots/common/coordinator.type.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { ROOT_STATE_STUB } from '../../tree/test/stubs/root-state.stub.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB, WORKSPACE_MODEL_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import { GRAPH_ATOM_MODEL_STUB } from '../test/stubs/graph-atom-model.stub.ts';
+import { dependenciesOfModel, runDependenciesOf } from './graph-dependencies.util.ts';
 
 const taskOf = (id: string, dependencies: string[]): TaskNode => {
   const task: TaskNode = { ...TASK_NODE_STUB, id, dependencies };

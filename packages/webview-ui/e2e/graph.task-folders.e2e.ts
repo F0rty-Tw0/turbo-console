@@ -1,9 +1,9 @@
+import { folderTitleOf } from '../src/graph/utils/controls-text.util.ts';
 import { test } from './graph-task-boxes.fixture.ts';
 import { SINGLE_PACKAGE_TASKS_STUB } from './test/stubs/graph-single-package.stub.ts';
 import { stateNamesOf } from './test/utils/graph-package.spec.util.ts';
 import { groupedSavedState } from './test/utils/graph-saved-state.spec.util.ts';
 import { CANVAS_ROOT_LABEL, TASK_CANVAS_TASK_IDS, taskCanvasState } from './test/utils/graph-task-canvas.spec.util.ts';
-import { folderTitleOf } from '../src/graph/utils/controls-text.util.ts';
 
 const FOLDER_BOXES = { description: 'U5 spec D10, §5 row 22 (U5e part)', type: 'requirement' };
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { isHostMessage } from './host-message.util.ts';
 import { RUN_VIEW_STUB } from '../test/stubs/details.stub.ts';
+import { isHostMessage } from './host-message.util.ts';
 
 const MISSING_STATE = { kind: 'missing', root: '/r', packageName: 'web' };
 

@@ -4,11 +4,11 @@ import type { TsconfigPaths } from '@turbo-console/core';
 import type { ImportVia } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { importMatchOf } from './import-match.util.ts';
 import type { ImportEdge } from '../common/import-match.type.ts';
 import { IMPORT_ROOT, SOURCE_DIR, TARGET_DIR, TARGET_NAME } from '../test/common/import-edge.const.ts';
 import { IMPORT_EDGE_STUB } from '../test/stubs/import-edge.stub.ts';
 import { aliasPathsOf } from '../test/utils/import-scan.spec.util.ts';
+import { importMatchOf } from './import-match.util.ts';
 
 type AliasRow = {
   readonly label: string;

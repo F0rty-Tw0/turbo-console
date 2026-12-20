@@ -1,9 +1,9 @@
 import * as vscode from 'vscode';
 
-import { reportCreatedDir } from './report-created-dir.ts';
 import { KEYED_GLOB } from '../common/watch.const.ts';
 import type { WatchPorts } from '../common/watch.type.ts';
 import { isIgnoredPath, isPackageDelete, toRelative } from '../utils/watch-event.util.ts';
+import { reportCreatedDir } from './report-created-dir.ts';
 
 const EVERYTHING_GLOB = '**';
 

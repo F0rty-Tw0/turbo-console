@@ -2,7 +2,6 @@ import type { PackageNode, TaskNode, WorkspaceModel } from '@turbo-console/core'
 import type { GraphRunsMessage, GraphTask } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { clockedRunsOf, graphListingOf, graphTasksOf } from './graph-tasks.util.ts';
 import type { RunEntry, RunLookup } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import { recordOf } from '../../run/test/utils/run-progress.spec.util.ts';
@@ -17,6 +16,7 @@ import {
   GRAPH_ATOM_MODEL_STUB
 } from '../test/stubs/graph-atom-model.stub.ts';
 import { smokeGroupTasksOf } from '../test/utils/graph-model.spec.util.ts';
+import { clockedRunsOf, graphListingOf, graphTasksOf } from './graph-tasks.util.ts';
 
 const P_BUILD: TaskNode = { ...TASK_NODE_STUB, id: 'p#build', dependencies: ['p#dev', 'p#f'] };
 const P_DEV: TaskNode = { ...TASK_NODE_STUB, id: 'p#dev', name: 'dev', command: 'vite', isTurboTask: false };

@@ -1,8 +1,8 @@
 import type { Page } from '@playwright/test';
 
-import { expectGrabbable } from './graph-grab.spec.util.ts';
 import { ONE_FRAME } from '../../common/graph.const.ts';
 import type { ViewportPoint } from '../../common/playwright.type.ts';
+import { expectGrabbable } from './graph-grab.spec.util.ts';
 
 const DRAG_STEPS = 8;
 

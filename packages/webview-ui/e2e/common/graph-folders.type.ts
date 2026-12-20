@@ -1,7 +1,7 @@
-import type { EdgeStates, NodeStates } from './graph.type.ts';
 import type { Positions } from '../../src/bridge/common/graph-state.type.ts';
 import type { GraphViewState } from '../../src/bridge/common/graph-view-state.type.ts';
 import type { ProbeFolder, ProbeFolderLink } from '../../src/graph/common/graph-probe.type.ts';
+import type { EdgeStates, NodeStates } from './graph.type.ts';
 
 /** What the e2e tests compare of a folder: its key, whether it is collapsed or shown, and its package names. */
 export type FolderFacts = Pick<ProbeFolder, 'folder' | 'isCollapsed' | 'isVisible' | 'packages'>;

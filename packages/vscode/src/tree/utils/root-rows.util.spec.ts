@@ -2,7 +2,6 @@ import { TurboException } from '@turbo-console/core';
 import type { PackageNode, TurboErrorKind } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { rootNodeRow, rootRows } from './root-rows.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { LoadFailure } from '../../roots/common/root.type.ts';
 import { loadFailureOf } from '../../roots/test/utils/load-failure.spec.util.ts';
@@ -10,6 +9,7 @@ import type { IconSpec, RowCommand, TreeRow } from '../common/tree-row.type.ts';
 import { ROOT_FOLDER_STUB, ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
 import { PACKAGE_NODE_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { rootNodeRow, rootRows } from './root-rows.util.ts';
 
 const BIDI = String.fromCodePoint(0x202e);
 

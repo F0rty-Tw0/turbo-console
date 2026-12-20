@@ -1,10 +1,10 @@
+import type { GraphOpenImportMessage, ImportLimit } from '../src/bridge/common/graph-imports.type.ts';
 import type { ImportGroupFacts, ImportRowFacts } from './common/graph-imports.type.ts';
 import { test } from './graph-imports.fixture.ts';
 import { DETAILS_STUB } from './test/stubs/graph-details.stub.ts';
 import { FAILED_STUB, FOUND_WEB_UI_STUB, LIMIT_FOUND_STUB, NONE_SKIPPED_STUB, NONE_STUB } from './test/stubs/graph-imports.stub.ts';
 import { foundOf } from './test/utils/graph-imports.spec.util.ts';
 import { linkInspection } from './test/utils/graph-inspection.spec.util.ts';
-import type { GraphOpenImportMessage, ImportLimit } from '../src/bridge/common/graph-imports.type.ts';
 
 const A_FIRST_ROW: ImportRowFacts = { number: 4, text: "import { Button } from 'ui';", tags: [] };
 

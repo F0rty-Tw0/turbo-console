@@ -1,5 +1,5 @@
-import { STATE_STUB } from './graph-layouts.stub.ts';
 import type { GraphPackage, GraphReady } from '../../../bridge/common/graph-state.type.ts';
+import { STATE_STUB } from './graph-layouts.stub.ts';
 
 const bareOf = (pkg: GraphPackage): GraphPackage => {
   const bare: GraphPackage = { ...pkg, bareName: `bare-${pkg.name}` };

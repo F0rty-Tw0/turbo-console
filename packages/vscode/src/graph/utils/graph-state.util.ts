@@ -3,9 +3,6 @@ import type { PackageEdge, PackageNode, WorkspaceModel } from '@turbo-console/co
 import { LAYOUT_VERSION } from '@turbo-console/webview-ui';
 import type { GraphEdge, GraphPackage, GraphState, GraphTask } from '@turbo-console/webview-ui';
 
-import { coversExactly } from './graph-cache.util.ts';
-import { packageNamesOf } from './graph-package.util.ts';
-import { graphListingOf, persistentIdsOf, runIdsOfListing } from './graph-tasks.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import { MESSAGE_TEXTS } from '../../tree/common/message.const.ts';
 import { bareTextsOf, fullTextOf } from '../../tree/utils/model-view.util.ts';
@@ -14,6 +11,9 @@ import { binaryMessageOf, shownModelOf } from '../../tree/utils/root-rows.util.t
 import { isListedTask } from '../../tree/utils/script-task.util.ts';
 import type { GraphLayoutCacheEntry, GraphLayoutCaches } from '../common/graph-cache.type.ts';
 import type { GraphShown, GraphToggles } from '../common/graph.type.ts';
+import { coversExactly } from './graph-cache.util.ts';
+import { packageNamesOf } from './graph-package.util.ts';
+import { graphListingOf, persistentIdsOf, runIdsOfListing } from './graph-tasks.util.ts';
 
 const FNV_OFFSET = 0x811c9dc5;
 const FNV_PRIME = 0x01000193;

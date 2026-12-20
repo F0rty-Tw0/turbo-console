@@ -8,7 +8,6 @@ import type {
   LayoutGrouping
 } from '@turbo-console/webview-ui';
 
-import type { GraphLayoutCacheEntry } from './graph-cache.type.ts';
 import type { Coordinator } from '../../roots/common/coordinator.type.ts';
 import type { ProgressChanges, ProgressRecords } from '../../run/common/run-progress.type.ts';
 import type { RunLookup, Runs } from '../../run/common/run.type.ts';
@@ -16,6 +15,7 @@ import type { ScriptsToggleApi } from '../../shared/common/scripts-toggle.type.t
 import type { SharedAffected } from '../../tree/common/affected.type.ts';
 import type { SharedAtoms } from '../../tree/common/atom-load.type.ts';
 import type { SharedPrediction } from '../../tree/common/prediction.type.ts';
+import type { GraphLayoutCacheEntry } from './graph-cache.type.ts';
 
 /** The file format of a saved graph image, which is also its file extension. */
 export type GraphImageFormat = 'png' | 'svg';

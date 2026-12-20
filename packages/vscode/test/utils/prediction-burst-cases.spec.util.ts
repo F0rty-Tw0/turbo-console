@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 
+import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
+import type { DryRunClose, ShownPackage, ShownTask } from '../common/launch.type.ts';
+import { BURST_RUNS, BURST_STAGGER_MS, CACHED_WORD, QUIET_WINDOW_MS, SETTLE_LIMIT_MS } from '../common/prediction.const.ts';
+import type { Burst, PredictionScene } from '../common/prediction.type.ts';
 import {
   isPlainPackage,
   packageOfTask,
@@ -10,10 +14,6 @@ import {
 } from './prediction-scene.spec.util.ts';
 import { endedRun, startRun, taskNodeNamed } from './run-wait.spec.util.ts';
 import { budget, log, sleep, step } from './suite-env.spec.util.ts';
-import type { TreeNode } from '../../src/tree/common/tree-node.type.ts';
-import type { DryRunClose, ShownPackage, ShownTask } from '../common/launch.type.ts';
-import { BURST_RUNS, BURST_STAGGER_MS, CACHED_WORD, QUIET_WINDOW_MS, SETTLE_LIMIT_MS } from '../common/prediction.const.ts';
-import type { Burst, PredictionScene } from '../common/prediction.type.ts';
 
 const isIndependent = (task: ShownTask): boolean => {
   const isShownTask = task.visible && task.kind === 'task';

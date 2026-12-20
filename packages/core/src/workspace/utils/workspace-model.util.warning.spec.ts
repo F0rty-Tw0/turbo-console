@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildWorkspaceModel, withWarning } from './workspace-model.util.ts';
 import { MODEL_SOURCE_STUB } from '../test/stubs/model-source.stub.ts';
 import { configError, manyErrors } from '../test/utils/config-error.spec.util.ts';
 import { graphPackage, packageGraph } from '../test/utils/graph.spec.util.ts';
+import { buildWorkspaceModel, withWarning } from './workspace-model.util.ts';
 
 const GRAPH = packageGraph([graphPackage('b', 'packages/b', [], [])], []);
 

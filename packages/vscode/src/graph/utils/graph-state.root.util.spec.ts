@@ -2,13 +2,13 @@ import { TurboException } from '@turbo-console/core';
 import type { GraphState } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { graphStateOfRoot } from './graph-state.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import { LOAD_FAILURE_STUB } from '../../roots/test/stubs/root.stub.ts';
 import { loadFailureOf } from '../../roots/test/utils/load-failure.spec.util.ts';
 import { MESSAGE_TEXTS } from '../../tree/common/message.const.ts';
 import { ROOT_STATE_STUB } from '../../tree/test/stubs/root-state.stub.ts';
 import { GRAPH_MODEL_STUB, GRAPH_SHOWN_STUB, GRAPH_STATE_STUB, NO_LAYOUT_CACHES_STUB } from '../test/stubs/graph-model.stub.ts';
+import { graphStateOfRoot } from './graph-state.util.ts';
 
 const stateOf = (fields: Partial<RootState>): RootState => {
   const state: RootState = { ...ROOT_STATE_STUB, ...fields };

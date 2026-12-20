@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { withAffectedWord } from './affected-word.util.ts';
 import type { RowAffected } from '../common/row-affected.type.ts';
+import { withAffectedWord } from './affected-word.util.ts';
 
 const WORDED: RowAffected = { word: 'affected', line: 'Affected (task level): file changed' };
 

@@ -1,9 +1,9 @@
-import type { ModuleCanvas } from './module-canvas.type.ts';
-import type { ModuleDetailsList, ModuleDetailsView, ModuleSitesState } from './module-details.type.ts';
-import type { ModuleInputMode } from './module-mode.type.ts';
 import type { Bridge } from '../../bridge/common/bridge.type.ts';
 import type { GraphModuleSitesMessage, ModuleEnd } from '../../bridge/common/graph-module-sites.type.ts';
 import type { ModuleSelection, ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
+import type { ModuleCanvas } from './module-canvas.type.ts';
+import type { ModuleDetailsList, ModuleDetailsView, ModuleSitesState } from './module-details.type.ts';
+import type { ModuleInputMode } from './module-mode.type.ts';
 
 /** One sites lookup: the package and the end it asks about, or the two ends of a link (`to` set). */
 export type ModuleAsk = { readonly packageName: string; readonly from: ModuleEnd; readonly to: ModuleEnd | null };

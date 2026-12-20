@@ -1,10 +1,10 @@
 import type { BoundingBox12, CollectionReturnValue, Core, EdgeSingular, NodeSingular } from 'cytoscape';
 
-import { styleNumber, styleText } from './graph-probe-state.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { ProbeLink, ProbeRect, ProbeTitle } from '../common/graph-probe-titles.type.ts';
 import { BOX_FRAMED_CLASS, TASK_BOX_CLASS } from '../common/graph-task.const.ts';
 import { isBoxFrame } from '../utils/box-frame.util.ts';
+import { styleNumber, styleText } from './graph-probe-state.ts';
 
 type FrameErrors = Pick<ProbeTitle, 'isFramed' | 'frameError' | 'titleError'>;
 

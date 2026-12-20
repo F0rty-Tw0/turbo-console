@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { getMemoryEntry, setMemoryEntry } from './workspace-memory.ts';
 import type { CacheEntry } from '../common/cache.type.ts';
 import { WORKSPACE_MODEL_STUB } from '../test/stubs/cache.stub.ts';
+import { getMemoryEntry, setMemoryEntry } from './workspace-memory.ts';
 
 const entryFor = (root: string, key: string): CacheEntry => {
   const model = { ...WORKSPACE_MODEL_STUB, root };

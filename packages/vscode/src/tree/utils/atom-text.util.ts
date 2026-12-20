@@ -2,9 +2,9 @@ import type { AtomFile, AtomGroup, AtomResult } from '@turbo-console/core';
 import type { GraphAtomCounts } from '@turbo-console/webview-ui';
 import { atomCountsText, durationText } from '@turbo-console/webview-ui';
 
-import { lineOf, timeLine } from './task-row.util.ts';
 import type { AtomCache, AtomView } from '../common/atom-view.type.ts';
 import { LIVE_NOTE } from '../common/atom.const.ts';
+import { lineOf, timeLine } from './task-row.util.ts';
 
 const NO_PARTS: string[] = [];
 

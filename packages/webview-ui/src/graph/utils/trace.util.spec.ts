@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { traceOf } from './trace.util.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
+import { traceOf } from './trace.util.ts';
 
 const edgesOf = (list: string): GraphEdge[] => {
   const pairs = list.split(', ');

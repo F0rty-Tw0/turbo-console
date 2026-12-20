@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { layoutScreenOf, showFailure, showStateMessage } from './graph-page-states.ts';
 import { FALLBACK_NOTICE_TEXT, OVERSIZE_NOTICE_TEXT } from '../common/graph.const.ts';
 import type { PageElements } from '../common/page-elements.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { pageMock } from '../test/mocks/page.mock.ts';
+import { layoutScreenOf, showFailure, showStateMessage } from './graph-page-states.ts';
 
 const LOADING_STATE = { kind: 'loading' } as const;
 

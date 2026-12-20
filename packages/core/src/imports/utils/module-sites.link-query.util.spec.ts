@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { moduleSitesOf } from './module-sites.util.ts';
-import type * as targetModule from './module-target.util.ts';
 import { SRC_A_DIR } from '../test/common/module-dirs.const.ts';
 import { dirEndOf, fileEndOf, queryOf, sitesInputOf } from '../test/utils/module-sites.spec.util.ts';
+import { moduleSitesOf } from './module-sites.util.ts';
+import type * as targetModule from './module-target.util.ts';
 
 const memoTargetOf = vi.hoisted(() => vi.fn<typeof targetModule.memoTargetOf>());
 

@@ -1,13 +1,13 @@
 import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { createFoldersView } from './graph-folders-view.ts';
 import type { GraphRunState } from '../../bridge/common/graph-state.type.ts';
 import type { FoldersView, PackageRuns } from '../common/graph-page.type.ts';
 import { boardsCyMock } from '../test/mocks/folder-boards.mock.ts';
 import { boardsSceneOf } from '../test/utils/folder-boards.spec.util.ts';
 import { classesOf } from '../test/utils/run-marks.spec.util.ts';
 import { collapsedIdOf } from '../utils/folder-id.util.ts';
+import { createFoldersView } from './graph-folders-view.ts';
 
 const APPS_NODE = collapsedIdOf('apps');
 

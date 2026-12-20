@@ -1,7 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { GraphProbePage } from './graph-probe.po.ts';
 import type { Position } from '../../src/bridge/common/graph-state.type.ts';
 import { MODULE_SLOW_TEXT } from '../../src/graph/common/graph-module.const.ts';
 import type { ProbeEdge, ProbeNode, ProbeState } from '../../src/graph/common/graph-probe.type.ts';
@@ -13,6 +12,7 @@ import {
   SHOW_MODULES_LABEL
 } from '../common/graph-modules.const.ts';
 import type { Camera } from '../common/graph.type.ts';
+import { GraphProbePage } from './graph-probe.po.ts';
 
 /** This far outside a box's children, in CSS pixels, a tap lands on the box's own title band (spec §7.4). */
 const TITLE_INSET_PX = 4;

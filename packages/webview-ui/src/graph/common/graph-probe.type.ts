@@ -1,7 +1,7 @@
+import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { ProbeLabelFit } from './graph-probe-label.type.ts';
 import type { ProbeExport, ProbeRect, ProbeTitle } from './graph-probe-titles.type.ts';
 import type { Inspection } from './inspection.type.ts';
-import type { Position } from '../../bridge/common/graph-state.type.ts';
 
 export type ProbeState = 'selected' | 'highlighted' | 'dimmed' | 'normal';
 

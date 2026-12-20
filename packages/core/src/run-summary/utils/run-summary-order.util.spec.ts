@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { newestFirst } from './run-summary-order.util.ts';
 import type { RunSummaryFile } from '../common/run-summary-file.type.ts';
+import { newestFirst } from './run-summary-order.util.ts';
 
 const OLD: RunSummaryFile = { name: 'b.json', mtimeMs: 1000, size: 2 };
 

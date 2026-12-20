@@ -2,7 +2,6 @@ import type { DryRunRequest } from '@turbo-console/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { editorPredictionPorts } from './prediction-ports.ts';
 import type { RootEntry, RootState } from '../../roots/common/coordinator.type.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { rootsMock } from '../../roots/test/mocks/roots.mock.ts';
@@ -11,6 +10,7 @@ import type { Output } from '../../shared/common/output.type.ts';
 import { outputMock } from '../../shared/test/mocks/output.mock.ts';
 import type { PredictionHostPorts } from '../common/prediction.type.ts';
 import { ROOT_STATE_STUB } from '../test/stubs/root-state.stub.ts';
+import { editorPredictionPorts } from './prediction-ports.ts';
 
 const DRY_RUN_REQUEST: DryRunRequest = { tasks: ['build'], packages: ['@fx/a'], singlePackage: false };
 

@@ -1,7 +1,5 @@
 import * as vscode from 'vscode';
 
-import { followAffectedLabel } from './affected-label.ts';
-import { currentIconsSetting, watchIcons } from './icons-setting.ts';
 import type { Session } from '../../roots/common/coordinator.type.ts';
 import type { Output } from '../../shared/common/output.type.ts';
 import type { ScriptsToggleApi } from '../../shared/common/scripts-toggle.type.ts';
@@ -14,6 +12,8 @@ import type { VisibleView } from '../common/visible-view.type.ts';
 import { iconModeOf } from '../utils/icons-mode.util.ts';
 import { settingLevelOf } from '../utils/setting-level.util.ts';
 import { treeModeOf } from '../utils/tree-mode.util.ts';
+import { followAffectedLabel } from './affected-label.ts';
+import { currentIconsSetting, watchIcons } from './icons-setting.ts';
 
 const SECTION = 'turboConsole';
 

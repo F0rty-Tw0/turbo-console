@@ -1,10 +1,10 @@
+import type { GraphTraceRef, GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
+import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { DETAILS_STUB } from './test/stubs/graph-details.stub.ts';
 import { CORE_TO_WEB_FACTS_STUB, WEB_TO_CORE_FOCUSED_FACTS_STUB } from './test/stubs/graph-trace-facts.stub.ts';
 import { FOCUS_UI_PICKING_NODES_STUB } from './test/stubs/graph-trace-states.stub.ts';
 import { packageInspection, pickingInspection, traceInspection } from './test/utils/graph-inspection.spec.util.ts';
-import type { GraphTraceRef, GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { NO_INSPECTION } from '../src/graph/common/inspection.const.ts';
 
 const AC1 = { description: 'M4-3 AC1', type: 'requirement' };
 

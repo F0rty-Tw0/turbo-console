@@ -1,6 +1,3 @@
-import { readLayerBounds } from './layer-bounds-watch.ts';
-import { PackageToolbar } from './package-toolbar.ts';
-import { WidgetRows } from './widget-rows.ts';
 import type { FolderScene } from '../common/folder-scene.type.ts';
 import type { GraphWidgetsDeps, MenuAnchor } from '../common/graph-widgets.type.ts';
 import type { AnchorBox } from '../common/keep-clear.type.ts';
@@ -8,6 +5,9 @@ import type { LayerBounds, MenuTarget, WidgetPlan, WidgetPlanInput } from '../co
 import { tapPairOf } from '../utils/tap-pair.util.ts';
 import { buttonRectsOf, ellipsisSlotOf, nodeToolbarCountAt, nodeToolbarRectOf } from '../utils/widget-geometry.util.ts';
 import { widgetPlanOf } from '../utils/widget-plan.util.ts';
+import { readLayerBounds } from './layer-bounds-watch.ts';
+import { PackageToolbar } from './package-toolbar.ts';
+import { WidgetRows } from './widget-rows.ts';
 
 /** The folder the selected package is drawn in; `null` when no folder scene is drawn (flat) or nothing is selected. */
 const folderOfSelected = (scene: FolderScene | null, selected: string | null): string | null => {

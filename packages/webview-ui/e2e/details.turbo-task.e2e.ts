@@ -1,7 +1,7 @@
+import type { PackageDetails, TaskCard } from '../src/bridge/common/details-state.type.ts';
 import { expect, test } from './details.fixture.ts';
 import { SCRIPT_TERMS } from './test/common/details.const.ts';
 import { PACKAGE_DETAILS_STUB, TASK_CARD_STUB } from './test/stubs/details-state.stub.ts';
-import type { PackageDetails, TaskCard } from '../src/bridge/common/details-state.type.ts';
 
 const SCRIPT_CARD: TaskCard = {
   ...TASK_CARD_STUB,

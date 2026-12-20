@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { edgeIdOf } from './edge-id.util.ts';
-import { nestedCentresOf } from './elk-centres.util.ts';
-import { groupedElkGraphOf } from './elk-grouped-graph.util.ts';
-import { folderIdOf } from './folder-id.util.ts';
 import type { GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { FolderGroup } from '../common/folder-group.type.ts';
 import { ELK_OPTIONS } from '../common/graph-layout.const.ts';
@@ -21,6 +17,10 @@ import {
   outsidersOf,
   rectOf
 } from '../test/utils/folder-boards.spec.util.ts';
+import { edgeIdOf } from './edge-id.util.ts';
+import { nestedCentresOf } from './elk-centres.util.ts';
+import { groupedElkGraphOf } from './elk-grouped-graph.util.ts';
+import { folderIdOf } from './folder-id.util.ts';
 
 const PADDING = '[top=32,left=32,bottom=32,right=32]';
 

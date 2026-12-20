@@ -1,12 +1,12 @@
 import type { DryRunRequest, DryRunState, TurboBinary } from '@turbo-console/core';
 import type { HostMessage } from '@turbo-console/webview-ui';
 
-import type { PanelKey } from './details.type.ts';
 import type { Coordinator, Roots } from '../../roots/common/coordinator.type.ts';
 import type { FileLookupPorts } from '../../run/common/picker.type.ts';
 import type { Runs } from '../../run/common/run.type.ts';
 import type { EditorPanelView } from '../../shared/common/panel-view.type.ts';
 import type { ScriptsToggleApi } from '../../shared/common/scripts-toggle.type.ts';
+import type { PanelKey } from './details.type.ts';
 
 /** One webview panel as the registry drives it. */
 export type PanelView = EditorPanelView<HostMessage>;

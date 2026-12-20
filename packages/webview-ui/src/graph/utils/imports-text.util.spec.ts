@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ImportSite } from '../../bridge/common/graph-imports.type.ts';
+import { IMPORT_SITE_STUB } from '../test/stubs/graph-host-message.stub.ts';
 import {
   failedTextOf,
   foundTextOf,
@@ -13,8 +15,6 @@ import {
   skippedTextOf,
   tagsOf
 } from './imports-text.util.ts';
-import type { ImportSite } from '../../bridge/common/graph-imports.type.ts';
-import { IMPORT_SITE_STUB } from '../test/stubs/graph-host-message.stub.ts';
 
 type HeadingRow = {
   readonly label: string;

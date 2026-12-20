@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { PredictionLoads } from './prediction-loads.ts';
 import { TURBO_BINARY_STUB } from '../../roots/test/stubs/root.stub.ts';
 import { ROOT } from '../test/common/atom-load.const.ts';
 import { PKG_A, PKG_B } from '../test/common/prediction-load.const.ts';
@@ -8,6 +7,7 @@ import type { PredictionHarness } from '../test/common/prediction-load.type.ts';
 import { dryRunAt } from '../test/utils/atom-load.spec.util.ts';
 import { changeOf, predictionHarness, toState } from '../test/utils/prediction-load.spec.util.ts';
 import { buildModelOf } from '../test/utils/prediction-model.spec.util.ts';
+import { PredictionLoads } from './prediction-loads.ts';
 
 const REASKS = [1, 2, 3, 4, 5];
 

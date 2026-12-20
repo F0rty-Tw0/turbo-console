@@ -4,13 +4,13 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { fixtureFor, warmFixtureCache } from './fixture-for.ts';
 import { PRESETS } from '../common/fixture.const.ts';
 import type { FixtureHandle, FixtureSpec } from '../common/fixture.type.ts';
 import { pathExists } from '../data-access/fixture-files.ts';
 import { git } from '../data-access/git.ts';
 import { fileTree } from '../test/utils/file-tree.spec.util.ts';
 import { stubTempDir } from '../test/utils/temp-env.spec.util.ts';
+import { fixtureFor, warmFixtureCache } from './fixture-for.ts';
 
 const TARGET_LIKE = PRESETS['target-like'];
 

@@ -1,9 +1,9 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
-import { breadthfirstPositions } from './fallback-layout.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import { NODE_HEIGHT } from '../common/graph.const.ts';
+import { breadthfirstPositions } from './fallback-layout.ts';
 
 const childOf = (id: string): ElkNode => {
   const child: ElkNode = { id, width: 150, height: NODE_HEIGHT };

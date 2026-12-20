@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { atomGroupsOf } from './atom-groups.util.ts';
 import { TASK_NODE_STUB } from '../../run-summary/test/stubs/task-node.stub.ts';
 import { modelOf, packageOf, specPathsOf } from '../test/utils/atom-model.spec.util.ts';
 import { atomOf, atomTask, ciFileOf, fileOf, umbrellaOf } from '../test/utils/atom-task.spec.util.ts';
+import { atomGroupsOf } from './atom-groups.util.ts';
 
 const UMBRELLA = umbrellaOf('a', 'e2e-ci');
 

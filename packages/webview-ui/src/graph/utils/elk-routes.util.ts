@@ -1,8 +1,8 @@
 import type { ElkEdge, ElkNode, ElkPoint } from 'elkjs/lib/elk-api.js';
 
-import { isTitleTieId } from './task-compound.util.ts';
 import type { EdgeRoute, Position, Routes } from '../../bridge/common/graph-state.type.ts';
 import { ROUTE_BENDS_MAX } from '../common/graph-layout.const.ts';
+import { isTitleTieId } from './task-compound.util.ts';
 
 type RouteEntry = [string, EdgeRoute];
 

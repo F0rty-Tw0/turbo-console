@@ -2,9 +2,9 @@ import cytoscape from 'cytoscape';
 import type { ElementDefinition } from 'cytoscape';
 import { describe, expect, it } from 'vitest';
 
-import { graphStyleOf } from './graph-style.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { CANVAS_COLORS } from '../test/utils/canvas-elements.spec.util.ts';
+import { graphStyleOf } from './graph-style.ts';
 
 const glyphElementOf = (id: string, label: string, classes: string): ElementDefinition => {
   const data = { id, label, width: 80, height: 22 };

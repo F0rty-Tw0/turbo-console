@@ -1,10 +1,10 @@
 import type { PackageNode, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { packagePathTextOf, packageTextOf, shownTextOf } from './model-view.util.ts';
 import { LABEL_MAX } from '../../shared/common/text.const.ts';
 import { PACKAGE_NODE_STUB, TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { modelViewWith } from '../test/utils/row-context.spec.util.ts';
+import { packagePathTextOf, packageTextOf, shownTextOf } from './model-view.util.ts';
 
 const ATOM_TASK: TaskNode = { ...TASK_NODE_STUB, id: 'atom', name: 'atom', kind: 'atom-file' };
 

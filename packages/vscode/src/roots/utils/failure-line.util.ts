@@ -1,5 +1,5 @@
-import { errorKeyOf } from './error-key.util.ts';
 import type { LoadFailure, LoadResult } from '../common/root.type.ts';
+import { errorKeyOf } from './error-key.util.ts';
 
 /**
  * The log line of a failed load whose error key or log text differs from the root's `current` error; `null` for a model

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { toDetailsState } from './details-state.util.ts';
 import type { DetailsInput } from '../common/details.type.ts';
 import { DETAILS_INPUT_STUB } from '../test/stubs/details-model.stub.ts';
+import { toDetailsState } from './details-state.util.ts';
 
 const inputWith = (overrides: Partial<DetailsInput>): DetailsInput => {
   const input: DetailsInput = { ...DETAILS_INPUT_STUB, ...overrides };

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { GraphSession } from './graph-session.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { RunStore } from '../../run/domain-logic/run-store.ts';
@@ -10,6 +9,7 @@ import type { ToggleFakes } from '../test/common/graph.type.ts';
 import { GRAPH_HASH_STUB, GRAPH_LOADED_STUB } from '../test/stubs/graph-model.stub.ts';
 import { feedsWithToggles, togglesOf } from '../test/utils/graph-feeds.spec.util.ts';
 import { portsWith, postedStatesOf } from '../test/utils/graph-session.spec.util.ts';
+import { GraphSession } from './graph-session.ts';
 
 type ShownSession = {
   readonly session: GraphSession;

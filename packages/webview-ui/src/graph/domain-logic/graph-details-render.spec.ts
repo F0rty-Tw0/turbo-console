@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { hadFocusOf, updateView } from './graph-details-render.ts';
 import type { GraphPackage } from '../../bridge/common/graph-state.type.ts';
 import type { PackageDetails } from '../common/details-view.type.ts';
 import type { DetailsContext, ShownInspection } from '../common/graph-details.type.ts';
@@ -8,6 +7,7 @@ import type { DrawnGraph } from '../common/graph-page.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { detailsViewsMock } from '../test/mocks/graph-package-side.mock.ts';
 import { WEB_PACKAGE_STUB } from '../test/stubs/package-view.stub.ts';
+import { hadFocusOf, updateView } from './graph-details-render.ts';
 
 const NOTHING: ShownInspection = { kind: 'none' };
 

@@ -1,3 +1,5 @@
+import { inputOf } from '../src/graph/test/utils/shown-set.spec.util.ts';
+import { shownSetOf } from '../src/graph/utils/shown-set.util.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import {
   OVER_CAP_ROOT_TASK,
@@ -7,8 +9,6 @@ import {
   targetLikeTasksState
 } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import { taskSavedState } from './test/utils/graph-task-saved.spec.util.ts';
-import { inputOf } from '../src/graph/test/utils/shown-set.spec.util.ts';
-import { shownSetOf } from '../src/graph/utils/shown-set.util.ts';
 
 const AC3 = { description: 'M4-5a AC3', type: 'requirement' };
 

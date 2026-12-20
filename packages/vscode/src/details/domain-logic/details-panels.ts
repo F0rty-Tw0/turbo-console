@@ -1,7 +1,3 @@
-import { detailsApiOf } from './details-api.ts';
-import { DetailsSession } from './details-session.ts';
-import { fileLookupOf, panelPortsOf } from './panel-ports.ts';
-import { publishEach } from './publish-each.ts';
 import type { Coordinator } from '../../roots/common/coordinator.type.ts';
 import { NOT_PACKAGE_TEXT } from '../../run/common/picker.const.ts';
 import { packageOfFile } from '../../run/domain-logic/pick-for-file.ts';
@@ -13,6 +9,10 @@ import type { PanelKey } from '../common/details.type.ts';
 import type { OpenPanel, PanelParts, PanelsDeps, PendingOpen } from '../common/panel.type.ts';
 import { panelIdOf } from '../utils/panel-id.util.ts';
 import { hasPackage, panelTitleOf, revealed } from '../utils/panel-package.util.ts';
+import { detailsApiOf } from './details-api.ts';
+import { DetailsSession } from './details-session.ts';
+import { fileLookupOf, panelPortsOf } from './panel-ports.ts';
+import { publishEach } from './publish-each.ts';
 
 /**
  * The open Package Details panels, one per root and package name. A key opened by row is registered as pending before

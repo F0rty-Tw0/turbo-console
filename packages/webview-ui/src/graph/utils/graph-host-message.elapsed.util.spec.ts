@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { isGraphHostMessage } from './graph-host-message.util.ts';
 import { TASK_COUNT_MAX } from '../../bridge/common/graph-message.const.ts';
 import type { GraphRunsMessage } from '../../bridge/common/graph-message.type.ts';
+import { isGraphHostMessage } from './graph-host-message.util.ts';
 
 /** Parsed, so `__proto__` and `constructor` arrive as own keys, as they would from a posted message. */
 const PROTOTYPE_NAMED: unknown = JSON.parse('{"__proto__":5,"constructor":0}');

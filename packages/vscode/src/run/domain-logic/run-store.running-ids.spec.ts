@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { RunStore } from './run-store.ts';
 import { TASK_NODE_STUB } from '../../tree/test/stubs/workspace-model.stub.ts';
 import type { RunDefinition, RunRequest } from '../common/run.type.ts';
 import { RUN_REQUEST_STUB } from '../test/stubs/run.stub.ts';
+import { RunStore } from './run-store.ts';
 
 const requestOf = (root: string, id: string): RunRequest => {
   const task = { ...TASK_NODE_STUB, id };

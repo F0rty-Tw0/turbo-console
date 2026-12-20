@@ -1,5 +1,6 @@
 import { mergeTests } from '@playwright/test';
 
+import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 import {
   DENSE_D9_IDS,
   DENSE_GRAPH_ID,
@@ -18,7 +19,6 @@ import { closedPanelsSavedState } from './test/utils/graph-shot-state.spec.util.
 import { TARGET_LIKE_CHOSEN_TASK, TARGET_LIKE_HUB_TASK } from './test/utils/graph-target-like-tasks.spec.util.ts';
 import { targetLikeState } from './test/utils/graph-target-like.spec.util.ts';
 import { taskShotSetup } from './test/utils/graph-task-shot.spec.util.ts';
-import { FIT_LABEL } from '../src/graph/common/graph.const.ts';
 
 const test = mergeTests(modulesTest, svgTest);
 

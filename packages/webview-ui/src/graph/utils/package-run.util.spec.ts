@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { folderRunOf, packageRunsOf, runClassOf, runMarkClassesOf, strongestRunOf } from './package-run.util.ts';
 import { RUN_STATES } from '../../bridge/common/graph-message.const.ts';
 import type { GraphRunState, GraphTask } from '../../bridge/common/graph-state.type.ts';
 import type { PackageRuns } from '../common/graph-page.type.ts';
 import { RUN_PRECEDENCE } from '../common/graph-task.const.ts';
 import type { TaskRuns } from '../common/task-details.type.ts';
 import { GRAPH_TASK_STUB } from '../test/stubs/graph-task.stub.ts';
+import { folderRunOf, packageRunsOf, runClassOf, runMarkClassesOf, strongestRunOf } from './package-run.util.ts';
 
 type RankRow = { readonly states: GraphRunState[]; readonly expected: GraphRunState | null };
 

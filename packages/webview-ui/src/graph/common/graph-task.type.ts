@@ -1,3 +1,6 @@
+import type { Bridge } from '../../bridge/common/bridge.type.ts';
+import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
+import type { GraphViewMode, GraphViewState, TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 import type { FlowControl } from './flow.type.ts';
 import type { FrameClock } from './frame-clock.type.ts';
 import type { GraphInspectionDeps } from './graph-inspection.type.ts';
@@ -8,9 +11,6 @@ import type { NodeSize } from './node-size.type.ts';
 import type { CardSizerDeps, TaskChipDeps, TaskChipsDeps } from './task-chip-deps.type.ts';
 import type { TaskControls, TaskControlsActions } from './task-controls.type.ts';
 import type { TaskDetails, TaskDetailsActions, TaskWidgets } from './task-details.type.ts';
-import type { Bridge } from '../../bridge/common/bridge.type.ts';
-import type { GraphTask } from '../../bridge/common/graph-state.type.ts';
-import type { GraphViewMode, GraphViewState, TaskViewState } from '../../bridge/common/graph-view-state.type.ts';
 
 /** The task Controls or Details open state, as task mode saves it. */
 export type TaskPanelsOpen = Partial<Pick<GraphViewState, 'controlsOpen' | 'detailsOpen'>>;

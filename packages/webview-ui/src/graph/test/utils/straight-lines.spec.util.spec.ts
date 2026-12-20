@@ -1,8 +1,6 @@
 import elkConstructor from 'elkjs/lib/elk.bundled.js';
 import { describe, expect, it } from 'vitest';
 
-import { leafWidthOf, repoInputOf, straightCrossingsOf } from './straight-lines.spec.util.ts';
-import { u0InputOf } from './u0-layout.spec.util.ts';
 import type { LayoutGrouping } from '../../../bridge/common/graph-message.type.ts';
 import { nestedCentresOf } from '../../utils/elk-centres.util.ts';
 import { REAL_ELK_TIMEOUT_MS } from '../common/real-elk.const.ts';
@@ -10,6 +8,8 @@ import { REPO_MODES, U0_BASELINE, U0_PACKAGE_VIEWS } from '../common/straight-li
 import type { StraightLines } from '../common/straight-lines.type.ts';
 import type { U0PackageView } from '../common/u0-workspace.type.ts';
 import { CLEAR_POSITIONS_STUB, COLUMN_GRAPH_STUB, COLUMN_POSITIONS_STUB } from '../stubs/clear-lines.stub.ts';
+import { leafWidthOf, repoInputOf, straightCrossingsOf } from './straight-lines.spec.util.ts';
+import { u0InputOf } from './u0-layout.spec.util.ts';
 
 const laidOutRepoOf = async (mode: LayoutGrouping): Promise<number> => {
   const elk = new elkConstructor();

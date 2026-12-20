@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { predictionRecordOf } from './prediction-record.util.ts';
 import { TASK_COUNT_MAX } from '../../bridge/common/graph-message.const.ts';
 import { NO_PREDICTIONS } from '../common/graph-task.const.ts';
+import { predictionRecordOf } from './prediction-record.util.ts';
 
 const MIXED = { 'a#x': 'cached', 'b#y': 'bogus', 'c#z': 7 };
 

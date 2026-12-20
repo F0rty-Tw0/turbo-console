@@ -1,8 +1,6 @@
 import type { Core, EdgeSingular, NodeSingular } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setBoxes } from './graph-boxes.ts';
-import { applyPaint } from './graph-paint.ts';
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import type { ProbeState } from '../common/graph-probe.type.ts';
 import { NORMAL_FOLDER_PAINT } from '../common/paint.const.ts';
@@ -10,6 +8,8 @@ import type { Paint } from '../common/paint.type.ts';
 import { boxedCyMock } from '../test/mocks/folder-boxes.mock.ts';
 import { BOX_GROUPS_STUB } from '../test/stubs/folder-boxes.stub.ts';
 import { folderLinkIdOf } from '../utils/folder-id.util.ts';
+import { setBoxes } from './graph-boxes.ts';
+import { applyPaint } from './graph-paint.ts';
 
 const NODE_STATES = new Map<string, ProbeState>([
   ['a', 'selected'],

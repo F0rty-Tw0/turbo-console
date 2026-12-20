@@ -1,8 +1,6 @@
 import type { GraphHostMessage, GraphShowRequest } from '@turbo-console/webview-ui';
 import type * as vscode from 'vscode';
 
-import type { GraphLayoutCacheEntry } from './graph-cache.type.ts';
-import type { GraphPorts, GraphProgress, GraphToggles } from './graph.type.ts';
 import type { PanelKey } from '../../details/common/details.type.ts';
 import type { Roots } from '../../roots/common/coordinator.type.ts';
 import type { RootFolder } from '../../roots/common/root.type.ts';
@@ -13,6 +11,8 @@ import type { EditorPanelView } from '../../shared/common/panel-view.type.ts';
 import type { SharedAffected } from '../../tree/common/affected.type.ts';
 import type { SharedAtoms } from '../../tree/common/atom-load.type.ts';
 import type { SharedPrediction } from '../../tree/common/prediction.type.ts';
+import type { GraphLayoutCacheEntry } from './graph-cache.type.ts';
+import type { GraphPorts, GraphProgress, GraphToggles } from './graph.type.ts';
 
 /** The part of `vscode.Memento` the layout cache uses. */
 export type GraphStore = {

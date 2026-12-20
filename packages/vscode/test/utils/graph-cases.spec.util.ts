@@ -5,9 +5,6 @@ import type { GraphEdge, GraphPackage, GraphReady } from '@turbo-console/webview
 import { edgeIdOf } from '@turbo-console/webview-ui';
 import * as vscode from 'vscode';
 
-import { lastGraphState, postedShowTasks, runStatesOf } from './graph-posted.spec.util.ts';
-import { endedRun, startGraphRun, taskNodeNamed } from './run-wait.spec.util.ts';
-import { step, waitFor } from './suite-env.spec.util.ts';
 import type { PanelInfo } from '../../src/shared/common/api.type.ts';
 import {
   CLOSE_EDITOR_COMMAND,
@@ -21,6 +18,9 @@ import {
 } from '../common/graph.const.ts';
 import type { GraphScene } from '../common/graph.type.ts';
 import type { ShownManifest, ShownPackage, ShownTask } from '../common/launch.type.ts';
+import { lastGraphState, postedShowTasks, runStatesOf } from './graph-posted.spec.util.ts';
+import { endedRun, startGraphRun, taskNodeNamed } from './run-wait.spec.util.ts';
+import { step, waitFor } from './suite-env.spec.util.ts';
 
 /** The manifest task kinds turbo's model does not list: the host's `atom-file` filter drops the first, the model never holds the others. */
 const UNLISTED_TASK_KINDS = new Set<TaskKind>(['atom-file', 'carrier', 'phantom']);

@@ -3,12 +3,12 @@ import type { CachedWorkspace, TurboBinary } from '@turbo-console/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { loadRoot } from './load-root.ts';
 import type { LoadDeps, LoadResult, LoadedModel } from '../common/root.type.ts';
 import { loadDepsMock } from '../test/mocks/load-deps.mock.ts';
 import { CACHED_WORKSPACE_STUB, TURBO_BINARY_STUB, WORKSPACE_MODEL_STUB } from '../test/stubs/root.stub.ts';
 import { flushSettles } from '../test/utils/deferred-ports.spec.util.ts';
 import { loadFailureOf } from '../test/utils/load-failure.spec.util.ts';
+import { loadRoot } from './load-root.ts';
 
 const PUBLISHED: LoadedModel = { kind: 'model', binary: null, model: WORKSPACE_MODEL_STUB, fromCache: true, isFresh: false };
 

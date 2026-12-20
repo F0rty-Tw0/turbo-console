@@ -3,9 +3,9 @@ import { promisify } from 'node:util';
 
 import { dryRunSchema, turboRunAllArgs } from '@turbo-console/core';
 
-import { manifestTree } from './tree-walk.spec.util.ts';
 import type { ShownManifest, ShownPackage } from '../common/launch.type.ts';
 import type { LeafPair } from '../common/parity.type.ts';
+import { manifestTree } from './tree-walk.spec.util.ts';
 
 const execFileAsync = promisify(execFile);
 

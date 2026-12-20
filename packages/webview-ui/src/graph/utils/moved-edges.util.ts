@@ -1,7 +1,7 @@
 import type { ElkEdge, ElkNode } from 'elkjs/lib/elk-api.js';
 
-import { leafEdgesOf } from './leaf-layout.util.ts';
 import type { Positions } from '../../bridge/common/graph-state.type.ts';
+import { leafEdgesOf } from './leaf-layout.util.ts';
 
 /** The ids of the edges of `graph` with an end whose centre differs between `before` and `after`. */
 export const movedEdgeIdsOf = (graph: ElkNode, before: Positions, after: Positions): string[] => {

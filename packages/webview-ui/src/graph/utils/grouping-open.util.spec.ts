@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 import { freshViewStateOf } from './fresh-view-state.util.ts';
 import { openingStateOf } from './grouping-open.util.ts';
-import type { GraphViewState } from '../../bridge/common/graph-view-state.type.ts';
 
 type OpenCase = {
   readonly title: string;

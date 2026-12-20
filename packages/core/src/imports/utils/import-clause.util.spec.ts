@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ImportClause } from '../common/import-clause.type.ts';
 import { importClauseOf } from './import-clause.util.ts';
 import { sourceTokensOf } from './source-tokens.util.ts';
-import type { ImportClause } from '../common/import-clause.type.ts';
 
 const clauseOf = (text: string): ImportClause | null => importClauseOf(sourceTokensOf(text), 1);
 

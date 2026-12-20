@@ -1,8 +1,8 @@
+import { TIMEOUT_NOTICE_TEXT } from '../src/graph/common/graph.const.ts';
 import { test } from './graph.fixture.ts';
 import { DIAMOND_CHAIN_CACHED_STUB, DIAMOND_CHAIN_STUB } from './test/stubs/graph-state.stub.ts';
 import { attachShot } from './test/utils/attach-shot.spec.util.ts';
 import { stateNamesOf } from './test/utils/graph-package.spec.util.ts';
-import { TIMEOUT_NOTICE_TEXT } from '../src/graph/common/graph.const.ts';
 
 const AC4 = { description: 'M4-1 AC4', type: 'requirement' };
 

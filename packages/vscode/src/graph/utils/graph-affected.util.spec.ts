@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { affectedOf } from './graph-affected.util.ts';
 import type { AffectedView } from '../../tree/common/affected.type.ts';
 import { AFFECTED_MARKS_STUB, AFFECTED_VIEW_STUB } from '../test/stubs/graph-affected.stub.ts';
 import { GRAPH_TASKS_STUB } from '../test/stubs/graph-model.stub.ts';
 import { protoNamed } from '../test/utils/proto-named.spec.util.ts';
+import { affectedOf } from './graph-affected.util.ts';
 
 describe('FEATURE: the affected marks of a graph', () => {
   describe('GIVEN a view', () => {

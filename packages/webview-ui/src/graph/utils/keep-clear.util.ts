@@ -1,7 +1,7 @@
-import { collapsedIdOf, folderIdOf } from './folder-id.util.ts';
 import { KEEP_CLEAR_MARGIN_PX } from '../common/graph.const.ts';
 import type { Inspection } from '../common/inspection.type.ts';
 import type { AnchorBox } from '../common/keep-clear.type.ts';
+import { collapsedIdOf, folderIdOf } from './folder-id.util.ts';
 
 /**
  * The horizontal pan (negative moves left) that clears `box` of an overlay covering `x >= overlayLeft`;

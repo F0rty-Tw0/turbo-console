@@ -1,7 +1,6 @@
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { registerRunAll } from './register-run-all.ts';
 import { RootStore } from '../../roots/domain-logic/root-store.ts';
 import { coordinatorMock } from '../../roots/test/mocks/coordinator.mock.ts';
 import { TURBO_BINARY_STUB } from '../../roots/test/stubs/root.stub.ts';
@@ -12,6 +11,7 @@ import { ALREADY_RUNNING_TEXT, START_TIMEOUT_MS } from '../common/run.const.ts';
 import type { CommandRegistry, Disposed } from '../common/run.type.ts';
 import type { RunAllFakes } from '../test/common/run-all-fakes.type.ts';
 import { runAllFakes } from '../test/utils/run-all-ports.spec.util.ts';
+import { registerRunAll } from './register-run-all.ts';
 
 const BUILD: RunAllDefinition = { root: '/one', id: '*build', affected: false };
 

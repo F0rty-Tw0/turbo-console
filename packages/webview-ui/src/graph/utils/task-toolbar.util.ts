@@ -1,9 +1,9 @@
-import { runLabelOf, stopLabelOf, stopRunOfLabelOf } from './controls-text.util.ts';
-import { isLiveRun } from './task-run.util.ts';
 import type { GraphRunState, GraphTask } from '../../bridge/common/graph-state.type.ts';
 import { ROOT_TASK_PACKAGE } from '../common/graph-task.const.ts';
 import type { RunSlotAction } from '../common/task-details.type.ts';
 import type { TaskToolbarKind } from '../common/task-toolbar.type.ts';
+import { runLabelOf, stopLabelOf, stopRunOfLabelOf } from './controls-text.util.ts';
+import { isLiveRun } from './task-run.util.ts';
 
 /** The task toolbar's buttons, left to right. */
 export const TASK_TOOLBAR_ORDER: TaskToolbarKind[] = ['run', 'showPackage', 'ellipsis'];

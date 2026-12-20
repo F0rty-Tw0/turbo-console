@@ -1,9 +1,9 @@
-import { explainView } from './details-explain.ts';
-import { endsLeadOf, nameButton, viewBase } from './details-parts.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import type { LinkDetails } from '../common/details-view.type.ts';
 import { LINK_HEADING_TEXT, LINK_LEAD_ID } from '../common/details.const.ts';
 import type { ExplainState, LinkViewModel } from '../common/details.type.ts';
+import { explainView } from './details-explain.ts';
+import { endsLeadOf, nameButton, viewBase } from './details-parts.ts';
 
 /**
  * One line, "[source] depends on [target]", with each end a name button and describing the heading, then the explain

@@ -1,8 +1,8 @@
 import type { HostMessage, RunStateMessage, RunView } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { recordPosted } from './posted-cap.ts';
 import { POSTED_MAX } from '../common/panel.const.ts';
+import { recordPosted } from './posted-cap.ts';
 
 const RUN_VIEW_STUB: RunView = {
   iconId: 'tools',

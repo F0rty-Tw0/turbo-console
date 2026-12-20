@@ -1,7 +1,6 @@
 import type { PackageNode, TaskNode } from '@turbo-console/core';
 import { describe, expect, it } from 'vitest';
 
-import { taskRowOf } from './task-rows.util.ts';
 import type { RunEntry, RunLookup } from '../../run/common/run.type.ts';
 import { RUN_ENTRY_STUB } from '../../run/test/stubs/run.stub.ts';
 import type { RowContext } from '../common/tree-node.type.ts';
@@ -9,6 +8,7 @@ import type { TreeRow } from '../common/tree-row.type.ts';
 import { toolLookupMock } from '../test/mocks/tool-lookup.mock.ts';
 import { PACKAGE_NODE_STUB, ROW_SCOPE_STUB, TASK_NODE_STUB } from '../test/stubs/workspace-model.stub.ts';
 import { rowContextOf } from '../test/utils/row-context.spec.util.ts';
+import { taskRowOf } from './task-rows.util.ts';
 
 const LAUNCHED_AT = 1_699_999_990_000;
 const ENDED_AT = 1_700_000_000_000;

@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { markAsked, markShown } from './tree-visible-span.util.ts';
 import type { Span } from '../../shared/common/span.type.ts';
 import type { TreeRow } from '../common/tree-row.type.ts';
 import { TREE_ROW_STUB } from '../test/stubs/tree-row.stub.ts';
+import { markAsked, markShown } from './tree-visible-span.util.ts';
 
 const DIR_ROW: TreeRow = { ...TREE_ROW_STUB, kind: 'dir' };
 

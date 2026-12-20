@@ -2,10 +2,10 @@ import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 import type { DetailsState, PackageDetails } from '@turbo-console/webview-ui';
 import { describe, expect, it } from 'vitest';
 
-import { toDetailsState } from './details-state.util.ts';
 import type { RootState } from '../../roots/common/coordinator.type.ts';
 import type { DetailsInput } from '../common/details.type.ts';
 import { A_PACKAGE_STUB, DETAILS_INPUT_STUB, DETAILS_MODEL_STUB, DETAILS_ROOT_STATE_STUB } from '../test/stubs/details-model.stub.ts';
+import { toDetailsState } from './details-state.util.ts';
 
 const packageOf = (state: DetailsState): PackageDetails => {
   if (state.kind !== 'package') throw new Error(`expected a package state, got ${state.kind}`);

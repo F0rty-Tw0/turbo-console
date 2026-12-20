@@ -1,3 +1,4 @@
+import type { RunView } from '../src/bridge/common/details-state.type.ts';
 import { expect, test } from './details.fixture.ts';
 import {
   FAILED_RUN_VIEW_STUB,
@@ -7,7 +8,6 @@ import {
   RUN_VIEW_STUB,
   STOPPED_RUN_VIEW_STUB
 } from './test/stubs/details-state.stub.ts';
-import type { RunView } from '../src/bridge/common/details-state.type.ts';
 
 const FRAME_COLOR = 'rgb(68, 68, 68)';
 

@@ -1,20 +1,3 @@
-import { GraphModuleControls } from './graph-module-controls.ts';
-import { GraphModuleDetails } from './graph-module-details.ts';
-import { moduleInputOf } from './graph-module-input.ts';
-import { GraphModuleLayout } from './graph-module-layout.ts';
-import { GraphModuleMode } from './graph-module-mode.ts';
-import { moduleScreenOf } from './graph-module-screen.ts';
-import { GraphModuleSelection } from './graph-module-selection.ts';
-import {
-  controlsActionsOf,
-  detailsActionsOf,
-  measuresOf,
-  moduleReceiverOf,
-  packageNameOf,
-  relayoutOf,
-  wireBar
-} from './graph-module-wire-parts.ts';
-import { layoutScreenOf, showFailure } from './graph-page-states.ts';
 import type { ModulesFound } from '../../bridge/common/graph-modules.type.ts';
 import type { GraphReady } from '../../bridge/common/graph-state.type.ts';
 import type { ModulesViewState } from '../../bridge/common/graph-view-state.type.ts';
@@ -34,6 +17,23 @@ import type { ModuleDetailsSink } from '../common/module-selection.type.ts';
 import type { PageElements } from '../common/page-elements.type.ts';
 import type { PageTaskMode } from '../common/page-task-mode.type.ts';
 import { nextPaint } from '../data-access/next-paint.ts';
+import { GraphModuleControls } from './graph-module-controls.ts';
+import { GraphModuleDetails } from './graph-module-details.ts';
+import { moduleInputOf } from './graph-module-input.ts';
+import { GraphModuleLayout } from './graph-module-layout.ts';
+import { GraphModuleMode } from './graph-module-mode.ts';
+import { moduleScreenOf } from './graph-module-screen.ts';
+import { GraphModuleSelection } from './graph-module-selection.ts';
+import {
+  controlsActionsOf,
+  detailsActionsOf,
+  measuresOf,
+  moduleReceiverOf,
+  packageNameOf,
+  relayoutOf,
+  wireBar
+} from './graph-module-wire-parts.ts';
+import { layoutScreenOf, showFailure } from './graph-page-states.ts';
 
 /** The panels and the selection, built after the mode that reports to them. */
 type ModulePanelsBuilt = {

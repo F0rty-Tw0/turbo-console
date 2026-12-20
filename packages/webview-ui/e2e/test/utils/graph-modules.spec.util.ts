@@ -1,9 +1,9 @@
-import { savedWith } from './graph-saved-state.spec.util.ts';
 import type { ModuleLink, ModulesFound } from '../../../src/bridge/common/graph-modules.type.ts';
 import type { GraphViewState, ModulesViewState } from '../../../src/bridge/common/graph-view-state.type.ts';
 import { DEFAULT_DEPTH } from '../../../src/graph/common/graph.const.ts';
 import { MODULES_APP_STUB } from '../stubs/graph-modules.stub.ts';
 import { TASK_MODE_STATE_STUB } from '../stubs/graph-task-mode.stub.ts';
+import { savedWith } from './graph-saved-state.spec.util.ts';
 
 const CAP_FOLDERS = 250;
 

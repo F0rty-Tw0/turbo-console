@@ -1,10 +1,6 @@
 import type { Mock, MockInstance } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LinkLookups } from './graph-details-lookups.ts';
-import { GraphFrames } from './graph-frames.ts';
-import { GraphPackageSide } from './graph-package-side.ts';
-import { ViewStateModes } from './view-state-modes.ts';
 import type { EdgeImportsResult } from '../../bridge/common/graph-imports.type.ts';
 import type { ManifestContext, ManifestEntry } from '../../bridge/common/graph-message.type.ts';
 import type { DetailsViews } from '../common/details.type.ts';
@@ -22,6 +18,10 @@ import { settled, stubElementClass, stubPackageSideGlobals } from '../test/utils
 import { importsReplyOf } from '../test/utils/imports-reply.spec.util.ts';
 import { postedOf } from '../test/utils/posted-messages.spec.util.ts';
 import { lastReturnOf } from '../test/utils/spy-return.spec.util.ts';
+import { LinkLookups } from './graph-details-lookups.ts';
+import { GraphFrames } from './graph-frames.ts';
+import { GraphPackageSide } from './graph-package-side.ts';
+import { ViewStateModes } from './view-state-modes.ts';
 
 type PackageSideParts = {
   readonly side: GraphPackageSide;

@@ -1,12 +1,5 @@
 import type { Css, StylesheetJson } from 'cytoscape';
 
-import { BOX_TITLE } from './graph-box-title-style.ts';
-import { dimmedBoxRulesOf } from './graph-dimmed-box-style.ts';
-import { moduleRulesOf } from './graph-module-style.ts';
-import { routeRulesOf } from './graph-route-style.ts';
-import { selectionRulesOf } from './graph-selection-style.ts';
-import { cardColourRulesOf, cardRulesOf, selectedCardRunRulesOf } from './graph-task-card-style.ts';
-import { taskRulesOf } from './graph-task-style.ts';
 import type { CardMeasures } from '../common/graph-card.type.ts';
 import {
   COLLAPSED_LABEL_MAX_PX,
@@ -25,6 +18,13 @@ import {
   SELECTED_EDGE_WIDTH
 } from '../common/graph.const.ts';
 import type { ThemeColors } from '../common/theme-colors.type.ts';
+import { BOX_TITLE } from './graph-box-title-style.ts';
+import { dimmedBoxRulesOf } from './graph-dimmed-box-style.ts';
+import { moduleRulesOf } from './graph-module-style.ts';
+import { routeRulesOf } from './graph-route-style.ts';
+import { selectionRulesOf } from './graph-selection-style.ts';
+import { cardColourRulesOf, cardRulesOf, selectedCardRunRulesOf } from './graph-task-card-style.ts';
+import { taskRulesOf } from './graph-task-style.ts';
 
 /** Typed loosely: cytoscape's `Css.Core` demands every core property, and this sets one. */
 const NO_PRESS_CIRCLE: Record<string, number> = { 'active-bg-opacity': 0 };

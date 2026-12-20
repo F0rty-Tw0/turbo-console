@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { WidgetRows } from './widget-rows.ts';
 import type { WidgetRowsDeps } from '../common/graph-widgets.type.ts';
 import type { FolderRowElements, RowKind, RowPlan } from '../common/widget.type.ts';
 import { fakeDocumentMock } from '../test/mocks/fake-document.mock.ts';
 import { widgetRowViewsMock } from '../test/mocks/widget-row-views.mock.ts';
 import { boardsSceneOf } from '../test/utils/folder-boards.spec.util.ts';
+import { WidgetRows } from './widget-rows.ts';
 
 type RowsRig = {
   readonly rows: WidgetRows;

@@ -1,4 +1,3 @@
-import { graphIcon } from './graph-icon.ts';
 import type { GraphAtomCounts } from '../../bridge/common/graph-atoms-message.type.ts';
 import {
   ATOM_CHIP_BORDER_PX,
@@ -10,6 +9,7 @@ import {
   ATOM_CHIP_PAD_PX
 } from '../common/graph-atom.const.ts';
 import type { GraphIconId } from '../common/graph-icon.type.ts';
+import { graphIcon } from './graph-icon.ts';
 
 type ChipKind = 'files' | 'cached' | 'failed';
 

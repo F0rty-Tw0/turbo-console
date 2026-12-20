@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { atomPositionsOf } from './atom-positions.util.ts';
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
 import type { AtomBoxSpec, BoxBounds } from '../common/atom-layout.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
+import { atomPositionsOf } from './atom-positions.util.ts';
 
 /** The `[x, y]` centre of each id, in order; an id with no position gives `[]`. */
 const centresOf = (positions: Positions, ids: string[]): number[][] => {

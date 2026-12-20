@@ -1,9 +1,9 @@
 import type { ElkEdge } from 'elkjs/lib/elk-api.js';
 import { describe, expect, it } from 'vitest';
 
+import { edgeOf, fallbackGraphOf } from '../test/utils/fallback-graph.spec.util.ts';
 import { fallbackLinksOf } from './fallback-links.util.ts';
 import { fallbackRowsOf } from './fallback-rows.util.ts';
-import { edgeOf, fallbackGraphOf } from '../test/utils/fallback-graph.spec.util.ts';
 
 const rowNamesOf = (names: string[], edges: ElkEdge[]): string[][] => {
   const links = fallbackLinksOf(fallbackGraphOf(names, edges));

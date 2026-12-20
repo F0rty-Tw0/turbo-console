@@ -1,10 +1,10 @@
 import type { BoundingBox12, BoundingBoxWH } from 'cytoscape';
 import { describe, expect, it } from 'vitest';
 
-import { flooredViewportOf } from './floored-viewport.util.ts';
 import type { Position } from '../../bridge/common/graph-state.type.ts';
 import type { Viewport } from '../common/graph-page.type.ts';
 import type { Size } from '../common/widget.type.ts';
+import { flooredViewportOf } from './floored-viewport.util.ts';
 
 const PADDING_PX = 24;
 

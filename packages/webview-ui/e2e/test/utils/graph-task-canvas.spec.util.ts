@@ -1,10 +1,10 @@
+import type { GraphEdge, GraphPackage, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
+import type { GraphViewState } from '../../../src/bridge/common/graph-view-state.type.ts';
+import type { TaskShotSetup } from '../../common/graph-shots.type.ts';
 import { packageOf } from './graph-package.spec.util.ts';
 import { closedPanelsSavedState } from './graph-shot-state.spec.util.ts';
 import { taskOf } from './graph-task-of.spec.util.ts';
 import { taskViewOf } from './graph-task-saved.spec.util.ts';
-import type { GraphEdge, GraphPackage, GraphReady, GraphTask } from '../../../src/bridge/common/graph-state.type.ts';
-import type { GraphViewState } from '../../../src/bridge/common/graph-view-state.type.ts';
-import type { TaskShotSetup } from '../../common/graph-shots.type.ts';
 
 /** The label the host sends as the root `//` package's bare name: its `package.json` name. */
 export const CANVAS_ROOT_LABEL = 'monorepo';

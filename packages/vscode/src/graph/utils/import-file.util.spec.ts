@@ -2,8 +2,8 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { importFileOf } from './import-file.util.ts';
 import { IMPORT_ROOT } from '../test/common/import-edge.const.ts';
+import { importFileOf } from './import-file.util.ts';
 
 const PACKAGE_PATH = 'packages/a';
 

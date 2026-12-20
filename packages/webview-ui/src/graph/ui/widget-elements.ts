@@ -1,4 +1,3 @@
-import { graphIcon } from './graph-icon.ts';
 import { textElement } from '../../shared/ui/text-element.ts';
 import { FOCUS_FOLDER_LABEL, START_TRACE_LABEL, START_TRACE_TITLE } from '../common/details.const.ts';
 import { ACTION_ICONS } from '../common/graph-icon.const.ts';
@@ -19,6 +18,7 @@ import {
   taskToolbarLabelOf
 } from '../utils/controls-text.util.ts';
 import { pluralOf } from '../utils/plural.util.ts';
+import { graphIcon } from './graph-icon.ts';
 
 /** A 24 px icon button; the aria-label is its accessible name and its hover title. */
 const widgetButton = (id: GraphIconId, label: string): HTMLButtonElement => {

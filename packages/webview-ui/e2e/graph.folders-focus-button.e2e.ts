@@ -1,8 +1,8 @@
+import type { Position } from '../src/bridge/common/graph-state.type.ts';
 import { expect, test } from './graph-task.fixture.ts';
 import { deepFolderState } from './test/utils/graph-folder-states-deep.spec.util.ts';
 import { placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { savedWith } from './test/utils/graph-saved-state.spec.util.ts';
-import type { Position } from '../src/bridge/common/graph-state.type.ts';
 
 const U4B = { description: 'U4b D7 Focus folder', type: 'requirement' };
 

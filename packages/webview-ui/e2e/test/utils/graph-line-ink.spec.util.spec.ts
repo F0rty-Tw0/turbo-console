@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { clipAround, inkTowardOf } from './graph-line-ink.spec.util.ts';
 import type { Rgb } from '../../common/graph-title-chip.type.ts';
+import { clipAround, inkTowardOf } from './graph-line-ink.spec.util.ts';
 
 const FILL: Rgb = [31, 31, 31];
 

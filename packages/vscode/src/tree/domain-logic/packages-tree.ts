@@ -1,6 +1,3 @@
-import { LoadTrees } from './load-trees.ts';
-import { ModelViews } from './model-views.ts';
-import { TreeRefresher } from './tree-refresh.ts';
 import type { RootChange, Roots } from '../../roots/common/coordinator.type.ts';
 import type { RunEntry } from '../../run/common/run.type.ts';
 import type { ToolLookup } from '../../tool/common/tool.type.ts';
@@ -12,6 +9,9 @@ import { nodesOf } from '../utils/node-cache.util.ts';
 import { childRowsOf, currentRowOf, goneRowOf } from '../utils/node-rows.util.ts';
 import { rootRowOf, rootRows } from '../utils/root-rows.util.ts';
 import { markAsked, markShown } from '../utils/tree-visible-span.util.ts';
+import { LoadTrees } from './load-trees.ts';
+import { ModelViews } from './model-views.ts';
+import { TreeRefresher } from './tree-refresh.ts';
 
 /**
  * The Packages view without the editor: which nodes sit under which, the current row of a node, and which nodes to
