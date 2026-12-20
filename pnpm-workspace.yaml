@@ -14,7 +14,8 @@ catalogs:
     turbo: '>=2.11.7 <2.12.0'
   dev:
     '@playwright/test': '1.66.1'
-    '@types/node': '24.19.2'
+    # Stays on 24: the extension runs on VS Code's Node 24, and the Node 26 types would let it use APIs missing there.
+    '@types/node': '24.19.5'
     '@types/svg2ttf': '5.0.3'
     '@vscode/codicons': '0.0.45'
     '@vscode/test-electron': '4.0.0'
