@@ -7,6 +7,13 @@ import { THEME_DARK_STUB } from './test/stubs/graph-theme.stub.ts';
 import { ghostFolderState, placedBoardsState } from './test/utils/graph-folder-states.spec.util.ts';
 import { savedWith } from './test/utils/graph-saved-state.spec.util.ts';
 
+type KeyStep = {
+  readonly key: string;
+  readonly item: string;
+  readonly pressStep: string;
+  readonly focusStep: string;
+};
+
 const C9 = { description: 'M4-4 C9', type: 'requirement' };
 
 const BOARDS = placedBoardsState();
@@ -19,13 +26,13 @@ const FOLDER_ITEMS = ['Collapse', 'Focus folder', 'Exclude folder'];
 
 const TRACE_THROUGH_MID: GraphTraceRef = { start: 'a', end: 'b' };
 
-const KEY_STEPS: [string, string][] = [
-  ['ArrowDown', 'Focus folder'],
-  ['ArrowDown', 'Exclude folder'],
-  ['ArrowDown', 'Collapse'],
-  ['ArrowUp', 'Exclude folder'],
-  ['Home', 'Collapse'],
-  ['End', 'Exclude folder']
+const KEY_STEPS: KeyStep[] = [
+  { key: 'ArrowDown', item: 'Focus folder', pressStep: 'WHEN ArrowDown is pressed', focusStep: 'THEN Focus folder is focused' },
+  { key: 'ArrowDown', item: 'Exclude folder', pressStep: 'WHEN ArrowDown is pressed', focusStep: 'THEN Exclude folder is focused' },
+  { key: 'ArrowDown', item: 'Collapse', pressStep: 'WHEN ArrowDown is pressed', focusStep: 'THEN Collapse is focused' },
+  { key: 'ArrowUp', item: 'Exclude folder', pressStep: 'WHEN ArrowUp is pressed', focusStep: 'THEN Exclude folder is focused' },
+  { key: 'Home', item: 'Collapse', pressStep: 'WHEN Home is pressed', focusStep: 'THEN Collapse is focused' },
+  { key: 'End', item: 'Exclude folder', pressStep: 'WHEN End is pressed', focusStep: 'THEN Exclude folder is focused' }
 ];
 
 const APPS_PACKAGES = ['docs', 'web'];
@@ -95,10 +102,10 @@ test.describe('FEATURE: folder widget menus', () => {
 
       await test.step('AND Collapse is focused', async (): Promise<void> => graphMenus.expectFocusedItem('Collapse'));
 
-      for (const [key, item] of KEY_STEPS) {
-        await test.step(`WHEN ${key} is pressed`, async (): Promise<void> => graphMenus.pressKey(key));
+      for (const { key, item, pressStep, focusStep } of KEY_STEPS) {
+        await test.step(pressStep, async (): Promise<void> => graphMenus.pressKey(key));
 
-        await test.step(`THEN ${item} is focused`, async (): Promise<void> => graphMenus.expectFocusedItem(item));
+        await test.step(focusStep, async (): Promise<void> => graphMenus.expectFocusedItem(item));
       }
 
       await test.step('WHEN Escape is pressed', async (): Promise<void> => graphMenus.pressKey('Escape'));

@@ -19,9 +19,24 @@ const test = base.extend<TitleChipFixtures>({
 });
 
 const THEMES = [
-  { name: 'dark', theme: THEME_DARK_STUB },
-  { name: 'light', theme: THEME_LIGHT_STUB },
-  { name: 'high-contrast', theme: THEME_HC_STUB }
+  {
+    name: 'dark',
+    title:
+      "GIVEN the dark theme and a line under a folder title's text THEN the title's second pixel row shows the editor background, not the line",
+    theme: THEME_DARK_STUB
+  },
+  {
+    name: 'light',
+    title:
+      "GIVEN the light theme and a line under a folder title's text THEN the title's second pixel row shows the editor background, not the line",
+    theme: THEME_LIGHT_STUB
+  },
+  {
+    name: 'high-contrast',
+    title:
+      "GIVEN the high-contrast theme and a line under a folder title's text THEN the title's second pixel row shows the editor background, not the line",
+    theme: THEME_HC_STUB
+  }
 ] as const;
 
 /** The U0 folder whose title text a plain package line crosses. */
@@ -33,9 +48,9 @@ const CHANNEL_TOLERANCE = 8;
 const CHIP = { description: 'U6d d4 opaque title chip', type: 'requirement' };
 
 test.describe('FEATURE: the folder title chip', () => {
-  for (const { name, theme } of THEMES)
+  for (const { name, title, theme } of THEMES)
     test(
-      `GIVEN the ${name} theme and a line under a folder title's text THEN the title's second pixel row shows the editor background, not the line`,
+      title,
       { annotation: CHIP },
       async ({ graphCanvas, graphHost, graphLook, graphPage, graphProbe, graphTitleChip }): Promise<void> => {
         await test.step('GIVEN the U0 workspace grouped in the theme, laid out and framed', async (): Promise<void> => {

@@ -33,13 +33,14 @@ const grouped = (overrides: Partial<GraphViewState> = {}): GraphViewState => sav
 
 const PROTO_ROWS: FolderStatusRow[] = [
   {
-    name: 'a __proto__ folder collapsed and inspected',
+    title: 'GIVEN a __proto__ folder collapsed and inspected, the prototype-named keys are read as keys and the status counts them',
     collapsed: ['__proto__'],
     folder: '__proto__',
     status: 'Folder __proto__: 1 package, 1 link in'
   },
   {
-    name: 'the folder holding the constructor package inspected',
+    title:
+      'GIVEN the folder holding the constructor package inspected, the prototype-named keys are read as keys and the status counts them',
     collapsed: [],
     folder: 'x',
     status: 'Folder x: 2 packages, 1 link out'
@@ -47,9 +48,14 @@ const PROTO_ROWS: FolderStatusRow[] = [
 ];
 
 const ROOT_ROWS: FolderStatusRow[] = [
-  { name: 'the root folder inspected', collapsed: [], folder: '', status: 'Folder (root): 1 package, 1 link in' },
   {
-    name: 'a real (root) folder inspected',
+    title: "GIVEN the root folder inspected, its title and key differ from the other root folder's",
+    collapsed: [],
+    folder: '',
+    status: 'Folder (root): 1 package, 1 link in'
+  },
+  {
+    title: "GIVEN a real (root) folder inspected, its title and key differ from the other root folder's",
     collapsed: [],
     folder: '(root)',
     status: 'Folder ./(root): 1 package, 1 link in, 1 link out'
@@ -200,19 +206,15 @@ test.describe('FEATURE: folder state restored', () => {
   );
 
   for (const row of PROTO_ROWS) {
-    test(
-      `GIVEN ${row.name}, the prototype-named keys are read as keys and the status counts them`,
-      { annotation: FOCUS_4 },
-      async ({ graphDetails, graphFolderInspect, graphPage }): Promise<void> => {
-        await test.step('WHEN the prototype-named graph opens with the saved view', async (): Promise<void> =>
-          graphFolderInspect.open(savedWith(PROTO.hash, { collapsed: row.collapsed, folder: row.folder }), PROTO));
+    test(row.title, { annotation: FOCUS_4 }, async ({ graphDetails, graphFolderInspect, graphPage }): Promise<void> => {
+      await test.step('WHEN the prototype-named graph opens with the saved view', async (): Promise<void> =>
+        graphFolderInspect.open(savedWith(PROTO.hash, { collapsed: row.collapsed, folder: row.folder }), PROTO));
 
-        await test.step('THEN the folder is inspected and its status reads', async (): Promise<void> => {
-          await graphDetails.expectInspection(folderInspection(row.folder));
-          await graphPage.expectStatus(row.status);
-        });
-      }
-    );
+      await test.step('THEN the folder is inspected and its status reads', async (): Promise<void> => {
+        await graphDetails.expectInspection(folderInspection(row.folder));
+        await graphPage.expectStatus(row.status);
+      });
+    });
   }
 
   test(
@@ -230,21 +232,17 @@ test.describe('FEATURE: folder state restored', () => {
   );
 
   for (const row of ROOT_ROWS) {
-    test(
-      `GIVEN ${row.name}, its title and key differ from the other root folder's`,
-      { annotation: FOCUS_3 },
-      async ({ graphDetails, graphFolderInspect, graphGrouping, graphPage }): Promise<void> => {
-        await test.step('WHEN the root graph opens with the saved view', async (): Promise<void> =>
-          graphFolderInspect.open(savedWith(ROOT.hash, { collapsed: row.collapsed, folder: row.folder }), ROOT));
+    test(row.title, { annotation: FOCUS_3 }, async ({ graphDetails, graphFolderInspect, graphGrouping, graphPage }): Promise<void> => {
+      await test.step('WHEN the root graph opens with the saved view', async (): Promise<void> =>
+        graphFolderInspect.open(savedWith(ROOT.hash, { collapsed: row.collapsed, folder: row.folder }), ROOT));
 
-        await test.step('THEN the folder is inspected and its status reads', async (): Promise<void> => {
-          await graphDetails.expectInspection(folderInspection(row.folder));
-          await graphPage.expectStatus(row.status);
-        });
+      await test.step('THEN the folder is inspected and its status reads', async (): Promise<void> => {
+        await graphDetails.expectInspection(folderInspection(row.folder));
+        await graphPage.expectStatus(row.status);
+      });
 
-        await test.step('AND the root folder and the real (root) folder are both drawn under their own keys', async (): Promise<void> =>
-          graphGrouping.expectFolderKeys(['', '(root)', 'apps']));
-      }
-    );
+      await test.step('AND the root folder and the real (root) folder are both drawn under their own keys', async (): Promise<void> =>
+        graphGrouping.expectFolderKeys(['', '(root)', 'apps']));
+    });
   }
 });

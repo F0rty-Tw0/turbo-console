@@ -40,16 +40,40 @@ const TRACE_UI_UTILS = { trace: UI_TRACED_TO_UTILS };
 
 /** Each state a collapsed `apps` and an expanded `packages` take under one saved inspection (spec §4.4). */
 export const FOLDER_PAINT_ROWS_STUB: FolderPaintRow[] = [
-  { name: 'nothing inspected', saved: {}, collapsed: ['apps'], paint: NORMAL },
-  { name: 'ui selected', saved: SELECT_UI, collapsed: ['apps'], paint: SELECTED_UI },
-  { name: 'config selected', saved: SELECT_CONFIG, collapsed: ['apps'], paint: DIMMED },
-  { name: 'the link from ui to utils inspected', saved: LINK_UI_UTILS, collapsed: ['apps'], paint: DIMMED },
-  { name: 'a trace from ui to utils', saved: TRACE_UI_UTILS, collapsed: ['apps'], paint: DIMMED }
+  {
+    title: 'GIVEN nothing inspected, each folder and folder link takes the state its packages give it',
+    saved: {},
+    collapsed: ['apps'],
+    paint: NORMAL
+  },
+  {
+    title: 'GIVEN ui selected, each folder and folder link takes the state its packages give it',
+    saved: SELECT_UI,
+    collapsed: ['apps'],
+    paint: SELECTED_UI
+  },
+  {
+    title: 'GIVEN config selected, each folder and folder link takes the state its packages give it',
+    saved: SELECT_CONFIG,
+    collapsed: ['apps'],
+    paint: DIMMED
+  },
+  {
+    title: 'GIVEN the link from ui to utils inspected, each folder and folder link takes the state its packages give it',
+    saved: LINK_UI_UTILS,
+    collapsed: ['apps'],
+    paint: DIMMED
+  },
+  {
+    title: 'GIVEN a trace from ui to utils, each folder and folder link takes the state its packages give it',
+    saved: TRACE_UI_UTILS,
+    collapsed: ['apps'],
+    paint: DIMMED
+  }
 ];
 
 /** What config selected and then Start trace pressed leaves: the picking view paints like the selection did. */
-export const PICKING_PAINT_ROW_STUB: FolderPaintRow = {
-  name: 'config selected and a trace being picked',
+export const PICKING_PAINT_ROW_STUB: Omit<FolderPaintRow, 'title'> = {
   saved: SELECT_CONFIG,
   collapsed: ['apps'],
   paint: DIMMED

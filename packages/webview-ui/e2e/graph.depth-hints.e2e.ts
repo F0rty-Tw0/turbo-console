@@ -1,4 +1,3 @@
-import { START_TRACE_LABEL } from '../src/graph/common/details.const.ts';
 import { DEPENDENTS_DEPTH_HINT, DEPENDENTS_DEPTH_LABEL } from '../src/graph/common/graph-task.const.ts';
 import { DEPTH_HINT, DEPTH_LABEL } from '../src/graph/common/graph.const.ts';
 import { test } from './graph-task.fixture.ts';
@@ -37,7 +36,7 @@ test.describe('FEATURE: depth hints and the Start trace title', () => {
   );
 
   test(
-    `GIVEN web picked on the grouped boards, ${START_TRACE_LABEL} in the details panel and in the package menu carries the trace title`,
+    'GIVEN web picked on the grouped boards, Start trace in the details panel and in the package menu carries the trace title',
     { annotation: D3 },
     async ({ graphDepthHints, graphFolderInspect, graphList, graphMenus }): Promise<void> => {
       await test.step('WHEN the grouped boards open and web is picked', async (): Promise<void> => {

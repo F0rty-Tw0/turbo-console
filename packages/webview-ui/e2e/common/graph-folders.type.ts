@@ -20,7 +20,7 @@ type SavedInspection = Partial<Pick<GraphViewState, 'selected' | 'link' | 'trace
 
 /** One paint case: the saved inspection, the folders collapsed, and the states the probe must report. */
 export type FolderPaintRow = {
-  readonly name: string;
+  readonly title: string;
   readonly saved: SavedInspection;
   readonly collapsed: string[];
   readonly paint: FolderPaint;
@@ -39,7 +39,7 @@ export type BoxDragRecord = {
 
 /** One saved-folder case: the folders saved collapsed, the folder saved as inspected and the status it reads. */
 export type FolderStatusRow = {
-  readonly name: string;
+  readonly title: string;
   readonly collapsed: string[];
   readonly folder: string;
   readonly status: string;
