@@ -1,5 +1,5 @@
 import type { Mock } from 'vitest';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, assert, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { GraphEdge } from '../../bridge/common/graph-state.type.ts';
 import { IMPORTS_STATUS_DELAY_MS } from '../common/details-imports.const.ts';
@@ -163,7 +163,7 @@ describe('FEATURE: ImportsBlock', () => {
     it.each(CLICKED_PARTS)('WHEN the $label of row 2 is clicked THEN src/a.ts of web is opened at 0-based line 1', ({ partOf }) => {
       const part = partOf(rowAt(1));
 
-      if (!isClickable(part)) throw new Error('the row part is not a clickable element');
+      assert(isClickable(part), 'the row part is not a clickable element');
 
       part.click();
 
@@ -174,7 +174,7 @@ describe('FEATURE: ImportsBlock', () => {
       beforeEach((): void => {
         const heading = selfAndBelowOf(shown().root).find((element) => element.tagName === 'H3');
 
-        if (!isClickable(heading)) throw new Error('no heading drawn');
+        assert(isClickable(heading), 'no heading drawn');
 
         heading.click();
       });

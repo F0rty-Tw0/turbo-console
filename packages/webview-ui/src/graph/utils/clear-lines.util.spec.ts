@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { assert, beforeAll, describe, expect, it } from 'vitest';
 
 import type { Cleared } from '../test/common/clear-lines.type.ts';
 import { REAL_ELK_HOOK_TIMEOUT_MS, REAL_ELK_TIMEOUT_MS } from '../test/common/real-elk.const.ts';
@@ -49,8 +49,11 @@ describe('FEATURE: clear straight lines of package boxes', { timeout: REAL_ELK_T
 
       it('THEN b moved', () => {
         const result = clearLinesOf(COLUMN_GRAPH_STUB, COLUMN_POSITIONS_STUB, frozenNow);
+        const movedB = result['b'];
 
-        expect(result['b']?.x).not.toBe(50);
+        assert(movedB, 'b has no position');
+
+        expect(movedB.x).not.toBe(50);
       });
     });
 

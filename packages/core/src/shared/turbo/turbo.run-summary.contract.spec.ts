@@ -87,6 +87,15 @@ const waitForHangPid = async (packageDir: string): Promise<number | undefined> =
   return pid;
 };
 
+/** Whether the hanging build still runs; a missing pid counts as stopped, with a warning. */
+const isHangStillAlive = (pid: number | undefined): boolean => {
+  if (pid !== undefined) return isAlive(pid);
+
+  console.warn(`hang test: no pid in ${HANG_PID_FILE} after ${HANG_PID_WAIT_MS} ms; the build never started or was stopped first`);
+
+  return false;
+};
+
 /** The JSON of the one run summary in `dir`; throws unless exactly one exists, so a stale summary cannot be read. */
 const readOnlyRunSummary = async (dir: string): Promise<unknown> => {
   const runsDir = join(dir, '.turbo', 'runs');
@@ -220,13 +229,7 @@ describe('FEATURE: turbo run summary contract on generated fixtures', () => {
       const elapsedMs = performance.now() - startedAt;
       const hangPid = await waitForHangPid(leafDir);
       // runTurbo rejects only after turbo has exited, and turbo stops the build before it exits (W2).
-      const isHangAlive = hangPid !== undefined && isAlive(hangPid);
-
-      if (hangPid === undefined) {
-        console.warn(
-          `hang test: no pid in ${HANG_PID_FILE} after ${HANG_PID_WAIT_MS} ms; the build never started or was stopped first`
-        );
-      }
+      const isHangAlive = isHangStillAlive(hangPid);
 
       expect(isHangAlive).toBe(false);
       expect(elapsedMs).toBeLessThan(TIMEOUT_MS + 5000);

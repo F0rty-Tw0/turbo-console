@@ -5,7 +5,7 @@ import type * as fsPromises from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, assert, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import type { OpenArgs } from '../../shared/fs/test/common/open-args.type.ts';
 import type * as cacheConst from '../common/cache.const.ts';
@@ -130,7 +130,10 @@ describe('FEATURE: keyed file byte cap', () => {
 
       const [after] = await hashKeyedFiles(root, ['rewritten.json']);
 
-      expect(after?.digest).not.toBe(before?.digest);
+      assert(before, 'the first hash found no file');
+      assert(after, 'the second hash found no file');
+
+      expect(after.digest).not.toBe(before.digest);
     });
 
     it('WHEN a package.json holds one byte over the cap THEN it is keyed by its size and mtime', async () => {

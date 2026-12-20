@@ -1,5 +1,5 @@
 import type { EdgeRoute, GraphWebviewMessage, Position, Routes } from '@turbo-console/webview-ui';
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 
 import { POSITIONS_MAX } from '../common/graph.const.ts';
 import { droppedGraphText, parseGraphMessage } from './graph-message.util.ts';
@@ -83,6 +83,16 @@ const routesIn = (parsed: GraphWebviewMessage | null): Routes | null => {
   return parsed.routes;
 };
 
+/** Route `e1` of a post that holds only the good `ROUTE`, as parsed. */
+const goodRouteParsed = (): EdgeRoute => {
+  const routes = routesIn(parseGraphMessage(postWith({ e1: ROUTE })));
+  const route = routes?.['e1'];
+
+  assert(route, 'the good route was dropped');
+
+  return route;
+};
+
 describe('FEATURE: graph positions routes validation', () => {
   describe('GIVEN a positions post whose routes are bad (a2)', () => {
     it.each([
@@ -138,21 +148,23 @@ describe('FEATURE: graph positions routes validation', () => {
 
   describe('GIVEN a good route', () => {
     it('WHEN parsed THEN the route is a fresh copy of the input', () => {
-      const parsed = parseGraphMessage(postWith({ e1: ROUTE }));
+      const route = goodRouteParsed();
 
-      expect(routesIn(parsed)?.['e1']).not.toBe(ROUTE);
+      expect(route).not.toBe(ROUTE);
     });
 
     it('WHEN parsed THEN the bends are a fresh array', () => {
-      const parsed = parseGraphMessage(postWith({ e1: ROUTE }));
+      const route = goodRouteParsed();
 
-      expect(routesIn(parsed)?.['e1']?.bends).not.toBe(ROUTE.bends);
+      expect(route.bends).not.toBe(ROUTE.bends);
     });
 
     it('WHEN parsed THEN each bend is a fresh point', () => {
-      const parsed = parseGraphMessage(postWith({ e1: ROUTE }));
+      const [bend] = goodRouteParsed().bends;
 
-      expect(routesIn(parsed)?.['e1']?.bends[0]).not.toBe(BEND);
+      assert(bend, 'the route lost its bend');
+
+      expect(bend).not.toBe(BEND);
     });
   });
 
