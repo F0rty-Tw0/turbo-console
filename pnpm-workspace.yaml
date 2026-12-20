@@ -23,7 +23,7 @@ catalogs:
     eslint: '10.17.0'
     jiti: '2.7.0'
     lint-suite: '4.0.0'
-    ovsx: '1.4.0'
+    ovsx: '1.5.0'
     prettier: '3.10.3'
     simple-icons: '16.41.0'
     stylelint: '18.2.0'

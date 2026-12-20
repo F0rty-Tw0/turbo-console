@@ -214,8 +214,8 @@ catalogs:
       specifier: 4.0.0
       version: 4.0.0
     ovsx:
-      specifier: 1.4.0
-      version: 1.4.0
+      specifier: 1.5.0
+      version: 1.5.0
     prettier:
       specifier: 3.10.3
       version: 3.10.3
@@ -373,7 +373,7 @@ importers:
         version: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       ovsx:
         specifier: catalog:dev
-        version: 1.4.0(@types/node@24.19.2)(supports-color@7.2.0)
+        version: 1.5.0(@types/node@24.19.2)(supports-color@7.2.0)
       simple-icons:
         specifier: catalog:dev
         version: 16.41.0
@@ -2851,8 +2851,8 @@ packages:
     resolution: {integrity: sha512-6VlU9MLXbjVQD04AZCMX28hVtA5bUoadvUqO76MUCVA0ilwJbMiHsITRPfyVm6p/BC0Av/BXMujx39WCe1LEqw==}
     engines: {node: '>=20'}
 
-  ovsx@1.4.0:
-    resolution: {integrity: sha512-QrbKEXh9EEaDfZ8kojxtsRkJTXXdhX4zH3gweANSbonDlMF69vDjLm0cYQFQOExlVAQ+0A0F5CATawTG/iN4iw==}
+  ovsx@1.5.0:
+    resolution: {integrity: sha512-ohEnUIrsZEGpbGs3yCIKo8ltMDOLZNy+P8SOV+g4IZzpBFojm1xA3X/TMnNb/sYULOLXFraYSTY2nflat0fgmQ==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
@@ -5779,7 +5779,7 @@ snapshots:
       stdin-discarder: 0.3.2
       string-width: 8.3.0
 
-  ovsx@1.4.0(@types/node@24.19.2)(supports-color@7.2.0):
+  ovsx@1.5.0(@types/node@24.19.2)(supports-color@7.2.0):
     dependencies:
       '@inquirer/prompts': 7.10.1(@types/node@24.19.2)
       '@vscode/vsce': 4.1.1(supports-color@7.2.0)
