@@ -30,11 +30,23 @@ export const ROWS_BUTTONS_SHOWN = 4;
 /** The first-frame budget of the 14-package target-like flat row, where ELK takes little of the frame. */
 export const FLAT_FIRST_FRAME_MS = 2000;
 
+const MODULES_FRAME_2_S = {
+  ms: 2000,
+  title: 'GIVEN a 5000-file payload drawn at 300 leaves with both module panels open, the first frame lands under 2000 ms',
+  step: 'AND the first frame came in under 2000 ms'
+};
+
+const MODULES_FRAME_3_S = {
+  ms: 3000,
+  title: 'GIVEN a 5000-file payload drawn at 300 leaves with both module panels open, the first frame lands under 3000 ms',
+  step: 'AND the first frame came in under 3000 ms'
+};
+
 /**
- * The first frame of a package's modules drawn at `MODULE_SHOWN_CAP` leaves (spec §9), timed from the host's reply.
- * Windows and macOS get 3 s, as the grouped cold open does; Linux keeps 2 s.
+ * The first frame of a package's modules drawn at `MODULE_SHOWN_CAP` leaves (spec §9), timed from the host's reply, with
+ * the test and step titles that name it. Windows and macOS get 3 s, as the grouped cold open does; Linux keeps 2 s.
  */
-export const MODULES_FIRST_FRAME_MS = IS_WINDOWS_RUNNER || IS_MAC_RUNNER ? 3000 : 2000;
+export const MODULES_FIRST_FRAME = IS_WINDOWS_RUNNER || IS_MAC_RUNNER ? MODULES_FRAME_3_S : MODULES_FRAME_2_S;
 
 /** Five folders of `largeState()` that sit well inside the canvas after Fit and the zoom to 120 px boxes. */
 export const TOGGLED_FOLDERS = ['group-2', 'group-3', 'group-4', 'group-12', 'group-13'];

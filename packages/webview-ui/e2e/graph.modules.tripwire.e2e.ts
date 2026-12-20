@@ -1,6 +1,5 @@
 import type { GraphViewState } from '../src/bridge/common/graph-view-state.type.ts';
-import { MODULE_SHOWN_CAP } from '../src/graph/common/graph-module.const.ts';
-import { MODULES_FIRST_FRAME_MS } from './common/graph-tripwire.const.ts';
+import { MODULES_FIRST_FRAME } from './common/graph-tripwire.const.ts';
 import { test } from './graph-modules.fixture.ts';
 import { TASK_MODE_STATE_STUB } from './test/stubs/graph-task-mode.stub.ts';
 import { modulesAtCapOf, modulesSavedState } from './test/utils/graph-modules.spec.util.ts';
@@ -17,7 +16,7 @@ test.use({ trace: 'off' });
 test.describe('FEATURE: package modules tripwires', () => {
   // Opening straight into modules mode holds the package state (spec §7.1), so the only armed frame is the module draw.
   test(
-    `GIVEN a 5000-file payload drawn at ${MODULE_SHOWN_CAP} leaves with both module panels open, the first frame lands under ${MODULES_FIRST_FRAME_MS} ms`,
+    MODULES_FIRST_FRAME.title,
     { annotation: [AC5, AC13] },
     async ({
       graphHost,
@@ -58,8 +57,7 @@ test.describe('FEATURE: package modules tripwires', () => {
       await test.step('AND the measured frame started no earlier than the reply', async (): Promise<void> =>
         graphModulesTiming.expectFrameFromAnswer());
 
-      await test.step(`AND the first frame came in under ${MODULES_FIRST_FRAME_MS} ms`, async (): Promise<void> =>
-        graphLook.expectFirstFrameUnder(MODULES_FIRST_FRAME_MS));
+      await test.step(MODULES_FIRST_FRAME.step, async (): Promise<void> => graphLook.expectFirstFrameUnder(MODULES_FIRST_FRAME.ms));
     }
   );
 });
