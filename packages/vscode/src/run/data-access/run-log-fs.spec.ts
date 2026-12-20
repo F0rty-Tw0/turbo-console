@@ -125,7 +125,7 @@ describe("FEATURE: the log tails' file ports (spec D5)", () => {
     it('WHEN made THEN it rejects', async () => {
       const made = ports.makeDir(join(root, 'plain-file'));
 
-      await expect(made).rejects.toThrow();
+      await expect(made).rejects.toThrow('EEXIST');
     });
   });
 });

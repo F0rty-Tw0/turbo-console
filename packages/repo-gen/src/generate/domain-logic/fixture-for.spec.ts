@@ -115,7 +115,7 @@ describe('FEATURE: cached fixture handles', () => {
 
       const request = fixtureFor(TARGET_LIKE);
 
-      await expect(request).rejects.toThrow();
+      await expect(request).rejects.toThrow('spawn git ENOENT');
       expect(await readdir(join(root, CACHE_ROOT_NAME))).toStrictEqual([]);
     });
   });

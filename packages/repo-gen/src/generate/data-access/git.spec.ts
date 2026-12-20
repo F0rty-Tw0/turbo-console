@@ -52,7 +52,7 @@ describe('FEATURE: git runner', () => {
     it('WHEN git fails THEN the promise rejects', async () => {
       const log = git(dir, ['log']);
 
-      await expect(log).rejects.toThrow();
+      await expect(log).rejects.toThrow('Command failed: git');
     });
   });
 

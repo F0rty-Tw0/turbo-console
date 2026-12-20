@@ -96,7 +96,7 @@ describe('FEATURE: fixture files on disk', () => {
 
       const rename = renameDir(join(root, 'repo'), join(root, 'taken'));
 
-      await expect(rename).rejects.toThrow();
+      await expect(rename).rejects.toThrow(/ENOTEMPTY|EEXIST|EPERM/);
     });
 
     it('WHEN it is removed THEN pathExists reports false', async () => {

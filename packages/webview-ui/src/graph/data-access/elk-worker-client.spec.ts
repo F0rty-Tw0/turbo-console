@@ -142,7 +142,7 @@ describe('FEATURE: createElkClient', () => {
     it('WHEN the client is created THEN the blob URL is revoked', () => {
       const create = (): unknown => createElkClient('WORKER_TEXT', POLICY);
 
-      expect(create).toThrow();
+      expect(create).toThrow('worker-src blocked');
       expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:test');
     });
   });

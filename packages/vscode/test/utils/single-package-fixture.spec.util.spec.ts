@@ -83,7 +83,7 @@ describe('FEATURE: single-package fixture writers', () => {
       expect(Object.keys(tasks)).toStrictEqual(['build', 'lint', 'dev', 'test:unit']);
       expect(tasks['dev']).toStrictEqual({ persistent: true, cache: false });
       expect(tasks['test:unit']).toStrictEqual({ dependsOn: ['build'] });
-      await expect(stat(join(dir, 'pnpm-workspace.yaml'))).rejects.toThrow();
+      await expect(stat(join(dir, 'pnpm-workspace.yaml'))).rejects.toThrow('ENOENT');
     });
   });
 
