@@ -78,8 +78,8 @@ const HOSTILE_REFUSED_CARD: TaskCard = { ...HOSTILE_SCRIPT_CARD, runCommand: nul
 const HOSTILE_REFUSED_STATE: PackageDetails = { ...PACKAGE_DETAILS_STUB, tasks: [HOSTILE_REFUSED_CARD] };
 
 const RUNNING_CARD_CASES: [string, TaskCard][] = [
-  ['turbo', TURBO_RUNNING_CARD],
-  ['script', KEPT_SCRIPT_CARD]
+  ['GIVEN focus on Stop of a turbo card, a click in the frame its run ends does not relaunch it', TURBO_RUNNING_CARD],
+  ['GIVEN focus on Stop of a script card, a click in the frame its run ends does not relaunch it', KEPT_SCRIPT_CARD]
 ];
 
 const REFUSED_TERMS = ['Dependents'];
@@ -178,36 +178,32 @@ test.describe('FEATURE: package details page, turbo tasks and scripts', () => {
     }
   );
 
-  for (const [kind, runningCard] of RUNNING_CARD_CASES) {
-    test(
-      `GIVEN focus on Stop of a ${kind} card, a click in the frame its run ends does not relaunch it`,
-      { annotation: AC6 },
-      async ({ detailsPage, pageClock }): Promise<void> => {
-        const { name, taskId } = runningCard;
-        const card = detailsPage.card(name);
-        const state: PackageDetails = { ...PACKAGE_DETAILS_STUB, tasks: [runningCard] };
+  for (const [title, runningCard] of RUNNING_CARD_CASES) {
+    test(title, { annotation: AC6 }, async ({ detailsPage, pageClock }): Promise<void> => {
+      const { name, taskId } = runningCard;
+      const card = detailsPage.card(name);
+      const state: PackageDetails = { ...PACKAGE_DETAILS_STUB, tasks: [runningCard] };
 
-        await test.step('WHEN the page has a fake clock', async (): Promise<void> => pageClock.install());
+      await test.step('WHEN the page has a fake clock', async (): Promise<void> => pageClock.install());
 
-        await test.step('AND shows the running card', async (): Promise<void> => detailsPage.open(state));
+      await test.step('AND shows the running card', async (): Promise<void> => detailsPage.open(state));
 
-        await test.step('AND its Stop button is focused', async (): Promise<void> => detailsPage.focusButton(`Stop ${name}`));
+      await test.step('AND its Stop button is focused', async (): Promise<void> => detailsPage.focusButton(`Stop ${name}`));
 
-        await test.step('AND the run ends and the focused button is clicked in the same frame', async (): Promise<void> =>
-          card.sendRunStateAndClickFocused(taskId, STOPPED_RUN_VIEW_STUB));
+      await test.step('AND the run ends and the focused button is clicked in the same frame', async (): Promise<void> =>
+        card.sendRunStateAndClickFocused(taskId, STOPPED_RUN_VIEW_STUB));
 
-        await test.step('THEN the Run button has focus', async (): Promise<void> => detailsPage.expectFocused(`Run ${name}`));
+      await test.step('THEN the Run button has focus', async (): Promise<void> => detailsPage.expectFocused(`Run ${name}`));
 
-        await test.step('AND the click posted nothing', async (): Promise<void> => detailsPage.expectPosted([{ type: 'ready' }]));
+      await test.step('AND the click posted nothing', async (): Promise<void> => detailsPage.expectPosted([{ type: 'ready' }]));
 
-        await test.step('WHEN the click hold has passed', async (): Promise<void> => pageClock.tick(RUN_SWAP_HOLD_MS));
+      await test.step('WHEN the click hold has passed', async (): Promise<void> => pageClock.tick(RUN_SWAP_HOLD_MS));
 
-        await test.step('AND Run is clicked', async (): Promise<void> => detailsPage.pressButton(`Run ${name}`));
+      await test.step('AND Run is clicked', async (): Promise<void> => detailsPage.pressButton(`Run ${name}`));
 
-        await test.step('THEN the page posts run with its id', async (): Promise<void> =>
-          detailsPage.expectLastPosted({ type: 'run', taskId }));
-      }
-    );
+      await test.step('THEN the page posts run with its id', async (): Promise<void> =>
+        detailsPage.expectLastPosted({ type: 'run', taskId }));
+    });
   }
 
   test(

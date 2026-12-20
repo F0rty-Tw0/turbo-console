@@ -35,9 +35,9 @@ const stateOf = (card: TaskCard): PackageDetails => {
 };
 
 const TEXT_ONLY_CASES: [string, ToolView][] = [
-  ['a tool without a logo', { title: 'Playwright', iconId: null }],
-  ['a codicon id that is not a tool icon', { title: 'Playwright', iconId: 'tools' }],
-  ['an invalid icon id', { title: 'Playwright', iconId: 'Bad Id!' }]
+  ['GIVEN a tool without a logo, the Tool chip is text only', { title: 'Playwright', iconId: null }],
+  ['GIVEN a codicon id that is not a tool icon, the Tool chip is text only', { title: 'Playwright', iconId: 'tools' }],
+  ['GIVEN an invalid icon id, the Tool chip is text only', { title: 'Playwright', iconId: 'Bad Id!' }]
 ];
 
 test.describe('FEATURE: package details page, the Tool chip', () => {
@@ -77,8 +77,8 @@ test.describe('FEATURE: package details page, the Tool chip', () => {
     await test.step('AND no console error is logged', (): void => detailsPage.expectNoErrors());
   });
 
-  for (const [given, tool] of TEXT_ONLY_CASES) {
-    test(`GIVEN ${given}, the Tool chip is text only`, async ({ detailsPage }): Promise<void> => {
+  for (const [title, tool] of TEXT_ONLY_CASES) {
+    test(title, async ({ detailsPage }): Promise<void> => {
       const card = detailsPage.card('build');
 
       await test.step('WHEN the page shows the card', async (): Promise<void> =>

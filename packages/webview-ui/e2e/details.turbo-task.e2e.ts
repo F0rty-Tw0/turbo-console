@@ -16,15 +16,13 @@ const READY_STATE: PackageDetails = { ...PACKAGE_DETAILS_STUB, dryRun: 'ready', 
 const LOADING_STATE: PackageDetails = { ...READY_STATE, dryRun: 'loading' };
 
 const STATES: [string, PackageDetails][] = [
-  ['ready', READY_STATE],
-  ['loading', LOADING_STATE]
+  ['GIVEN a script no turbo config defines and a ready dry run, the card shows its run command and no definition', READY_STATE],
+  ['GIVEN a script no turbo config defines and a loading dry run, the card shows its run command and no definition', LOADING_STATE]
 ];
 
 test.describe('FEATURE: package details page, a task turbo does not define', () => {
-  for (const [phase, state] of STATES) {
-    test(`GIVEN a script no turbo config defines and a ${phase} dry run, the card shows its run command and no definition`, async ({
-      detailsPage
-    }): Promise<void> => {
+  for (const [title, state] of STATES) {
+    test(title, async ({ detailsPage }): Promise<void> => {
       const card = detailsPage.card('build');
 
       await test.step('WHEN the page shows the state', async (): Promise<void> => detailsPage.open(state));
