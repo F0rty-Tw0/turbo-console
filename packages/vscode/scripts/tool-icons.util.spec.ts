@@ -219,7 +219,7 @@ describe('FEATURE: tool icons', () => {
       const lines = GLYPH_TOOLS.flatMap(guidelineLineOf);
       const missing = lines.filter((line) => !notice.includes(line));
 
-      expect(lines).toHaveLength(6);
+      expect(lines).toHaveLength(7);
       expect(missing).toStrictEqual([]);
     });
 

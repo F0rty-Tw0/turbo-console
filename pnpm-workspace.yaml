@@ -5,7 +5,7 @@ packages:
 catalogs:
   runtime:
     cytoscape: '3.35.1'
-    elkjs: '0.12.1'
+    elkjs: '0.12.2'
     jsonc-parser: '^3.3.1'
     yaml: '^2.9.1'
     zod: '^4.6.7'
@@ -13,27 +13,30 @@ catalogs:
     '@playwright/test': '>=1.56.0'
     turbo: '>=2.11.7 <2.12.0'
   dev:
-    '@playwright/test': '1.65.1'
-    '@types/node': '24.19.2'
+    '@playwright/test': '1.66.1'
+    # Stays on 24: the extension runs on VS Code's Node 24, and the Node 26 types would let it use APIs missing there.
+    '@types/node': '24.19.5'
     '@types/svg2ttf': '5.0.3'
     '@vscode/codicons': '0.0.45'
-    '@vscode/test-electron': '3.1.0'
+    '@vscode/test-electron': '4.0.0'
     '@vscode/vsce': '4.1.1'
     esbuild: '0.28.2'
     eslint: '10.17.0'
     jiti: '2.7.0'
     lint-suite: '4.0.0'
-    ovsx: '1.4.0'
+    ovsx: '1.5.0'
     prettier: '3.10.3'
-    simple-icons: '16.37.0'
+    simple-icons: '16.41.0'
     stylelint: '18.2.0'
     svg2ttf: '6.1.0'
     svgicons2svgfont: '16.0.0'
-    turbo: '2.11.13'
+    # 2.11.15 merges several `extends` parents in listed order (https://github.com/vercel/turborepo/pull/15402), so it
+    # resolves `persistent` differently from core's model; the persistent contract spec fails until core reads both orders.
+    turbo: '2.11.14'
     # TS 6 stays for typescript-eslint and editors; TS 7 runs typecheck and declaration emit.
     typescript: '6.0.3'
-    typescript7: 'npm:typescript@7.0.2'
-    vitest: '5.1.0'
+    typescript7: 'npm:typescript@7.1.2'
+    vitest: '5.1.2'
 
 catalogMode: strict
 
