@@ -19,14 +19,14 @@ body {
 }
 
 body {
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-direction: column;
-  color: var(--vscode-foreground);
-  background: var(--vscode-editor-background);
+  padding: 0;
+  margin: 0;
   font-family: var(--vscode-font-family);
   font-size: 13px;
+  color: var(--vscode-foreground);
+  background: var(--vscode-editor-background);
 }
 
 /* The flex and grid displays below would otherwise override the user-agent rule for `hidden`. */
@@ -50,23 +50,23 @@ p {
 .graph-toolbar {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: var(--space-2);
+  align-items: center;
   padding: var(--space-2) var(--space-3);
   border-bottom: 1px solid var(--vscode-panel-border);
 }
 
 .text-button {
   display: inline-flex;
-  align-items: center;
   gap: var(--space-1);
+  align-items: center;
   padding: var(--space-1) var(--space-2);
+  font: inherit;
+  color: var(--vscode-button-secondaryForeground);
+  cursor: pointer;
+  background: var(--vscode-button-secondaryBackground);
   border: 1px solid var(--vscode-button-border, var(--vscode-contrastBorder, transparent));
   border-radius: var(--radius);
-  color: var(--vscode-button-secondaryForeground);
-  background: var(--vscode-button-secondaryBackground);
-  font: inherit;
-  cursor: pointer;
 }
 
 .text-button:hover:not(:disabled) {
@@ -74,16 +74,16 @@ p {
 }
 
 .text-button:disabled {
-  opacity: 0.5;
   cursor: default;
+  opacity: 0.5;
 }
 
 /* An open panel's toggle and the pressed mode button; after the hover rule, which has the same specificity, so the pressed look wins. */
 .graph-toolbar .text-button[aria-expanded='true'],
 .graph-toolbar .text-button[aria-pressed='true'] {
-  border-color: var(--vscode-inputOption-activeBorder, transparent);
   color: var(--vscode-inputOption-activeForeground);
   background: var(--vscode-inputOption-activeBackground);
+  border-color: var(--vscode-inputOption-activeBorder, transparent);
 }
 
 /* High contrast themes give the pressed state no fill and every button the same contrast border, so an inner ring marks it. */
@@ -115,12 +115,12 @@ p {
   box-sizing: border-box;
   max-width: min(360px, calc(100vw - 2 * var(--space-3)));
   max-height: 70vh;
-  overflow: auto;
   padding: var(--space-3);
-  border: 1px solid var(--vscode-menu-border, var(--vscode-contrastBorder, var(--vscode-panel-border)));
-  border-radius: var(--radius);
+  overflow: auto;
   color: var(--vscode-menu-foreground, var(--vscode-foreground));
   background: var(--vscode-menu-background);
+  border: 1px solid var(--vscode-menu-border, var(--vscode-contrastBorder, var(--vscode-panel-border)));
+  border-radius: var(--radius);
   box-shadow: 0 2px 8px var(--vscode-widget-shadow);
 }
 
@@ -130,11 +130,11 @@ p {
   }
 
   .graph-legend {
-    position-anchor: --graph-legend;
     inset: auto;
-    margin: 0;
     top: calc(anchor(bottom) + var(--space-1));
     left: anchor(left);
+    margin: 0;
+    position-anchor: --graph-legend;
     position-try-fallbacks: flip-inline;
   }
 }
@@ -146,28 +146,28 @@ p {
 }
 
 .legend-list {
-  margin: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  margin: 0;
 }
 
 .legend-row {
   display: grid;
   grid-template-columns: 40px 1fr;
-  align-items: center;
   gap: var(--space-3);
+  align-items: center;
 }
 
 .legend-row dt {
-  grid-column: 2;
   grid-row: 1;
+  grid-column: 2;
   margin: 0;
 }
 
 .legend-row dd {
-  grid-column: 1;
   grid-row: 1;
+  grid-column: 1;
   margin: 0;
   line-height: 0;
 }
@@ -193,19 +193,19 @@ p {
 .graph-notice {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: var(--space-2);
-  margin: var(--space-2) var(--space-3) 0;
+  align-items: center;
   padding: var(--space-2) var(--space-3);
+  margin: var(--space-2) var(--space-3) 0;
+  background: var(--vscode-inputValidation-warningBackground);
   border: 1px solid var(--vscode-inputValidation-warningBorder);
   border-radius: var(--radius);
-  background: var(--vscode-inputValidation-warningBackground);
 }
 
 /* The task notice is shown empty for a moment before its text arrives, so a screen reader announces it; empty, it draws nothing. */
 .graph-task-notice:empty {
-  margin: 0;
   padding: 0;
+  margin: 0;
   border: 0;
 }
 
@@ -220,8 +220,8 @@ p {
 .graph-task-prompt {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: var(--space-2);
+  align-items: center;
   margin: var(--space-2) var(--space-3) 0;
   text-align: center;
 }
@@ -273,8 +273,8 @@ p {
 .modules-mode #graph-modules-bar {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: var(--space-2) var(--space-3);
+  align-items: center;
   padding: var(--space-2) var(--space-3);
   border-bottom: 1px solid var(--vscode-panel-border);
 }
@@ -303,9 +303,9 @@ p {
 
 /* A Projects grid of hundreds of rows lays out and paints only the rows near the viewport; 19px is a task or project row, and `auto` keeps each row's last rendered height. */
 #graph-task-controls .controls-row {
+  contain-intrinsic-size: auto 19px;
   padding-inline-start: 0;
   content-visibility: auto;
-  contain-intrinsic-size: auto 19px;
 }
 
 #graph-task-controls .controls-row[data-kind='folder'] {
@@ -328,8 +328,8 @@ p {
 /* The task run state: the icon takes the colour the canvas outline uses, the word keeps the panel's. */
 .task-run-state {
   display: flex;
-  align-items: center;
   gap: var(--space-1);
+  align-items: center;
 }
 
 .task-run-state[data-state='running'] .codicon {
@@ -362,9 +362,9 @@ p {
   display: flex;
   flex: 1;
   flex-direction: column;
+  gap: var(--space-3);
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
   padding: var(--space-4);
   color: var(--vscode-descriptionForeground);
   text-align: center;
@@ -439,20 +439,20 @@ p {
 }
 
 .atom-chip {
-  border-radius: 8px;
   white-space: nowrap;
+  border-radius: 8px;
 }
 
 .atom-chip-files {
-  border: 1px solid var(--vscode-contrastBorder, transparent);
-  background: var(--vscode-badge-background);
   color: var(--vscode-badge-foreground);
+  background: var(--vscode-badge-background);
+  border: 1px solid var(--vscode-contrastBorder, transparent);
 }
 
 .atom-chip-cached,
 .atom-chip-failed {
-  background: transparent;
   color: var(--vscode-foreground);
+  background: transparent;
 }
 
 /* The outline falls back to the text colour, as the stylesheet holds no colour literal: an unset variable would drop the whole border, and the umbrella's width counts it. */
@@ -476,13 +476,13 @@ p {
   position: absolute;
   top: 0;
   left: 0;
-  display: flex;
   box-sizing: border-box;
-  align-items: center;
+  display: flex;
   gap: 4px;
+  align-items: center;
   height: 24px;
-  transform-origin: 0 0;
   pointer-events: none;
+  transform-origin: 0 0;
 }
 
 /* Keeps the "…" at the row's right end, also when the chevron is hidden. */
@@ -491,28 +491,29 @@ p {
 }
 
 .widget-button {
+  box-sizing: border-box;
   display: inline-flex;
   flex: none;
-  box-sizing: border-box;
   align-items: center;
   justify-content: center;
   width: 24px;
   height: 24px;
   padding: 0;
+  color: var(--vscode-button-secondaryForeground);
+  pointer-events: auto;
+  cursor: pointer;
+  background-color: var(--vscode-editor-background);
+  background-image: linear-gradient(var(--tc-widget-fill), var(--tc-widget-fill));
   border: 1px solid var(--tc-widget-border);
   border-radius: 50%;
+
   --tc-widget-border: var(
     --vscode-widget-border,
     var(--vscode-contrastBorder, color-mix(in srgb, var(--vscode-foreground) 35%, transparent))
   );
+
   /* An opaque base under the secondary colour, which Dark Modern makes transparent and High Contrast leaves unset. */
   --tc-widget-fill: var(--vscode-button-secondaryBackground, transparent);
-
-  color: var(--vscode-button-secondaryForeground);
-  background-color: var(--vscode-editor-background);
-  background-image: linear-gradient(var(--tc-widget-fill), var(--tc-widget-fill));
-  cursor: pointer;
-  pointer-events: auto;
 }
 
 .widget-button:hover {
@@ -521,10 +522,10 @@ p {
 
 /* After the hover rule, which has the same specificity, so the pressed look wins; sets no background shorthand, so the opaque base stays under the fill. */
 .widget-button[aria-pressed='true'] {
-  border-color: var(--vscode-inputOption-activeBorder, var(--tc-widget-border));
-  --tc-widget-fill: var(--vscode-inputOption-activeBackground, transparent);
-
   color: var(--vscode-inputOption-activeForeground, var(--vscode-button-secondaryForeground));
+  border-color: var(--vscode-inputOption-activeBorder, var(--tc-widget-border));
+
+  --tc-widget-fill: var(--vscode-inputOption-activeBackground, transparent);
 }
 
 .widget-button:focus-visible,
@@ -552,18 +553,18 @@ p {
 .widget-title {
   flex: 1 1 0;
   min-width: 3ch;
-  overflow: hidden;
   padding: 0;
-  border: 0;
-  background: none;
-  color: var(--vscode-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
   font: inherit;
+  color: var(--vscode-foreground);
   text-align: start;
   white-space: nowrap;
-  text-overflow: ellipsis;
   appearance: none;
-  cursor: pointer;
   pointer-events: auto;
+  cursor: pointer;
+  background: none;
+  border: 0;
 }
 
 /*
@@ -585,20 +586,20 @@ p {
 }
 
 .widget-count {
-  flex: none;
   box-sizing: border-box;
+  flex: none;
   min-width: 18px;
   height: 18px;
   padding: 0 6px;
-  border: 1px solid var(--vscode-contrastBorder, transparent);
-  border-radius: 9px;
-  color: var(--vscode-badge-foreground);
-  background: var(--vscode-badge-background);
   font-size: 11px;
   line-height: 16px;
+  color: var(--vscode-badge-foreground);
   text-align: center;
   white-space: nowrap;
   pointer-events: auto;
+  background: var(--vscode-badge-background);
+  border: 1px solid var(--vscode-contrastBorder, transparent);
+  border-radius: 9px;
 }
 
 .visually-hidden {
@@ -606,8 +607,8 @@ p {
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip-path: inset(50%);
   white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 .widget-row-box {
@@ -628,17 +629,17 @@ p {
 .widget-menu {
   position: absolute;
   z-index: 2;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
   min-width: 160px;
   padding: var(--space-1) 0;
+  color: var(--vscode-menu-foreground);
+  pointer-events: auto;
+  background: var(--vscode-menu-background);
   border: 1px solid var(--vscode-menu-border, var(--vscode-contrastBorder, transparent));
   border-radius: var(--radius);
-  color: var(--vscode-menu-foreground);
-  background: var(--vscode-menu-background);
   box-shadow: 0 2px 8px var(--vscode-widget-shadow);
-  pointer-events: auto;
 }
 
 .widget-menu:focus {
@@ -647,23 +648,23 @@ p {
 
 .widget-menu-item {
   display: flex;
-  align-items: center;
   gap: var(--space-1);
+  align-items: center;
   padding: var(--space-1) var(--space-2);
-  border: 1px solid transparent;
-  color: inherit;
-  background: transparent;
   font: inherit;
+  color: inherit;
   text-align: start;
   white-space: nowrap;
   cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
 }
 
 .widget-menu-item:hover,
 .widget-menu-item:focus {
   color: var(--vscode-menu-selectionForeground);
-  background: var(--vscode-menu-selectionBackground);
   outline: none;
+  background: var(--vscode-menu-selectionBackground);
 }
 
 .widget-menu-item:focus-visible {
@@ -700,22 +701,22 @@ p {
 .location-crumbs,
 .location-lines {
   display: flex;
-  margin: 0;
   padding: 0;
+  margin: 0;
   list-style: none;
 }
 
 .location-crumbs {
   flex-wrap: wrap;
-  align-items: center;
   gap: var(--space-1);
+  align-items: center;
 }
 
 /* The separator is drawn with an empty alternative text, so a screen reader reads the list, not the arrows. */
 .location-crumbs li + li::before {
-  content: '\203A' / '';
   margin-inline-end: var(--space-1);
   color: var(--tc-muted);
+  content: '\203A' / '';
 }
 
 .location-current {
@@ -733,17 +734,17 @@ p {
 
 .location-line {
   display: flex;
-  align-items: center;
   gap: var(--space-1);
+  align-items: center;
   color: var(--tc-muted);
 }
 
 .graph-controls {
   --tc-controls-width: inherit;
 
+  box-sizing: border-box;
   display: flex;
   flex: 0 0 var(--tc-controls-width);
-  box-sizing: border-box;
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-2);
@@ -761,9 +762,9 @@ p {
 
 .controls-heading {
   margin: 0;
-  color: var(--tc-muted);
   font-size: 12px;
   font-weight: 600;
+  color: var(--tc-muted);
 }
 
 .controls-field {
@@ -782,25 +783,25 @@ p {
 
 .controls-check-field {
   display: flex;
-  align-items: center;
   gap: var(--space-2);
+  align-items: center;
 }
 
 .controls-input {
   padding: var(--space-1);
-  border: 1px solid var(--vscode-input-border, transparent);
-  border-radius: var(--radius);
+  font: inherit;
   color: var(--vscode-input-foreground);
   background: var(--vscode-input-background);
-  font: inherit;
+  border: 1px solid var(--vscode-input-border, transparent);
+  border-radius: var(--radius);
 }
 
 .controls-tags {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  margin: 0;
   padding: var(--space-1) var(--space-2) var(--space-2);
+  margin: 0;
   border: 1px solid var(--vscode-panel-border);
   border-radius: var(--radius);
 }
@@ -811,8 +812,8 @@ p {
 
 .controls-tag {
   display: flex;
-  align-items: center;
   gap: var(--space-2);
+  align-items: center;
   overflow-wrap: anywhere;
 }
 
@@ -824,26 +825,26 @@ p {
   width: 14px;
   height: 14px;
   margin: 0;
-  border: 1px solid var(--vscode-checkbox-border, currentColor);
-  border-radius: 3px;
-  background: var(--vscode-checkbox-background, transparent);
   appearance: none;
   cursor: pointer;
+  background: var(--vscode-checkbox-background, transparent);
+  border: 1px solid var(--vscode-checkbox-border, currentColor);
+  border-radius: 3px;
 }
 
 .controls-check:checked::before {
-  content: '';
   width: 8px;
   height: 4px;
   margin-bottom: 2px;
+  content: '';
   border-bottom: 2px solid var(--vscode-checkbox-foreground, currentColor);
   border-left: 2px solid var(--vscode-checkbox-foreground, currentColor);
   transform: rotate(-45deg);
 }
 
 .controls-check:indeterminate::before {
-  content: '';
   width: 8px;
+  content: '';
   border-bottom: 2px solid var(--vscode-checkbox-foreground, currentColor);
 }
 
@@ -872,8 +873,8 @@ p {
 
 .controls-cell {
   display: flex;
-  align-items: center;
   gap: var(--space-2);
+  align-items: center;
   padding: 2px var(--space-1);
   border-radius: var(--radius);
 }
@@ -891,18 +892,18 @@ p {
 
 .controls-name {
   padding: 0;
-  border: 0;
-  color: inherit;
-  background: none;
   font: inherit;
+  color: inherit;
   cursor: pointer;
+  background: none;
+  border: 0;
 }
 
 .controls-name {
-  overflow: hidden;
   min-width: 0;
-  text-align: start;
+  overflow: hidden;
   text-overflow: ellipsis;
+  text-align: start;
   white-space: nowrap;
 }
 
@@ -945,12 +946,12 @@ p {
 
 kbd {
   padding: 0 var(--space-1);
+  font: inherit;
+  color: var(--vscode-keybindingLabel-foreground);
+  background: var(--vscode-keybindingLabel-background);
   border: 1px solid var(--vscode-keybindingLabel-border);
   border-bottom-color: var(--vscode-keybindingLabel-bottomBorder);
   border-radius: 3px;
-  color: var(--vscode-keybindingLabel-foreground);
-  background: var(--vscode-keybindingLabel-background);
-  font: inherit;
 }
 
 /* Details panel: docked beside the canvas, or over it in a narrow editor. */
@@ -958,13 +959,13 @@ kbd {
 .graph-details {
   --tc-details-width: inherit;
 
-  container-type: inline-size;
+  box-sizing: border-box;
   display: flex;
   flex: 0 0 var(--tc-details-width);
-  box-sizing: border-box;
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-3);
+  container-type: inline-size;
   overflow: auto;
   color: var(--vscode-sideBar-foreground);
   background: var(--vscode-sideBar-background);
@@ -975,10 +976,10 @@ kbd {
 @media (width < 960px) {
   .graph-details {
     position: absolute;
-    z-index: 2;
-    width: var(--tc-details-width);
     inset-block: 0;
     inset-inline-end: 0;
+    z-index: 2;
+    width: var(--tc-details-width);
     box-shadow: -2px 0 8px var(--vscode-widget-shadow);
   }
 }
@@ -1009,8 +1010,8 @@ kbd {
   z-index: 3;
   display: none;
   width: 4px;
-  cursor: col-resize;
   touch-action: none;
+  cursor: col-resize;
 }
 
 .graph-sash-controls {
@@ -1026,11 +1027,11 @@ kbd {
 }
 
 .graph-sash::after {
-  content: '';
   position: absolute;
   inset-block: 0;
   inset-inline-start: 1px;
   width: 1px;
+  content: '';
 }
 
 .graph-sash:hover::after,
@@ -1077,8 +1078,8 @@ kbd {
 /* The global `[hidden]` rule beats this display while nothing is selected. */
 .details-bar {
   display: flex;
-  align-items: center;
   gap: var(--space-2);
+  align-items: center;
 }
 
 .details-summary {
@@ -1104,15 +1105,15 @@ kbd {
 
 .details-view ul,
 .details-view ol {
-  margin: 0;
   padding: 0;
+  margin: 0;
   list-style: none;
 }
 
 .details-title {
   display: flex;
-  align-items: flex-start;
   gap: var(--space-2);
+  align-items: flex-start;
 }
 
 .details-heading {
@@ -1168,11 +1169,11 @@ kbd {
   width: 24px;
   height: 24px;
   padding: 0;
+  color: inherit;
+  cursor: pointer;
+  background: none;
   border: 0;
   border-radius: var(--radius);
-  color: inherit;
-  background: none;
-  cursor: pointer;
 }
 
 .icon-button:hover:not(:disabled) {
@@ -1186,8 +1187,8 @@ kbd {
 }
 
 .icon-button:disabled {
-  opacity: 0.5;
   cursor: default;
+  opacity: 0.5;
 }
 
 /* The global [aria-disabled] rule dims it; a second opacity here would double the dim. */
@@ -1224,10 +1225,10 @@ kbd {
 
 .details-tag {
   padding: 1px 6px;
-  border-radius: 2px;
+  font-size: 12px;
   color: var(--vscode-badge-foreground);
   background: var(--vscode-badge-background);
-  font-size: 12px;
+  border-radius: 2px;
 }
 
 .details-actions {
@@ -1237,8 +1238,7 @@ kbd {
 }
 
 .details-view[data-view='trace'] .details-actions {
-  flex-direction: row;
-  flex-wrap: wrap;
+  flex-flow: row wrap;
 }
 
 .details-row {
@@ -1290,16 +1290,16 @@ kbd {
 
 .primary-button {
   display: flex;
+  gap: var(--space-1);
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
   padding: var(--space-1) var(--space-2);
+  font: inherit;
+  color: var(--vscode-button-foreground);
+  cursor: pointer;
+  background: var(--vscode-button-background);
   border: 1px solid var(--vscode-button-border, transparent);
   border-radius: var(--radius);
-  color: var(--vscode-button-foreground);
-  background: var(--vscode-button-background);
-  font: inherit;
-  cursor: pointer;
 }
 
 .primary-button:hover {
@@ -1308,8 +1308,8 @@ kbd {
 
 .details-item {
   display: flex;
-  align-items: baseline;
   gap: var(--space-2);
+  align-items: baseline;
   padding: 2px 0;
 }
 
@@ -1317,12 +1317,12 @@ kbd {
 .details-name,
 button.details-explain {
   padding: 0;
-  border: 0;
-  color: var(--vscode-textLink-foreground);
-  background: none;
   font: inherit;
+  color: var(--vscode-textLink-foreground);
   text-align: start;
   cursor: pointer;
+  background: none;
+  border: 0;
 }
 
 .details-item .details-name {
@@ -1350,20 +1350,20 @@ button.details-explain[aria-disabled='true'] {
 .details-status,
 .details-file {
   display: inline-flex;
-  align-items: center;
   gap: var(--space-1);
+  align-items: center;
 }
 
 .details-explain-body {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: var(--space-2);
+  align-items: flex-start;
 }
 
 .details-view h3.details-file {
-  color: var(--tc-muted);
   font-weight: 400;
+  color: var(--tc-muted);
 }
 
 .icon-info {
@@ -1377,35 +1377,35 @@ button.details-explain[aria-disabled='true'] {
 .details-entries {
   display: flex;
   flex-direction: column;
-  align-self: stretch;
   gap: var(--space-3);
+  align-self: stretch;
 }
 
 .details-entry {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: var(--space-1);
+  align-items: flex-start;
 }
 
 .excerpt {
   align-self: stretch;
   padding: var(--space-1) 0;
   overflow-x: auto;
-  border: 1px solid var(--vscode-panel-border);
-  border-radius: var(--radius);
-  background: var(--vscode-editor-background);
   font-size: 12px;
   line-height: 18px;
   overflow-wrap: normal;
+  background: var(--vscode-editor-background);
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: var(--radius);
 }
 
 .excerpt-row {
+  box-sizing: border-box;
   display: flex;
   gap: var(--space-2);
   width: max-content;
   min-width: 100%;
-  box-sizing: border-box;
   padding: 0 var(--space-2);
 }
 
@@ -1432,16 +1432,16 @@ button.details-explain[aria-disabled='true'] {
 .details-imports-block {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: var(--space-1);
+  align-items: flex-start;
 }
 
 .details-imports-header {
   display: flex;
-  align-items: center;
-  width: 100%;
-  justify-content: space-between;
   gap: var(--space-1);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
 }
 
 .details-view h4 {
@@ -1452,21 +1452,21 @@ button.details-explain[aria-disabled='true'] {
 }
 
 .import-row {
+  box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-2);
   width: 100%;
-  box-sizing: border-box;
   padding: 0 var(--space-2);
-  border: 1px solid var(--vscode-panel-border);
-  border-radius: var(--radius);
-  color: inherit;
-  background: var(--vscode-editor-background);
   font: inherit;
   font-size: 12px;
   line-height: 18px;
+  color: inherit;
   text-align: start;
   cursor: pointer;
+  background: var(--vscode-editor-background);
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: var(--radius);
 }
 
 .import-row:hover {
@@ -1488,18 +1488,18 @@ button.details-explain[aria-disabled='true'] {
 
 .import-tag {
   padding: 0 var(--space-1);
+  color: var(--vscode-descriptionForeground);
   border: 1px solid var(--vscode-panel-border);
   border-radius: var(--radius);
-  color: var(--vscode-descriptionForeground);
 }
 
 .details-filter {
   padding: var(--space-1);
-  border: 1px solid var(--vscode-input-border, transparent);
-  border-radius: var(--radius);
+  font: inherit;
   color: var(--vscode-input-foreground);
   background: var(--vscode-input-background);
-  font: inherit;
+  border: 1px solid var(--vscode-input-border, transparent);
+  border-radius: var(--radius);
 }
 
 .details-view > .text-button {
@@ -1522,20 +1522,20 @@ button.details-explain[aria-disabled='true'] {
 }
 
 .trace-rail::before {
-  content: '';
+  box-sizing: border-box;
   flex: none;
   width: 10px;
   height: 10px;
-  box-sizing: border-box;
+  content: '';
   border: 2px solid var(--vscode-charts-blue);
   border-radius: 50%;
 }
 
 .trace-step:not(:last-child) .trace-rail::after {
-  content: '';
   flex: 1;
   width: 2px;
   min-height: 28px;
+  content: '';
   background: var(--vscode-charts-blue);
 }
 
@@ -1557,8 +1557,8 @@ button.details-explain[aria-disabled='true'] {
 .trace-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
   gap: var(--space-2);
+  align-items: baseline;
 }
 
 .trace-link {
@@ -1572,17 +1572,17 @@ button.details-explain[aria-disabled='true'] {
   inset-block-start: 12px;
   inset-inline-start: 12px;
   z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  max-width: calc(100% - 24px);
   box-sizing: border-box;
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  max-width: calc(100% - 24px);
   padding: var(--space-1) var(--space-2);
+  color: var(--vscode-sideBar-foreground);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  background: var(--vscode-sideBar-background);
   border: 1px solid var(--vscode-panel-border);
   border-radius: var(--radius);
-  color: var(--vscode-sideBar-foreground);
-  background: var(--vscode-sideBar-background);
   box-shadow: 0 2px 8px var(--vscode-widget-shadow);
-  pointer-events: none;
-  overflow-wrap: anywhere;
 }
