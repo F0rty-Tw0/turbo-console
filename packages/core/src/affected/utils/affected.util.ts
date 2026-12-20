@@ -10,8 +10,7 @@ type ChangedTask = AffectedTasks['data']['affectedTasks']['items'][number];
 const compareIds = (left: AffectedTask, right: AffectedTask): number => compareText(left.id, right.id);
 
 const toAffectedTask = (item: ChangedTask): AffectedTask => {
-  // eslint-disable-next-line no-underscore-dangle -- GraphQL's own __typename key, copied from turbo's output.
-  const reason = item.reason.__typename;
+  const { __typename: reason } = item.reason;
   const detail = affectedDetailOf(item.reason);
   const task: AffectedTask = { id: item.fullName, reason, detail };
 

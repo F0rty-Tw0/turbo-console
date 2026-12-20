@@ -16,8 +16,9 @@ const dependencyTaskOf = (reason: ChangedReason): string | null => {
  * the description of `TaskAllChanged` (an empty one stays `''`). `null` for a kind turbo adds later, or a field it left out.
  */
 export const affectedDetailOf = (reason: ChangedReason): string | null => {
-  // eslint-disable-next-line no-underscore-dangle -- GraphQL's own __typename key, copied from turbo's output.
-  switch (reason.__typename) {
+  const { __typename: kind } = reason;
+
+  switch (kind) {
     case 'TaskFileChanged':
     case 'TaskGlobalFileChanged':
     case 'TaskGlobalDepsChanged':
