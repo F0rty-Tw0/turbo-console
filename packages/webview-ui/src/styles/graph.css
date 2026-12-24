@@ -267,7 +267,7 @@ p {
   display: none;
 }
 
-/* The modules bar: Back, the title, Refresh and the counts on one wrapping row, then the View group; the banner and the slow notice take rows of their own. */
+/* The modules bar: Back, the title, Refresh, the counts and the circular imports line on one wrapping row; the banner and the slow notice take rows of their own. */
 #graph-modules-bar {
   display: none;
 }
