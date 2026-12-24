@@ -67,7 +67,10 @@ describe('FEATURE: package rows by folder path', () => {
     ['a Windows drive as the root', 'e:\\', 'E:\\packages\\ui'],
     ['a Windows root and a Git Bash path', WINDOWS_ROOT, '/e/repo/packages/ui'],
     ['a Windows root and a WSL path', WINDOWS_ROOT, '/mnt/e/repo/packages/ui'],
-    ['a Windows root and quotes', WINDOWS_ROOT, '"E:\\repo\\packages\\ui"']
+    ['a Windows root and quotes', WINDOWS_ROOT, '"E:\\repo\\packages\\ui"'],
+    ['a root with upper case letters', '/Users/Jane/Repo', '/Users/Jane/Repo/packages/ui'],
+    ['a WSL root and a Windows path', '/mnt/e/repo', 'E:\\repo\\packages\\ui'],
+    ['a POSIX root that looks like a Git Bash drive', '/e/repo', '/e/repo/packages/ui']
   ])('GIVEN %s', (_name, root, typed) => {
     it('WHEN a full path is typed THEN the packages at that path are marked', () => {
       expect(markedPaths(root, typed)).toStrictEqual(UI_PATHS);
@@ -90,6 +93,21 @@ describe('FEATURE: package rows by folder path', () => {
       const item = itemAt(POSIX_ROOT, 'ui');
 
       expect(packageRows([item], './ui')).toStrictEqual([{ ...item, alwaysShow: true }]);
+    });
+
+    it('WHEN its folder has upper case letters THEN another case of them is marked', () => {
+      const item = itemAt(POSIX_ROOT, 'Packages/UI');
+
+      expect(packageRows([item], './packages/ui')).toStrictEqual([{ ...item, alwaysShow: true }]);
+    });
+  });
+
+  describe('GIVEN the same folder in two roots', () => {
+    it('WHEN a full path is typed THEN only the package of that root is marked', () => {
+      const items = [itemAt('/one', 'ui'), itemAt('/two', 'ui')];
+      const marked = packageRows(items, '/two/ui').filter((row) => row.alwaysShow);
+
+      expect(marked.map((row) => row.root)).toStrictEqual(['/two']);
     });
   });
 });

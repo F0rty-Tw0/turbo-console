@@ -9,7 +9,7 @@ type PathQuery = {
 
 const QUOTED = /^(?<quote>["'])(?<inner>.*)\k<quote>$/u;
 
-const DRIVE = /^[a-z]:/u;
+const DRIVE = /^(?<drive>[a-z]):/u;
 
 /** A Windows drive as Git Bash (`/e/`) and WSL (`/mnt/e/`) spell it. */
 const MOUNTED_DRIVE = /^\/(?:mnt\/)?(?<drive>[a-z])(?=\/|$)/u;
@@ -32,11 +32,11 @@ const rootPrefixOf = (root: string): string => {
   return `${path}/`;
 };
 
-/** `path` with a mounted drive spelled as in `rootPrefix`; as it is when the root is on no Windows drive. */
+/** `path` with its Windows drive spelled as the root spells drives: `e:` for a root on one, else WSL's `/mnt/e`. */
 const onDriveOf = (rootPrefix: string, path: string): string => {
   const isOnDrive = DRIVE.test(rootPrefix);
 
-  if (!isOnDrive) return path;
+  if (!isOnDrive) return path.replace(DRIVE, '/mnt/$<drive>');
 
   return path.replace(MOUNTED_DRIVE, '$<drive>:');
 };
@@ -79,6 +79,14 @@ const isMatch = (item: PickItem, query: PathQuery | null): boolean => {
   if (query.isFromRoot) return path.startsWith(query.text);
 
   return path.includes(query.text);
+};
+
+/** Whether the editor's own filter lists `item` for `typed`: its name or its path as shown contains the text. */
+export const isFoundAsShown = (item: PickItem, typed: string): boolean => {
+  const text = typed.trim().toLowerCase();
+  const shown = [item.label, item.description];
+
+  return shown.some((part) => part.toLowerCase().includes(text));
 };
 
 /**
