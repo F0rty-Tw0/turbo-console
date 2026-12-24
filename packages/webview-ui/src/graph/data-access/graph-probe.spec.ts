@@ -6,7 +6,14 @@ import type { GraphView, Viewport } from '../common/graph-page.type.ts';
 import type { GraphProbe, ProbeEdge, ProbeNode } from '../common/graph-probe.type.ts';
 import { CARD_MEASURES_STUB } from '../test/stubs/graph-card.stub.ts';
 import { GRAPH_PROBE_STUB, PROBE_EXPORT_SOURCE_STUB } from '../test/stubs/graph-probe.stub.ts';
-import { CANVAS_AFFECTED_RGB, CANVAS_COLORS, canvasEdgeOf, canvasNodeOf } from '../test/utils/canvas-elements.spec.util.ts';
+import {
+  CANVAS_AFFECTED_RGB,
+  CANVAS_COLORS,
+  CANVAS_EDGE_RGB,
+  CANVAS_HIGHLIGHTED_RGB,
+  canvasEdgeOf,
+  canvasNodeOf
+} from '../test/utils/canvas-elements.spec.util.ts';
 import { createGraphProbe } from './graph-probe.ts';
 import { graphStyleOf } from './graph-style.ts';
 
@@ -95,6 +102,11 @@ describe('FEATURE: createGraphProbe ghost facts', () => {
   });
 
   describe('GIVEN b drawn as a ghost on the path a, b, c', () => {
+    it('WHEN the edges are read THEN the highlighted a to b and the plain a to c have their own line colours', () => {
+      expect(edgeOf(probe, 'a', 'b')?.lineColor).toBe(CANVAS_HIGHLIGHTED_RGB);
+      expect(edgeOf(probe, 'a', 'c')?.lineColor).toBe(CANVAS_EDGE_RGB);
+    });
+
     it('WHEN the nodes are read THEN b is a highlighted ghost with a dashed border', () => {
       const node = nodeOf(probe, 'b');
 
