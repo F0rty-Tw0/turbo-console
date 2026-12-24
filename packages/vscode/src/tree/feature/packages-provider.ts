@@ -16,8 +16,8 @@ import { toTreeItem } from './tree-item.ts';
  * The Packages view's data provider: `PackagesTree` decides the nodes, their rows and what to refresh; this class turns
  * rows into items and refreshes into `onDidChangeTreeData` events. `deps.runs` is the one run lookup every row reads; a
  * change of `deps.scripts` redraws the tree. It also sends `turboConsole.hasScripts` (it shows the Scripts toggle) through
- * `deps.setHasScripts` and `turboConsole.singlePackage` (it hides Show Package Graph) through `deps.setSinglePackage`, now,
- * after every model change and after every `rootsChanged`.
+ * `deps.setHasScripts` and `turboConsole.singlePackage` (it hides Show Package Graph and Focus on Graph) through
+ * `deps.setSinglePackage`, now, after every model change and after every `rootsChanged`.
  */
 export class PackagesTreeProvider implements vscode.TreeDataProvider<TreeNode>, PackagesTreeApi, vscode.Disposable {
   public readonly onDidChangeTreeData: vscode.Event<TreeRefresh>;

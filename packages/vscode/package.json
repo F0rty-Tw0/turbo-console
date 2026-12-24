@@ -397,6 +397,11 @@
           "group": "2_open@1"
         },
         {
+          "command": "turboConsole.focusPackageInGraph",
+          "when": "view == turboConsole.tree && viewItem =~ /^turbo(Package$|Task)/ && !turboConsole.singlePackage",
+          "group": "2_open@4"
+        },
+        {
           "command": "turboConsole.copyCommand",
           "when": "view == turboConsole.tree && viewItem =~ /^turbo(Task|Script)/",
           "group": "3_copy"
