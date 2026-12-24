@@ -12,7 +12,26 @@ const LOOP_FOUND = modulesFoundOf([
   ['b', 'a', 't']
 ]);
 
+/** A file and its test that import each other. */
+const TEST_LOOP_FOUND = modulesFoundOf(
+  [
+    ['a', 'a.spec', 's'],
+    ['a.spec', 'a', 's']
+  ],
+  ['a.spec']
+);
+
+/** Two files whose only loop needs the lazy import back. */
+const LAZY_LOOP_FOUND = modulesFoundOf([
+  ['a', 'b', 's'],
+  ['b', 'a', 'l']
+]);
+
 const NO_TYPES: ModuleShown = { ...ALL_SHOWN_STUB, types: false };
+
+const NO_TESTS: ModuleShown = { ...ALL_SHOWN_STUB, tests: false };
+
+const NO_LAZIES: ModuleShown = { ...ALL_SHOWN_STUB, lazies: false };
 
 describe('FEATURE: loopsReaderOf', () => {
   let loopsOf: ModuleLoopsOf;
@@ -36,6 +55,16 @@ describe('FEATURE: loopsReaderOf', () => {
 
       expect(withoutTypes.count).toBe(0);
       expect(loopsOf(LOOP_FOUND, ALL_SHOWN_STUB)).toBe(first);
+    });
+
+    it.each([
+      ['test files', TEST_LOOP_FOUND, NO_TESTS],
+      ['lazy imports', LAZY_LOOP_FOUND, NO_LAZIES]
+    ])('WHEN the loop needs %s and they are hidden THEN no loop comes back', (_, found, shown) => {
+      const all = loopsOf(found, ALL_SHOWN_STUB);
+      const without = loopsOf(found, shown);
+
+      expect([all.count, without.count]).toStrictEqual([1, 0]);
     });
 
     it('WHEN another payload is read THEN its own loops come back', () => {
