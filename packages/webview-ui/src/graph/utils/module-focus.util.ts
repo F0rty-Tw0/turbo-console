@@ -33,7 +33,8 @@ export const shownCountOf = (link: ModuleLink, shown: ModulesShown): number => {
   return statics + shownTypes + shownLazies;
 };
 
-const join = (links: FocusLinks, from: number, to: number): void => {
+/** Adds `to` to the nodes one link away from `from`. */
+export const join = (links: FocusLinks, from: number, to: number): void => {
   const near = links.get(from) ?? [];
 
   near.push(to);

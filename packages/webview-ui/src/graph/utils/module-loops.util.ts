@@ -1,7 +1,7 @@
 import type { ModuleLink, ModulesFound } from '../../bridge/common/graph-modules.type.ts';
 import type { ModuleLoops } from '../common/module-loops.type.ts';
 import type { ModuleShown } from '../common/module-scene.type.ts';
-import { shownCountOf } from './module-focus.util.ts';
+import { join, shownCountOf } from './module-focus.util.ts';
 
 /** The files one import away from each file, by file index; a file with none is absent. */
 type NextFiles = ReadonlyMap<number, number[]>;
@@ -31,13 +31,7 @@ export const countedLinksOf = (found: ModulesFound, shown: ModuleShown): ModuleL
 const nextFilesOf = (links: ModuleLink[], fromAt: 0 | 1, toAt: 0 | 1): NextFiles => {
   const files = new Map<number, number[]>();
 
-  for (const link of links) {
-    const from = link[fromAt];
-    const next = files.get(from) ?? [];
-
-    next.push(link[toAt]);
-    files.set(from, next);
-  }
+  for (const link of links) join(files, link[fromAt], link[toAt]);
 
   return files;
 };
