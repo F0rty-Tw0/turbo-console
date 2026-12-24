@@ -9,6 +9,7 @@ import type { GraphView, Viewport } from './graph-page.type.ts';
 import type { TaskModes } from './graph-task.type.ts';
 import type { LayoutRunner } from './layout.type.ts';
 import type { HandledModules, ModuleCanvas } from './module-canvas.type.ts';
+import type { ModuleLoopsOf } from './module-loops.type.ts';
 import type { ModulePanelHooks } from './module-panels.type.ts';
 import type { ModuleMeasures, ModuleScene } from './module-scene.type.ts';
 import type { PageElements } from './page-elements.type.ts';
@@ -58,8 +59,9 @@ export type ModuleScreen = {
   readonly scanning: (name: string) => void;
   readonly shown: (name: string, found: ModulesFound, view: ModulesViewState, redraw: ModuleRedraw) => void;
   /**
-   * Failed with the old graph kept: draws `view` again placed by `redraw`. The failed banner stays. The status line changes
-   * only when it shows Expand all's opening notice: the counts come back.
+   * Failed with the old graph kept: draws `view` again placed by `redraw`. The failed banner stays. The counts
+   * and the circular imports line are written again for `view` while they are on screen or Expand all's opening notice holds
+   * their place.
    */
   readonly drawAgain: (found: ModulesFound, view: ModulesViewState, redraw: ModuleRedraw) => void;
   /** A module draw has landed and is on screen; false before the first one lands and after the canvas is cleared. */
@@ -156,6 +158,8 @@ export type ModuleLayoutDeps = {
   readonly onFailure: (error: unknown) => void;
   /** The clock, in ms, of the clear-lines pass's time budget. */
   readonly now: () => number;
+  /** The same reader as the screen's, so one draw searches the payload at most once. */
+  readonly loopsOf: ModuleLoopsOf;
 };
 
 /** The module layout as the screen drives it (`GraphModuleLayout`). */
@@ -175,6 +179,8 @@ export type ModuleScreenDeps = {
   readonly onDrawn: (scene: ModuleScene) => void;
   /** Resolves once what the bar now reads has been painted. */
   readonly nextPaint: () => Promise<void>;
+  /** The same reader as the layout's, so one draw searches the payload at most once. */
+  readonly loopsOf: ModuleLoopsOf;
 };
 
 type ModuleRefresh = { readonly refresh: () => void };

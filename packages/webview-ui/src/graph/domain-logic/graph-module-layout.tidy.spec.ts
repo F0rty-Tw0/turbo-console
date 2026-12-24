@@ -18,6 +18,7 @@ import { MODULES_CROSSED_POSITIONS_STUB, MODULES_FOUND_STUB, MODULE_MEASURES_STU
 import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
+import { moduleLoopsOf } from '../utils/module-loops.util.ts';
 import { GraphModuleLayout } from './graph-module-layout.ts';
 
 const FRESH_WEB: ModulesViewState = freshModulesViewOf('web');
@@ -76,7 +77,16 @@ describe('FEATURE: GraphModuleLayout Tidy lines', () => {
   const layoutWith = (measures: ModuleMeasures): GraphModuleLayout => {
     const frames = { arm: vi.fn() };
     const { runner } = runs;
-    const deps: ModuleLayoutDeps = { view, runner, measures, frames, showGraph: vi.fn(), onFailure: vi.fn(), now: frozenNow };
+    const deps: ModuleLayoutDeps = {
+      view,
+      runner,
+      measures,
+      frames,
+      showGraph: vi.fn(),
+      onFailure: vi.fn(),
+      now: frozenNow,
+      loopsOf: moduleLoopsOf
+    };
 
     return new GraphModuleLayout(deps);
   };

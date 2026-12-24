@@ -12,6 +12,7 @@ import { ALL_SHOWN_STUB } from '../test/stubs/module-scene.stub.ts';
 import { settled } from '../test/utils/graph-package-side.spec.util.ts';
 import { modulesFoundOf } from '../test/utils/modules-found.spec.util.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
+import { moduleLoopsOf } from '../utils/module-loops.util.ts';
 import { moduleScreenOf } from './graph-module-screen.ts';
 
 /** The circular line as the page shows it: its text, whether it is hidden and whether its colour key is drawn. */
@@ -66,7 +67,7 @@ describe('FEATURE: the circular imports line of the modules bar', () => {
     };
     const nextPaint = async (): Promise<void> => new Promise(holdFrame);
 
-    screen = moduleScreenOf({ page, layout, showGraph: vi.fn(), onDrawn: vi.fn(), nextPaint });
+    screen = moduleScreenOf({ page, layout, showGraph: vi.fn(), onDrawn: vi.fn(), nextPaint, loopsOf: moduleLoopsOf });
     screen.enter();
   });
 
