@@ -24,6 +24,7 @@ const COLORS: ThemeColors = {
   edge: '#888',
   selected: '#f00',
   highlighted: '#0f0',
+  circular: '#fc0',
   frame: '#444',
   cached: '#a0f',
   runs: CANVAS_RUN_COLORS,
