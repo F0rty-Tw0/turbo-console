@@ -13,13 +13,15 @@ export type PickItem = {
 /**
  * Editor effects of the pickers. `ensureLoaded` settles when a root has its first answer; `rootOf` is the path of the
  * workspace folder that holds `file` (the editor's case rules apply), `null` when none does; `pick` resolves with the item
- * chosen, or `undefined` when the pick is closed; `info` shows a message; `run` is the run flow of a request;
- * `scriptsShown` reads the scripts toggle, which decides whether scripts are offered.
+ * chosen, or `undefined` when the pick is closed; `pickPackage` is the same pick, but typing also matches the folder path
+ * in the description; `info` shows a message; `run` is the run flow of a request; `scriptsShown` reads the scripts toggle,
+ * which decides whether scripts are offered.
  */
 export type PickerPorts = {
   readonly ensureLoaded: (root: string) => Promise<void>;
   readonly rootOf: (file: string) => string | null;
   readonly pick: (items: PickItem[], placeholder: string) => Promise<PickItem | undefined>;
+  readonly pickPackage: (items: PickItem[], placeholder: string) => Promise<PickItem | undefined>;
   readonly info: (text: string) => void;
   readonly run: (request: RunRequest) => Promise<void>;
   readonly scriptsShown: () => boolean;

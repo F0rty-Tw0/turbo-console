@@ -12,7 +12,7 @@ This build is published as `turbo-console-dev.turbo-console`. A later Marketplac
 - Run Task Without Cache: run one task with turbo's cache skipped.
 - Run Without Turbo: run a task's `package.json` script through your package manager in a terminal, so you can type into it.
 - Run with Options…: pick the options for one run from a checklist, such as without cache, only this task, keep going after a failure, a concurrency and extra arguments.
-- Run Task… and Run Turbo Task…: pick a task and a package from the Command Palette, or use the play button on an open `package.json` to run one of its package's tasks.
+- Run Task… and Run Turbo Task…: pick a task and a package (by name or folder path) from the Command Palette, or use the play button on an open `package.json` to run one of its package's tasks.
 - Common Commands view: Run Task in All Packages, Run Affected and Refresh.
 - Package Details page: open a package to see its Turbo tasks and Scripts as cards, with cache status and run state.
 - Package Graph and Task Graph: browse the package and task dependency graphs, grouped in folders. Task cards show run state and a live clock while a task runs.

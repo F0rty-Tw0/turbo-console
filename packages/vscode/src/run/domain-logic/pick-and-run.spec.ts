@@ -121,7 +121,7 @@ describe('FEATURE: palette run picker', () => {
       const script: TaskNode = { ...TASK_NODE_STUB, isTurboTask: false };
 
       fakes.pick.mockImplementationOnce(async (items) => Promise.resolve(items[0]));
-      fakes.pick.mockImplementationOnce(async (items) => {
+      fakes.pickPackage.mockImplementationOnce(async (items) => {
         roots.apply('/one', loadedWith([{ ...PACKAGE_NODE_STUB, tasks: [script] }]));
 
         return Promise.resolve(items[0]);
@@ -136,6 +136,7 @@ describe('FEATURE: palette run picker', () => {
       await pickAndRun(roots, fakes.ports);
 
       expect(fakes.pick).toHaveBeenCalledOnce();
+      expect(fakes.pickPackage).not.toHaveBeenCalled();
       expect(fakes.run).not.toHaveBeenCalled();
     });
 
@@ -157,12 +158,13 @@ describe('FEATURE: palette run picker', () => {
       await pickAndRun(roots, fakes.ports);
 
       expect(fakes.pick).toHaveBeenCalledOnce();
+      expect(fakes.pickPackage).not.toHaveBeenCalled();
       expect(fakes.run).not.toHaveBeenCalled();
     });
 
     it('WHEN the root reloads without the task during the package pick THEN nothing runs', async () => {
       fakes.pick.mockImplementationOnce(async (items) => Promise.resolve(items[0]));
-      fakes.pick.mockImplementationOnce(async (items) => {
+      fakes.pickPackage.mockImplementationOnce(async (items) => {
         roots.apply('/one', loadedWith([]));
 
         return Promise.resolve(items[0]);
@@ -183,7 +185,7 @@ describe('FEATURE: palette run picker', () => {
 
       await pickAndRun(roots, fakes.ports);
 
-      expect(fakes.pick.mock.calls[1]?.[0].map((item) => item.value)).toStrictEqual(['z']);
+      expect(fakes.pickPackage.mock.calls[0]?.[0].map((item) => item.value)).toStrictEqual(['z']);
       expect(fakes.run).toHaveBeenCalledExactlyOnceWith(requestOf('/two', 'z', TASK_NODE_STUB));
     });
   });

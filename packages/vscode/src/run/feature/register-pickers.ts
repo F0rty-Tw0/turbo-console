@@ -9,6 +9,9 @@ import { pickForFileAndRun } from '../domain-logic/pick-for-file.ts';
 const quickPick = async (items: PickItem[], placeHolder: string): Promise<PickItem | undefined> =>
   vscode.window.showQuickPick(items, { placeHolder });
 
+const pickPackage = async (items: PickItem[], placeHolder: string): Promise<PickItem | undefined> =>
+  vscode.window.showQuickPick(items, { matchOnDescription: true, placeHolder });
+
 const fileOf = (uri: vscode.Uri | undefined): string | null => {
   if (uri?.scheme !== 'file') return null;
 
@@ -47,6 +50,7 @@ export const registerPickers = (
       await roots.get(root)?.coordinator.ensureLoaded();
     },
     pick: quickPick,
+    pickPackage,
     info: (text) => {
       void vscode.window.showInformationMessage(text);
     },

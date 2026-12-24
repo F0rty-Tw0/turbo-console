@@ -67,7 +67,7 @@ export const pickAndRun = async (roots: Roots, ports: PickerPorts): Promise<void
 
   if (packages.length === 0) return;
 
-  const pkg = await ports.pick(packages, PACKAGE_PLACEHOLDER);
+  const pkg = await ports.pickPackage(packages, PACKAGE_PLACEHOLDER);
 
   if (pkg === undefined) return;
 
