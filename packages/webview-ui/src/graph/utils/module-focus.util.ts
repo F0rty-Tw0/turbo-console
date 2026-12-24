@@ -25,7 +25,7 @@ const nodeOf = (found: ModulesFound, target: string): number | null => {
 };
 
 /** The link's import count with the kinds `shown` leaves out read as 0. */
-const shownCountOf = (link: ModuleLink, shown: ModulesShown): number => {
+export const shownCountOf = (link: ModuleLink, shown: ModulesShown): number => {
   const [, , statics, types, lazies] = link;
   const shownTypes = shown.types ? types : 0;
   const shownLazies = shown.lazies ? lazies : 0;
