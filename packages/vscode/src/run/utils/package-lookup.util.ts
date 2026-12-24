@@ -2,7 +2,8 @@ import type { PackageNode, WorkspaceModel } from '@turbo-console/core';
 
 const MANIFEST = 'package.json';
 
-const posixOf = (path: string): string => path.replaceAll('\\', '/');
+/** `path` with forward slashes. */
+export const posixOf = (path: string): string => path.replaceAll('\\', '/');
 
 /**
  * `file` without its leading `root` and the separator after it, as `file` spells it. The editor has already shown that
