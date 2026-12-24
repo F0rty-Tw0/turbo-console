@@ -81,9 +81,12 @@ test.describe('FEATURE: circular imports in the package modules view', () => {
         await graphModulesCircular.expectLinksIn(WARNING, []);
       });
 
-      await test.step('WHEN Type-only imports is checked again and a is selected', async (): Promise<void> => {
-        await graphModules.setShown(TYPES_LABEL, true);
-        await graphModulesCircular.expectCircularText(ONE_LOOP_TEXT);
+      await test.step('WHEN Type-only imports is checked again', async (): Promise<void> => graphModules.setShown(TYPES_LABEL, true));
+
+      await test.step('THEN the bar counts the loop again', async (): Promise<void> =>
+        graphModulesCircular.expectCircularText(ONE_LOOP_TEXT));
+
+      await test.step('WHEN a is selected', async (): Promise<void> => {
         await graphCanvas.tapNode(A);
         await graphModules.expectState(A, 'selected');
       });
