@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 
 import type { PackageRow, PickItem } from '../common/picker.type.ts';
-import { packageRows } from '../utils/package-path.util.ts';
+import { isFoundAsShown, packageRows } from '../utils/package-path.util.ts';
 
 /**
  * A quick pick of packages that typing filters by name or by folder path, however the path is spelled. The editor's filter
@@ -12,11 +12,13 @@ export const pickPackage = async (items: PickItem[], placeholder: string): Promi
   const answer = new Promise<PickItem | undefined>((resolve) => {
     const pick = vscode.window.createQuickPick<PackageRow>();
     let hasMarks = false;
+    let text = '';
 
     const update = (typed: string): void => {
       const rows = packageRows(items, typed);
       const hadMarks = hasMarks;
 
+      text = typed;
       hasMarks = rows.some((row) => row.alwaysShow);
 
       // New rows reset the highlighted one, so plain typing keeps the rows it has.
@@ -27,6 +29,11 @@ export const pickPackage = async (items: PickItem[], placeholder: string): Promi
       const [accepted] = pick.selectedItems;
 
       if (accepted === undefined) return;
+
+      const isAsShown = isFoundAsShown(accepted, text);
+
+      // The editor lists a marked row until the new rows reach it, so Enter right after an edit can accept one the text no longer finds.
+      if (!isAsShown && !accepted.alwaysShow) return;
 
       resolve(accepted);
       pick.hide();
