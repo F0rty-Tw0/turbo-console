@@ -8,6 +8,11 @@ export type ModulesBarElements = {
   readonly refresh: HTMLButtonElement;
   /** The counts line; its `title` attribute holds the external, assets and self counts. */
   readonly status: HTMLElement;
+  /**
+   * How many circular imports the shown kinds of import make; hidden while the counts line shows no counts and for a package
+   * with no files. The class `has-circular` draws the colour key before it.
+   */
+  readonly circular: HTMLElement;
   /** The partial, failed or empty scan's text with Retry; hidden when there is none. */
   readonly banner: HTMLElement;
   readonly bannerText: HTMLElement;

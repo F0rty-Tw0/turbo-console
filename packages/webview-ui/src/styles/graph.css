@@ -288,9 +288,21 @@ p {
 }
 
 .modules-bar-status,
+.modules-bar-circular,
 .modules-bar-slow {
   margin: 0;
   color: var(--vscode-descriptionForeground);
+}
+
+/* The key to the marks on the graph, as modules mode has no legend. */
+.modules-bar-circular.has-circular::before {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  margin-inline-end: var(--space-2);
+  vertical-align: middle;
+  content: '';
+  background: var(--vscode-editorWarning-foreground);
 }
 
 .modules-bar-banner,
