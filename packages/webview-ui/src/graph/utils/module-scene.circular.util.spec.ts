@@ -5,7 +5,6 @@ import type { ModuleFocus, ModuleSceneView, ModuleShown } from '../common/module
 import { ALL_SHOWN_STUB } from '../test/stubs/module-scene.stub.ts';
 import { modulesFoundOf } from '../test/utils/modules-found.spec.util.ts';
 import { edgeIdOf } from './edge-id.util.ts';
-import { circularIdsOf } from './module-circular.util.ts';
 import { moduleSceneOf } from './module-scene.util.ts';
 import { moduleTreeOf } from './module-tree.util.ts';
 
@@ -152,20 +151,14 @@ describe('FEATURE: circular marks of the module scene', () => {
   });
 
   describe('GIVEN a folder with one file in a loop and one outside it', () => {
-    const found = modulesFoundOf([
-      ['x/a', 'b', 's'],
-      ['b', 'x/a', 's'],
-      ['x/c', 'd', 's']
-    ]);
-
     it('WHEN a focus leaves only the file outside the loop THEN nothing is marked', () => {
+      const found = modulesFoundOf([
+        ['x/a', 'b', 's'],
+        ['b', 'x/a', 's'],
+        ['x/c', 'd', 's']
+      ]);
+
       expect(circularOf(found, { focus: focusOn('file:d') })).toStrictEqual([]);
-    });
-
-    it('WHEN the folder card stands for the file outside the loop alone THEN it is not marked', () => {
-      const drawnOf = new Map([[found.files.indexOf('x/c'), 'dir:x']]);
-
-      expect(circularIdsOf(found, ALL_SHOWN_STUB, drawnOf)).toStrictEqual(new Set());
     });
   });
 

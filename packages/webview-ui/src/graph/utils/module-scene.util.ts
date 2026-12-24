@@ -1,6 +1,7 @@
 import type { ModuleLink, ModulesFound } from '../../bridge/common/graph-modules.type.ts';
 import { FILE_PREFIX, STUB_PREFIX } from '../common/graph-module.const.ts';
 import type { DrawnEnds, MergedLink } from '../common/merged-links.type.ts';
+import type { ModuleLoops } from '../common/module-loops.type.ts';
 import type {
   ModuleFocusSet,
   ModuleScene,
@@ -14,6 +15,7 @@ import { mergedLinksOf } from './merged-links.util.ts';
 import { circularIdsOf } from './module-circular.util.ts';
 import { moduleDrawnOf } from './module-drawn.util.ts';
 import { focusSetOf } from './module-focus.util.ts';
+import { moduleLoopsOf } from './module-loops.util.ts';
 
 type ModuleLinkCounts = {
   readonly statics: number;
@@ -153,9 +155,15 @@ const drawRulesOf = (tree: ModuleTree, data: ModulesFound, view: ModuleSceneView
  * `data.stubs` order. Links merge per drawn pair (self-pairs dropped), and a link left with no import shown is dropped.
  * `fileIds` lists every file the walk drew, as its own card or under a folder card, in `tree.files` order. With a focus,
  * only its files and stubs are drawn, and a target stub is drawn even when no drawn link targets it (C11). A focus does not
- * change what is circular: a file whose loop partner it hides keeps its mark.
+ * change what is circular: a file whose loop partner it hides keeps its mark. `loops` are the loops of the kinds shown,
+ * searched here unless the caller has them.
  */
-export const moduleSceneOf = (tree: ModuleTree, data: ModulesFound, view: ModuleSceneView): ModuleScene => {
+export const moduleSceneOf = (
+  tree: ModuleTree,
+  data: ModulesFound,
+  view: ModuleSceneView,
+  loops: ModuleLoops = moduleLoopsOf(data, view.shown)
+): ModuleScene => {
   const rules = drawRulesOf(tree, data, view);
   const drawn = moduleDrawnOf(tree, rules.expanded, rules.hidden);
   const items = linkItemsOf(data, drawn.drawnOf, view, rules);
@@ -174,7 +182,7 @@ export const moduleSceneOf = (tree: ModuleTree, data: ModulesFound, view: Module
   const isIncludedAt = (_: string, index: number): boolean => drawn.drawnOf.has(index);
   const paths = tree.files.filter(isIncludedAt);
   const fileIds = paths.map((path) => `${FILE_PREFIX}${path}`);
-  const circular = circularIdsOf(data, view.shown, drawn.drawnOf);
+  const circular = circularIdsOf(data, view.shown, drawn.drawnOf, loops);
   const scene: ModuleScene = { boxes: drawn.boxes, leaves, links, leafCount: leaves.length, fileIds, circular };
 
   return scene;
