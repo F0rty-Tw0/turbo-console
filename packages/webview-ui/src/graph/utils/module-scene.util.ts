@@ -11,6 +11,7 @@ import type {
 } from '../common/module-scene.type.ts';
 import type { ModuleTree } from '../common/module-tree.type.ts';
 import { mergedLinksOf } from './merged-links.util.ts';
+import { circularIdsOf } from './module-circular.util.ts';
 import { moduleDrawnOf } from './module-drawn.util.ts';
 import { focusSetOf } from './module-focus.util.ts';
 
@@ -151,7 +152,8 @@ const drawRulesOf = (tree: ModuleTree, data: ModulesFound, view: ModuleSceneView
  * What the module view draws for `view`: the walked tree's boxes and leaves, then the stubs a drawn link targets, in
  * `data.stubs` order. Links merge per drawn pair (self-pairs dropped), and a link left with no import shown is dropped.
  * `fileIds` lists every file the walk drew, as its own card or under a folder card, in `tree.files` order. With a focus,
- * only its files and stubs are drawn, and a target stub is drawn even when no drawn link targets it (C11).
+ * only its files and stubs are drawn, and a target stub is drawn even when no drawn link targets it (C11). A focus does not
+ * change what is circular: a file whose loop partner it hides keeps its mark.
  */
 export const moduleSceneOf = (tree: ModuleTree, data: ModulesFound, view: ModuleSceneView): ModuleScene => {
   const rules = drawRulesOf(tree, data, view);
@@ -172,7 +174,8 @@ export const moduleSceneOf = (tree: ModuleTree, data: ModulesFound, view: Module
   const isIncludedAt = (_: string, index: number): boolean => drawn.drawnOf.has(index);
   const paths = tree.files.filter(isIncludedAt);
   const fileIds = paths.map((path) => `${FILE_PREFIX}${path}`);
-  const scene: ModuleScene = { boxes: drawn.boxes, leaves, links, leafCount: leaves.length, fileIds };
+  const circular = circularIdsOf(data, view.shown, drawn.drawnOf);
+  const scene: ModuleScene = { boxes: drawn.boxes, leaves, links, leafCount: leaves.length, fileIds, circular };
 
   return scene;
 };

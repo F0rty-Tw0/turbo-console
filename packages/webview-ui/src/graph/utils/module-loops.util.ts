@@ -15,7 +15,7 @@ type SearchStep = {
 const NO_FILES: number[] = [];
 
 /** The file links that count towards a loop: an import of a shown kind, and no test file at either end unless tests are shown. */
-const countedLinksOf = (found: ModulesFound, shown: ModuleShown): ModuleLink[] => {
+export const countedLinksOf = (found: ModulesFound, shown: ModuleShown): ModuleLink[] => {
   const hiddenTests = shown.tests ? NO_FILES : found.tests;
   const hidden = new Set(hiddenTests);
   const isCounted = (link: ModuleLink): boolean => {

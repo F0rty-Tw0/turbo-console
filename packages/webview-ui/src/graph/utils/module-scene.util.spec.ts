@@ -173,7 +173,14 @@ describe('FEATURE: module scene', () => {
     it('WHEN tests are hidden THEN the scene is empty, root box included', () => {
       const data: ModulesFound = { ...MODULES_FOUND_STUB, files: ['a.spec.ts'], tests: [0], stubs: [], fileLinks: [], stubLinks: [] };
 
-      expect(sceneOf(data, [], NO_TESTS)).toStrictEqual({ boxes: [], leaves: [], links: [], leafCount: 0, fileIds: [] });
+      expect(sceneOf(data, [], NO_TESTS)).toStrictEqual({
+        boxes: [],
+        leaves: [],
+        links: [],
+        leafCount: 0,
+        fileIds: [],
+        circular: new Set()
+      });
     });
   });
 });

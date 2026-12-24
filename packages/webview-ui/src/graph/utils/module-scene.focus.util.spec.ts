@@ -80,7 +80,7 @@ describe('FEATURE: module scene with a focus', () => {
 
   describe('GIVEN the stub @s/y focused at depth 1 with type-only imports hidden', () => {
     it('WHEN the scene is built THEN the target stub is drawn alone with no shown link', () => {
-      const expected: ModuleScene = { boxes: [], leaves: [Y_LEAF], links: [], leafCount: 1, fileIds: [] };
+      const expected: ModuleScene = { boxes: [], leaves: [Y_LEAF], links: [], leafCount: 1, fileIds: [], circular: new Set() };
 
       expect(sceneOf(Y_FOCUS, NO_TYPES)).toStrictEqual(expected);
     });

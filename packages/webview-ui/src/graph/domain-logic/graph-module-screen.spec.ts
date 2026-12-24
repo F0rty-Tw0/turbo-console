@@ -53,7 +53,14 @@ const LEAVES_301: ModuleLeaf[] = Array.from({ length: 301 }, fileLeafOf);
 
 const FILE_IDS_301 = LEAVES_301.map((leaf) => leaf.id);
 
-const SCENE_OF_301: ModuleScene = { boxes: [], leaves: LEAVES_301, links: [], leafCount: 301, fileIds: FILE_IDS_301 };
+const SCENE_OF_301: ModuleScene = {
+  boxes: [],
+  leaves: LEAVES_301,
+  links: [],
+  leafCount: 301,
+  fileIds: FILE_IDS_301,
+  circular: new Set()
+};
 
 describe('FEATURE: moduleScreenOf', () => {
   let page: PageElements;
