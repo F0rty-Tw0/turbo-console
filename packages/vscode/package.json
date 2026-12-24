@@ -439,11 +439,11 @@
         },
         {
           "command": "turboConsole.showFolders",
-          "when": "turboConsole.active"
+          "when": "turboConsole.active && config.turboConsole.treeMode == list"
         },
         {
           "command": "turboConsole.showList",
-          "when": "turboConsole.active"
+          "when": "turboConsole.active && config.turboConsole.treeMode != list"
         },
         {
           "command": "turboConsole.showScope",
