@@ -6,6 +6,7 @@ import { MODULE_BOX_CLASS, MODULE_DIR_CLASS, MODULE_FILE_CLASS, MODULE_STUB_CLAS
 import { TASK_FOLDER_CLASS } from '../common/graph-task.const.ts';
 import type { ModuleCanvas, ModuleDrawing, ModuleElementKind } from '../common/module-canvas.type.ts';
 import type { ModuleBox, ModuleLeaf, ModuleScene } from '../common/module-scene.type.ts';
+import { markedClassesOf } from '../utils/module-circular.util.ts';
 import { keepsSelection, paintTargetOf } from '../utils/module-painted.util.ts';
 import { moduleLeafLabelOf } from '../utils/module-text.util.ts';
 import { moduleLinkDefinitionOf } from './graph-module-links.ts';
@@ -43,17 +44,19 @@ const leafDefinitionOf = (leaf: ModuleLeaf, drawing: ModuleDrawing): ElementDefi
   const nested = { ...own, parent: leaf.parent };
   const data = leaf.parent === null ? own : nested;
   const position = positionOf(drawing.positions, leaf.id);
-  const definition: ElementDefinition = { data, position, classes: LEAF_CLASSES[leaf.kind] };
+  const isCircular = drawing.scene.circular.has(leaf.id);
+  const classes = markedClassesOf(LEAF_CLASSES[leaf.kind], isCircular);
+  const definition: ElementDefinition = { data, position, classes };
 
   return definition;
 };
 
 /** Boxes first in pre-order, so each child's parent exists as it is added, then the leaves, then the links. */
 const elementsOf = (drawing: ModuleDrawing): ElementDefinition[] => {
-  const { boxes, leaves, links } = drawing.scene;
+  const { boxes, leaves, links, circular } = drawing.scene;
   const boxNodes = boxes.map((box) => boxDefinitionOf(box, drawing));
   const leafNodes = leaves.map((leaf) => leafDefinitionOf(leaf, drawing));
-  const edges = links.map(moduleLinkDefinitionOf);
+  const edges = links.map((link) => moduleLinkDefinitionOf(link, circular));
 
   return [...boxNodes, ...leafNodes, ...edges];
 };

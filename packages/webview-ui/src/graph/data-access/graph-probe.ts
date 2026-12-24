@@ -46,6 +46,7 @@ const probeEdgeOf = (edge: EdgeSingular): ProbeEdge => {
     isGhost: edge.hasClass(GHOST_CLASS),
     isDrawn: edge.visible(),
     lineStyle: styleText(edge, 'line-style'),
+    lineColor: styleText(edge, 'line-color'),
     curveStyle: styleText(edge, 'curve-style'),
     zCompoundDepth: styleText(edge, 'z-compound-depth')
   };

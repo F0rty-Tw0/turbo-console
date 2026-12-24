@@ -99,7 +99,7 @@ const FALLBACK_RUN_COLORS: ThemeColors['runs'] = {
 
 /**
  * Light Modern values (`--vscode-charts-purple` for `cached`, `--vscode-gitDecoration-modifiedResourceForeground` for
- * `affected`), for a page with no `--vscode-*` variables (a plain browser).
+ * `affected`, `--vscode-editorWarning-foreground` for `circular`), for a page with no `--vscode-*` variables (a plain browser).
  */
 export const FALLBACK_COLORS: ThemeColors = {
   background: '#ffffff',
@@ -107,6 +107,7 @@ export const FALLBACK_COLORS: ThemeColors = {
   edge: FALLBACK_DESCRIPTION,
   selected: '#005fb8',
   highlighted: '#1a85ff',
+  circular: '#bf8803',
   frame: '#e5e5e5',
   cached: '#652d90',
   runs: FALLBACK_RUN_COLORS,

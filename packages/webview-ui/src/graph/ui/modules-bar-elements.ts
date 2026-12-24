@@ -22,7 +22,7 @@ const bannerBlock = (bannerText: HTMLElement, retry: HTMLButtonElement): HTMLEle
 };
 
 /**
- * The modules bar: Back, the title, Refresh and the counts line, then the banner and the slow notice; the View boxes
+ * The modules bar: Back, the title, Refresh, the counts line and the circular imports line, then the banner and the slow notice; the View boxes
  * sit in the module Controls panel. The texts are empty until the screen writes them; DOM order is the Tab order.
  */
 export const buildModulesBar = (): ModulesBarElements => {
@@ -31,16 +31,18 @@ export const buildModulesBar = (): ModulesBarElements => {
   const title = textElement('h2', 'modules-bar-title', '');
   const refresh = textButton(MODULES_REFRESH_LABEL);
   const status = textElement('p', 'modules-bar-status', '');
+  const circular = textElement('p', 'modules-bar-circular', '');
   const bannerText = textElement('p', 'modules-bar-banner-text', '');
   const retry = textButton(MODULES_RETRY_LABEL);
   const banner = bannerBlock(bannerText, retry);
   const slow = textElement('p', 'modules-bar-slow', MODULE_SLOW_TEXT);
 
   bar.id = MODULES_BAR_ID;
+  circular.hidden = true;
   slow.hidden = true;
-  bar.append(back, title, refresh, status, banner, slow);
+  bar.append(back, title, refresh, status, circular, banner, slow);
 
-  const elements: ModulesBarElements = { bar, back, title, refresh, status, banner, bannerText, retry, slow };
+  const elements: ModulesBarElements = { bar, back, title, refresh, status, circular, banner, bannerText, retry, slow };
 
   return elements;
 };

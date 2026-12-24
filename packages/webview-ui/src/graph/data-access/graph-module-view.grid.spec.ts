@@ -43,7 +43,14 @@ const fileIn = (top: string): ModuleLeaf => {
 const chainsSceneOf = (tops: string[]): ModuleScene => {
   const chains = tops.flatMap(chainOf);
   const leaves = tops.map(fileIn);
-  const scene: ModuleScene = { boxes: [ROOT, ...chains], leaves, links: [], leafCount: leaves.length, fileIds: [] };
+  const scene: ModuleScene = {
+    boxes: [ROOT, ...chains],
+    leaves,
+    links: [],
+    leafCount: leaves.length,
+    fileIds: [],
+    circular: new Set()
+  };
 
   return scene;
 };

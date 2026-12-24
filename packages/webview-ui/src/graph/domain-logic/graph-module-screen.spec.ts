@@ -13,6 +13,7 @@ import { MODULES_FOUND_STUB } from '../test/stubs/module-scene.stub.ts';
 import { settled } from '../test/utils/graph-package-side.spec.util.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
 import { moduleStatusOf, moduleTooltipOf } from '../utils/module-banner.util.ts';
+import { moduleLoopsOf } from '../utils/module-loops.util.ts';
 import { moduleScreenOf } from './graph-module-screen.ts';
 
 /** Ends a frame wait or a draw the test holds back. */
@@ -53,7 +54,14 @@ const LEAVES_301: ModuleLeaf[] = Array.from({ length: 301 }, fileLeafOf);
 
 const FILE_IDS_301 = LEAVES_301.map((leaf) => leaf.id);
 
-const SCENE_OF_301: ModuleScene = { boxes: [], leaves: LEAVES_301, links: [], leafCount: 301, fileIds: FILE_IDS_301 };
+const SCENE_OF_301: ModuleScene = {
+  boxes: [],
+  leaves: LEAVES_301,
+  links: [],
+  leafCount: 301,
+  fileIds: FILE_IDS_301,
+  circular: new Set()
+};
 
 describe('FEATURE: moduleScreenOf', () => {
   let page: PageElements;
@@ -68,7 +76,7 @@ describe('FEATURE: moduleScreenOf', () => {
     layout = { draw: vi.fn(async (): Promise<void> => Promise.resolve()), scene: vi.fn(() => SCENE_OF_301), clear: vi.fn() };
     onDrawn = vi.fn<(scene: ModuleScene) => void>();
     nextPaint = vi.fn(async (): Promise<void> => Promise.resolve());
-    screen = moduleScreenOf({ page, layout, showGraph: vi.fn(), onDrawn, nextPaint });
+    screen = moduleScreenOf({ page, layout, showGraph: vi.fn(), onDrawn, nextPaint, loopsOf: moduleLoopsOf });
     screen.enter();
   });
 
