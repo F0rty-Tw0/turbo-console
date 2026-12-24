@@ -1,6 +1,6 @@
 import type { ElementDefinition } from 'cytoscape';
 
-import { MODULE_LAZY_CLASS, MODULE_LINK_CLASS, MODULE_TYPE_CLASS } from '../common/graph-module.const.ts';
+import { MODULE_CIRCULAR_CLASS, MODULE_LAZY_CLASS, MODULE_LINK_CLASS, MODULE_TYPE_CLASS } from '../common/graph-module.const.ts';
 import type { ModuleSceneLink } from '../common/module-scene.type.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
 
@@ -28,10 +28,15 @@ const countOf = (link: ModuleSceneLink): string => {
   return '';
 };
 
-/** A module link, drawn as the plain bezier a package edge draws; its count label sits on the line's midpoint. */
-export const moduleLinkDefinitionOf = (link: ModuleSceneLink): ElementDefinition => {
+/**
+ * A module link, drawn as the plain bezier a package edge draws; its count label sits on the line's midpoint. `isCircular`
+ * marks it as part of a circular import.
+ */
+export const moduleLinkDefinitionOf = (link: ModuleSceneLink, isCircular: boolean): ElementDefinition => {
   const data = { id: edgeIdOf(link), source: link.source, target: link.target, count: countOf(link) };
-  const definition: ElementDefinition = { data, classes: linkClassesOf(link) };
+  const kindClasses = linkClassesOf(link);
+  const classes = isCircular ? `${kindClasses} ${MODULE_CIRCULAR_CLASS}` : kindClasses;
+  const definition: ElementDefinition = { data, classes };
 
   return definition;
 };

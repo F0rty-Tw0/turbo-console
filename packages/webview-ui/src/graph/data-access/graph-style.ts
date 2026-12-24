@@ -153,7 +153,7 @@ const nodeStyleOf = (colors: ThemeColors, fontFamily: string): Css.Node => {
  * background; `taskRulesOf` adds the task mode rules and `selectionRulesOf` the selected border and fill and the bold focus target.
  * The folder pass draws `folder-node` (a collapsed folder, its label wrapped only while exporting or `row-less`) and
  * `folder-link`, fades a box with `dimmed-box`; `moduleRulesOf` adds the modules mode stub and link rules (count label,
- * dotted lazy, dashed type-only); `folder-hidden` hides, last so nothing shows it. Every colour
+ * dotted lazy, dashed type-only) and the circular import marks; `folder-hidden` hides, last so nothing shows it. Every colour
  * comes from `colors`. With `glyphs` the task and file nodes draw a state glyph from the codicon font before their name, and a package
  * task box draws the package glyph before its title; the base node rule keeps `fontFamily`. A plain task's `task-card`
  * label (`cardRulesOf`, after the task rules) draws two rows and takes its margin from `measures`; umbrellas keep the
