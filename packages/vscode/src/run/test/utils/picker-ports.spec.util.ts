@@ -9,12 +9,14 @@ import type { PickerFakes } from '../common/picker-fakes.type.ts';
 export const pickerFakes = (folders: RootFolder[]): PickerFakes => {
   const chosen: string[] = [];
   const ensureLoaded = vi.fn<(root: string) => Promise<void>>().mockResolvedValue(undefined);
-  const pick = vi.fn<(items: PickItem[], placeholder: string) => Promise<PickItem | undefined>>(async (items) => {
+  const answer = async (items: PickItem[]): Promise<PickItem | undefined> => {
     const value = chosen.shift();
     const found = items.find((item) => item.value === value);
 
     return Promise.resolve(found);
-  });
+  };
+  const pick = vi.fn<(items: PickItem[], placeholder: string) => Promise<PickItem | undefined>>(answer);
+  const pickPackage = vi.fn<(items: PickItem[], placeholder: string) => Promise<PickItem | undefined>>(answer);
   const info = vi.fn<(text: string) => void>();
   const run = vi.fn<(request: RunRequest) => Promise<void>>().mockResolvedValue(undefined);
   const scriptsShown = vi.fn<() => boolean>().mockReturnValue(false);
@@ -27,8 +29,8 @@ export const pickerFakes = (folders: RootFolder[]): PickerFakes => {
   const choose = (...values: string[]): void => {
     chosen.push(...values);
   };
-  const ports: PickerPorts = { ensureLoaded, rootOf, pick, info, run, scriptsShown };
-  const fakes: PickerFakes = { ports, ensureLoaded, pick, info, run, scriptsShown, choose };
+  const ports: PickerPorts = { ensureLoaded, rootOf, pick, pickPackage, info, run, scriptsShown };
+  const fakes: PickerFakes = { ports, ensureLoaded, pick, pickPackage, info, run, scriptsShown, choose };
 
   return fakes;
 };

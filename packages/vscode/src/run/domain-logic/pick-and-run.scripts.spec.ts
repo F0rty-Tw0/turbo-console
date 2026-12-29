@@ -42,8 +42,7 @@ const requestOf = (pkg: PackageNode, task: TaskNode): RunRequest => {
   return request;
 };
 
-const valuesOfPick = (fakes: PickerFakes, call: number): string[] | undefined =>
-  fakes.pick.mock.calls[call]?.[0].map((item) => item.value);
+const valuesOfPick = (pick: PickerFakes['pick']): string[] | undefined => pick.mock.calls[0]?.[0].map((item) => item.value);
 
 describe('FEATURE: palette run picker and scripts', () => {
   let roots: RootStore;
@@ -63,8 +62,8 @@ describe('FEATURE: palette run picker and scripts', () => {
 
       await pickAndRun(roots, fakes.ports);
 
-      expect(valuesOfPick(fakes, 0)).toStrictEqual(['lint']);
-      expect(valuesOfPick(fakes, 1)).toStrictEqual(['a', 'b']);
+      expect(valuesOfPick(fakes.pick)).toStrictEqual(['lint']);
+      expect(valuesOfPick(fakes.pickPackage)).toStrictEqual(['a', 'b']);
     });
 
     it('WHEN scripts are shown and b is picked THEN the script of b runs, not turbo', async () => {
@@ -90,7 +89,7 @@ describe('FEATURE: palette run picker and scripts', () => {
 
       await pickAndRun(roots, fakes.ports);
 
-      expect(valuesOfPick(fakes, 1)).toStrictEqual(['a']);
+      expect(valuesOfPick(fakes.pickPackage)).toStrictEqual(['a']);
     });
   });
 
@@ -100,7 +99,7 @@ describe('FEATURE: palette run picker and scripts', () => {
 
       await pickAndRun(roots, fakes.ports);
 
-      expect(valuesOfPick(fakes, 0)).toStrictEqual(['lint']);
+      expect(valuesOfPick(fakes.pick)).toStrictEqual(['lint']);
     });
   });
 
@@ -118,7 +117,7 @@ describe('FEATURE: palette run picker and scripts', () => {
     it('WHEN scripts are hidden before the run THEN nothing runs', async () => {
       fakes.scriptsShown.mockReturnValue(true);
       fakes.pick.mockImplementationOnce(async (items) => Promise.resolve(items[0]));
-      fakes.pick.mockImplementationOnce(async (items) => {
+      fakes.pickPackage.mockImplementationOnce(async (items) => {
         fakes.scriptsShown.mockReturnValue(false);
 
         return Promise.resolve(items.find((item) => item.value === 'b'));
