@@ -81,14 +81,6 @@ const isMatch = (item: PickItem, query: PathQuery | null): boolean => {
   return path.includes(query.text);
 };
 
-/** Whether the editor's own filter lists `item` for `typed`: its name or its path as shown contains the text. */
-export const isFoundAsShown = (item: PickItem, typed: string): boolean => {
-  const text = typed.trim().toLowerCase();
-  const shown = [item.label, item.description];
-
-  return shown.some((part) => part.toLowerCase().includes(text));
-};
-
 /**
  * The package rows for the text typed so far. A row whose folder path the text spells in another form (Windows, `./`, a
  * separator at the end, a full path) is marked `alwaysShow`, since the editor's filter would drop it.

@@ -115,34 +115,25 @@ describe('FEATURE: package pick', () => {
       expect(pick.dispose).toHaveBeenCalledOnce();
     });
 
+    it.each([
+      ['initials', 'aw'],
+      ['joined parts of its path', 'packui'],
+      ['a wildcard after a path in another spelling', 'packages/*']
+    ])('WHEN a row the editor found by %s is accepted THEN it is the result', async (_form, typed) => {
+      pick.type('./packages/');
+      pick.type(typed);
+      pick.accept([{ ...UI, alwaysShow: false }]);
+
+      const result = await picked;
+
+      expect(result?.value).toBe('@acme/widgets');
+    });
+
     it('WHEN it is accepted with no row THEN it stays open', () => {
       pick.accept([]);
 
       expect(pick.isShown).toBe(true);
       expect(pick.dispose).not.toHaveBeenCalled();
-    });
-
-    it('WHEN a row is accepted that the new text no longer finds THEN it stays open', () => {
-      pick.type('./packages/ui');
-      pick.type('nothing');
-      pick.accept([{ ...UI, alwaysShow: false }]);
-
-      expect(pick.isShown).toBe(true);
-      expect(pick.dispose).not.toHaveBeenCalled();
-    });
-
-    it.each([
-      ['another spelling of its path', './packages/ui', true],
-      ['its name', ' Widgets ', false],
-      ['its path as shown', 'Packages/UI', false]
-    ])('WHEN a row is accepted by %s after a path in another spelling THEN it is the result', async (_form, typed, alwaysShow) => {
-      pick.type('./packages/');
-      pick.type(typed);
-      pick.accept([{ ...UI, alwaysShow }]);
-
-      const result = await picked;
-
-      expect(result?.value).toBe('@acme/widgets');
     });
 
     it('WHEN it is closed THEN the result is undefined and the pick is disposed', async () => {
