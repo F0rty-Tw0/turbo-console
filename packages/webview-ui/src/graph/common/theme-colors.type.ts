@@ -13,6 +13,8 @@ export type ThemeColors = {
   readonly edge: string;
   readonly selected: string;
   readonly highlighted: string;
+  /** A card or link of a circular import in the modules view: the editor's warning colour. */
+  readonly circular: string;
   readonly frame: string;
   /** The outline of an Atomizer file node whose test result came from the cache. */
   readonly cached: string;

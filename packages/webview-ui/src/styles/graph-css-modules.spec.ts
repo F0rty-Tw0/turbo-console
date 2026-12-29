@@ -17,6 +17,19 @@ describe('FEATURE: graph.css modules mode', () => {
     });
   });
 
+  describe('GIVEN the circular imports line of the modules bar', () => {
+    it('WHEN its rule is read THEN it has no margin and the counts line colour', () => {
+      const declarations = allDeclarationsOf(css, '.modules-bar-circular');
+
+      expect(declarations).toContain('margin: 0');
+      expect(declarations).toContain('color: var(--vscode-descriptionForeground)');
+    });
+
+    it('WHEN it counts a loop THEN a key in the warning colour stands before the text', () => {
+      expect(allDeclarationsOf(css, '.modules-bar-circular.has-circular::before')).toContain('var(--vscode-editorWarning-foreground)');
+    });
+  });
+
   describe('GIVEN the Panels group rule', () => {
     it('WHEN it is read THEN modules mode does not hide it', () => {
       expect(allDeclarationsOf(css, ".modules-mode .toolbar-group[aria-label='Panels']")).not.toContain('display: none');

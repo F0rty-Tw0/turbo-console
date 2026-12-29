@@ -3,11 +3,12 @@ import type { Core } from 'cytoscape';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import type { Position, Positions } from '../../bridge/common/graph-state.type.ts';
-import { MODULE_LAZY_CLASS, MODULE_TYPE_CLASS } from '../common/graph-module.const.ts';
+import { MODULE_CIRCULAR_CLASS, MODULE_LAZY_CLASS, MODULE_TYPE_CLASS } from '../common/graph-module.const.ts';
 import type { ModuleCanvas, ModuleDrawing } from '../common/module-canvas.type.ts';
 import type { ModuleScene, ModuleShown } from '../common/module-scene.type.ts';
 import { ALL_SHOWN_STUB, MODULES_FOUND_STUB, MODULE_MEASURES_STUB } from '../test/stubs/module-scene.stub.ts';
 import { link, node } from '../test/utils/module-selections.spec.util.ts';
+import { modulesFoundOf } from '../test/utils/modules-found.spec.util.ts';
 import { edgeIdOf } from '../utils/edge-id.util.ts';
 import { moduleSceneOf } from '../utils/module-scene.util.ts';
 import { moduleTreeOf } from '../utils/module-tree.util.ts';
@@ -51,6 +52,18 @@ const C_ID = 'file:src/lib/c.ts';
 const A_LIB_ID = edgeIdOf({ source: A_ID, target: LIB_ID });
 
 const INDEX_A_ID = edgeIdOf({ source: 'file:index.ts', target: A_ID });
+
+const LOOP_FOUND = modulesFoundOf([
+  ['src/a.ts', 'src/b.ts', 's'],
+  ['src/b.ts', 'src/a.ts', 's'],
+  ['src/a.ts', 'src/c.ts', 's']
+]);
+
+const LOOP_SCENE: ModuleScene = moduleSceneOf(moduleTreeOf(LOOP_FOUND.files), LOOP_FOUND, {
+  expanded: ['src'],
+  shown: ALL_SHOWN_STUB,
+  focus: null
+});
 
 const drawingOf = (scene: ModuleScene): ModuleDrawing => {
   const drawing: ModuleDrawing = { scene, positions: AT_ORIGIN, measures: MODULE_MEASURES_STUB };
@@ -318,6 +331,32 @@ describe('FEATURE: createModuleCanvas', () => {
       canvas.show(drawingOf(ROOT_ONLY));
 
       expect(cy.$('.selected')).toHaveLength(0);
+    });
+  });
+
+  describe('GIVEN a scene with a circular import between a.ts and b.ts', () => {
+    const markedIds = (): string[] => {
+      const marked = cy.$(`.${MODULE_CIRCULAR_CLASS}`).map((element) => element.id());
+
+      return marked.toSorted();
+    };
+
+    const expected = Array.from(LOOP_SCENE.circular).toSorted();
+
+    beforeEach(() => {
+      canvas.show(drawingOf(LOOP_SCENE));
+    });
+
+    it('WHEN it is drawn THEN the two cards and their two links alone are marked', () => {
+      expect(expected).toHaveLength(4);
+      expect(markedIds()).toStrictEqual(expected);
+    });
+
+    it('WHEN a card is selected and cleared again THEN the marks stay', () => {
+      canvas.paint(node(A_ID));
+      canvas.paint(null);
+
+      expect(markedIds()).toStrictEqual(expected);
     });
   });
 });

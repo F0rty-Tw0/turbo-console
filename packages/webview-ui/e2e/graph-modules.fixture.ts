@@ -3,6 +3,7 @@ import { test as base } from './graph-task.fixture.ts';
 import { GraphModuleDetailsPage } from './pages/graph-module-details.po.ts';
 import { GraphModulePanels } from './pages/graph-module-panels.po.ts';
 import { GraphModuleSitesHost } from './pages/graph-module-sites-host.po.ts';
+import { GraphModulesCircular } from './pages/graph-modules-circular.po.ts';
 import { GraphModulesHost } from './pages/graph-modules-host.po.ts';
 import { GraphModulesLinks } from './pages/graph-modules-links.po.ts';
 import { GraphModulesOpening } from './pages/graph-modules-opening.po.ts';
@@ -20,6 +21,7 @@ type GraphModulesFixtures = {
   readonly graphModulePanels: GraphModulePanels;
   readonly graphModuleSitesHost: GraphModuleSitesHost;
   readonly graphModules: GraphModulesPage;
+  readonly graphModulesCircular: GraphModulesCircular;
   readonly graphModulesHost: GraphModulesHost;
   readonly graphModulesLinks: GraphModulesLinks;
   readonly graphModulesOpening: GraphModulesOpening;
@@ -30,7 +32,8 @@ type GraphModulesFixtures = {
 
 /**
  * The task fixtures plus modules mode's page parts, its panels and Details views, its host side for modules and sites, its
- * drawn links, whether Expand all's opening notice was painted, what Tidy lines moves and the reply-to-frame timing.
+ * drawn links, its circular import marks, whether Expand all's opening notice was painted, what Tidy lines moves and the
+ * reply-to-frame timing.
  */
 export const test = base.extend<GraphModulesFixtures>({
   graphModuleDetails: async ({ page }, use): Promise<void> => {
@@ -44,6 +47,9 @@ export const test = base.extend<GraphModulesFixtures>({
   },
   graphModules: async ({ page }, use): Promise<void> => {
     await use(new GraphModulesPage(page));
+  },
+  graphModulesCircular: async ({ page }, use): Promise<void> => {
+    await use(new GraphModulesCircular(page));
   },
   graphModulesHost: async ({ page }, use): Promise<void> => {
     await use(new GraphModulesHost(page));

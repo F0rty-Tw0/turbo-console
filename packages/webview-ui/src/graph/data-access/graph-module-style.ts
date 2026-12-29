@@ -12,6 +12,7 @@ import {
 } from '../common/graph-module.const.ts';
 import { DASHED_BORDER_PX, DASHED_LINE_PX } from '../common/graph.const.ts';
 import type { ThemeColors } from '../common/theme-colors.type.ts';
+import { circularRulesOf } from './graph-module-circular-style.ts';
 
 const STUB_NODE = { 'border-style': 'dashed', 'border-dash-pattern': DASHED_BORDER_PX } as const;
 
@@ -26,7 +27,7 @@ const TYPE_LINK = { 'line-style': 'dashed', 'line-dash-pattern': DASHED_LINE_PX 
  * link's midpoint with no collision avoidance, so chips of links with close midpoints can still cover each other, and a
  * card drawn over a midpoint hides its chip. No rule sets a link's `curve-style` or `z-compound-depth`, so a module link
  * draws as the base edge rule's plain bezier at card depth, like a package edge. Boxes take the task folder box rule and
- * cards the base node rule.
+ * cards the base node rule. The marks of a circular import (`circularRulesOf`) go last, over every state rule.
  */
 export const moduleRulesOf = (colors: ThemeColors, fontFamily: string): StylesheetStyle[] => {
   const link = {
@@ -43,11 +44,13 @@ export const moduleRulesOf = (colors: ThemeColors, fontFamily: string): Styleshe
     'text-border-opacity': 1,
     'text-border-color': colors.edge
   } as const;
+  const circularRules = circularRulesOf(colors);
   const rules: StylesheetStyle[] = [
     { selector: `node.${MODULE_STUB_CLASS}`, style: STUB_NODE },
     { selector: `edge.${MODULE_LINK_CLASS}`, style: link },
     { selector: `edge.${MODULE_LAZY_CLASS}`, style: LAZY_LINK },
-    { selector: `edge.${MODULE_TYPE_CLASS}`, style: TYPE_LINK }
+    { selector: `edge.${MODULE_TYPE_CLASS}`, style: TYPE_LINK },
+    ...circularRules
   ];
 
   return rules;

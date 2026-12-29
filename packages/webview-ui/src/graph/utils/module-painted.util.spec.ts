@@ -38,7 +38,14 @@ const ROOT_BOX: ModuleBox = { id: 'dir:', path: '', name: '', parent: null };
 const AT_S_CARD: ModuleDirLeaf = { kind: 'dir', id: 'dir:@s', path: '@s', label: '@s/', fileCount: 1, parent: 'dir:' };
 
 /** Only the `@s` folder card, and no stub drawn. */
-const AT_S_ONLY: ModuleScene = { boxes: [ROOT_BOX], leaves: [AT_S_CARD], links: [], leafCount: 1, fileIds: ['file:@s/z.ts'] };
+const AT_S_ONLY: ModuleScene = {
+  boxes: [ROOT_BOX],
+  leaves: [AT_S_CARD],
+  links: [],
+  leafCount: 1,
+  fileIds: ['file:@s/z.ts'],
+  circular: new Set()
+};
 
 const B_ID = 'file:src/lib/b.ts';
 

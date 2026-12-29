@@ -56,7 +56,7 @@ const leafOf = (record: NestedLeafRecord): ModuleLeaf => {
 const sceneOf = (name: NestedSceneName): ModuleScene => {
   const record: NestedSceneRecord = scenesJson[name];
   const leaves = record.leaves.map(leafOf);
-  const scene: ModuleScene = { ...record, leaves };
+  const scene: ModuleScene = { ...record, leaves, circular: new Set() };
 
   return scene;
 };

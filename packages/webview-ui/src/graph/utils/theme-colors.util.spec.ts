@@ -6,6 +6,9 @@ import { cssVariableReaderMock } from '../test/mocks/css-variable-reader.mock.ts
 import { contrastRatioOf } from './contrast.util.ts';
 import { themeColorsOf } from './theme-colors.util.ts';
 
+/** The editor's warning colour, which a circular import takes. */
+const WARNING_VARIABLE = '--vscode-editorWarning-foreground';
+
 /** The git modified colour the affected halo takes. */
 const GIT_VARIABLE = '--vscode-gitDecoration-modifiedResourceForeground';
 
@@ -27,7 +30,8 @@ const DARK: Record<string, string> = {
   '--vscode-list-activeSelectionForeground': '#ffffff',
   '--vscode-input-background': '#313131',
   '--vscode-input-border': '#3c3c3c',
-  [GIT_VARIABLE]: '#e2c08d'
+  [GIT_VARIABLE]: '#e2c08d',
+  [WARNING_VARIABLE]: '#d7ba7d'
 };
 
 /** `THEME_HC_STUB`'s colours over the dark rows: white label and edges, the `#6fc3df` contrast border, a black editor. */
@@ -63,6 +67,7 @@ const DARK_COLORS: ThemeColors = {
   edge: '#9d9d9d',
   selected: '#0078d4',
   highlighted: '#3794ff',
+  circular: '#d7ba7d',
   frame: '#2b2b2b',
   cached: '#b180d7',
   runs: DARK_RUNS,
@@ -81,12 +86,32 @@ describe('FEATURE: themeColorsOf', () => {
       expect(colors).toStrictEqual(DARK_COLORS);
     });
 
-    it('WHEN the colours are read THEN only the eighteen theme variables are read', () => {
+    it('WHEN the colours are read THEN only the nineteen theme variables are read', () => {
       const read: string[] = [];
 
       themeColorsOf(cssVariableReaderMock(DARK, read));
 
       expect(new Set(read)).toStrictEqual(new Set(Object.keys(DARK)));
+    });
+  });
+
+  describe('GIVEN no warning colour', () => {
+    it('WHEN the colours are read THEN circular is the fallback', () => {
+      const noWarning = { ...DARK, [WARNING_VARIABLE]: '' };
+
+      const colors = themeColorsOf(cssVariableReaderMock(noWarning));
+
+      expect(colors.circular).toBe('#bf8803');
+    });
+  });
+
+  describe('GIVEN a warning colour with alpha', () => {
+    it('WHEN the colours are read THEN circular is that colour laid over the background', () => {
+      const translucent = { ...DARK, [WARNING_VARIABLE]: '#ffffff80', '--vscode-editor-background': '#000000' };
+
+      const colors = themeColorsOf(cssVariableReaderMock(translucent));
+
+      expect(colors.circular).toBe('rgb(128, 128, 128)');
     });
   });
 

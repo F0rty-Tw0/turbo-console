@@ -44,7 +44,7 @@ const opaqueVariableOf = (read: CssVariableReader, name: string, fallback: strin
  * VS Code sets `--vscode-contrastBorder` only in high contrast themes, so the node frame and the card frame take it there
  * and `--vscode-panel-border` and `--vscode-input-border` everywhere else, and dimmed elements rise from 0.25 until they
  * keep 3:1 against the background there. Run outlines take the Tasks tree's status colours; a cached Atomizer file takes
- * the chart purple; the affected halo takes the git modified colour. A selected node takes the list's active selection
+ * the chart purple; the affected halo takes the git modified colour; a circular import takes the editor's warning colour. A selected node takes the list's active selection
  * colours when the theme sets both, as high contrast themes do not.
  */
 export const themeColorsOf = (read: CssVariableReader): ThemeColors => {
@@ -79,6 +79,7 @@ export const themeColorsOf = (read: CssVariableReader): ThemeColors => {
     edge,
     selected: opaqueValueOf('--vscode-focusBorder', FALLBACK_COLORS.selected),
     highlighted: opaqueValueOf('--vscode-charts-blue', FALLBACK_COLORS.highlighted),
+    circular: opaqueValueOf('--vscode-editorWarning-foreground', FALLBACK_COLORS.circular),
     frame,
     cached: opaqueValueOf('--vscode-charts-purple', FALLBACK_COLORS.cached),
     runs,

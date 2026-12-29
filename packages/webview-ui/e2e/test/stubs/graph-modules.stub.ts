@@ -131,6 +131,25 @@ export const MODULES_DENSE_STUB: ModulesFound = {
   scanned: DENSE_FILES.length
 };
 
+/**
+ * `src/a.ts` and `src/b.ts` import each other, the way back type-only; `index.ts` imports a, and a imports `src/c.ts`.
+ * Under D9 `src` stays closed, as it holds files directly.
+ */
+export const MODULES_LOOP_STUB: ModulesFound = {
+  ...MODULES_APP_STUB,
+  files: ['index.ts', 'src/a.ts', 'src/b.ts', 'src/c.ts'],
+  tests: [],
+  stubs: [],
+  fileLinks: [
+    [0, 1, 1, 0, 0],
+    [1, 2, 1, 0, 0],
+    [2, 1, 0, 1, 0],
+    [1, 3, 1, 0, 0]
+  ],
+  stubLinks: [],
+  scanned: 4
+};
+
 /** A scan that found no source file. */
 export const MODULES_EMPTY_STUB: ModulesFound = {
   ...MODULES_APP_STUB,

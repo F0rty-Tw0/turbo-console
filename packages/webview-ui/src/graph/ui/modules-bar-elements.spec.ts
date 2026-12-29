@@ -21,10 +21,16 @@ describe('FEATURE: buildModulesBar', () => {
       expect([bar.bar.id, bar.back.textContent, bar.refresh.textContent]).toStrictEqual(['graph-modules-bar', 'Back', 'Refresh']);
     });
 
-    it('WHEN its children are read THEN it holds Back, title, Refresh, status, banner and slow, and no View group', () => {
+    it('WHEN its children are read THEN it holds Back, title, Refresh, status, circular, banner and slow, and no View group', () => {
       const bar = buildModulesBar();
 
-      expect(Array.from(bar.bar.children, tagOf)).toStrictEqual(['BUTTON', 'H2', 'BUTTON', 'P', 'DIV', 'P']);
+      expect(Array.from(bar.bar.children, tagOf)).toStrictEqual(['BUTTON', 'H2', 'BUTTON', 'P', 'P', 'DIV', 'P']);
+    });
+
+    it('WHEN the circular line is read THEN it starts hidden, right after the status', () => {
+      const bar = buildModulesBar();
+
+      expect([bar.circular.hidden, Array.from(bar.bar.children).indexOf(bar.circular)]).toStrictEqual([true, 4]);
     });
 
     it('WHEN the banner, Retry and slow notice are read THEN all three start hidden', () => {

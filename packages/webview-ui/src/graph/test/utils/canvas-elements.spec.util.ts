@@ -22,6 +22,7 @@ export const CANVAS_COLORS: ThemeColors = {
   edge: '#888',
   selected: '#f00',
   highlighted: '#0f0',
+  circular: '#fc0',
   frame: '#444',
   cached: '#a0f',
   runs: CANVAS_RUN_COLORS,
@@ -34,6 +35,15 @@ export const CANVAS_COLORS: ThemeColors = {
 
 /** `CANVAS_COLORS.affected` (`#fa0`) as the `rgb(...)` text Cytoscape resolves it to. */
 export const CANVAS_AFFECTED_RGB = 'rgb(255,170,0)';
+
+/** `CANVAS_COLORS.circular` (`#fc0`) as Cytoscape resolves it. */
+export const CANVAS_CIRCULAR_RGB = 'rgb(255,204,0)';
+
+/** `CANVAS_COLORS.highlighted` (`#0f0`) as Cytoscape resolves it. */
+export const CANVAS_HIGHLIGHTED_RGB = 'rgb(0,255,0)';
+
+/** `CANVAS_COLORS.edge` (`#888`) as Cytoscape resolves it. */
+export const CANVAS_EDGE_RGB = 'rgb(136,136,136)';
 
 /** `CANVAS_COLORS.frame` (`#444`) as the `rgb(...)` text Cytoscape resolves it to. */
 export const CANVAS_FRAME_RGB = 'rgb(68,68,68)';

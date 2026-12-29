@@ -104,6 +104,9 @@ export const MODULE_LAZY_CLASS = 'module-lazy';
 /** A module link with type imports only, drawn dashed. */
 export const MODULE_TYPE_CLASS = 'module-type';
 
+/** A card or link that is part of a circular import. */
+export const MODULE_CIRCULAR_CLASS = 'module-circular';
+
 /** The font size of a module link's import count. */
 export const MODULE_COUNT_FONT_PX = 10;
 

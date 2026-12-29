@@ -112,7 +112,8 @@ export class GraphModuleLayout {
   /** Builds the scene and lays it out, folder by folder when ELK gives no layout; a run that lands after `ticket` was overtaken, or that the runner dropped, shows nothing. */
   private async layOut(found: ModulesFound, view: ModulesViewState, redraw: ModuleRedraw, ticket: number): Promise<void> {
     const tree = moduleTreeOf(found.files);
-    const scene = moduleSceneOf(tree, found, sceneViewOf(view));
+    const loops = this.deps.loopsOf(found, view.shown);
+    const scene = moduleSceneOf(tree, found, sceneViewOf(view), loops);
     const graph = elkModuleGraphOf(scene, this.deps.measures);
     const key = layoutKeyOf(view);
     const isForced = redraw.kind === 'relayout';

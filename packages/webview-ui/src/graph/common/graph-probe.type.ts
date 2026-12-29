@@ -51,6 +51,7 @@ export type ProbeEdge = {
   /** Cytoscape's `visible()`: false with a hidden end or a `display: none` bypass. */
   readonly isDrawn: boolean;
   readonly lineStyle: string;
+  readonly lineColor: string;
   /** Cytoscape's `curve-style`: `straight` for a task link, else `bezier`. */
   readonly curveStyle: string;
   /** Cytoscape's `z-compound-depth`: `bottom` for a task link (under every box), else `auto` (over every folder box). */

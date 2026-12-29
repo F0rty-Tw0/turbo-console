@@ -7,6 +7,7 @@ import type { LayoutScreen } from '../common/graph-layouts.type.ts';
 import type { GraphView, Viewport } from '../common/graph-page.type.ts';
 import type { LayoutResult, LayoutRunner } from '../common/layout.type.ts';
 import type { ModuleCanvas } from '../common/module-canvas.type.ts';
+import type { ModuleLoops, ModuleLoopsOf } from '../common/module-loops.type.ts';
 import type { ModuleLayoutDeps } from '../common/module-mode.type.ts';
 import type { ModuleMeasures, ModuleScene } from '../common/module-scene.type.ts';
 import type { NodeSize } from '../common/node-size.type.ts';
@@ -18,6 +19,7 @@ import { frozenNow } from '../test/utils/frozen-clock.spec.util.ts';
 import { resultOf } from '../test/utils/graph-layouts.spec.util.ts';
 import { folderGridOf } from '../utils/folder-grid.util.ts';
 import { freshModulesViewOf } from '../utils/fresh-view-state.util.ts';
+import { moduleLoopsOf } from '../utils/module-loops.util.ts';
 import { GraphModuleLayout } from './graph-module-layout.ts';
 
 const PAN: Position = { x: 10, y: 20 };
@@ -31,6 +33,9 @@ const WEB_VIEW: ModulesViewState = { ...FRESH_WEB, expanded: ['src'] };
 const SAVED_PAN: Position = { x: 3, y: 4 };
 
 const SAVED_CAMERA: Viewport = { zoom: 2, pan: SAVED_PAN };
+
+/** `index.ts` alone in a loop group, which no search of `MODULES_FOUND_STUB` gives. */
+const INDEX_LOOPS: ModuleLoops = { groupOf: new Map([[0, 0]]), count: 1 };
 
 const ELK_FAILED = new Error('elk failed');
 
@@ -55,11 +60,12 @@ describe('FEATURE: GraphModuleLayout', () => {
   let arm: Mock<() => void>;
   let showGraph: Mock<LayoutScreen['showGraph']>;
   let onFailure: Mock<(error: unknown) => void>;
+  let loopsOf: Mock<ModuleLoopsOf>;
   let layout: GraphModuleLayout;
 
   const layoutWith = (run: LayoutRunner, measures: ModuleMeasures): GraphModuleLayout => {
     const frames = { arm };
-    const deps: ModuleLayoutDeps = { view, runner: run, measures, frames, showGraph, onFailure, now: frozenNow };
+    const deps: ModuleLayoutDeps = { view, runner: run, measures, frames, showGraph, onFailure, now: frozenNow, loopsOf };
 
     return new GraphModuleLayout(deps);
   };
@@ -73,6 +79,7 @@ describe('FEATURE: GraphModuleLayout', () => {
     arm = vi.fn();
     showGraph = vi.fn();
     onFailure = vi.fn();
+    loopsOf = vi.fn(moduleLoopsOf);
     layout = layoutWith(runner, MODULE_MEASURES_STUB);
   });
 
@@ -104,6 +111,15 @@ describe('FEATURE: GraphModuleLayout', () => {
       expect(runner.run.mock.calls[0]?.[0]).toBe(
         'modules:web:{"expanded":["src"],"shown":{"types":true,"tests":false,"lazies":true},"focus":null}'
       );
+    });
+  });
+
+  describe('GIVEN the loops of the package already read', () => {
+    it('WHEN it is drawn THEN the marks come from them', async () => {
+      loopsOf.mockReturnValue(INDEX_LOOPS);
+      await layout.draw(MODULES_FOUND_STUB, WEB_VIEW, { kind: 'first' });
+
+      expect(canvas.show.mock.calls[0]?.[0].scene.circular).toStrictEqual(new Set(['file:index.ts']));
     });
   });
 

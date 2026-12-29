@@ -45,7 +45,7 @@ const STUB_LEAF: ModuleStubLeaf = { kind: 'stub', id: 'pkg:@s/x', name: '@s/x', 
 
 const sceneOf = (folders: string[], leaves: ModuleLeaf[]): ModuleScene => {
   const boxes = folders.map(boxOf);
-  const scene: ModuleScene = { boxes, leaves, links: [], leafCount: leaves.length, fileIds: [] };
+  const scene: ModuleScene = { boxes, leaves, links: [], leafCount: leaves.length, fileIds: [], circular: new Set() };
 
   return scene;
 };
