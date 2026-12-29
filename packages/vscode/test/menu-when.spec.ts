@@ -41,6 +41,7 @@ const OPTIONS = ['turboConsole.runTaskWithOptions 1_run@3'];
 const COPY = ['turboConsole.copyCommand inline@1', 'turboConsole.copyCommand 3_copy'];
 const OPEN_JSON = ['turboConsole.openPackageJson inline@2', 'turboConsole.openPackageJson 2_open@1'];
 const OPEN_SPEC = ['turboConsole.openSpec inline@4'];
+const FOCUS = ['turboConsole.focusPackageInGraph 2_open@4'];
 
 const PACKAGE_ITEMS = [
   'turboConsole.openPackageDetails inline@0',
@@ -49,7 +50,8 @@ const PACKAGE_ITEMS = [
   'turboConsole.openPackageJson 2_open@1',
   'turboConsole.revealInExplorer 2_open@2',
   'turboConsole.showPackageModules 2_open@3',
-  'turboConsole.copyPath 3_copy'
+  'turboConsole.copyPath 3_copy',
+  ...FOCUS
 ];
 
 /** A regex, not `endsWith`: `turboConsole.runAffected` also ends in `Affected`. */
@@ -74,17 +76,17 @@ const paletteScriptsOf = (keys: ContextKeys): string[] => {
 
 describe('FEATURE: tree menus by context value (spec 1c-a §4.12)', () => {
   describe.each([
-    ['turboTask', [...RUN, ...FORCE, ...DIRECT, ...OPTIONS, ...COPY, ...OPEN_JSON]],
-    ['turboTask.cached', [...RUN, ...FORCE, ...FORCE_INLINE, ...DIRECT, ...OPTIONS, ...COPY, ...OPEN_JSON]],
-    ['turboTask.running', [...STOP, ...COPY, ...OPEN_JSON]],
+    ['turboTask', [...RUN, ...FORCE, ...DIRECT, ...OPTIONS, ...COPY, ...OPEN_JSON, ...FOCUS]],
+    ['turboTask.cached', [...RUN, ...FORCE, ...FORCE_INLINE, ...DIRECT, ...OPTIONS, ...COPY, ...OPEN_JSON, ...FOCUS]],
+    ['turboTask.running', [...STOP, ...COPY, ...OPEN_JSON, ...FOCUS]],
     ['turboScript', [...RUN, ...OPTIONS, ...COPY, ...OPEN_JSON]],
     ['turboScript.running', [...STOP, ...COPY, ...OPEN_JSON]],
     ['turboScript.x', [...RUN, ...OPTIONS, ...COPY, ...OPEN_JSON]],
-    ['turboTask.running.x', [...STOP, ...COPY, ...OPEN_JSON]],
-    ['turboTask.atomFile', [...RUN, ...FORCE, ...OPTIONS, ...COPY, ...OPEN_JSON, ...OPEN_SPEC]],
-    ['turboTask.cached.atomFile', [...RUN, ...FORCE, ...FORCE_INLINE, ...OPTIONS, ...COPY, ...OPEN_JSON, ...OPEN_SPEC]],
-    ['turboTask.running.atomFile', [...STOP, ...COPY, ...OPEN_JSON, ...OPEN_SPEC]],
-    ['turboTask.cached.x', [...RUN, ...FORCE, ...FORCE_INLINE, ...OPTIONS, ...COPY, ...OPEN_JSON]],
+    ['turboTask.running.x', [...STOP, ...COPY, ...OPEN_JSON, ...FOCUS]],
+    ['turboTask.atomFile', [...RUN, ...FORCE, ...OPTIONS, ...COPY, ...OPEN_JSON, ...OPEN_SPEC, ...FOCUS]],
+    ['turboTask.cached.atomFile', [...RUN, ...FORCE, ...FORCE_INLINE, ...OPTIONS, ...COPY, ...OPEN_JSON, ...OPEN_SPEC, ...FOCUS]],
+    ['turboTask.running.atomFile', [...STOP, ...COPY, ...OPEN_JSON, ...OPEN_SPEC, ...FOCUS]],
+    ['turboTask.cached.x', [...RUN, ...FORCE, ...FORCE_INLINE, ...OPTIONS, ...COPY, ...OPEN_JSON, ...FOCUS]],
     ['xturboTask', []],
     ['xturboScript', []],
     ['turboGroup', []],
@@ -99,6 +101,18 @@ describe('FEATURE: tree menus by context value (spec 1c-a §4.12)', () => {
       expect(items).toStrictEqual(expected.toSorted());
     });
   });
+
+  describe.each([['turboPackage'], ['turboTask'], ['turboTask.cached'], ['turboTask.running'], ['turboTask.atomFile']])(
+    'GIVEN a %s row in a single-package window',
+    (viewItem) => {
+      it('WHEN its menus are read THEN Focus on Graph is not there', () => {
+        const items = shownIn(MENUS['view/item/context'], { view: TREE_VIEW, viewItem, [SINGLE_PACKAGE_KEY]: true });
+
+        expect(items).not.toHaveLength(0);
+        expect(items).not.toContain('turboConsole.focusPackageInGraph 2_open@4');
+      });
+    }
+  );
 
   describe.each([[false], [true]])('GIVEN a workspace with scripts and every toggle set to %s', (isShown) => {
     it('WHEN the view title is read THEN it holds Refresh, the two graphs and View Options, and nothing for the overflow menu', () => {
