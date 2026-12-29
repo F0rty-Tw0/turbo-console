@@ -57,6 +57,8 @@ const PACKAGE_ITEMS = [
 /** A regex, not `endsWith`: `turboConsole.runAffected` also ends in `Affected`. */
 const AFFECTED_TOGGLE = /(show|hide)Affected/u;
 
+const LAYOUT_COMMAND = /show(Folders|List)$/u;
+
 const placementOf = (entry: MenuEntry): string => `${entry.command} ${entry.group ?? ''}`;
 
 const shownIn = (entries: MenuEntry[], keys: ContextKeys): string[] => {
@@ -70,6 +72,13 @@ const shownIn = (entries: MenuEntry[], keys: ContextKeys): string[] => {
 const paletteScriptsOf = (keys: ContextKeys): string[] => {
   const isShownScriptsCommand = (entry: PaletteEntry): boolean => entry.command.endsWith('Scripts') && whenMatches(entry.when, keys);
   const shown = MENUS.commandPalette.filter(isShownScriptsCommand);
+
+  return shown.map((entry) => entry.command);
+};
+
+/** The Show as Folders and Show as List commands the command palette offers under `keys`. */
+const paletteLayoutsOf = (keys: ContextKeys): string[] => {
+  const shown = MENUS.commandPalette.filter((entry) => LAYOUT_COMMAND.test(entry.command) && whenMatches(entry.when, keys));
 
   return shown.map((entry) => entry.command);
 };
@@ -170,6 +179,32 @@ describe('FEATURE: tree menus by context value (spec 1c-a §4.12)', () => {
       const shown = MENUS.commandPalette.filter((entry) => AFFECTED_TOGGLE.test(entry.command) && whenMatches(entry.when, keys));
 
       expect(shown.map((entry) => entry.command)).toStrictEqual([command]);
+    });
+  });
+
+  describe.each([
+    ['folders', 'turboConsole.showList'],
+    ['list', 'turboConsole.showFolders'],
+    ['other', 'turboConsole.showList']
+  ])('GIVEN the layout setting is %s', (treeMode, command) => {
+    it(`WHEN the command palette is read THEN only ${command} is there of the pair`, () => {
+      const shown = paletteLayoutsOf({ 'turboConsole.active': true, 'config.turboConsole.treeMode': treeMode });
+
+      expect(shown).toStrictEqual([command]);
+    });
+
+    it('WHEN the extension is not active THEN neither layout command is there', () => {
+      const shown = paletteLayoutsOf({ 'turboConsole.active': false, 'config.turboConsole.treeMode': treeMode });
+
+      expect(shown).toStrictEqual([]);
+    });
+  });
+
+  describe('GIVEN the layout setting is not set', () => {
+    it('WHEN the command palette is read THEN only turboConsole.showList is there of the pair', () => {
+      const shown = paletteLayoutsOf({ 'turboConsole.active': true });
+
+      expect(shown).toStrictEqual(['turboConsole.showList']);
     });
   });
 
